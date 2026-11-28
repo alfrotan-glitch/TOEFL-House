@@ -350,6 +350,25 @@ const axe=require('axe-core');
     assert.equal(await feedback.locator('p').first().isVisible(),true);
     assert.equal(await notes.inputValue(),'My practice answer','notes remain available without JavaScript');
    }
+   // Different locales may omit different generic courses. Test the actual
+   // language links with keyboard navigation, with and without JavaScript.
+   const original=[main.locales.en.programs,main.locales.fa.programs,pashto.programs];
+   try{
+    main.locales.en.programs=programs.filter(p=>p.id!=='online-individual-zoom');
+    main.locales.fa.programs=programs.filter(p=>p.id!=='professional-writing');
+    pashto.programs=programs.filter(p=>p.id!=='teacher-training');
+    const cases=[['/courses/professional-writing/','fa-AF','/fa/#programs'],['/fa/courses/teacher-training/','ps-AF','/ps/#programs'],['/ps/courses/online-individual-zoom/','en','/#programs']];
+    for(const browserPage of [page,fallback])for(const width of [390,1440])for(const [source,lang,target] of cases){
+     await browserPage.setViewportSize({width,height:900});await browserPage.goto(origin+source,{waitUntil:'load'});
+     if(width===390)await browserPage.locator('.mobile-menu summary').click();
+     const selector=width===390?'.mobile-language':'.language-links';
+     const link=browserPage.locator(selector+' a[hreflang="'+lang+'"]');
+     assert.equal(await link.getAttribute('href'),target);
+     assert.ok(await link.getAttribute('aria-label'),'fallback destination is announced');
+     await link.focus();await Promise.all([browserPage.waitForURL(origin+target),browserPage.keyboard.press('Enter')]);
+     assert.equal(await browserPage.locator('#programs').count(),1,'localized program catalog exists');
+    }
+   }finally{[main.locales.en.programs,main.locales.fa.programs,pashto.programs]=original;}
   }finally{await noScript.close();}
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({status:'passed',workerSha256:sha256,routeCount:paths.length,widths,routeViewportChecks:paths.length*widths.length,bookGuidesAxeChecked:12,bookGuideAxeViolations:0,tabletMenuWidths:[768,1024,1200],practiceLocales:3,noScriptLocales:3,practiceAxeViolations:0,screenshots:out,limits:['Local interception, not Cloudflare Pages','Synthetic CMS, no production bindings or external images','Automated checks do not establish WCAG compliance']},null,2));

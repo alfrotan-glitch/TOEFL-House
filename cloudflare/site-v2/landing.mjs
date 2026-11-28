@@ -51,25 +51,39 @@ async function v2FallbackCms(){
 }
 async function v2Cms(env){
  if(!env?.CMS_DB)return v2FallbackCms();
+ // Error messages can contain record fragments or database details. Log only a
+ // fixed stage label, never the exception, query result or published values.
+ let stage="read";
  try{
   const [main,ps]=await Promise.all([
    env.CMS_DB.prepare("SELECT body,revision FROM content WHERE id='main'").first(),
    env.CMS_DB.prepare("SELECT body,revision FROM pashto_content WHERE id='main'").first()
   ]);
   if(!main?.body||!ps?.body)throw Error("Published CMS not available");
+  stage="parse";
   const parsed=JSON.parse(main.body),pashto=JSON.parse(ps.body);
+  stage="schema";
   if(!v2PublishedProgramsValid(parsed,pashto))throw Error("Unexpected CMS programs schema");
+  stage="editorial";
   for(const locale of [parsed.locales.en,parsed.locales.fa,pashto])v2OnlineProgramCopy(locale);
   return {main:parsed,pashto,revision:main.revision,psRevision:ps.revision};
- }catch(error){
-  console.error("Published CMS read failed; serving reviewed static fallback",String(error));
+ }catch{
+  console.error("Published CMS unavailable; serving static fallback",stage);
   return v2FallbackCms();
  }
 }
 function v2Prefix(locale){return locale==="en"?"/":"/"+locale+"/";}
 function v2BreadcrumbLabel(locale){return V2_BREADCRUMB[locale]||V2_BREADCRUMB.en;}
-function v2Languages(locale,suffix=""){
- return [["en","EN","/"],["fa","دری","/fa/"],["ps","پښتو","/ps/"]].map(([id,title,path])=>'<a lang="'+(id==="fa"?"fa-AF":id==="ps"?"ps-AF":"en")+'" hreflang="'+(id==="en"?"en":id==="fa"?"fa-AF":"ps-AF")+'" href="'+path+suffix+'"'+(id===locale?' aria-current="page" class="is-active"':'')+'>'+title+'</a>').join("");
+function v2Languages(locale,suffix="",cms){
+ // Generic detail pages 404 when a locale omits the program. Preserve the
+ // chosen language and offer its catalog rather than linking to a dead page.
+ const course=/^courses\/(general-english|professional-writing|teacher-training|online-individual-zoom)\/$/.exec(suffix);
+ return [["en","EN","/"],["fa","دری","/fa/"],["ps","پښتو","/ps/"]].map(([id,title,path])=>{
+  const catalog=course&&cms&&!v2AvailableProgram(id,cms,course[1]);
+  const target=catalog?path+"#programs":path+suffix;
+  const label=catalog?' aria-label="'+v2T(title+' — '+V2_COPY[id].navPrograms)+'" title="'+v2T(title+' — '+V2_COPY[id].navPrograms)+'"':'';
+  return '<a lang="'+(id==="fa"?"fa-AF":id==="ps"?"ps-AF":"en")+'" hreflang="'+(id==="en"?"en":id==="fa"?"fa-AF":"ps-AF")+'" href="'+target+'"'+label+(id===locale?' aria-current="page" class="is-active"':'')+'>'+title+'</a>';
+ }).join("");
 }
 function v2AvailableProgram(locale,cms,id){
  const programs=locale==="ps"?cms?.pashto?.programs:cms?.main?.locales?.[locale]?.programs;
@@ -77,7 +91,7 @@ function v2AvailableProgram(locale,cms,id){
 }
 function v2Header(c,locale,suffix="",cms){
  const prefix=v2Prefix(locale);
- const l=v2Languages(locale,suffix);
+ const l=v2Languages(locale,suffix,cms);
  const anchorBase=suffix?v2Prefix(locale):"";
  const courseMatch=/^courses\/([a-z0-9-]+)\/$/.exec(suffix);
  const applyHref=prefix+"admissions/"+(courseMatch&&(V2_COURSE_IDS.includes(courseMatch[1])||courseMatch[1]==="online-individual-zoom")&&v2AvailableProgram(locale,cms,courseMatch[1])?"?program="+courseMatch[1]:"");
@@ -268,8 +282,9 @@ async function v2Home(request,env,locale){
   const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":V2_COPY[locale].lang,"Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
   if(preview)headers.set("X-Robots-Tag","noindex, nofollow, noarchive");
   return new Response(request.method==="HEAD"?null:html,{status:200,headers});
- }catch(error){
-  console.error("V2 CMS page render unavailable; retaining original",String(error));
+ }catch{
+  // Do not log renderer exceptions: they may contain published record values.
+  console.error("V2 CMS page render unavailable; retaining original");
   return null;
  }
 }

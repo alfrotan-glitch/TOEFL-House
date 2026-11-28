@@ -281,3 +281,50 @@ test('CMS-unavailable fallback uses course-specific admission facts instead of a
   assert.ok(card.includes(ui.facts[locale][id]),prefix+id+' home card uses existing course-specific facts');
  }
 });
+
+test('CMS failures log only fixed stages, never database errors or malformed record fragments',async()=>{
+ const canary='PRIVATE_CANARY_CONTENT_8a5c40',saved=console.error,entries=[];
+ console.error=(...args)=>entries.push(args);
+ try{
+  const cases=[
+   {stage:'read',env:{CMS_DB:{prepare(){return{async first(){throw new Error(canary);}}}}}},
+   {stage:'parse',env:{CMS_DB:{prepare(){return{async first(){return {body:canary,revision:1};}}}}}},
+   {stage:'schema',env:binding({locales:{en:{programs:[{id:'duplicate'},{id:'duplicate'}]},fa:{programs:[]}}},{programs:[]}).env}
+  ];
+  for(const {stage,env} of cases){
+   entries.length=0;
+   for(const path of ['/','/fa/admissions/','/ps/guides/got-it-series/']){
+    const r=await request(path,env);assert.equal(r.status,200,path);assert.doesNotMatch(await r.text(),new RegExp(canary));
+   }
+   assert.equal(entries.length,3,stage+' emits one diagnostic per page request');
+   for(const args of entries)assert.deepEqual(args,['Published CMS unavailable; serving static fallback',stage]);
+   assert.doesNotMatch(JSON.stringify(entries),new RegExp(canary));
+   entries.length=0;assert.equal((await request('/api/content',env)).status,503);assert.deepEqual(entries,[],'API gate does not read or log CMS records');
+  }
+ }finally{console.error=saved;}
+});
+
+test('language switches for omitted generic courses lead to the localized catalog',async()=>{
+ const {main,ps}=fixtures();
+ main.locales.en.programs=main.locales.en.programs.filter(p=>p.id!=='online-individual-zoom');
+ main.locales.fa.programs=main.locales.fa.programs.filter(p=>p.id!=='professional-writing');
+ ps.programs=ps.programs.filter(p=>p.id!=='teacher-training');
+ const {env}=binding(main,ps);
+ for(const [source,targetLang,targetPrefix,availableLang,availablePath] of [
+  ['/courses/professional-writing/','fa-AF','/fa/','ps-AF','/ps/courses/professional-writing/'],
+  ['/fa/courses/teacher-training/','ps-AF','/ps/','en','/courses/teacher-training/'],
+  ['/ps/courses/online-individual-zoom/','en','/','fa-AF','/fa/courses/online-individual-zoom/']
+ ]){
+  const html=await (await request(source,env)).text();
+  const header=html.match(/<div class="language-links"[^>]*>([\s\S]*?)<\/div>/)?.[1];assert.ok(header);
+  const dest=header.match(new RegExp('<a [^>]*hreflang="'+targetLang+'"[^>]*>'))?.[0];assert.ok(dest);
+  assert.ok(dest.includes('href="'+targetPrefix+'#programs"'));assert.match(dest,/aria-label="[^\"]+" title="[^\"]+"/);
+  const preserved=header.match(new RegExp('<a [^>]*hreflang="'+availableLang+'"[^>]*>'))?.[0];assert.ok(preserved?.includes('href="'+availablePath+'"'));
+  assert.equal((await request(targetPrefix,env)).status,200);assert.match(await (await request(targetPrefix,env)).text(),/id="programs"/);
+  assert.equal((await request(availablePath,env)).status,200);
+ }
+ // Specialized static pages have a separate unresolved omission/sitemap policy.
+ main.locales.fa.programs=main.locales.fa.programs.filter(p=>p.id!=='academic-english');
+ const specialized=await (await request('/courses/academic-english/',env)).text();
+ assert.match(specialized,/hreflang="fa-AF" href="\/fa\/courses\/academic-english\/"/);
+});

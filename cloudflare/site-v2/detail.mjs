@@ -75,8 +75,9 @@ async function v2Detail(request,env,locale,kind,id){
   const body=kind==="admissions"?v2AdmissionsPage(locale,cms):v2CoursePage(locale,cms,id);
   if(!body)return null;
   return v2SubpageResponse(request,body,locale);
- }catch(error){
-  console.error("V2 subpage render unavailable; preserving original",String(error));
+ }catch{
+  // Do not log renderer exceptions: they may contain published record values.
+  console.error("V2 subpage render unavailable; preserving original");
   return null;
  }
 }
