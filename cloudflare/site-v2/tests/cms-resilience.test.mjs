@@ -221,3 +221,32 @@ test('online course retains localized published titles and uses a localized fall
   const html=await (await request(prefix+'courses/online-individual-zoom/',binding(main,ps).env)).text();assert.doesNotMatch(html,/<h1>online-individual-zoom<\/h1>/);
  }
 });
+
+test('guides and online admissions do not preselect per-locale omitted programs',async()=>{
+ const {main,ps}=fixtures();
+ main.locales.en.programs=main.locales.en.programs.filter(p=>!['general-english','online-individual-zoom'].includes(p.id));
+ main.locales.fa.programs=main.locales.fa.programs.filter(p=>!['academic-english','online-individual-zoom'].includes(p.id));
+ ps.programs=ps.programs.filter(p=>!['toefl-preparation','online-individual-zoom'].includes(p.id));
+ const {env}=binding(main,ps);
+ for(const [prefix,slug,id,other,otherId] of [
+  ['/','got-it-series','general-english','toefl-ibt-2026','toefl-preparation'],
+  ['/fa/','active-skills-for-reading','academic-english','speaking-practice','special-speaking'],
+  ['/ps/','toefl-ibt-2026','toefl-preparation','got-it-series','general-english']
+ ]){
+  const html=await (await request(prefix+'guides/'+slug+'/',env)).text();
+  assert.doesNotMatch(html,new RegExp('href="'+prefix+'courses/'+id+'/"'));
+  assert.doesNotMatch(html,new RegExp('admissions/\\?program='+id));
+  assert.ok(html.includes('href="'+prefix+'admissions/"'),prefix+' generic admission guidance remains');
+  if(slug==='got-it-series'||slug==='active-skills-for-reading')assert.match(html,/rel="noopener noreferrer" lang="en" dir="ltr"/,prefix+' publisher link remains');
+  const otherHtml=await (await request(prefix+'guides/'+other+'/',env)).text();
+  assert.ok(otherHtml.includes('href="'+prefix+'courses/'+otherId+'/"'),prefix+' other published program link retained');
+  assert.ok(otherHtml.includes('href="'+prefix+'admissions/?program='+otherId+'"'),prefix+' other published program preselected');
+  const home=await (await request(prefix,env)).text();
+  const online=home.match(/<section class="online-section section"[\s\S]*?<\/section>/)?.[0];assert.ok(online);
+  assert.ok(online.includes('href="'+prefix+'admissions/?format=online"'));
+  assert.doesNotMatch(online,/program=online-individual-zoom/);
+  const admissions=await (await request(prefix+'admissions/?format=online',env)).text();
+  assert.doesNotMatch(admissions,/<option value="online-individual-zoom"/);
+  assert.match(admissions,/<option value="online">/);
+ }
+});

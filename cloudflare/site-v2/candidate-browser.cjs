@@ -186,7 +186,11 @@ const axe=require('axe-core');
    assert.equal(await page.locator('.mobile-menu').evaluate(e=>e.open),false);
    assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
   }
-  // Intercept every WhatsApp handoff: no request leaves this browser fixture.
+  // Fulfil WhatsApp navigations locally and wait for them to settle before
+  // returning to the candidate. Aborting them can race the next navigation
+  // with Chromium's error page. No request leaves this browser fixture.
+  const mockWhatsApp=route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Intercepted handoff</title>'});
+  await page.route('https://wa.me/**',mockWhatsApp);
   for(const [prefix,lang] of [['/','en'],['/fa/','fa'],['/ps/','ps']]){
    await page.setViewportSize({width:390,height:900});
    await page.goto(origin+prefix+'admissions/?program=online-individual-zoom&format=campus&when=afternoon',{waitUntil:'load'});
@@ -205,9 +209,12 @@ const axe=require('axe-core');
    assert.equal(href.searchParams.get('format'),'online');
    assert.equal(href.searchParams.get('when'),'afternoon');
    const labels=await Promise.all([program,format,when].map(x=>x.locator('option:checked').textContent()));
-   const draftRequest=page.waitForRequest(req=>req.url().startsWith('https://wa.me/')&&req.url().includes('?text='));
-   await form.locator('.form-submit').click();
-   const draft=new URL((await draftRequest).url()).searchParams.get('text');
+   const [draftRequest]=await Promise.all([
+    page.waitForRequest(req=>req.url().startsWith('https://wa.me/')&&req.url().includes('?text=')),
+    page.waitForURL(url=>url.hostname==='wa.me',{waitUntil:'load'}),
+    form.locator('.form-submit').click()
+   ]);
+   const draft=new URL(draftRequest.url()).searchParams.get('text');
    for(const label of labels)assert.ok(draft.includes(label),`${lang} selected option included in intercepted draft`);
    // The intercepted WhatsApp navigation leaves the page; return before a
    // second, independently intercepted guidance request.
@@ -217,10 +224,14 @@ const axe=require('axe-core');
    assert.equal(await form.locator('#v2-program-preview').isHidden(),true,`${lang} no invented course facts`);
    assert.equal(await format.locator('option[value="campus"]').isDisabled(),false);
    const unsureLabel=await program.locator('option:checked').textContent();
-   const unsureRequest=page.waitForRequest(req=>req.url().startsWith('https://wa.me/')&&req.url().includes('?text='));
-   await form.locator('.form-submit').click();
-   assert.ok(new URL((await unsureRequest).url()).searchParams.get('text').includes(unsureLabel),`${lang} guidance request included in intercepted draft`);
+   const [unsureRequest]=await Promise.all([
+    page.waitForRequest(req=>req.url().startsWith('https://wa.me/')&&req.url().includes('?text=')),
+    page.waitForURL(url=>url.hostname==='wa.me',{waitUntil:'load'}),
+    form.locator('.form-submit').click()
+   ]);
+   assert.ok(new URL(unsureRequest.url()).searchParams.get('text').includes(unsureLabel),`${lang} guidance request included in intercepted draft`);
   }
+  await page.unroute('https://wa.me/**',mockWhatsApp);
   // Simulate a broken client bundle, not just a browser with scripting disabled.
   const blockClient=route=>route.abort();
   await page.route('**/__th/v2/site.js?*',blockClient);

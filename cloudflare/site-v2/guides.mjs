@@ -70,11 +70,14 @@ async function v2Guides(request,env,locale,slug){
  const crumb='<nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span>'+(isArticle?'<a href="'+p+'guides/">'+v2T(ui.back)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2GuideText(displayTitle,locale)+'</span>':'<span aria-current="page">'+v2T(ui.back)+'</span>')+'</nav>';
  let body;
  if(isArticle){
-  const target=p+"admissions/"+(item.program?"?program="+item.program:"");
-  const refs=item.publisher?'<section><h2>'+v2T(V2_BOOK_UI[locale].source)+'</h2><p><a href="'+v2T(item.source)+'" rel="noopener noreferrer" lang="en" dir="ltr">'+v2T(item.publisher)+'</a></p><p><a href="'+p+'courses/'+item.program+'/">'+v2T(V2_BOOK_UI[locale].course)+'</a></p></section>':"";
+  const programs=locale==="ps"?cms?.pashto?.programs:cms?.main?.locales?.[locale]?.programs;
+  const available=Boolean(item.program&&Array.isArray(programs)&&programs.some(program=>program.id===item.program));
+  // Do not preselect or recommend a program omitted from the published locale.
+  const target=p+"admissions/"+(available?"?program="+item.program:"");
+  const refs=item.publisher?'<section><h2>'+v2T(V2_BOOK_UI[locale].source)+'</h2><p><a href="'+v2T(item.source)+'" rel="noopener noreferrer" lang="en" dir="ltr">'+v2T(item.publisher)+'</a></p>'+(available?'<p><a href="'+p+'courses/'+item.program+'/">'+v2T(V2_BOOK_UI[locale].course)+'</a></p>':'')+'</section>':"";
   const nav=V2_GUIDE_NAV[locale];
   const contents='<nav class="guide-contents" aria-label="'+v2T(nav.contents)+'"><p>'+v2T(nav.contents)+'</p><ol>'+item.sections.map((section,index)=>'<li><a href="#guide-section-'+(index+1)+'">'+v2GuideText(section.heading,locale,180)+'</a></li>').join('')+'</ol><a class="guide-back" href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></nav>';
-  const course=item.program&&!item.publisher?'<a class="guide-course" href="'+p+'courses/'+item.program+'/">'+v2T(nav.course)+' <span aria-hidden="true">↗</span></a>':'';
+  const course=available&&!item.publisher?'<a class="guide-course" href="'+p+'courses/'+item.program+'/">'+v2T(nav.course)+' <span aria-hidden="true">↗</span></a>':'';
   const official=slug==='toefl-ibt-2026'?'<p><a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026" rel="noopener noreferrer">'+v2T(nav.ets)+' <span aria-hidden="true">↗</span></a></p>':'';
   const related=V2_RELATED_GUIDES[slug];
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
