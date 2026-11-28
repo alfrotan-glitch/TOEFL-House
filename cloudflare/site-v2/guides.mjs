@@ -66,7 +66,7 @@ async function v2Guides(request,env,locale,slug){
  if(isArticle)record.headline=title;
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};
  if(isArticle)breadcrumbs.itemListElement.push({"@type":"ListItem","position":3,"name":title,"item":canon});
- const top=v2SubpageHead(locale,route,title+" | The TOEFL House",description,[record,breadcrumbs]);
+ const top=v2SubpageHead(locale,route,title+" | The TOEFL House",description,[record,breadcrumbs],cms);
  const crumb='<nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span>'+(isArticle?'<a href="'+p+'guides/">'+v2T(ui.back)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2GuideText(displayTitle,locale)+'</span>':'<span aria-current="page">'+v2T(ui.back)+'</span>')+'</nav>';
  let body;
  if(isArticle){

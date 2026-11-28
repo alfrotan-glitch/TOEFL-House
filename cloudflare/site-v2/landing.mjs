@@ -46,7 +46,7 @@ function v2Short(s,max=140){const text=v2String(s).replace(/\s+/g," ").trim();re
 function v2OnlineFallback(locale){const c=V2_COPY[locale];return {id:"online-individual-zoom",title:c.onlineLabel,summary:c.onlineText};}
 async function v2FallbackCms(){
  const ids=V2_COURSE_IDS;
- const programs=locale=>[...ids.map(id=>({id,title:V2_HOME_COURSE_CARDS[locale][id].name,summary:V2_COPY[locale].subtitle,duration:V2_HOME_COURSE_CARDS[locale][id].fallbackDuration})),v2OnlineFallback(locale)];
+ const programs=locale=>[...ids.map(id=>({id,title:V2_HOME_COURSE_CARDS[locale][id].name,summary:V2_ADMISSIONS_FACTS[locale][id],duration:V2_HOME_COURSE_CARDS[locale][id].fallbackDuration})),v2OnlineFallback(locale)];
  return {main:{locales:{en:{programs:programs("en")},fa:{programs:programs("fa")}},media:{},timetable:{}},pashto:{programs:programs("ps")},revision:0,psRevision:0,cmsStatus:"fallback"};
 }
 async function v2Cms(env){
@@ -71,12 +71,16 @@ function v2BreadcrumbLabel(locale){return V2_BREADCRUMB[locale]||V2_BREADCRUMB.e
 function v2Languages(locale,suffix=""){
  return [["en","EN","/"],["fa","دری","/fa/"],["ps","پښتو","/ps/"]].map(([id,title,path])=>'<a lang="'+(id==="fa"?"fa-AF":id==="ps"?"ps-AF":"en")+'" hreflang="'+(id==="en"?"en":id==="fa"?"fa-AF":"ps-AF")+'" href="'+path+suffix+'"'+(id===locale?' aria-current="page" class="is-active"':'')+'>'+title+'</a>').join("");
 }
-function v2Header(c,locale,suffix=""){
+function v2AvailableProgram(locale,cms,id){
+ const programs=locale==="ps"?cms?.pashto?.programs:cms?.main?.locales?.[locale]?.programs;
+ return Array.isArray(programs)&&programs.some(program=>program.id===id);
+}
+function v2Header(c,locale,suffix="",cms){
  const prefix=v2Prefix(locale);
  const l=v2Languages(locale,suffix);
  const anchorBase=suffix?v2Prefix(locale):"";
  const courseMatch=/^courses\/([a-z0-9-]+)\/$/.exec(suffix);
- const applyHref=prefix+"admissions/"+(courseMatch&&(V2_COURSE_IDS.includes(courseMatch[1])||courseMatch[1]==="online-individual-zoom")?"?program="+courseMatch[1]:"");
+ const applyHref=prefix+"admissions/"+(courseMatch&&(V2_COURSE_IDS.includes(courseMatch[1])||courseMatch[1]==="online-individual-zoom")&&v2AvailableProgram(locale,cms,courseMatch[1])?"?program="+courseMatch[1]:"");
  const header=V2_HOME_HEADER[locale],compactLabel=header.compact;
  const nav=[[anchorBase+"#programs",c.navPrograms],[prefix+"guides/",c.navGuides],[anchorBase+"#why-us",c.navWhy],[anchorBase+"#online",c.navOnline],[anchorBase+"#faq",c.navFaq],[anchorBase+"#contact",c.navContact]];
  const links=nav.map(([href,label])=>'<a href="'+href+'">'+v2T(label)+'</a>').join("");

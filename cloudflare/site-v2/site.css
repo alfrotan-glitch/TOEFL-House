@@ -147,7 +147,7 @@ html[dir=rtl] .course-card h3{font-weight:700}
 .footer-brand .eyebrow{color:#fff}
 .footer-brand h2{margin:0 0 10px;font-size:27px;line-height:1.4;letter-spacing:-.035em}
 .footer-brand p{line-height:2;margin:0 0 15px}
-.footer-hours{font-weight:750}
+.footer-hours{display:block;font-weight:750}
 .footer-links{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:12px 22px;min-width:310px;align-content:start;padding-top:12px}
 .footer-links a{font-weight:650;transition:color .2s}
 .footer-links a:hover{color:#fff}

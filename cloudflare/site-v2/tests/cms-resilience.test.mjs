@@ -250,3 +250,34 @@ test('guides and online admissions do not preselect per-locale omitted programs'
   assert.match(admissions,/<option value="online">/);
  }
 });
+
+test('specialized course admissions and shared header do not preselect omitted records',async()=>{
+ const {main,ps}=fixtures();
+ main.locales.en.programs=main.locales.en.programs.filter(p=>p.id!=='academic-english');
+ main.locales.fa.programs=main.locales.fa.programs.filter(p=>p.id!=='special-speaking');
+ ps.programs=ps.programs.filter(p=>p.id!=='toefl-preparation');
+ const {env}=binding(main,ps);
+ for(const [prefix,missing,available] of [['/','academic-english','special-speaking'],['/fa/','special-speaking','toefl-preparation'],['/ps/','toefl-preparation','academic-english']]){
+  // Static specialist content remains routed pending an explicit sitemap/omission policy.
+  const response=await request(prefix+'courses/'+missing+'/',env);assert.equal(response.status,200);
+  const html=await response.text();
+  assert.doesNotMatch(html,new RegExp('admissions/\\?program='+missing));
+  assert.ok(html.includes('class="mobile-quick-apply" href="'+prefix+'admissions/"'));
+  assert.ok(html.includes('class="button button-primary desktop-apply" href="'+prefix+'admissions/"'));
+  const form=await (await request(prefix+'admissions/',env)).text();assert.doesNotMatch(form,new RegExp('<option value="'+missing+'"'));
+  const retained=await (await request(prefix+'courses/'+available+'/',env)).text();
+  assert.ok(retained.includes('class="mobile-quick-apply" href="'+prefix+'admissions/?program='+available+'"'));
+  assert.ok(retained.includes('href="'+prefix+'admissions/?program='+available+'"'));
+ }
+});
+
+test('CMS-unavailable fallback uses course-specific admission facts instead of a generic homepage promise',async()=>{
+ const {default:ui}=await import('../content/ui.json',{with:{type:'json'}});
+ for(const [prefix,locale] of [['/','en'],['/fa/','fa'],['/ps/','ps']])for(const id of ['professional-writing','teacher-training']){
+  const html=await (await request(prefix+'courses/'+id+'/',{})).text();
+  const hero=html.match(/<div class="detail-intro">([\s\S]*?)<div class="detail-actions">/)?.[1];assert.ok(hero);
+  assert.ok(hero.includes(ui.facts[locale][id]),prefix+id+' uses existing course-specific reviewed facts');
+  const home=await (await request(prefix,{})).text();const card=home.match(new RegExp('<article id="course-'+id+'"[\\s\\S]*?<\\/article>'))?.[0];assert.ok(card);
+  assert.ok(card.includes(ui.facts[locale][id]),prefix+id+' home card uses existing course-specific facts');
+ }
+});

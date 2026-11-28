@@ -186,6 +186,17 @@ const axe=require('axe-core');
    assert.equal(await page.locator('.mobile-menu').evaluate(e=>e.open),false);
    assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
   }
+  // Footer hours and the admissions action must never share an inline line.
+  // Exercise the published-length upper bound as well as ordinary fallback copy.
+  for(const width of [320,390,768,1440])for(const [prefix,lang] of [['/','en'],['/fa/','fa'],['/ps/','ps']]){
+   await page.setViewportSize({width,height:900});await page.goto(origin+prefix,{waitUntil:'load'});
+   await page.evaluate(()=>document.fonts.ready);
+   for(const longer of [false,true]){
+    if(longer)await page.locator('.footer-hours').evaluate(e=>{e.textContent=(e.textContent+' · ').repeat(4).slice(0,250);});
+    const boxes=await page.evaluate(()=>{const hours=document.querySelector('.footer-hours').getBoundingClientRect(),action=document.querySelector('.footer-cta').getBoundingClientRect();return {bottom:hours.bottom,top:action.top};});
+    assert.ok(boxes.top>=boxes.bottom,`${lang} ${width} footer action overlaps ${longer?'long':'normal'} hours: ${JSON.stringify(boxes)}`);
+   }
+  }
   // Fulfil WhatsApp navigations locally and wait for them to settle before
   // returning to the candidate. Aborting them can race the next navigation
   // with Chromium's error page. No request leaves this browser fixture.

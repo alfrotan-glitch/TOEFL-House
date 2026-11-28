@@ -4,7 +4,7 @@ function v2AcademicEnglishPage(locale,cms){
  const c=V2_EAP[locale],site=V2_COPY[locale],p=v2Prefix(locale),route=p+"courses/academic-english/";
  const title=c.seoTitle,desc=c.seoDescription;
  const schema=[{"@context":"https://schema.org","@type":"Course","name":"English for Academic Purposes (EAP)","description":desc,"courseCode":"EAP","educationalLevel":"EAP 1–EAP 4","provider":{"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The TOEFL House","item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":"English for Academic Purposes","item":V2_ORIGIN+route}]}];
- const heading=v2SubpageHead(locale,route,title,desc,schema),apply=p+"admissions/?program=academic-english";
+ const heading=v2SubpageHead(locale,route,title,desc,schema,cms),apply=p+"admissions/"+(v2AvailableProgram(locale,cms,"academic-english")?"?program=academic-english":"");
  const feeMonth=c.feeMonthDisplay,feeLevel=c.feeLevelDisplay;
  const facts=v2CourseFacts(c.facts);
  const steps=c.levels.map((v,i)=>'<li class="eap-level"><span class="eap-level-number">'+String(i+1).padStart(2,"0")+'</span><div><div class="eap-level-top"><h3>'+v2T(v.title)+'</h3><span>'+v2T(c.levelDuration)+'</span></div><strong class="eap-level-subtitle">'+v2T(v.subtitle)+'</strong><p>'+v2T(v.desc)+'</p><div class="eap-assigned-books"><span>'+v2T(c.levelBookLabel)+'</span><ul>'+v.textbooks.map(book=>'<li dir="ltr" lang="en">'+v2T(book)+'</li>').join("")+'</ul>'+(i===3?'<p class="eap-fourth-note">'+v2T(c.fourthNote)+'</p>':"")+'</div><ul>'+v.skills.map(t=>'<li>'+v2T(t)+'</li>').join("")+'</ul></div></li>').join("");

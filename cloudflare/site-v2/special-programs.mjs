@@ -3,13 +3,13 @@ function v2SpecialProgramPage(locale,cms,id){
  const page=V2_SPECIAL_COURSES[locale]?.[id==="special-speaking"?"special":"toefl"];
  if(!page)return null;
  const u=V2_SPECIAL_UI[locale],site=V2_COPY[locale],prefix=v2Prefix(locale),route=prefix+"courses/"+id+"/";
- const isSpeaking=id==="special-speaking",apply=prefix+"admissions/?program="+id,detailAnchor="#program-detail";
+ const isSpeaking=id==="special-speaking",apply=prefix+"admissions/"+(v2AvailableProgram(locale,cms,id)?"?program="+id:""),detailAnchor="#program-detail";
  const safe=v2T;
  const schema=[
  {"@context":"https://schema.org","@type":"Course","name":isSpeaking?"Special Speaking":"TOEFL iBT Preparation","description":page.description,"provider":{"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route,"timeRequired":isSpeaking?"P2M":"P4M","inLanguage":[site.lang,"en"],"offers":isSpeaking?{"@type":"Offer","price":"2000","priceCurrency":"AFN","description":"Full two-month semester; tuition only"}:undefined},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":page.title,"item":V2_ORIGIN+route}]}
  ];
- const heading=v2SubpageHead(locale,route,page.meta,page.description,schema);
+ const heading=v2SubpageHead(locale,route,page.meta,page.description,schema,cms);
  const facts=v2CourseFacts(page.facts);
  const syllabus=page.path.map((item,i)=>'<li class="eap-level"><span class="eap-level-number">'+String(i+1).padStart(2,"0")+'</span><div><div class="eap-level-top"><h3>'+safe(item.title)+'</h3></div><p>'+safe(item.desc)+'</p><ul>'+item.items.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul></div></li>').join("");
  const books=page.resources.map((b,i)=>'<article class="eap-book"><div class="eap-book-top"><span class="eap-book-index">0'+(i+1)+'</span></div><h3 dir="ltr" lang="en">'+safe(b.title)+'</h3><p class="eap-publisher">'+safe(b.by)+'</p><p>'+safe(b.desc)+'</p><ul>'+b.points.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul></article>').join("");
