@@ -1,0 +1,47 @@
+name: Verified package handoff (QA only)
+on:
+  push:
+    branches: [qa/verified-package-handoff-adfa8f3]
+    paths: ['.github/workflows/verified-package-handoff.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: UNAPPROVED-index-migration-package
+          run-id: 46284162525
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qualified-input
+      - name: Verify manifest and every file before handoff
+        run: |
+          python - <<'PY'
+          import json, hashlib, os, pathlib, shutil
+          src = pathlib.Path(os.environ['RUNNER_TEMP'])/'qualified-input'
+          digest = lambda b: hashlib.sha256(b).hexdigest()
+          raw=(src/'CANDIDATE-MANIFEST.json').read_bytes()
+          assert digest(raw)=='b6a75daa5e76dd28c9830c5d02065bb0c86cb006ac03671a0c6971b3d39ff4b2'
+          m=json.loads(raw)
+          assert m['sourceCommit']=='adfa8f3a8de303815737eb6570513edecd1f728b'
+          assert len(m['files'])==25
+          for x in m['files']+[m['worker']]:
+              data=(src/'site'/x['path'].lstrip('/')).read_bytes()
+              assert len(data)==x['bytes'] and digest(data)==x['sha256'], x['path']
+          out=pathlib.Path('qa-package-handoff')
+          out.mkdir()
+          (out/'CANDIDATE-MANIFEST.json').write_bytes(raw)
+          # Only generated Worker and three intentional replacement HTML shells.
+          for p in ['_worker.js','index.html','fa/index.html','ps/index.html']:
+              target=out/p
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(src/'site'/p,target)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa-package-handoff
+          git commit -m 'QA handoff: exact verified candidate worker and replacement shells'
+          git push origin HEAD:qa/verified-package-handoff-adfa8f3
