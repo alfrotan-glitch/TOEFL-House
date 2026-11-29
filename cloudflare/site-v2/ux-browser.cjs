@@ -42,12 +42,16 @@ const base=(process.env.TH_EAP_URL||"https://toeflhouse.pages.dev").replace(/\/$
    if(lang==="fa-AF")assert.doesNotMatch(await page.locator("body").innerText(),/پوهنتون/);
    assert.equal(await page.locator("main.editorial-guides").count(),1,route+" must use canonical site shell");
    assert.equal(await page.locator(".site-header").count(),1);
-   assert.equal(await page.locator(".growth-card h2").count(),3,"guide cards must expose headings");
-   assert.equal(await page.locator(".growth-card").count(),3);
+   const expectedGuides=["english-courses-kabul","toefl-ibt-2026","speaking-practice","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
+   const cards=page.locator("main.editorial-guides .growth-card");
+   assert.equal(await cards.count(),expectedGuides.length,"all seven published guides must be present");
+   assert.equal(await cards.locator("h2,h3").count(),expectedGuides.length,"guide cards must expose headings");
+   const links=await cards.evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")).sort());
+   assert.deepEqual(links,expectedGuides.map(slug=>prefix+"guides/"+slug+"/").sort(),"exact localized guide catalog");
    const small=await page.locator(".growth-card p").first().evaluate(x=>parseFloat(getComputedStyle(x).fontSize));
    assert.ok(small>=15,route+" guide descriptions too small");
    await page.screenshot({path:dir+"/world-guides-"+lang+".png",fullPage:false});
-   results.push({path:route,lang,guideCards:3,guideTextSize:small});
+   results.push({path:route,lang,guideCards:expectedGuides.length,guideTextSize:small});
   }
   for(const path of ["/guides/toefl-ibt-2026/","/fa/guides/speaking-practice/","/ps/guides/english-courses-kabul/"]){
    await open(path);

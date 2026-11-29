@@ -5,6 +5,10 @@ on:
     paths:
       - 'cloudflare/site-v2/**'
       - '.github/workflows/eap-browser.yml'
+  pull_request:
+    paths:
+      - 'cloudflare/site-v2/ux-browser.cjs'
+      - '.github/workflows/eap-browser.yml'
   workflow_dispatch:
     inputs:
       target_url:
