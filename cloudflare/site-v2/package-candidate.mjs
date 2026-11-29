@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,realpath,stat} from 'node:fs/promises';
 import {dirname,basename,join,resolve,relative,isAbsolute} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {providerAssetHash,verifyProviderHashImplementation} from './provider-asset-hash.mjs';
 
 const historicalManifest=fileURLToPath(new URL('../website-verification/pages-static-manifest.json',import.meta.url));
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -14,6 +15,7 @@ export async function packageCandidate({snapshot,worker,output,commit,buildRef,m
  const manifest=JSON.parse(await readFile(manifestPath,'utf8'));
  const entries=Object.entries(manifest.files||{}).sort(([a],[b])=>a.localeCompare(b,'en'));
  if(entries.length!==25)throw Error('Expected exactly 25 historical asset paths');
+ verifyProviderHashImplementation();
  const root=await realpath(snapshot), report=JSON.parse(await readFile(join(root,'BACKUP-REPORT.json'),'utf8'));
  if(report.project!==manifest.project||report.deployment_id!==manifest.deployment_id||!Array.isArray(report.files))throw Error('Snapshot provenance does not match historical manifest');
  const byPath=new Map(report.files.map(item=>[item.path,item]));
@@ -27,6 +29,10 @@ export async function packageCandidate({snapshot,worker,output,commit,buildRef,m
   if(!inside(root,filename)||(await stat(filename)).isFile()===false)throw Error('Asset is not a file within snapshot: '+path);
   const bytes=await readFile(filename);
   if(!bytes.length||record.bytes!==bytes.length)throw Error('Missing or truncated snapshot asset: '+path);
+  // A fetched HTML response can contain injected or transformed markup. Never
+  // package it as a raw Pages asset unless the actual bytes match the provider's
+  // pinned manifest identifier. Fail before creating any output directory.
+  if(!/^[a-f0-9]{32}$/.test(historicalHash)||providerAssetHash(path,bytes)!==historicalHash)throw Error('Asset bytes do not match provider identifier: '+path);
   files.push({path,bytes:bytes.length,sha256:sha256(bytes),historicalDeploymentHash:historicalHash,data:bytes});
  }
  const workerBytes=await readFile(worker);
@@ -42,7 +48,7 @@ export async function packageCandidate({snapshot,worker,output,commit,buildRef,m
   sourceCommit:commit,testedBuildRef:buildRef,worker:{path:'/_worker.js',bytes:workerBytes.length,sha256:sha256(workerBytes)},
   historicalSnapshot:{project:report.project,deploymentId:report.deployment_id,capturedAt:report.timestamp,source:'GitHub Actions public snapshot; not CMS or Functions'},
   files:files.map(({data,...record})=>record),
-  caveats:['SHA-256 records package bytes, not authenticity or parity with current production','Historical deployment hashes are copied identifiers, not independently validated cryptographic hashes','CMS_DB, LEGACY_CMS, ASSETS, deployment configuration and current production manifest must be checked separately','No preview or production deployment is authorized by this package']
+  caveats:['SHA-256 records package bytes, not authenticity or parity with current production','Provider identifiers checked against supplied historical manifest; live manifest, origin and runtime must be independently verified','CMS_DB, PUBLIC_CONTENT_DB, LEGACY_CMS, ASSETS and deployment configuration must be checked separately','No preview or production deployment is authorized by this package']
  };
  await writeFile(join(dest,'PACKAGE-INVENTORY.json'),JSON.stringify(inventory,null,2)+'\n',{flag:'wx'});
  return inventory;

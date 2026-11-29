@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {packageCandidate} from '../package-candidate.mjs';
+import {providerAssetHash,verifyProviderHashImplementation} from '../provider-asset-hash.mjs';
 
 const commit='a'.repeat(40),buildRef='b'.repeat(40);
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -13,7 +14,7 @@ async function fixture(){
  const manifest={project:'historical',deployment_id:'historic-id',files:{}};
  const report={project:'historical',deployment_id:'historic-id',timestamp:'2026-11-17T00:00:00Z',files:[]};
  for(let i=0;i<25;i++){
-  const path='/assets/file-'+i+'.txt',bytes=Buffer.from('synthetic '+i),hash=String(i).padStart(32,'0');
+  const path='/assets/file-'+i+'.txt',bytes=Buffer.from('synthetic '+i),hash=providerAssetHash(path,bytes);
   manifest.files[path]=hash; report.files.push({path,status:200,bytes:bytes.length,deployment_hash:hash});
   await mkdir(dirname(join(snapshot,path.slice(1))),{recursive:true});await writeFile(join(snapshot,path.slice(1)),bytes);
  }
@@ -39,12 +40,13 @@ test('package includes every snapshot asset and records actual SHA-256 without c
 });
 
 test('incomplete, tampered or mismatched snapshot report fails closed before output exists',async()=>{
- for(const scenario of ['missing','duplicate','status','length','provenance','unsafe','outside','sha']){
+ for(const scenario of ['missing','duplicate','status','length','same-length-tamper','provenance','unsafe','outside','sha']){
   const f=await fixture();try{
    if(scenario==='missing')await rm(join(f.snapshot,'assets/file-0.txt'));
    if(scenario==='duplicate'){f.report.files[1]=f.report.files[0];await f.writeReport();}
    if(scenario==='status'){f.report.files[0].status=404;await f.writeReport();}
    if(scenario==='length')await writeFile(join(f.snapshot,'assets/file-0.txt'),'changed size');
+   if(scenario==='same-length-tamper')await writeFile(join(f.snapshot,'assets/file-0.txt'),'Synthetic 0');
    if(scenario==='provenance'){f.report.deployment_id='other';await f.writeReport();}
    if(scenario==='unsafe'){
     const val=f.manifest.files['/assets/file-0.txt'];delete f.manifest.files['/assets/file-0.txt'];f.manifest.files['/../outside']=val;
@@ -58,4 +60,22 @@ test('incomplete, tampered or mismatched snapshot report fails closed before out
    await assert.rejects(readFile(join(f.output,'PACKAGE-INVENTORY.json')),/ENOENT/,scenario+' created no inventory');
   }finally{await rm(f.root,{recursive:true,force:true});}
  }
+});
+
+test('provider hash matches public known-answer vectors and distinguishes extensions',()=>{
+ verifyProviderHashImplementation();
+ assert.equal(providerAssetHash('/index.html',Buffer.from('hello world')),'b21ba0581fdc5f20b592c79af3d230e2');
+ assert.equal(providerAssetHash('/index',Buffer.from('hello world')),'86163d1f5b780aa3e7d8c101d698cbcb');
+ assert.notEqual(providerAssetHash('/index.html',Buffer.from('hello world')),providerAssetHash('/index.txt',Buffer.from('hello world')));
+});
+
+test('a transformed HTML response is never assembled as a raw Pages file',async()=>{
+ const f=await fixture();try{
+  const original=Buffer.from('<html>Original</html>'),transformed=Buffer.from('<html>Original<script>analytics</script></html>');
+  const old='/assets/file-0.txt',path='/index.html';delete f.manifest.files[old];f.manifest.files[path]=providerAssetHash(path,original);
+  f.report.files[0]={path,status:200,bytes:transformed.length,deployment_hash:f.manifest.files[path]};
+  await writeFile(f.manifestPath,JSON.stringify(f.manifest));await f.writeReport();await writeFile(join(f.snapshot,'index.html'),transformed);
+  await assert.rejects(packageCandidate(f),/Asset bytes do not match provider identifier: \/index\.html/);
+  await assert.rejects(readFile(join(f.output,'PACKAGE-INVENTORY.json')),/ENOENT/);
+ }finally{await rm(f.root,{recursive:true,force:true});}
 });

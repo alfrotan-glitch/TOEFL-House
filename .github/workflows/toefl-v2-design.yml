@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pinned asset-verification dependency
+        run: npm ci --prefix cloudflare/site-v2 --ignore-scripts --silent
       - name: Compile exact Cloudflare Worker
         run: node cloudflare/site-v2/build.mjs
       - name: Check output syntax

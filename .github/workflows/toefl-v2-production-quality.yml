@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pinned asset-verification dependency
+        run: npm ci --prefix cloudflare/site-v2 --ignore-scripts --silent
       - name: Compile versioned Pages Worker
         run: node cloudflare/site-v2/build.mjs
       - name: Check JavaScript syntax
@@ -126,6 +128,8 @@ jobs:
           path: ${{ runner.temp }}/historical-snapshot
           github-token: ${{ github.token }}
           run-id: 44041822731
+      - name: Install pinned asset-verification dependency
+        run: npm ci --prefix cloudflare/site-v2 --ignore-scripts --silent
       - name: Require every historical path and record SHA-256 for the package
         env:
           SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
