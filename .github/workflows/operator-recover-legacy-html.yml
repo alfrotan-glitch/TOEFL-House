@@ -1,0 +1,106 @@
+name: Operator - recover verified legacy HTML
+on:
+  pull_request:
+    branches: [arena/ac3605a7-toefl-house]
+    paths: ['.github/workflows/operator-recover-legacy-html.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovery:
+    if: github.head_ref == 'ops/recover-legacy-index-23f600a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 23f600a27ad798ff76d4a1b6387a0d6999dd0d76
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --prefix cloudflare/site-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-house-pages-public-snapshot
+          path: ${{ runner.temp }}/historical-snapshot
+          github-token: ${{ github.token }}
+          run-id: 44041822731
+      - name: Recover only exact provider-hash matches from public responses
+        run: |
+          node --input-type=module <<'JS'
+          import {readFile,mkdir,writeFile} from 'node:fs/promises';
+          import {join,dirname} from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {providerAssetHash,verifyProviderHashImplementation} from './cloudflare/site-v2/provider-asset-hash.mjs';
+          verifyProviderHashImplementation();
+          const manifest=JSON.parse(await readFile('cloudflare/website-verification/pages-static-manifest.json','utf8')).files;
+          const root=join(process.env.RUNNER_TEMP,'operator-recovery');
+          const captured=join(process.env.RUNNER_TEMP,'historical-snapshot');
+          await mkdir(root,{recursive:true});
+          const report=[];
+          const origins=['https://ed9c2311.toeflhouse.pages.dev','https://toeflhouse.pages.dev'];
+          const inserts=['<link rel="stylesheet" href="/__th/engagement-v1.css">','<script defer src="/__th/engagement-v1.js"></script><script defer src="/__th/tools-brand-v1.js"></script>'];
+          const stripAnalytics=s=>s.replace(/<!-- Cloudflare Pages Analytics --><script defer src=['"]https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js['"] data-cf-beacon=['"][^<>]*?['"]><\/script><!-- Cloudflare Pages Analytics -->/g,'');
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          function variants(bytes){
+            const str=bytes.toString('utf8');
+            const candidates=new Map([['unchanged',bytes]]);
+            if(!Buffer.from(str).equals(bytes))return candidates;
+            const bases=[['original',str],['remove analytics',stripAnalytics(str)]];
+            for(const [label,base] of bases){
+              candidates.set(label,Buffer.from(base));
+              if(inserts.every(x=>base.split(x).length===2)){
+                const clean=inserts.reduce((s,x)=>s.replace(x,''),base);
+                candidates.set(label+' + reverse exact tools injection',Buffer.from(clean));
+              }
+            }
+            return candidates;
+          }
+          async function examine(path,source,bytes){
+            for(const [transform,candidate] of variants(bytes)){
+              if(providerAssetHash(path,candidate)!==manifest[path])continue;
+              const target=join(root,'recovered',path.slice(1));
+              await mkdir(dirname(target),{recursive:true});
+              await writeFile(target,candidate,{flag:'wx'});
+              report.push({path,source,transform,sourceSha256:sha(bytes),recoveredSha256:sha(candidate),providerHash:manifest[path],bytes:candidate.length,matched:true});
+              return true;
+            }
+            report.push({path,source,matched:false,sourceSha256:sha(bytes)});
+            return false;
+          }
+          let matched=0;
+          for(const prefix of ['','/fa','/ps']){
+            for(const filename of ['404.html','index.html']){
+              const path=prefix+'/'+filename;
+              const historical=await readFile(join(captured,path.slice(1)));
+              if(await examine(path,'historical snapshot 44041822731',historical)){matched++;continue;}
+              if(filename!=='index.html')continue;
+              let found=false;
+              for(const origin of origins){
+                if(found)break;
+                for(const suffix of ['/tools','/tools/']){
+                  const url=origin+prefix+suffix;
+                  try{
+                    const response=await fetch(url,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(15000)});
+                    if(response.status!==200){report.push({path,source:url,status:response.status,matched:false});continue;}
+                    const bytes=Buffer.from(await response.arrayBuffer());
+                    if(bytes.length>1000000){report.push({path,source:url,matched:false,reason:'response exceeds limit'});continue;}
+                    if(await examine(path,url,bytes)){matched++;found=true;break;}
+                  }catch{report.push({path,source:url,matched:false,reason:'fetch failed'});}
+                }
+              }
+            }
+          }
+          const result={status:'UNAPPROVED operator asset recovery only',matched,total:6,report};
+          await writeFile(join(root,'RECOVERY-REPORT.json'),JSON.stringify(result,null,2)+'\n');
+          console.log(JSON.stringify(result));
+          if(matched!==6)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operator-verified-legacy-html
+          path: ${{ runner.temp }}/operator-recovery/
+          retention-days: 14
+          if-no-files-found: error
