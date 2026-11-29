@@ -1296,3 +1296,20 @@ test('localized direct index HTML redirects to the corresponding homepage withou
   }
  }
 });
+
+test("approved Beyond Borders editorial appears once, localized with working navigation and complete copy",async()=>{
+ for(const [route,title] of [["/","From Home to the World: A Gateway to Tomorrow"],["/fa/","از خانه تا جهان؛ دروازه‌ای به‌سوی فردا"],["/ps/","له کوره تر نړۍ؛ د سبا پر لور یوه دروازه"]]){
+  const response=await worker.fetch(new Request("https://toeflhouse.pages.dev"+route),env());
+  assert.equal(response.status,200);
+  const html=await response.text();
+  const blocks=[...html.matchAll(/<section class="beyond-borders section"[\s\S]*?<\/section>/g)];
+  assert.equal(blocks.length,1,route);
+  const block=blocks[0][0];
+  assert.ok(block.includes(title),route);
+  assert.ok(block.includes("Google Meet"),route);
+  assert.ok(block.includes("<details><summary>"),route);
+  assert.ok(block.includes('href="'+route+'#programs"'),route);
+  assert.ok(block.includes('href="'+route+'admissions/"'),route);
+  if(route==="/fa/")assert.ok(block.includes("تافل هوس؛ چراغ دانایی، پل آرزوها و دریچه‌ای به‌سوی جهان."));
+ }
+});
