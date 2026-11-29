@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "mode": "intentional-index-migration",
+  "sourceCommit": "adfa8f3a8de303815737eb6570513edecd1f728b",
+  "testedBuildRef": "3890fe707376496f0d6b85c0b7831c2f169e90d5",
+  "historicalManifestSha256": "814171e2787195c6f447585da3f20f75dd66629a78d541d20e1b2825a72d89aa",
+  "worker": {
+    "path": "/_worker.js",
+    "bytes": 459930,
+    "sha256": "1a093a0f06712e32125e74d6ece7539ed11c03d63c913e5f9151a07570c8c192"
+  },
+  "files": [
+    {
+      "path": "/404.html",
+      "bytes": 1211,
+      "sha256": "95b0f82c2f0e46f5d57b0194ddce3ce961aead275ae559ad5594c8c928212c1a",
+      "providerHash": "caff0cfe65c1d7802fe189b0127640e0",
+      "historicalDeploymentHash": "caff0cfe65c1d7802fe189b0127640e0",
+      "source": "separately-recovered-html",
+      "capturedResponseSha256": "511a3b211542c2a870a25f38689299177db3ef23bc24358405bac1c0a57b2c72"
+    },
+    {
+      "path": "/assets/aistudio/assessment_ad8aebce.webp",
+      "bytes": 178734,
+      "sha256": "ad8aebce6316e3a3daf376bd65663f7c17e3b74397acf8acde896f13ad1ff75b",
+      "providerHash": "140f76c1bbdcb8f587db79d4a21bc224",
+      "historicalDeploymentHash": "140f76c1bbdcb8f587db79d4a21bc224",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/assessment-640_6ef0f15b.webp",
+      "bytes": 81962,
+      "sha256": "6ef0f15b4442010173eb7bd5a3fbf528593c33608213bc0e64456f61506f2333",
+      "providerHash": "6f6ccdfb400a0c3aaffcd7b83018105d",
+      "historicalDeploymentHash": "6f6ccdfb400a0c3aaffcd7b83018105d",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/campus_dfe458a8.webp",
+      "bytes": 343434,
+      "sha256": "dfe458a8a99b72a595fcf4d25a97de1152680c99c5f407837a87006edb623f6f",
+      "providerHash": "ff050562c834eb705d51bb6a924a0cc9",
+      "historicalDeploymentHash": "ff050562c834eb705d51bb6a924a0cc9",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/campus-640_c222a08a.webp",
+      "bytes": 96378,
+      "sha256": "c222a08acb3426d9ab7d26c458ce3da88bc9d1093a18523184f9c3e6c92c4b1e",
+      "providerHash": "ff4efc3cd16834fc5c372d877914e196",
+      "historicalDeploymentHash": "ff4efc3cd16834fc5c372d877914e196",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/campus-960_85648e8f.webp",
+      "bytes": 201114,
+      "sha256": "85648e8f8d5c23a53ac579d557f0337f619e7f0a04b65c3dbcf9aa76ba5436d2",
+      "providerHash": "17e3e5cd940be1b2e79b69dc989f7dc0",
+      "historicalDeploymentHash": "17e3e5cd940be1b2e79b69dc989f7dc0",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/favicon_afa00a26.png",
+      "bytes": 8356,
+      "sha256": "afa00a26bc165be712d02b6a5b3316ebdb521c98f0644179bad8a0338595e199",
+      "providerHash": "9ea0a5b8d683cdd8dae9deeb364a5f76",
+      "historicalDeploymentHash": "9ea0a5b8d683cdd8dae9deeb364a5f76",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg",
+      "bytes": 249476,
+      "sha256": "dad823ce0c5bc38e7028cd5c86e370338b0dee6d6dfa12b95ed4d0b9b2051e3e",
+      "providerHash": "bb8bff1d6a54b3219fbe5bff25378322",
+      "historicalDeploymentHash": "bb8bff1d6a54b3219fbe5bff25378322",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/logo_2b39e99e.png",
+      "bytes": 48447,
+      "sha256": "2b39e99e0a1806ae0b294ad46d498897160f7a63c3ef87f9b11412433be46797",
+      "providerHash": "cffe09ada30e1503e522b03990aa569f",
+      "historicalDeploymentHash": "cffe09ada30e1503e522b03990aa569f",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/social-preview_cee43595.jpg",
+      "bytes": 227249,
+      "sha256": "cee43595247e1bbab2f8a9925d9b2743d3e0bfbc617d2f50c1763cf282f72f5a",
+      "providerHash": "ed077c255e45ae595f0a38430afa16ef",
+      "historicalDeploymentHash": "ed077c255e45ae595f0a38430afa16ef",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/aistudio/teacher-training-poster.webp",
+      "bytes": 49108,
+      "sha256": "094de241370534879daf2409d6b594cf9421416b2fe7668238b169fb2c0b91f5",
+      "providerHash": "46d39d7eae0709f476f49667007d6a32",
+      "historicalDeploymentHash": "46d39d7eae0709f476f49667007d6a32",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/fonts/LICENSE-NOTO.txt",
+      "bytes": 5208,
+      "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125",
+      "providerHash": "97f3e6ae9a010c55dec83c2c056889fa",
+      "historicalDeploymentHash": "97f3e6ae9a010c55dec83c2c056889fa",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-400.woff2",
+      "bytes": 66032,
+      "sha256": "86c05550cdde4191c9481baf148a9759418dcba4eb029f3517668cf8220f053b",
+      "providerHash": "2c34c32b1c04858eb8b23428c4b81fdc",
+      "historicalDeploymentHash": "2c34c32b1c04858eb8b23428c4b81fdc",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-500.woff2",
+      "bytes": 70372,
+      "sha256": "48adeb5f46bba9c734637bf508b6f0c8551eac125142e116c647b2830f0dfdfe",
+      "providerHash": "56ec84ffa7905181547b33de6c8de78b",
+      "historicalDeploymentHash": "56ec84ffa7905181547b33de6c8de78b",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-600.woff2",
+      "bytes": 70980,
+      "sha256": "aeacc36d52ebcced5ca2c0a9361a727b081559d830d6487f23ba2e61fad781dd",
+      "providerHash": "71e1f417449a4ebea412f39970fcff0b",
+      "historicalDeploymentHash": "71e1f417449a4ebea412f39970fcff0b",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-700.woff2",
+      "bytes": 68732,
+      "sha256": "52296d7a76c8d193ed7eaf5dfcbe48fef5199673d367478b8c9b1fda8a7d5617",
+      "providerHash": "8b4964ec1dfa0c033d7fee47c705ad3e",
+      "historicalDeploymentHash": "8b4964ec1dfa0c033d7fee47c705ad3e",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-800.woff2",
+      "bytes": 73004,
+      "sha256": "7d90e4ab9a03f7bc6bb873e0245633ee47395192ea201b916a38d3cbd103d2e8",
+      "providerHash": "3aa1d711478fbd5613aa05990cc8eb40",
+      "historicalDeploymentHash": "3aa1d711478fbd5613aa05990cc8eb40",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/index-Ch3KjNPK.js",
+      "bytes": 509845,
+      "sha256": "8835e695dcd9c40da3bb90a50f8822959b128706d8be82e741937ea9bc960343",
+      "providerHash": "f22510629f80d0ef1df577916a77edfe",
+      "historicalDeploymentHash": "f22510629f80d0ef1df577916a77edfe",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/assets/index-DlhlLzPC.css",
+      "bytes": 78071,
+      "sha256": "1ca040ee3e5fe0844362d82347119e8a7c0812630183f6140cc344caa303289f",
+      "providerHash": "2f5e6ace1994d0ede828f30b71e021b5",
+      "historicalDeploymentHash": "2f5e6ace1994d0ede828f30b71e021b5",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/default-content.json",
+      "bytes": 77285,
+      "sha256": "5271f8fe943718ce08febe1a3386c6e8b2fc733d145402052d17c927a64c784a",
+      "providerHash": "f8de0f979a754a7abd37576dc1a676fc",
+      "historicalDeploymentHash": "f8de0f979a754a7abd37576dc1a676fc",
+      "source": "historical-public-snapshot"
+    },
+    {
+      "path": "/fa/404.html",
+      "bytes": 1297,
+      "sha256": "0eac72c9c632ac80183a7161673d2f00ceaaf648ee819998b57e3fc63963736c",
+      "providerHash": "72b3341bf6bbac3b470ad04f793a9ba0",
+      "historicalDeploymentHash": "72b3341bf6bbac3b470ad04f793a9ba0",
+      "source": "separately-recovered-html",
+      "capturedResponseSha256": "4f41368ef83890e333ac78f057ec817a8b05b6a3f70fb815813effdddebbc249"
+    },
+    {
+      "path": "/fa/index.html",
+      "bytes": 14397,
+      "sha256": "a7ad4fbc4c89b871648a4f2fce99ecf8e0f99085ea2683824b7c8740bee9d45d",
+      "providerHash": "96bca9ed6f14db0fe1e95b3c8a1a8b7c",
+      "historicalDeploymentHash": "5126db1468892d8695c4c69e2b28231f",
+      "source": "intentional-index-replacement",
+      "capturedResponseSha256": "bea2d5baf5ddf69794fd2461a8b9e6ae42b205f0f8bae00f815d744a487ab478",
+      "reason": "Owner-authorized replacement of unrecovered historical index shell"
+    },
+    {
+      "path": "/index.html",
+      "bytes": 12167,
+      "sha256": "9920dbfdfab805c57e8cdebad8a1fd39eeab2a37d680a99e2dfaaf052ddb5a3a",
+      "providerHash": "008773c8f71c727bdb479a9d8052740d",
+      "historicalDeploymentHash": "eb0995196f3b5442757ce5bcf0a15e90",
+      "source": "intentional-index-replacement",
+      "capturedResponseSha256": "7c7cc655984a95502b6b20e7347b55bea0da68f4e2bc4b666b2dad53755f2dd5",
+      "reason": "Owner-authorized replacement of unrecovered historical index shell"
+    },
+    {
+      "path": "/ps/404.html",
+      "bytes": 1297,
+      "sha256": "90ae91e3bc878db7912ce90d6b8bcbf26c9528f51188bc1793dc509b317709ea",
+      "providerHash": "d0f5bc7d6d46f41f62fa4544bf41b1ae",
+      "historicalDeploymentHash": "d0f5bc7d6d46f41f62fa4544bf41b1ae",
+      "source": "separately-recovered-html",
+      "capturedResponseSha256": "6ff64d019ca96e4b173c2c2c04c3dab85e7d2fd33423e5c86e916bf19f2aefc6"
+    },
+    {
+      "path": "/ps/index.html",
+      "bytes": 14338,
+      "sha256": "8f9114447573fb75f7775f37da1bf949607098a230fffe57a86af71735ec35a7",
+      "providerHash": "bfc5b265d1feef775b521fe9e5bd25d0",
+      "historicalDeploymentHash": "dbf96462c190f7d819ada1f3412b2187",
+      "source": "intentional-index-replacement",
+      "capturedResponseSha256": "12ac2f2704793067b9a49b67a9301056d915ca3f95e72cb911479e827309a9f2",
+      "reason": "Owner-authorized replacement of unrecovered historical index shell"
+    }
+  ]
+}
