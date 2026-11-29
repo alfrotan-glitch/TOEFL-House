@@ -71,8 +71,11 @@ const axe=require('axe-core');
     assert.match(response.headers()['x-robots-tag']||'',/noindex/,path);
     assert.equal(await page.locator('h1').count(),1,`${width} ${path} h1`);
     if(width===390&&['/','/fa/','/ps/'].includes(path)){
-     assert.equal(await page.locator('.photo-frame > img').count(),0,`${path} unavailable image uses branded background`);
+     // Lazy images below the fold may not have been requested at load time.
+     await page.locator('.photo-frame').scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>!document.querySelector('.photo-frame > img'));
      assert.notEqual(await page.locator('.photo-frame').evaluate(e=>getComputedStyle(e).backgroundImage),'none',`${path} background retained`);
+     await page.evaluate(()=>window.scrollTo(0,0));
     }
     if(process.env.TOEFL_VISUAL_DIR||process.env.TOEFL_FULLPAGE_DIR){
      await page.evaluate(()=>document.fonts.ready);
