@@ -51,15 +51,22 @@ const axe = require("axe-core");
      results.push({prefix,width,scoreReset:true,localizedFeedback:true,violations:0});
     } finally {await ctx.close();}
    }
-   const fallback=await browser.newContext({javaScriptEnabled:false});
+   const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900},reducedMotion:"reduce"});
    try {
     const page=await fallback.newPage();
-    assert.equal((await page.goto(url)).status(),200);
+    assert.equal((await page.goto(url,{waitUntil:"networkidle"})).status(),200);
+    await page.evaluate(()=>document.fonts.ready);
     const panel=page.locator("[data-ge-practice]");
     assert.equal(await panel.locator("[data-ge-fallback]:visible").count(),3);
     const answer=panel.locator("[data-ge-answer]").first();
-    await answer.locator("summary").click();
+    const summary=answer.locator("summary");
+    await summary.focus();
+    assert.equal(await summary.evaluate(e=>document.activeElement===e),true);
+    await summary.press("Enter");
     assert.equal(await answer.getAttribute("open"),"");
+    await summary.scrollIntoViewIfNeeded();
+    await summary.click();
+    assert.equal(await answer.getAttribute("open"),null);
    } finally {await fallback.close();}
   }
   console.log(JSON.stringify({status:"passed",results},null,2));
