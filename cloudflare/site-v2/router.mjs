@@ -35,6 +35,10 @@ async function v2Route(request,env,url){
   if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");
   return image;
  }
+ // Incomplete planner prototype: only enabled deliberately on a noindex host.
+ // This flag does not prove CMS/binding isolation and is not release approval.
+ if(env?.TOOLS_PLANNER_PREVIEW==="1"&&url.hostname.endsWith(".toeflhouse.pages.dev")&&noindex(url.hostname)&&["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname))return v2ScorePlanner(request,env,routeLocale);
+ if(url.pathname==="/__th/v2/score-planner.js")return staticResponse(request,V2_SCORE_JS,"application/javascript; charset=utf-8",V2_SCORE_REV);
  if(url.pathname==="/__th/v2/site.css")return staticResponse(request,V2_CSS,"text/css; charset=utf-8",V2_REV);
  if(url.pathname==="/__th/v2/site.js")return staticResponse(request,V2_JS,"application/javascript; charset=utf-8",V2_REV);
  if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});

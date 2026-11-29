@@ -95,6 +95,11 @@ jobs:
           TOEFL_FULLPAGE_DIR: ${{ runner.temp }}/toefl-candidate-screenshots/fullpage
           TOEFL_AXE_ALL: '1'
         run: node cloudflare/site-v2/candidate-browser.cjs
+      - name: Test opt-in score planner prototype (isolated fixtures)
+        env:
+          NODE_PATH: /tmp/toefl-candidate/node_modules
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node cloudflare/site-v2/score-planner-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

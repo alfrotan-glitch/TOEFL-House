@@ -13,7 +13,7 @@ test('course identity survives catalog reordering in cards, fallback, structured
  try{
   const copy=join(root,'site-v2'),edge=join(root,'pages-edge');
   await mkdir(copy);await mkdir(edge);await mkdir(join(copy,'content'));
-  for(const name of await readdir(site))if(name.endsWith('.mjs')||name.endsWith('.css')||name==='site.js')await copyFile(join(site,name),join(copy,name));
+  for(const name of await readdir(site))if(name.endsWith('.mjs')||name.endsWith('.css')||(name==='site.js'||name==='score-planner.js'))await copyFile(join(site,name),join(copy,name));
   for(const name of await readdir(join(site,'content')))await copyFile(join(site,'content',name),join(copy,'content',name));
   const edgePath=join(edge,'worker.mjs');let edgeSource=await readFile(join(site,'../pages-edge/worker.mjs'),'utf8');
   const match=edgeSource.match(/^const V2_COURSE_IDS=(\[[^\n]+\]);$/m);assert.ok(match);
