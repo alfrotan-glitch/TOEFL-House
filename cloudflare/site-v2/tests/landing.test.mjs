@@ -1215,13 +1215,11 @@ test("All sitemap routes remain usable when the CMS is unavailable",async()=>{
  }
  for(const prefix of ["/","/fa/","/ps/"]){
   const page=await (await worker.fetch(new Request("https://toeflhouse.pages.dev"+prefix+"courses/online-individual-zoom/"),{})).text();
-  assert.match(page,/Google Meet/,prefix+" online delivery");
   assert.match(page,/class="detail-grid detail-grid-single"/,prefix+" no empty summary column");
-  assert.doesNotMatch(page,/<aside class="detail-summary"/,prefix+" no invented schedule or skills");
-  assert.ok(page.includes('class="mobile-quick-apply" href="'+prefix+'admissions/?program=online-individual-zoom"'),prefix+" online header keeps program");
-  assert.ok(page.includes('class="button button-primary desktop-apply" href="'+prefix+'admissions/?program=online-individual-zoom"'),prefix+" online desktop header keeps program");
+  assert.doesNotMatch(page,/<aside class="detail-summary"|admissions\/\?program=online-individual-zoom/,prefix+" no invented availability");
+  assert.ok(page.includes('class="mobile-quick-apply" href="'+prefix+'admissions/"'),prefix+" generic admission contact");
   const admission=await (await worker.fetch(new Request("https://toeflhouse.pages.dev"+prefix+"admissions/"),{})).text();
-  assert.match(admission,/<option value="online-individual-zoom"/,prefix+" admissions choice");
+  assert.doesNotMatch(admission,/<option value="online-individual-zoom"/,prefix+" unavailable program not selected");
  }
 });
 
@@ -1276,7 +1274,7 @@ test('home SEO title and specialized course durations retain their existing loca
   ['/ps/','The TOEFL House | په کابل کې انګلیسي او TOEFL زده‌کړه','۲ میاشتې','۴ میاشتې']
  ];
  for(const [prefix,title,speaking,toefl] of cases){
-  const get=async path=>{const response=await worker.fetch(new Request('https://toeflhouse.pages.dev'+path),{});assert.equal(response.status,200,path);return response.text();};
+  const get=async path=>{const response=await worker.fetch(new Request('https://toeflhouse.pages.dev'+path),env());assert.equal(response.status,200,path);return response.text();};
   const home=await get(prefix);assert.ok(home.includes('<title>'+title+'</title>'),prefix+' SEO title');
   for(const [id,duration] of [['special-speaking',speaking],['toefl-preparation',toefl]]){
    const html=await get(prefix+'courses/'+id+'/');

@@ -31,8 +31,11 @@ test('course identity survives catalog reordering in cards, fallback, structured
   await writeFile(contentPath,JSON.stringify(home));
   execFileSync(process.execPath,[join(copy,'build.mjs')],{stdio:'pipe'});
   const {default:worker}=await import(pathToFileURL(join(copy,'dist/_worker.js')).href);
+  const programs=locale=>[...ids.map(id=>({id,title:home.courseCards[locale][id].name,duration:home.courseCards[locale][id].fallbackDuration})),{id:'online-individual-zoom',title:'Online'}];
+  const main={locales:{en:{programs:programs('en')},fa:{programs:programs('fa')}}},ps={programs:programs('ps')};
+  const env={CMS_DB:{prepare(sql){return{async first(){return {body:JSON.stringify(sql.includes('pashto_content')?ps:main),revision:1};}}}}};
   for(const [locale,prefix] of [['en','/'],['fa','/fa/'],['ps','/ps/']]){
-   const get=async path=>{const response=await worker.fetch(new Request('https://toeflhouse.pages.dev'+path),{});assert.equal(response.status,200,path);return response.text();};
+   const get=async path=>{const response=await worker.fetch(new Request('https://toeflhouse.pages.dev'+path),env);assert.equal(response.status,200,path);return response.text();};
    const html=await get(prefix);
    const pathNav=html.match(/<div class="shell home-paths">([\s\S]*?)<\/nav><\/div>/)?.[1];
    assert.ok(pathNav,`${locale} quick paths`);

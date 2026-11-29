@@ -42,12 +42,12 @@ function v2DariEditorial(html,locale){
 }
 
 function v2Short(s,max=140){const text=v2String(s).replace(/\s+/g," ").trim();return v2T(text.length>max?text.slice(0,max-1).replace(/\s+\S*$/,"")+"…":text,max+3);}
-// The legacy online URL is advertised in the sitemap even when CMS data is unavailable.
-function v2OnlineFallback(locale){const c=V2_COPY[locale];return {id:"online-individual-zoom",title:c.onlineLabel,summary:c.onlineText};}
+// Availability cannot be inferred from old static data after a CMS failure.
+// Keep the site and contact journey available, without advertising courses that
+// may since have been withdrawn. This is a temporary degraded state, not a
+// substitute for restoring and verifying the published CMS.
 async function v2FallbackCms(){
- const ids=V2_COURSE_IDS;
- const programs=locale=>[...ids.map(id=>({id,title:V2_HOME_COURSE_CARDS[locale][id].name,summary:V2_ADMISSIONS_FACTS[locale][id],duration:V2_HOME_COURSE_CARDS[locale][id].fallbackDuration})),v2OnlineFallback(locale)];
- return {main:{locales:{en:{programs:programs("en")},fa:{programs:programs("fa")}},media:{},timetable:{}},pashto:{programs:programs("ps")},revision:0,psRevision:0,cmsStatus:"fallback"};
+ return {main:{locales:{en:{programs:[]},fa:{programs:[]}},media:{},timetable:{}},pashto:{programs:[]},revision:0,psRevision:0,cmsStatus:"fallback"};
 }
 async function v2Cms(env){
  if(!env?.CMS_DB)return v2FallbackCms();
@@ -134,6 +134,7 @@ function v2Programs(c,content,locale){
  const prefix=v2Prefix(locale);
  const src=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
  const available=V2_COURSE_IDS.filter(id=>src.some(program=>program.id===id));
+ const unavailableNotice=content.cmsStatus==="fallback"?{en:"Course availability cannot be confirmed right now. Please contact admissions for current options.",fa:"وضعیت برنامه‌ها فعلاً تأیید نمی‌شود. برای آگاهی از گزینه‌های فعلی با پذیرش تماس بگیرید.",ps:"د پروګرامونو شتون اوس نه شي تاییدېدای. د شته انتخابونو لپاره له نوم‌لیکنې سره اړیکه ونیسئ."}[locale]:"";
  const goal=V2_GOALS[locale],goals=goal.items.filter(([id])=>available.includes(id));
  const goalNav=goals.length?'<nav class="goal-finder" aria-label="'+v2T(goal.label)+'"><div class="goal-finder-intro"><strong>'+v2T(goal.title)+'</strong><span>'+v2T(goal.hint)+'</span></div><div class="goal-finder-links">'+goals.map(([id,label])=>'<a href="#course-'+id+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a>').join("")+'</div></nav>':"";
  const items=available.map(id=>{
@@ -148,7 +149,7 @@ function v2Programs(c,content,locale){
  // exactly the same available programs and facts as the visual cards.
  const rows=items.map(({id,card,duration,desc})=>'<tr><th scope="row"><a href="'+prefix+'courses/'+id+'/">'+v2T(card.name)+' <span aria-hidden="true">↗</span></a></th><td>'+v2Short(duration||c.compareUnknown,85)+'</td><td>'+v2Short(desc||c.compareUnknown,160)+'</td></tr>').join("");
  const comparison=rows?'<details class="program-comparison"><summary>'+v2T(c.compareTitle)+'</summary><p class="comparison-scroll-hint">'+v2T(c.compareScroll)+'</p><div class="schedule-table-wrap" tabindex="0" role="region" aria-label="'+v2T(c.compareTitle)+'"><table class="schedule-table"><thead><tr><th scope="col">'+v2T(c.navPrograms)+'</th><th scope="col">'+v2T(c.courseDuration)+'</th><th scope="col">'+v2T(c.compareFocus)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>':"";
- return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div>'+(available.length===V2_COURSE_IDS.length?'<p class="section-intro">'+v2T(c.coursesLead)+'</p>':'')+'</div>'+goalNav+(cards?'<div class="courses-grid">'+cards+'</div>'+comparison:'<a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a>')+'</div></section>';
+ return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div>'+(available.length===V2_COURSE_IDS.length?'<p class="section-intro">'+v2T(c.coursesLead)+'</p>':'')+'</div>'+goalNav+(cards?'<div class="courses-grid">'+cards+'</div>'+comparison:(unavailableNotice?'<p>'+v2T(unavailableNotice)+'</p>':'')+'<a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a>')+'</div></section>';
 }
 function v2ShiftRaw(shift,locale){
  const fa=typeof shift.timeFa==="string"?shift.timeFa:"",en=typeof shift.timeEn==="string"?shift.timeEn:"";

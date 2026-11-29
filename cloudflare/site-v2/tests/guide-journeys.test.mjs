@@ -5,11 +5,14 @@ import worker from '../dist/_worker.js';
 const host='https://toeflhouse.pages.dev';
 const slugs=['english-courses-kabul','toefl-ibt-2026','speaking-practice','got-it-series','active-skills-for-reading','longman-academic-writing','contemporary-topics'];
 const program=['','toefl-preparation','special-speaking','general-english','academic-english','academic-english','academic-english'];
+const programs=['general-english','academic-english','toefl-preparation','special-speaking','professional-writing','teacher-training','online-individual-zoom'].map(id=>({id}));
+const main={locales:{en:{programs},fa:{programs}}},ps={programs};
+const env={CMS_DB:{prepare(sql){return{async first(){return {body:JSON.stringify(sql.includes('pashto_content')?ps:main),revision:1};}}}}};
 
 test('all localized guides have valid in-page navigation and local related learning journeys',async()=>{
  for(const prefix of ['/','/fa/','/ps/'])for(const [i,slug] of slugs.entries()){
   const path=prefix+'guides/'+slug+'/';
-  const response=await worker.fetch(new Request(host+path),{});
+  const response=await worker.fetch(new Request(host+path),env);
   assert.equal(response.status,200,path);
   const html=await response.text();
   const nav=html.match(/<nav class="guide-contents"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
@@ -27,7 +30,7 @@ test('all localized guides have valid in-page navigation and local related learn
   for(const [,target,id] of targets){
    assert.ok(target.startsWith(prefix+'guides/'),path+' locale retained');
    assert.ok(slugs.includes(id)&&id!==slug,path+' known distinct related guide');
-   assert.equal((await worker.fetch(new Request(host+target),{})).status,200,target);
+   assert.equal((await worker.fetch(new Request(host+target),env)).status,200,target);
   }
   if(program[i])assert.ok(html.includes('href="'+prefix+'courses/'+program[i]+'/"'),path+' related program');
   if(slug==='toefl-ibt-2026'){

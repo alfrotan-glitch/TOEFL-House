@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../dist/_worker.js";
-const env={CMS_DB:{prepare(sql){assert.match(sql,/SELECT body,revision/);return{async first(){return {body:"{}",revision:40}}}}}};
+const programs=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"].map(id=>({id}));
+const main={locales:{en:{programs},fa:{programs}}},ps={programs};
+const env={CMS_DB:{prepare(sql){assert.match(sql,/SELECT body,revision/);return{async first(){return {body:JSON.stringify(sql.includes("pashto_content")?ps:main),revision:40}}}}}};
 test("EAP editorial identity exposes full English name in each locale and retains real facts",async()=>{
  for(const [root,books] of [["/","3 textbook series"],["/fa/","۳ مجموعهٔ درسی"],["/ps/","۳ درسي لړۍ"]]){
   const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"courses/academic-english/"),env);
@@ -34,7 +36,7 @@ test("Narrow EAP layouts align actions and preserve readable introduction spacin
 test('each localized academic book links to its own guide',async()=>{
  const expected=[['ACTIVE Skills for Reading','active-skills-for-reading'],['Contemporary Topics','contemporary-topics'],['Longman Academic Writing Series','longman-academic-writing']];
  for(const prefix of ['/','/fa/','/ps/']){
-  const response=await worker.fetch(new Request('https://toeflhouse.pages.dev'+prefix+'courses/academic-english/'),{});
+  const response=await worker.fetch(new Request('https://toeflhouse.pages.dev'+prefix+'courses/academic-english/'),env);
   assert.equal(response.status,200);const html=await response.text();
   const articles=[...html.matchAll(/<article class="eap-book">([\s\S]*?)<\/article>/g)].map(x=>x[1]);
   assert.equal(articles.length,expected.length);

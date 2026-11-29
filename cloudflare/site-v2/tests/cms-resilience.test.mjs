@@ -270,14 +270,16 @@ test('specialized course admissions and shared header do not preselect omitted r
  }
 });
 
-test('CMS-unavailable fallback uses course-specific admission facts instead of a generic homepage promise',async()=>{
- const {default:ui}=await import('../content/ui.json',{with:{type:'json'}});
- for(const [prefix,locale] of [['/','en'],['/fa/','fa'],['/ps/','ps']])for(const id of ['professional-writing','teacher-training']){
-  const html=await (await request(prefix+'courses/'+id+'/',{})).text();
-  const hero=html.match(/<div class="detail-intro">([\s\S]*?)<div class="detail-actions">/)?.[1];assert.ok(hero);
-  assert.ok(hero.includes(ui.facts[locale][id]),prefix+id+' uses existing course-specific reviewed facts');
-  const home=await (await request(prefix,{})).text();const card=home.match(new RegExp('<article id="course-'+id+'"[\\s\\S]*?<\\/article>'))?.[0];assert.ok(card);
-  assert.ok(card.includes(ui.facts[locale][id]),prefix+id+' home card uses existing course-specific facts');
+test('CMS outage does not invent current course availability and preserves general contact',async()=>{
+ for(const [prefix,label] of [['/','Availability cannot be confirmed'],['/fa/','وضعیت برنامه فعلاً تأیید نمی‌شود'],['/ps/','د پروګرام شتون اوس نه شي تاییدېدای']]){
+  const home=await (await request(prefix,{})).text();assert.doesNotMatch(home,/class="course-card |class="semester-section"|class="online-section section"/);
+  assert.ok(home.includes('href="'+prefix+'admissions/"'));
+  for(const id of ids){
+   const response=await request(prefix+'courses/'+id+'/',{});assert.equal(response.status,200);assert.match(response.headers.get('x-robots-tag'),/noindex/);
+   const html=await response.text();assert.ok(html.includes(label),prefix+id);assert.ok(html.includes('href="'+prefix+'admissions/"'));
+   assert.doesNotMatch(html,new RegExp('admissions/\\?program='+id));
+  }
+  const admissions=await (await request(prefix+'admissions/',{})).text();assert.doesNotMatch(admissions,/<option value="(?:general-english|online-individual-zoom)"/);
  }
 });
 

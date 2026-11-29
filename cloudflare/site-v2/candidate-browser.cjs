@@ -26,7 +26,7 @@ const axe=require('axe-core');
  await mkdir(out,{recursive:true});
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
  const context=await browser.newContext({bypassCSP:true,serviceWorkers:'block',reducedMotion:'reduce'});
- let imageFixture=false;
+ let imageFixture=false,cmsUnavailable=false;
  const intercept=async route=>{
   const request=route.request(),url=new URL(request.url());
   if(url.origin!==origin || !['GET','HEAD'].includes(request.method()))return route.abort();
@@ -34,7 +34,7 @@ const axe=require('axe-core');
   // Font is the checksum-pinned source already vendored in this repository. All
   // production-only assets/bindings deliberately remain unavailable in this test.
   if(url.pathname==='/__th/v2/font/vazirmatn-33.003.woff2')return route.fulfill({status:200,contentType:'font/woff2',body:font});
-  const response=await worker.fetch(new Request(request.url(),{method:request.method()}),env);
+  const response=await worker.fetch(new Request(request.url(),{method:request.method()}),cmsUnavailable?{}:env);
   const headers=Object.fromEntries(response.headers.entries());
   return route.fulfill({status:response.status,headers,body:Buffer.from(await response.arrayBuffer())});
  };
@@ -392,6 +392,21 @@ const axe=require('axe-core');
      assert.equal(await browserPage.locator('#v2-program option[value="'+id+'"]').count(),0);
     }
    }finally{[main.locales.en.programs,main.locales.fa.programs,pashto.programs]=original;}
+   // Outage is not evidence that a course is active or withdrawn. Preserve a
+   // usable contact route while avoiding stale course choices or SEO listings.
+   cmsUnavailable=true;
+   try{
+    for(const browserPage of [page,fallback])for(const prefix of ['/','/fa/','/ps/']){
+     await browserPage.setViewportSize({width:390,height:900});await browserPage.goto(origin+prefix,{waitUntil:'load'});
+     assert.equal(await browserPage.locator('.course-card').count(),0);
+     assert.equal(await browserPage.locator('.programs-section a[href="'+prefix+'admissions/"]').count(),1);
+     const response=await browserPage.goto(origin+prefix+'courses/academic-english/',{waitUntil:'load'});
+     assert.equal(response.status(),200);assert.match(response.headers()['x-robots-tag'],/noindex/);
+     const contact=browserPage.locator('main .detail-actions a').first();await contact.focus();
+     await Promise.all([browserPage.waitForURL(origin+prefix+'admissions/'),browserPage.keyboard.press('Enter')]);
+     assert.equal(await browserPage.locator('#v2-program option[value="academic-english"]').count(),0);
+    }
+   }finally{cmsUnavailable=false;}
   }finally{await noScript.close();}
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({status:'passed',workerSha256:sha256,routeCount:paths.length,widths,routeViewportChecks:paths.length*widths.length,bookGuidesAxeChecked:12,bookGuideAxeViolations:0,tabletMenuWidths:[768,1024,1200],practiceLocales:3,noScriptLocales:3,practiceAxeViolations:0,screenshots:out,limits:['Local interception, not Cloudflare Pages','Synthetic CMS, no production bindings or external images','Automated checks do not establish WCAG compliance']},null,2));
