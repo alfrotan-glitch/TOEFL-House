@@ -79,3 +79,44 @@ test('a transformed HTML response is never assembled as a raw Pages file',async(
   await assert.rejects(readFile(join(f.output,'PACKAGE-INVENTORY.json')),/ENOENT/);
  }finally{await rm(f.root,{recursive:true,force:true});}
 });
+
+test('separate recovered HTML is verified and recorded without altering the captured snapshot',async()=>{
+ const f=await fixture();try{
+  const paths=['/index.html','/404.html','/fa/index.html','/fa/404.html','/ps/index.html','/ps/404.html'];
+  const recovered=join(f.root,'recovered');await mkdir(recovered);
+  for(const [i,path] of paths.entries()){
+   const original=Buffer.from('synthetic original '+path),capture=Buffer.from('transformed response '+path);
+   delete f.manifest.files['/assets/file-'+i+'.txt'];f.manifest.files[path]=providerAssetHash(path,original);
+   f.report.files[i]={path,status:200,bytes:capture.length,deployment_hash:f.manifest.files[path]};
+   await mkdir(dirname(join(f.snapshot,path.slice(1))),{recursive:true});await writeFile(join(f.snapshot,path.slice(1)),capture);
+   await mkdir(dirname(join(recovered,path.slice(1))),{recursive:true});await writeFile(join(recovered,path.slice(1)),original);
+  }
+  await writeFile(f.manifestPath,JSON.stringify(f.manifest));await f.writeReport();
+  const reportBefore=await readFile(join(f.snapshot,'BACKUP-REPORT.json'));
+  const inventory=await packageCandidate({...f,recovered});
+  assert.deepEqual(await readFile(join(f.snapshot,'BACKUP-REPORT.json')),reportBefore);
+  assert.equal(inventory.files.filter(x=>x.source==='separately-recovered-html').length,6);
+  for(const path of paths){
+   const record=inventory.files.find(x=>x.path===path);
+   assert.equal(record.sha256,digest(await readFile(join(recovered,path.slice(1)))));
+   assert.equal(record.capturedResponseSha256,digest(await readFile(join(f.snapshot,path.slice(1)))));
+   assert.deepEqual(await readFile(join(f.output,'site',path.slice(1))),await readFile(join(recovered,path.slice(1))));
+  }
+ }finally{await rm(f.root,{recursive:true,force:true});}
+});
+
+test('missing, altered or outside recovered HTML fails before creating output',async()=>{
+ for(const scenario of ['missing','altered','outside','same-directory']){
+  const f=await fixture();try{
+   const path='/index.html',original=Buffer.from('expected raw HTML'),capture=Buffer.from('transformed HTML');
+   delete f.manifest.files['/assets/file-0.txt'];f.manifest.files[path]=providerAssetHash(path,original);
+   f.report.files[0]={path,status:200,bytes:capture.length,deployment_hash:f.manifest.files[path]};
+   await writeFile(f.manifestPath,JSON.stringify(f.manifest));await f.writeReport();await writeFile(join(f.snapshot,'index.html'),capture);
+   const recovered=join(f.root,'recovered');await mkdir(recovered);
+   if(scenario==='altered')await writeFile(join(recovered,'index.html'),'wrong HTML');
+   if(scenario==='outside')await symlink(f.worker,join(recovered,'index.html'));
+   await assert.rejects(packageCandidate({...f,recovered:scenario==='same-directory'?f.snapshot:recovered}),undefined,scenario);
+   await assert.rejects(readFile(join(f.output,'PACKAGE-INVENTORY.json')),/ENOENT/);
+  }finally{await rm(f.root,{recursive:true,force:true});}
+ }
+});
