@@ -65,3 +65,23 @@ test('empty program collections and valid omission remain empty; no invented pro
  const {env}=environment(data);const r=await request(env);assert.equal(r.status,200);const body=await r.json();
  assert.deepEqual(body.locales.en.programs,[]);assert.deepEqual(body.locales.ps.programs,[]);assert.equal(body.locales.fa.programs.length,1);
 });
+
+test('online subtitle uses approved Google Meet wording in all locales without rewriting unrelated programs or URLs',async()=>{
+ const data=fixture();
+ for(const lang of [data.main.locales.en,data.main.locales.fa,data.ps]){
+  lang.programs[0].subtitle='Zoom for a camera lens';
+  lang.programs.push({id:'online-individual-zoom',title:'Private Zoom classes',subtitle:'Zoom lessons; info at https://example.org/Zoom',highlights:['زوم practice']});
+ }
+ const before=JSON.stringify(data),{env}=environment(data),response=await request(env);
+ assert.equal(response.status,200);
+ const payload=await response.json();
+ for(const lang of ['en','fa','ps']){
+  const [other,online]=payload.locales[lang].programs;
+  assert.equal(other.subtitle,'Zoom for a camera lens');
+  assert.equal(online.id,'online-individual-zoom');
+  assert.equal(online.title,'Private Google Meet classes');
+  assert.equal(online.subtitle,'Google Meet lessons; info at https://example.org/Zoom');
+  assert.deepEqual(online.highlights,['Google Meet practice']);
+ }
+ assert.equal(JSON.stringify(data),before,'editorial presentation does not change source records');
+});

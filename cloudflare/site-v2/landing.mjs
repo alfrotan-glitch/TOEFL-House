@@ -27,7 +27,7 @@ function v2SemesterCampaign(locale){
 function v2OnlineProgramCopy(locale){
  const editorial=value=>Array.isArray(value)?value.map(editorial):typeof value==="string"?value.replace(/https?:\/\/[^\s<>]+|(?<![\w\-./])Zoom(?![\w\-/]|\.(?:us|com)\b)|زوم/gi,match=>/^https?:\/\//i.test(match)?match:"Google Meet"):value;
  const program=locale?.programs?.find(p=>p.id==="online-individual-zoom");
- if(program)for(const key of ["title","summary","details","duration","highlights","levels","schedule","recommendedFor","recommended"])if(Object.hasOwn(program,key))program[key]=editorial(program[key]);
+ if(program)for(const key of ["title","subtitle","summary","details","duration","highlights","levels","schedule","recommendedFor","recommended"])if(Object.hasOwn(program,key))program[key]=editorial(program[key]);
  const faq=Array.isArray(locale?.faq)?locale.faq:locale?.faq?.items;
  if(Array.isArray(faq))for(const item of faq)if(item&&typeof item==="object"&&!Array.isArray(item)&&/آنلاین|online|آنلاين|Zoom|زوم/i.test((typeof item.q==="string"&&item.q)||(typeof item.question==="string"&&item.question)||""))for(const key of ["q","question","a","answer"])if(Object.hasOwn(item,key))item[key]=editorial(item[key]);
 }
