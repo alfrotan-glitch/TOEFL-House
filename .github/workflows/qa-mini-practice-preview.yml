@@ -1,0 +1,73 @@
+name: Exact isolated mini-practice preview acceptance
+on:
+  push:
+    branches: [qa/mini-practice-handoff-6c8bc6b]
+    paths: ['.github/workflows/qa-mini-practice-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      TOEFL_GE_PREVIEW: https://9526e1c0.toeflhouse.pages.dev
+      NODE_PATH: /tmp/th-qa/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser QA dependencies
+        run: npm install --prefix /tmp/th-qa --no-save playwright-core@1.56.0 axe-core@4.10.3 lighthouse@12.8.2 chrome-launcher@1.2.0 --silent
+      - name: Check exact deployed sitemap, headers, links and security
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base=process.env.TOEFL_GE_PREVIEW, canonical='https://toeflhouse.pages.dev';
+          const paths=['/','/fa/','/ps/','/admissions/','/fa/admissions/','/ps/admissions/'];
+          for(const p of ['/','/fa/','/ps/']){
+            for(const id of ['general-english','academic-english','toefl-preparation','special-speaking','professional-writing','teacher-training','online-individual-zoom'])paths.push(p+'courses/'+id+'/');
+            paths.push(p+'guides/');
+            for(const id of ['english-courses-kabul','toefl-ibt-2026','speaking-practice','got-it-series','active-skills-for-reading','longman-academic-writing','contemporary-topics'])paths.push(p+'guides/'+id+'/');
+          }
+          const fetchPath=path=>fetch(base+path,{signal:AbortSignal.timeout(20000),redirect:'manual'});
+          const sitemap=await fetchPath('/sitemap.xml');assert.equal(sitemap.status,200);
+          const xml=await sitemap.text(),actual=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+          assert.deepEqual(actual.sort(),paths.map(p=>canonical+p).sort());
+          for(const path of paths){
+            const r=await fetchPath(path);assert.equal(r.status,200,path);assert.match(r.headers.get('x-robots-tag')||'',/noindex/,path);
+            const html=await r.text();assert.ok(html.includes('rel="canonical" href="'+canonical+path+'"'),path);
+            const prefix=path.startsWith('/fa/')?'/fa/':path.startsWith('/ps/')?'/ps/':'/';
+            const lang=prefix==='/fa/'?'fa-AF':prefix==='/ps/'?'ps-AF':'en';assert.ok(html.includes('<html lang="'+lang+'"'),path);
+            assert.equal((html.match(/id="ge-mini-practice"/g)||[]).length,path.endsWith('/courses/general-english/')?1:0,path);
+          }
+          const asset=await fetchPath('/__th/v2/mini-practice.js');assert.equal(asset.status,200);assert.match(await asset.text(),/outcomes\.clear\(\)/);
+          const api=await fetchPath('/api/content');assert.equal(api.status,200);assert.equal((await api.json()).cmsStatus,'connected');
+          const admin=await fetchPath('/api/admin/revisions');assert.ok([401,403,503].includes(admin.status));assert.doesNotMatch(await admin.text(),/"revisions":\[/);
+          const denied=await fetch(base+'/api/content',{method:'POST',body:'{}',redirect:'manual'});assert.equal(denied.status,403);
+          console.log('51 exact routes, locale/canonical tags and preview read-only checks passed');
+          JS
+      - name: Exercise mini-practice in all locales and four viewports
+        run: node cloudflare/site-v2/mini-practice-browser.cjs
+      - name: Check every public route at four widths and axe A/AA
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright-core'),axe=require('axe-core'),assert=require('node:assert/strict');
+          (async()=>{const base=process.env.TOEFL_GE_PREVIEW,xml=await(await fetch(base+'/sitemap.xml')).text(),paths=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);assert.equal(paths.length,51);
+          const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+          try{for(const width of [320,390,768,1440]){const ctx=await browser.newContext({viewport:{width,height:900},bypassCSP:true});await ctx.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());const page=await ctx.newPage();
+            for(const path of paths){const r=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,path);await page.evaluate(()=>document.fonts.ready);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),width+' '+path+' horizontal overflow');await page.addScriptTag({content:axe.source});const v=await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>x.id));assert.deepEqual(v,[],width+' '+path);}
+            await ctx.close();console.log('51 routes passed at width '+width);
+          }}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Measure exact preview mobile Lighthouse
+        run: |
+          node --input-type=module <<'JS'
+          import lighthouse from '/tmp/th-qa/node_modules/lighthouse/core/index.js';
+          import {launch} from '/tmp/th-qa/node_modules/chrome-launcher/dist/chrome-launcher.js';
+          import assert from 'node:assert/strict';
+          for(const path of ['/','/fa/','/ps/','/courses/general-english/','/fa/courses/general-english/','/ps/courses/general-english/']){
+           const chrome=await launch({chromePath:'/usr/bin/google-chrome',chromeFlags:['--headless','--no-sandbox','--disable-dev-shm-usage']});
+           try{const {lhr}=await lighthouse(process.env.TOEFL_GE_PREVIEW+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices'],formFactor:'mobile',throttlingMethod:'simulate'});assert.ok(!lhr.runtimeError,path);assert.equal(lhr.audits['http-status-code'].score,1,path);const scores=Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,Math.round(v.score*100)]));console.log(JSON.stringify({path,scores,lcp:lhr.audits['largest-contentful-paint'].numericValue,cls:lhr.audits['cumulative-layout-shift'].numericValue}));assert.ok(scores.performance>=90&&scores.accessibility>=95&&scores['best-practices']>=90,path);}finally{await chrome.kill();}
+          }
+          JS
