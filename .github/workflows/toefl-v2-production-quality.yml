@@ -236,6 +236,7 @@ jobs:
           digest=$(sha256sum "$RUNNER_TEMP/unapproved-migration/CANDIDATE-MANIFEST.json" | cut -d ' ' -f 1)
           echo "manifest-sha256=$digest" >> "$GITHUB_OUTPUT"
           echo "Unapproved candidate manifest SHA-256: $digest"
+          echo "::notice title=Unapproved migration manifest SHA-256::$digest"
       - uses: actions/upload-artifact@v4
         with:
           name: UNAPPROVED-index-migration-package

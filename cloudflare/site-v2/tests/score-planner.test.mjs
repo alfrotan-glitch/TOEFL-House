@@ -21,7 +21,7 @@ for(const [path,lang,dir] of [['/tools/','en','ltr'],['/fa/tools/','fa-AF','rtl'
   assert.equal((html.match(/data-skill/g)||[]).length,4);
   assert.match(html,/data-score-planner hidden/);
   assert.match(html,/<noscript>/);
-  assert.match(html,/www\.ets\.org\/toefl/);
+  assert.match(html,/www\.ets\.org\/toefl\/test-takers\/ibt\/scores\/understand-scores\.html/);
   assert.doesNotMatch(html,/engagement-v1\.js/);
   response=await worker.fetch(new Request(origin+path,{method:'HEAD'}),{TOOLS_PLANNER_PREVIEW:'1'});
   assert.equal(response.status,200);assert.equal(await response.text(),'');
