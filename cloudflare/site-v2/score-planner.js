@@ -24,6 +24,7 @@
 (function(){
  var form=document.querySelector('[data-advisor]');if(!form)return;
  var goal=form.querySelector('#advisor-goal'),format=form.querySelector('#advisor-format');
+ var speaking=form.querySelector('#advisor-speaking'),reading=form.querySelector('#advisor-reading');
  var result=form.querySelector('[data-advisor-result]'),name=form.querySelector('[data-advisor-name]');
  var recommend=form.querySelector('[data-advisor-recommend]'),uncertain=form.querySelector('[data-advisor-uncertain]');
  var details=form.querySelector('[data-advisor-details]'),contact=form.querySelector('[data-advisor-contact]');
@@ -31,8 +32,17 @@
  if(!['/','/fa/','/ps/'].includes(prefix))return;
  form.addEventListener('submit',function(event){
   event.preventDefault();if(!form.reportValidity())return;
-  var option=goal.selectedOptions[0],id=option.value;
-  var isCourse=/^(general-english|academic-english|toefl-preparation|special-speaking|professional-writing|teacher-training)$/.test(id)&&option.hasAttribute('data-name');
+  var id=goal.value,category={'general-english':'beginner','academic-english':'academic','toefl-preparation':'toefl'}[id];
+  if(category||id==='undecided'){
+   var counts={beginner:0,intermediate:0,academic:0,toefl:0};
+   [speaking.value,reading.value,category].forEach(function(answer){if(Object.hasOwn(counts,answer))counts[answer]++;});
+   // Conservative tie-break, rather than assuming higher proficiency.
+   var order=['beginner','intermediate','academic','toefl'];
+   var winner=order.reduce(function(best,value){return counts[value]>counts[best]?value:best;},order[0]);
+   id={beginner:'general-english',intermediate:'general-english',academic:'academic-english',toefl:'toefl-preparation'}[winner];
+  }
+  var option=Array.from(goal.options).find(function(item){return item.value===id;});
+  var isCourse=!!option&&/^(general-english|academic-english|toefl-preparation|special-speaking|professional-writing|teacher-training)$/.test(id)&&option.hasAttribute('data-name');
   var query=new URLSearchParams();
   if(isCourse)query.set('program',id);
   if(['campus','online'].includes(format.value))query.set('format',format.value);
@@ -43,7 +53,7 @@
   result.hidden=false;
  });
  function clear(){result.hidden=true;recommend.hidden=true;uncertain.hidden=true;name.textContent='';details.removeAttribute('href');contact.href=prefix+'admissions/';}
- form.addEventListener('reset',function(){clear();goal.focus();});
+ form.addEventListener('reset',function(){clear();speaking.focus();});
  form.addEventListener('change',clear);
  form.hidden=false;
 })();

@@ -20,6 +20,8 @@ for(const [path,lang,dir] of [['/tools/','en','ltr'],['/fa/tools/','fa-AF','rtl'
   assert.match(html,new RegExp('<html lang="'+lang+'" dir="'+dir+'">'));
   assert.equal((html.match(/data-skill/g)||[]).length,4);
   assert.match(html,/data-score-planner hidden/);
+  assert.match(html,/<select id="advisor-speaking" required>/);
+  assert.match(html,/<select id="advisor-reading" required>/);
   assert.match(html,/<noscript>/);
   assert.match(html,/www\.ets\.org\/toefl\/test-takers\/ibt\/scores\/understand-scores\.html/);
   assert.doesNotMatch(html,/engagement-v1\.js/);

@@ -56,6 +56,33 @@ const axe=require('axe-core');
     const advisor=page.locator('[data-advisor]');
     assert.equal(await advisor.isVisible(),true);
     assert.equal(await advisor.locator('option[value=academic-english]').count(),0,'unavailable course not offered');
+    if(width===390&&path==='/tools/'){
+     const outcomes=await advisor.evaluate(form=>{
+      const skill=['beginner','intermediate','academic','toefl'],goals=['general-english','toefl-preparation','special-speaking','undecided'],rows=[];
+      for(const speaking of skill)for(const reading of skill)for(const goal of goals){
+       form.querySelector('#advisor-speaking').value=speaking;form.querySelector('#advisor-reading').value=reading;form.querySelector('#advisor-goal').value=goal;
+       form.requestSubmit();const details=form.querySelector('[data-advisor-details]');
+       rows.push({speaking,reading,goal,details:details.hidden?null:details.getAttribute('href'),contact:form.querySelector('[data-advisor-contact]').getAttribute('href')});
+      }
+      form.reset();return rows;
+     });
+     assert.equal(outcomes.length,64);
+     for(const row of outcomes){
+      let expected=row.goal;
+      if(row.goal!=='special-speaking'){
+       const order=['beginner','intermediate','academic','toefl'],scores={beginner:0,intermediate:0,academic:0,toefl:0};
+       scores[row.speaking]++;scores[row.reading]++;
+       if(row.goal==='general-english')scores.beginner++;if(row.goal==='toefl-preparation')scores.toefl++;
+       const winner=order.reduce((best,item)=>scores[item]>scores[best]?item:best,order[0]);
+       expected={beginner:'general-english',intermediate:'general-english',academic:'academic-english',toefl:'toefl-preparation'}[winner];
+      }
+      if(expected==='academic-english'){assert.equal(row.details,null);assert.equal(row.contact,'/admissions/');}
+      else {assert.equal(row.details,'/courses/'+expected+'/');assert.equal(row.contact,'/admissions/?program='+expected);}
+     }
+    }
+
+    await advisor.locator('#advisor-speaking').selectOption('toefl');
+    await advisor.locator('#advisor-reading').selectOption('toefl');
     await advisor.locator('#advisor-goal').selectOption('toefl-preparation');
     await advisor.locator('#advisor-format').selectOption('online');
     await advisor.locator('button[type=submit]').click();
@@ -69,18 +96,28 @@ const axe=require('axe-core');
      await page.screenshot({path:join(process.env.TOEFL_TOOLS_SCREENSHOTS,(path==='/tools/'?'en':path.split('/')[1])+'-'+width+'.png'),fullPage:true,animations:'disabled'});
     }
 
+    await advisor.locator('#advisor-speaking').selectOption('beginner');
+    assert.equal(await advisor.locator('[data-advisor-result]').isVisible(),false,'changing an answer clears stale advice');
+    await advisor.locator('#advisor-reading').selectOption('beginner');
+    await advisor.locator('button[type=submit]').click();
+    assert.match(await advisor.locator('[data-advisor-details]').getAttribute('href'),/courses\/general-english\/$/,'three-answer guidance uses self-reported skills');
     await advisor.locator('button[type=reset]').click();
     assert.equal(await advisor.locator('[data-advisor-result]').isVisible(),false);
-    assert.equal(await advisor.locator('#advisor-goal').evaluate(e=>document.activeElement===e),true);
+    assert.equal(await advisor.locator('#advisor-speaking').evaluate(e=>document.activeElement===e),true);
+    await advisor.locator('#advisor-speaking').selectOption('academic');
+    await advisor.locator('#advisor-reading').selectOption('academic');
     await advisor.locator('#advisor-goal').selectOption('undecided');
     await advisor.locator('button[type=submit]').click();
     assert.equal(await advisor.locator('[data-advisor-uncertain]').isVisible(),true);
     assert.equal(await advisor.locator('[data-advisor-details]').isVisible(),false);
     assert.equal(requests,requestsBefore,'planning and advice must not trigger requests');
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('th_score_target')),null,'no target is stored before explicit transfer');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`${path} ${width} overflow`);
     await page.evaluate(axe.source);
     const report=await page.evaluate(async()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
     assert.deepEqual(report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`${path} ${width} axe`);
+    await advisor.locator('#advisor-speaking').selectOption('toefl');
+    await advisor.locator('#advisor-reading').selectOption('toefl');
     await advisor.locator('#advisor-goal').selectOption('toefl-preparation');
     await advisor.locator('#advisor-format').selectOption('online');
     await advisor.locator('button[type=submit]').click();
