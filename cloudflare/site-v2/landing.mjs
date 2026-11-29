@@ -491,7 +491,7 @@ const V2_LEARNING_HABITS={
 };
 function v2LearningHabits(locale){
  const c=V2_LEARNING_HABITS[locale]||V2_LEARNING_HABITS.en,p=v2Prefix(locale);
- return '<section class="journey-section section" id="learning-habits" aria-labelledby="learning-habits-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="learning-habits-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.habits.map(([n,h,t])=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(t)+'</p></article>').join("")+'</div><div class="section-head"><div><h3>'+v2T(c.resourceTitle)+'</h3></div><p class="section-intro">'+v2T(c.resourceIntro)+'</p></div><div class="growth-card-grid">'+c.links.map(([slug,h,t])=>'<a class="growth-card" href="'+p+'guides/'+slug+'/"><h4>'+v2T(h)+'</h4><p>'+v2T(t)+'</p><span class="growth-arrow">'+v2T(c.open)+' <span aria-hidden="true">↗</span></span></a>').join("")+'</div><a class="text-link" href="'+p+'guides/">'+v2T(c.all)+' <span aria-hidden="true">↗</span></a></div></section>';
+ return '<section class="journey-section section" id="learning-habits" aria-labelledby="learning-habits-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="learning-habits-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.habits.map(([n,h,t])=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(t)+'</p></article>').join("")+'</div><div class="section-head"><div><h3>'+v2T(c.resourceTitle)+'</h3></div><p class="section-intro">'+v2T(c.resourceIntro)+'</p></div><div class="growth-card-grid">'+c.links.map(([slug,h,t])=>'<a class="growth-card" href="'+p+'guides/'+slug+'/"><h4>'+v2T(h)+'</h4><p>'+v2T(t)+'</p><span class="growth-arrow">'+v2T(c.open)+' <span aria-hidden="true">↗</span></span></a>').join("")+'</div><a class="text-link" href="'+p+'guides/">'+v2T(c.all)+' <span aria-hidden="true">↗</span></a> <a class="text-link library-entry" href="'+p+'guides/#book-library-title">'+v2T({en:'Textbook library',fa:'کتابخانهٔ درسی',ps:'د درسي کتابونو کتابتون'}[locale])+'</a></div></section>';
 }
 function v2Page(locale,content){
  const c=V2_COPY[locale],prefix=v2Prefix(locale),title=locale==="en"?"The TOEFL House | English Classes & TOEFL Preparation in Kabul":locale==="fa"?"تافل هوس | کورس زبان انگلیسی و آمادگی تافل در کابل":"The TOEFL House | په کابل کې انګلیسي او TOEFL زده‌کړه";
@@ -518,7 +518,7 @@ async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
  try{
   const data=await v2Cms(env);
-  const html=v2DariEditorial(v2Page(locale,data),locale),preview=new URL(request.url).hostname!=="toeflhouse.pages.dev";
+  const html=v2DariEditorial(v2Page(locale,data),locale).replace("</head>",v2EditorialStyles()+"</head>"),preview=new URL(request.url).hostname!=="toeflhouse.pages.dev";
   const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":V2_COPY[locale].lang,"Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
   if(preview)headers.set("X-Robots-Tag","noindex, nofollow, noarchive");
   return new Response(request.method==="HEAD"?null:html,{status:200,headers});
@@ -602,4 +602,8 @@ const V2_BORDERS={
 function v2BeyondBorders(locale){
  const c=V2_BORDERS[locale],prefix=v2Prefix(locale);
  return '<section class="beyond-borders section" aria-labelledby="beyond-borders-title"><div class="shell"><article class="ge-panel beyond-borders-card"><p class="eyebrow">'+v2T(c.label)+'</p><div class="ge-heading"><h2 id="beyond-borders-title">'+v2T(c.title)+'</h2></div><p class="beyond-borders-lead">'+v2T(c.lead)+'</p><p>'+v2T(c.paragraphs[0],1000)+'</p><details><summary>'+v2T(c.read)+'</summary>'+c.paragraphs.slice(1).map(p=>'<p>'+v2T(p,1000)+'</p>').join("")+'<p class="beyond-borders-signature"><strong>'+v2T(c.signature)+'</strong></p></details><div class="eap-actions beyond-borders-actions"><a class="button button-primary" href="'+prefix+'#programs">'+v2T(c.programs)+'</a><a class="button button-quiet" href="'+prefix+'admissions/">'+v2T(c.apply)+'</a></div></article></div></section>';
+}
+
+function v2EditorialStyles(){
+ return '<link rel="stylesheet" href="/__th/v2/editorial.css?v='+V2_EDITION_REV+'">';
 }

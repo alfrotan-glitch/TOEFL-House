@@ -930,9 +930,9 @@ test("Sitemap carries a truthful lastmod on every URL",async()=>{
  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev/sitemap.xml"),env());
  assert.equal(r.status,200);
  const xml=await r.text();
- assert.equal((xml.match(/<loc>/g)||[]).length,39);
+ assert.equal((xml.match(/<loc>/g)||[]).length,51);
  const lastmods=xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)||[];
- assert.equal(lastmods.length,39,"every sitemap URL must carry lastmod");
+ assert.equal(lastmods.length,51,"every sitemap URL must carry lastmod");
  assert.equal(new Set(lastmods).size,1,"all lastmod dates must be the single build date");
  const date=lastmods[0].replace(/<\/?lastmod>/g,"");
  assert.ok(!Number.isNaN(Date.parse(date+"T00:00:00Z")),"lastmod must be a valid date");
