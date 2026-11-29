@@ -24,8 +24,10 @@ const guideSource=await readFile(join(here,"guides.mjs"),"utf8");
 const guideContent=JSON.parse(await readFile(join(here,"content/guides.json"),"utf8"));
 const guidePayload=gzipSync(Buffer.from(JSON.stringify(guideContent)),{level:9}).toString("base64");
 const editorialCss=await readFile(join(here,"editorial.css"),"utf8");
+const practiceJs=await readFile(join(here,"mini-practice.js"),"utf8");
+const practiceRev=createHash("sha256").update(practiceJs).digest("hex").slice(0,12);
 const editionRev=createHash("sha256").update(editorialCss).digest("hex").slice(0,12);
-const guides="const V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_CSS="+JSON.stringify(editorialCss)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
+const guides="const V2_PRACTICE_JS="+JSON.stringify(practiceJs)+";\nconst V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_CSS="+JSON.stringify(editorialCss)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
 const academicEnglishSource=await readFile(join(here,"academic-english.mjs"),"utf8");
 // Keep the three-language editorial source readable in Git, but compact its
@@ -74,6 +76,7 @@ const render=[
 '      if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");',
 '      return image;',
 '    }',
+'    if(url.pathname==="/__th/v2/mini-practice.js") return staticResponse(request,V2_PRACTICE_JS,"application/javascript; charset=utf-8",V2_PRACTICE_REV);',
 '    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,V2_EDITION_CSS,"text/css; charset=utf-8",V2_EDITION_REV);',
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,V2_CSS,"text/css; charset=utf-8",V2_REV);',
 '    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,V2_JS,"application/javascript; charset=utf-8",V2_REV);',

@@ -1182,3 +1182,19 @@ test("Signature course entry cards identify three academic pathways without modi
   assert.equal((nav.match(/class="home-path-label"/g)||[]).length,3);
  }
 });
+
+
+test("General English local-only practice is localized, progressively enhanced and scoped",async()=>{
+ for(const [prefix,title] of [["/","Try a little English right now"],["/fa/","همین حالا کمی انگلیسی تمرین کنید"],["/ps/","همدا اوس لږ انګلیسي تمرین کړئ"]]){
+  const res=await worker.fetch(new Request("https://toeflhouse.pages.dev"+prefix+"courses/general-english/"),env());
+  assert.equal(res.status,200);const html=await res.text();
+  assert.ok(html.includes(title));assert.equal((html.match(/id="ge-mini-practice"/g)||[]).length,1);
+  assert.equal((html.match(/data-ge-question data-correct=/g)||[]).length,3);
+  assert.equal((html.match(/<details data-ge-answer>/g)||[]).length,3);
+  assert.equal((html.match(/type="radio" name="ge-practice-/g)||[]).length,9);
+  assert.match(html,/mini-practice\.js\?v=[a-f0-9]{12}/);
+  assert.doesNotMatch(await (await worker.fetch(new Request("https://toeflhouse.pages.dev"+prefix),env())).text(),/ge-mini-practice|mini-practice\.js/);
+ }
+ const res=await worker.fetch(new Request("https://toeflhouse.pages.dev/__th/v2/mini-practice.js"),env());
+ assert.equal(res.status,200);const script=await res.text();assert.match(script,/outcomes\.clear\(\)/);assert.doesNotMatch(script,/fetch\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest/);
+});
