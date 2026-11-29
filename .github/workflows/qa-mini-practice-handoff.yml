@@ -1,0 +1,29 @@
+name: QA handoff for tested mini-practice Worker
+on:
+  push:
+    branches: [qa/mini-practice-handoff-6c8bc6b]
+    paths: ['.github/workflows/qa-mini-practice-handoff.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-v2-release-worker
+          run-id: 46296025039
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tested-worker
+      - name: Transfer exact tested bytes to isolated QA branch
+        run: |
+          mkdir -p qa-handoff
+          echo '48815d48aedb5823c4107f5887534a2bed8f7c49611038dd05a0c21ed303ce33  '$RUNNER_TEMP'/tested-worker/_worker.js' | sha256sum --check
+          cp "$RUNNER_TEMP/tested-worker/_worker.js" qa-handoff/_worker.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa-handoff/_worker.js
+          git commit -m 'QA only: exact independently hashed tested Worker'
+          git push origin HEAD:qa/mini-practice-handoff-6c8bc6b
