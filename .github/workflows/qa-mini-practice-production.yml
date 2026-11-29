@@ -1,0 +1,49 @@
+name: Post-release exact live General English acceptance
+on:
+  push:
+    branches: [qa/mini-practice-handoff-6c8bc6b]
+    paths: ['.github/workflows/qa-mini-practice-production.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOEFL_GE_PREVIEW: https://toeflhouse.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate every published public route without submitting forms
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://toeflhouse.pages.dev';
+          const paths=['/','/fa/','/ps/','/admissions/','/fa/admissions/','/ps/admissions/'];
+          for(const p of ['/','/fa/','/ps/']){
+           for(const id of ['general-english','academic-english','toefl-preparation','special-speaking','professional-writing','teacher-training','online-individual-zoom'])paths.push(p+'courses/'+id+'/');
+           paths.push(p+'guides/');
+           for(const id of ['english-courses-kabul','toefl-ibt-2026','speaking-practice','got-it-series','active-skills-for-reading','longman-academic-writing','contemporary-topics'])paths.push(p+'guides/'+id+'/');
+          }
+          const get=path=>fetch(base+path,{signal:AbortSignal.timeout(20000),redirect:'manual'});
+          const sitemap=await get('/sitemap.xml');assert.equal(sitemap.status,200);
+          assert.deepEqual([... (await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort(),paths.map(p=>base+p).sort());
+          for(const path of paths){const r=await get(path);assert.equal(r.status,200,path);assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex/,path);
+           const html=await r.text();assert.ok(html.includes('rel="canonical" href="'+base+path+'"'),path);
+           assert.equal((html.match(/id="ge-mini-practice"/g)||[]).length,path.endsWith('/courses/general-english/')?1:0,path);
+          }
+          const js=await get('/__th/v2/mini-practice.js');assert.equal(js.status,200);assert.match(await js.text(),/outcomes\.clear\(\)/);
+          const api=await get('/api/content');assert.equal(api.status,200);assert.equal((await api.json()).cmsStatus,'connected');
+          const admin=await get('/api/admin/revisions');assert.ok([401,403,503].includes(admin.status));assert.doesNotMatch(await admin.text(),/"revisions":\[/);
+          console.log('Production: all 51 public routes, localized practice, static script, API and admin boundary passed');
+          JS
+      - name: Install pinned browser
+        run: npm install --prefix /tmp/toefl-eap-browser --no-save playwright-core@1.56.0 --silent
+      - name: Validate existing admissions navigation and guide catalogue
+        env:
+          TH_EAP_URL: https://toeflhouse.pages.dev
+        run: |
+          git show e4057dc9fe02b8adf3b9a8be0c280096e3af5681:cloudflare/site-v2/ux-browser.cjs > cloudflare/site-v2/ux-browser.cjs
+          node cloudflare/site-v2/ux-browser.cjs
