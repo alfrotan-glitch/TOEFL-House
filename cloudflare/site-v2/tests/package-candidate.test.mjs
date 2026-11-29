@@ -6,6 +6,7 @@ import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {packageCandidate} from '../package-candidate.mjs';
 import {providerAssetHash,verifyProviderHashImplementation} from '../provider-asset-hash.mjs';
+import {verifyMigrationPackage} from '../verify-migration-package.mjs';
 
 const commit='a'.repeat(40),buildRef='b'.repeat(40);
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -117,6 +118,61 @@ test('missing, altered or outside recovered HTML fails before creating output',a
    if(scenario==='outside')await symlink(f.worker,join(recovered,'index.html'));
    await assert.rejects(packageCandidate({...f,recovered:scenario==='same-directory'?f.snapshot:recovered}),undefined,scenario);
    await assert.rejects(readFile(join(f.output,'PACKAGE-INVENTORY.json')),/ENOENT/);
+  }finally{await rm(f.root,{recursive:true,force:true});}
+ }
+});
+
+async function migrationFixture(){
+ const f=await fixture(),migration=join(f.root,'migration');await mkdir(migration);
+ for(const [i,path] of ['/index.html','/fa/index.html','/ps/index.html'].entries()){
+  const historical=Buffer.from('old index '+path),captured=Buffer.from('transformed '+path),replacement=Buffer.from('new maintained shell '+path);
+  delete f.manifest.files['/assets/file-'+i+'.txt'];f.manifest.files[path]=providerAssetHash(path,historical);
+  f.report.files[i]={path,status:200,bytes:captured.length,deployment_hash:f.manifest.files[path]};
+  await mkdir(dirname(join(f.snapshot,path.slice(1))),{recursive:true});await writeFile(join(f.snapshot,path.slice(1)),captured);
+  await mkdir(dirname(join(migration,path.slice(1))),{recursive:true});await writeFile(join(migration,path.slice(1)),replacement);
+ }
+ await writeFile(f.manifestPath,JSON.stringify(f.manifest));await f.writeReport();
+ return {...f,migration};
+}
+
+test('intentional migration records three replacements and independently verifies all 25 bytes',async()=>{
+ const f=await migrationFixture();try{
+  const inventory=await packageCandidate(f);
+  assert.equal(inventory.mode,'intentional-index-migration');assert.match(inventory.status,/UNAPPROVED/);
+  assert.deepEqual(inventory.files.filter(x=>x.source==='intentional-index-replacement').map(x=>x.path).sort(),['/fa/index.html','/index.html','/ps/index.html'].sort());
+  for(const item of inventory.files){
+   assert.equal(item.providerHash,providerAssetHash(item.path,await readFile(join(f.output,'site',item.path.slice(1)))));
+   if(item.source!=='intentional-index-replacement')assert.equal(item.providerHash,item.historicalDeploymentHash);
+  }
+  const checked=await verifyMigrationPackage({packageDir:f.output,expectedManifestSha256:inventory.candidateManifest.sha256,manifestPath:f.manifestPath});
+  assert.equal(checked.assetCount,25);assert.equal(checked.sourceCommit,commit);assert.match(checked.status,/unapproved/);
+ }finally{await rm(f.root,{recursive:true,force:true});}
+});
+
+test('migration rejects incomplete replacements and altered retained assets before output',async()=>{
+ for(const scenario of ['missing-index','historical-index','retained-tamper','outside']){
+  const f=await migrationFixture();try{
+   if(scenario==='missing-index')await rm(join(f.migration,'index.html'));
+   if(scenario==='historical-index')await writeFile(join(f.migration,'index.html'),'old index /index.html');
+   if(scenario==='retained-tamper')await writeFile(join(f.snapshot,'assets/file-3.txt'),'Synthetic 3');
+   if(scenario==='outside'){await rm(join(f.migration,'index.html'));await symlink(f.worker,join(f.migration,'index.html'));}
+   await assert.rejects(packageCandidate(f),undefined,scenario);
+   await assert.rejects(readFile(join(f.output,'PACKAGE-INVENTORY.json')),/ENOENT/);
+  }finally{await rm(f.root,{recursive:true,force:true});}
+ }
+});
+
+test('independent migration verification rejects tampering, extra files, symlinks and wrong manifest anchor',async()=>{
+ for(const scenario of ['replacement','retained','worker','extra','symlink','manifest','anchor']){
+  const f=await migrationFixture();try{
+   const inventory=await packageCandidate(f),site=join(f.output,'site');
+   if(scenario==='replacement')await writeFile(join(site,'index.html'),'replacement modified');
+   if(scenario==='retained')await writeFile(join(site,'assets/file-3.txt'),'Synthetic 3');
+   if(scenario==='worker')await writeFile(join(site,'_worker.js'),'changed worker');
+   if(scenario==='extra')await writeFile(join(site,'unexpected.txt'),'extra');
+   if(scenario==='symlink'){await rm(join(site,'index.html'));await symlink(join(f.migration,'index.html'),join(site,'index.html'));}
+   if(scenario==='manifest')await writeFile(join(f.output,'CANDIDATE-MANIFEST.json'),'{}');
+   await assert.rejects(verifyMigrationPackage({packageDir:f.output,expectedManifestSha256:scenario==='anchor'?'0'.repeat(64):inventory.candidateManifest.sha256,manifestPath:f.manifestPath}),undefined,scenario);
   }finally{await rm(f.root,{recursive:true,force:true});}
  }
 });
