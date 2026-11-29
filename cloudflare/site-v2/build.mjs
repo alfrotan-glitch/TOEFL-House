@@ -1,6 +1,7 @@
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {dirname,join} from "node:path";
+import {gzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
@@ -19,7 +20,12 @@ function compactStatic(source,name){
 const landing=compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
 const generalEnglish=compactStatic(await readFile(join(here,"general-english.mjs"),"utf8"),"V2_GENERAL_ENGLISH");
-const guides=await readFile(join(here,"guides.mjs"),"utf8");
+const guideSource=await readFile(join(here,"guides.mjs"),"utf8");
+const guideContent=JSON.parse(await readFile(join(here,"content/guides.json"),"utf8"));
+const guidePayload=gzipSync(Buffer.from(JSON.stringify(guideContent)),{level:9}).toString("base64");
+const editorialCss=await readFile(join(here,"editorial.css"),"utf8");
+const editionRev=createHash("sha256").update(editorialCss).digest("hex").slice(0,12);
+const guides="const V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_CSS="+JSON.stringify(editorialCss)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
 const academicEnglishSource=await readFile(join(here,"academic-english.mjs"),"utf8");
 // Keep the three-language editorial source readable in Git, but compact its
@@ -68,6 +74,7 @@ const render=[
 '      if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");',
 '      return image;',
 '    }',
+'    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,V2_EDITION_CSS,"text/css; charset=utf-8",V2_EDITION_REV);',
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,V2_CSS,"text/css; charset=utf-8",V2_REV);',
 '    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,V2_JS,"application/javascript; charset=utf-8",V2_REV);',
 '    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))',
