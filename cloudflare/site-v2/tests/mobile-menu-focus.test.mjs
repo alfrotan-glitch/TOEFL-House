@@ -18,6 +18,7 @@ function bootMenu(){
  const document={
   activeElement:link,
   querySelector(selector){return selector===".mobile-menu"?menu:null;},
+  querySelectorAll(){return [];},
   getElementById(){return null;},
   addEventListener(name,callback){handlers[name]=callback;}
  };

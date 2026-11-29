@@ -1,6 +1,7 @@
 /* TOEFL House V2: tiny progressive enhancement; no cookies and no PII. */
 (function(){
 "use strict";
+document.querySelectorAll(".photo-frame>img,.admissions-photo img,.semester-video-cover img").forEach(i=>{const drop=()=>i.remove();i.addEventListener("error",drop);if(i.complete&&!i.naturalWidth)drop()});
 // Anonymous same-tab attribution, including previews.
 try{
 var utm=new URLSearchParams(location.search);

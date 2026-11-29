@@ -37,10 +37,11 @@ const V2_PUBLIC_COURSES=[...V2_COURSE_IDS,"online-individual-zoom"];
 // Shared by the sitemap and the composed guide renderer; keep route identity in one place.
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...V2_PUBLIC_BOOK_GUIDES];
-function v2PublicSitemap(request){
+function v2PublicSitemap(request,cms){
   const paths=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/admissions/"];
   for(const prefix of ["","fa/","ps/"]){
-    for(const id of V2_PUBLIC_COURSES)paths.push("/"+prefix+"courses/"+id+"/");
+    const programs=cms?(prefix==="ps/"?cms.pashto.programs:cms.main.locales[prefix==="fa/"?"fa":"en"].programs):null;
+    for(const id of V2_PUBLIC_COURSES)if(!programs||programs.some(program=>program.id===id))paths.push("/"+prefix+"courses/"+id+"/");
     paths.push("/"+prefix+"guides/");
     for(const id of V2_PUBLIC_GUIDES)paths.push("/"+prefix+"guides/"+id+"/");
   }

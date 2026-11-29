@@ -18,7 +18,8 @@ async function request(path,env,method='GET'){return worker.fetch(new Request(ro
 async function withoutExpectedErrors(fn){const original=console.error;console.error=()=>{};try{return await fn();}finally{console.error=original;}}
 
 test('invalid published program collections fall back on pages and fail closed on the public API',async()=>withoutExpectedErrors(async()=>{
- const sitemap=await (await request('/sitemap.xml',{})).text();
+ const complete=fixtures();
+ const sitemap=await (await request('/sitemap.xml',binding(complete.main,complete.ps).env)).text();
  const paths=[...sitemap.matchAll(/<loc>https:\/\/toeflhouse\.pages\.dev([^<]+)<\/loc>/g)].map(x=>x[1]);
  assert.equal(paths.length,51);
  const cases=[
@@ -42,7 +43,7 @@ test('valid editorial omission is preserved and does not trigger fallback',async
  for(const prefix of ['/','/fa/','/ps/']){
   const home=await request(prefix,env);assert.equal(home.status,200);assert.match(await home.text(),/Published summary/);
   const html=await (await request(prefix+'admissions/',env)).text();assert.doesNotMatch(html,/<option value="online-individual-zoom"/);
-  assert.equal((await request(prefix+'courses/online-individual-zoom/',env)).status,404);
+  const unavailable=await request(prefix+'courses/online-individual-zoom/',env);assert.equal(unavailable.status,200);assert.match(unavailable.headers.get('x-robots-tag'),/noindex/);
  }
  // The API's existing seven-program gate remains deliberately stricter.
  assert.equal((await request('/api/content',env)).status,503);
@@ -242,9 +243,8 @@ test('guides and online admissions do not preselect per-locale omitted programs'
   assert.ok(otherHtml.includes('href="'+prefix+'courses/'+otherId+'/"'),prefix+' other published program link retained');
   assert.ok(otherHtml.includes('href="'+prefix+'admissions/?program='+otherId+'"'),prefix+' other published program preselected');
   const home=await (await request(prefix,env)).text();
-  const online=home.match(/<section class="online-section section"[\s\S]*?<\/section>/)?.[0];assert.ok(online);
-  assert.ok(online.includes('href="'+prefix+'admissions/?format=online"'));
-  assert.doesNotMatch(online,/program=online-individual-zoom/);
+  assert.doesNotMatch(home,/<section class="online-section section"/);
+  assert.doesNotMatch(home,/href="#online"/);
   const admissions=await (await request(prefix+'admissions/?format=online',env)).text();
   assert.doesNotMatch(admissions,/<option value="online-individual-zoom"/);
   assert.match(admissions,/<option value="online">/);
@@ -258,7 +258,6 @@ test('specialized course admissions and shared header do not preselect omitted r
  ps.programs=ps.programs.filter(p=>p.id!=='toefl-preparation');
  const {env}=binding(main,ps);
  for(const [prefix,missing,available] of [['/','academic-english','special-speaking'],['/fa/','special-speaking','toefl-preparation'],['/ps/','toefl-preparation','academic-english']]){
-  // Static specialist content remains routed pending an explicit sitemap/omission policy.
   const response=await request(prefix+'courses/'+missing+'/',env);assert.equal(response.status,200);
   const html=await response.text();
   assert.doesNotMatch(html,new RegExp('admissions/\\?program='+missing));
@@ -323,8 +322,41 @@ test('language switches for omitted generic courses lead to the localized catalo
   assert.equal((await request(targetPrefix,env)).status,200);assert.match(await (await request(targetPrefix,env)).text(),/id="programs"/);
   assert.equal((await request(availablePath,env)).status,200);
  }
- // Specialized static pages have a separate unresolved omission/sitemap policy.
  main.locales.fa.programs=main.locales.fa.programs.filter(p=>p.id!=='academic-english');
  const specialized=await (await request('/courses/academic-english/',env)).text();
- assert.match(specialized,/hreflang="fa-AF" href="\/fa\/courses\/academic-english\/"/);
+ assert.match(specialized,/<a lang="fa-AF" hreflang="fa-AF" href="\/fa\/#programs"/);
+ assert.doesNotMatch(specialized,/<link rel="alternate" hreflang="fa-AF" href="https:\/\/toeflhouse\.pages\.dev\/fa\/courses\/academic-english\/"/);
+});
+
+test('owner-approved omissions preserve URLs with notices and remove each course from discovery and sitemap',async()=>{
+ for(const [prefix,lang,label] of [['/','en','Currently unavailable'],['/fa/','fa','فعلاً در دسترس نیست'],['/ps/','ps','اوس مهال شتون نه لري']])for(const id of ids){
+  const {main,ps}=fixtures(),locale=lang==='ps'?ps:main.locales[lang];locale.programs=locale.programs.filter(p=>p.id!==id);
+  const {env}=binding(main,ps),path=prefix+'courses/'+id+'/';
+  const response=await request(path,env);assert.equal(response.status,200,path);assert.match(response.headers.get('x-robots-tag'),/noindex/);
+  const html=await response.text();assert.ok(html.includes(label),path);assert.ok(html.includes('href="'+prefix+'admissions/"'));assert.doesNotMatch(html,new RegExp('admissions/\\?program='+id));
+  const head=await request(path,env,'HEAD');assert.equal(head.status,200);assert.equal(await head.text(),'');assert.match(head.headers.get('x-robots-tag'),/noindex/);
+  const home=await (await request(prefix,env)).text();
+  assert.doesNotMatch(home,new RegExp('href="'+prefix+'courses/'+id+'/"'),prefix+id+' not linked in home');
+  assert.doesNotMatch(home,new RegExp('id="course-'+id+'"'),prefix+id+' not listed');
+  const form=await (await request(prefix+'admissions/',env)).text();assert.doesNotMatch(form,new RegExp('<option value="'+id+'"'));
+  const sitemap=await request('/sitemap.xml',env);assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('cache-control'),/no-store/);
+  const xml=await sitemap.text();assert.ok(!xml.includes('<loc>https://toeflhouse.pages.dev'+path+'</loc>'),path+' excluded');
+  const remaining=['/','/fa/','/ps/'].filter(p=>p!==prefix);for(const other of remaining)assert.ok(xml.includes('<loc>https://toeflhouse.pages.dev'+other+'courses/'+id+'/</loc>'));
+ }
+ const unavailable=await request('/sitemap.xml',{});assert.equal(unavailable.status,503);assert.match(unavailable.headers.get('cache-control'),/no-store/);
+ const head=await request('/sitemap.xml',{},'HEAD');assert.equal(head.status,503);assert.equal(await head.text(),'');
+});
+
+test('statistics never invent historic fallback values when published facts are absent or incomplete',async()=>{
+ for(const prefix of ['/','/fa/','/ps/']){
+  const html=await (await request(prefix,{})).text();assert.doesNotMatch(html,/class="stats-wrap"/);
+ }
+ const {main,ps}=fixtures();
+ main.locales.en.stats={graduates:'12',graduatesLabel:'Public example',toeflTakers:'',toeflLabel:'Unpaired'};
+ main.locales.fa.stats={graduates:'',graduatesLabel:'Unpaired'};
+ ps.statistics=[{value:'34',label:'Published sample'},{value:null,label:'Unpaired'}];
+ const {env}=binding(main,ps);
+ const en=await (await request('/',env)).text(),fa=await (await request('/fa/',env)).text(),pashto=await (await request('/ps/',env)).text();
+ assert.match(en,/Public example/);assert.doesNotMatch(en,/Unpaired|6,000\+/);assert.doesNotMatch(fa,/class="stats-wrap"/);
+ assert.match(pashto,/Published sample/);assert.doesNotMatch(pashto,/Unpaired|۶۰۰۰/);
 });

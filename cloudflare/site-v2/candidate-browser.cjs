@@ -26,9 +26,11 @@ const axe=require('axe-core');
  await mkdir(out,{recursive:true});
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
  const context=await browser.newContext({bypassCSP:true,serviceWorkers:'block',reducedMotion:'reduce'});
+ let imageFixture=false;
  const intercept=async route=>{
   const request=route.request(),url=new URL(request.url());
   if(url.origin!==origin || !['GET','HEAD'].includes(request.method()))return route.abort();
+  if(imageFixture&&url.pathname==='/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg')return route.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64')});
   // Font is the checksum-pinned source already vendored in this repository. All
   // production-only assets/bindings deliberately remain unavailable in this test.
   if(url.pathname==='/__th/v2/font/vazirmatn-33.003.woff2')return route.fulfill({status:200,contentType:'font/woff2',body:font});
@@ -39,7 +41,7 @@ const axe=require('axe-core');
  await context.route('**/*',intercept);
  let page;
  try{
-  const sitemap=await worker.fetch(new Request(origin+'/sitemap.xml'),{});
+  const sitemap=await worker.fetch(new Request(origin+'/sitemap.xml'),env);
   assert.match(sitemap.headers.get('x-robots-tag'),/noindex/);
   const xml=await sitemap.text();
   const paths=[...xml.matchAll(/<loc>https:\/\/toeflhouse\.pages\.dev([^<]+)<\/loc>/g)].map(m=>m[1]);
@@ -68,6 +70,10 @@ const axe=require('axe-core');
     assert.equal(response.status(),200,`${width} ${path}`);
     assert.match(response.headers()['x-robots-tag']||'',/noindex/,path);
     assert.equal(await page.locator('h1').count(),1,`${width} ${path} h1`);
+    if(width===390&&['/','/fa/','/ps/'].includes(path)){
+     assert.equal(await page.locator('.photo-frame > img').count(),0,`${path} unavailable image uses branded background`);
+     assert.notEqual(await page.locator('.photo-frame').evaluate(e=>getComputedStyle(e).backgroundImage),'none',`${path} background retained`);
+    }
     if(process.env.TOEFL_VISUAL_DIR||process.env.TOEFL_FULLPAGE_DIR){
      await page.evaluate(()=>document.fonts.ready);
      const name=encodeURIComponent(path)+`-${width}.png`;
@@ -87,6 +93,13 @@ const axe=require('axe-core');
     }
    }
   }
+  // A working image is never removed by the unavailable-image fallback.
+  imageFixture=true;
+  try{
+   await page.setViewportSize({width:1440,height:900});await page.goto(origin+'/fa/',{waitUntil:'load'});
+   assert.equal(await page.locator('.photo-frame > img').count(),1);
+   assert.ok(await page.locator('.photo-frame > img').evaluate(i=>i.naturalWidth>0));
+  }finally{imageFixture=false;}
   if(process.env.TOEFL_AXE_ALL==='1'){
    const violations=[];
    await page.setViewportSize({width:390,height:900});
@@ -367,6 +380,16 @@ const axe=require('axe-core');
      assert.ok(await link.getAttribute('aria-label'),'fallback destination is announced');
      await link.focus();await Promise.all([browserPage.waitForURL(origin+target),browserPage.keyboard.press('Enter')]);
      assert.equal(await browserPage.locator('#programs').count(),1,'localized program catalog exists');
+    }
+    for(const browserPage of [page,fallback])for(const width of [390,1440])for(const [prefix,id] of [['/','online-individual-zoom'],['/fa/','professional-writing'],['/ps/','teacher-training']]){
+     await browserPage.setViewportSize({width,height:900});
+     const response=await browserPage.goto(origin+prefix+'courses/'+id+'/',{waitUntil:'load'});
+     assert.equal(response.status(),200);assert.match(response.headers()['x-robots-tag'],/noindex/);
+     assert.equal(await browserPage.locator('main h1').count(),1);
+     const contact=browserPage.locator('main .detail-actions a').first();
+     assert.equal(await contact.getAttribute('href'),prefix+'admissions/');
+     await contact.focus();await Promise.all([browserPage.waitForURL(origin+prefix+'admissions/'),browserPage.keyboard.press('Enter')]);
+     assert.equal(await browserPage.locator('#v2-program option[value="'+id+'"]').count(),0);
     }
    }finally{[main.locales.en.programs,main.locales.fa.programs,pashto.programs]=original;}
   }finally{await noScript.close();}

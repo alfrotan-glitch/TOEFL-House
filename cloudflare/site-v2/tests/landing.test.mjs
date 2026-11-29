@@ -201,6 +201,7 @@ test("Malformed URL hash does not crash the student menu or enrolment script",as
   location:{hash:"#%not-valid",pathname:"/fa/",search:"",replace(){throw Error("Unexpected redirect")}},
   document:{
    querySelector(selector){return selector===".mobile-menu"?menu:null},
+   querySelectorAll(){return []},
    getElementById(){return null},
    addEventListener(type){handlers.push(type)}
   },
@@ -584,6 +585,7 @@ test("Known retired anchors use current admissions, while unknown fragments neve
   const menu={querySelectorAll(){return []},open:false,contains(){return true}};
   const document={
    querySelector(selector){return selector===".mobile-menu"?menu:null},
+   querySelectorAll(){return []},
    getElementById(id){return hasTarget&&id===hash.slice(1)?{}:null},
    addEventListener(){}
   };
@@ -1204,7 +1206,7 @@ test("Admissions message builder fails safely and exposes direct contact in all 
 });
 
 test("All sitemap routes remain usable when the CMS is unavailable",async()=>{
- const sitemap=await (await worker.fetch(new Request("https://toeflhouse.pages.dev/sitemap.xml"),{})).text();
+ const sitemap=await (await worker.fetch(new Request("https://toeflhouse.pages.dev/sitemap.xml"),env())).text();
  const paths=[...sitemap.matchAll(/<loc>https:\/\/toeflhouse\.pages\.dev([^<]+)<\/loc>/g)].map(x=>x[1]);
  assert.equal(paths.length,51);
  for(const path of paths){

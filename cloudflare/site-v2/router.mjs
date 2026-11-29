@@ -3,6 +3,14 @@
 async function v2Route(request,env,url){
  if(noindex(url.hostname)&&!["GET","HEAD","OPTIONS"].includes(request.method))return new Response("Preview is read-only",{status:403,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
  if(url.pathname==="/api/content")return v2PublicContent(request,env);
+ if(url.pathname==="/sitemap.xml"&&["GET","HEAD"].includes(request.method)){
+  const cms=await v2Cms(env);
+  // When availability cannot be established, do not advertise a stale catalog.
+  if(cms.cmsStatus==="fallback")return new Response(request.method==="HEAD"?null:"Sitemap temporarily unavailable",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store","Retry-After":"300","X-Robots-Tag":"noindex"}});
+  const response=v2PublicSitemap(request,cms);
+  response.headers.set("Cache-Control","no-cache, no-store, must-revalidate");
+  return response;
+ }
  const homeLocale=url.pathname==="/"?"en":url.pathname==="/fa/"?"fa":url.pathname==="/ps/"?"ps":null;
  if(homeLocale){
   const page=await v2Home(request,env,homeLocale);
