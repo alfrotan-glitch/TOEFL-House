@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {join}=require('node:path');
-const {readFile}=require('node:fs/promises');
+const {readFile,mkdir}=require('node:fs/promises');
 const {createHash}=require('node:crypto');
 const {chromium}=require('playwright-core');
 const axe=require('axe-core');
@@ -63,6 +63,12 @@ const axe=require('axe-core');
     assert.equal(await advisor.locator('[data-advisor-recommend]').isVisible(),true);
     assert.match(await advisor.locator('[data-advisor-details]').getAttribute('href'),/courses\/toefl-preparation\/$/);
     assert.match(await advisor.locator('[data-advisor-contact]').getAttribute('href'),/program=toefl-preparation&format=online$/);
+    if(process.env.TOEFL_TOOLS_SCREENSHOTS&&[390,1440].includes(width)){
+     await mkdir(process.env.TOEFL_TOOLS_SCREENSHOTS,{recursive:true});
+     await page.evaluate(()=>window.scrollTo(0,0));
+     await page.screenshot({path:join(process.env.TOEFL_TOOLS_SCREENSHOTS,(path==='/tools/'?'en':path.split('/')[1])+'-'+width+'.png'),fullPage:true,animations:'disabled'});
+    }
+
     await advisor.locator('button[type=reset]').click();
     assert.equal(await advisor.locator('[data-advisor-result]').isVisible(),false);
     assert.equal(await advisor.locator('#advisor-goal').evaluate(e=>document.activeElement===e),true);
@@ -79,6 +85,8 @@ const axe=require('axe-core');
     await advisor.locator('#advisor-format').selectOption('online');
     await advisor.locator('button[type=submit]').click();
     await advisor.locator('[data-advisor-contact]').click();
+    // Navigation may finish before deferred site.js applies the preselection.
+    await page.waitForFunction(()=>document.querySelector('#v2-program')?.value==='toefl-preparation');
     assert.equal(await page.locator('#v2-program').inputValue(),'toefl-preparation');
     assert.equal(await page.locator('#v2-format').inputValue(),'online');
     await page.goto(origin+path,{waitUntil:'networkidle'});
@@ -87,6 +95,7 @@ const axe=require('axe-core');
     await page.waitForURL(/admissions\/$/);
     assert.equal(new URL(page.url()).search,'','target is never put in the URL');
     const handoff=page.locator('[data-score-handoff]');
+    await handoff.waitFor({state:'visible'});
     assert.equal(await handoff.isVisible(),true);
     assert.equal(await handoff.locator('[data-score-value]').textContent(),'5.0');
     assert.deepEqual(await handoff.locator('[data-score-section]').allTextContents(),['5.0','5.0','5.0','5.0']);

@@ -99,6 +99,7 @@ jobs:
         env:
           NODE_PATH: /tmp/toefl-candidate/node_modules
           CHROME_PATH: /usr/bin/google-chrome
+          TOEFL_TOOLS_SCREENSHOTS: ${{ runner.temp }}/toefl-candidate-screenshots/tools
         run: |
           if node cloudflare/site-v2/score-planner-browser.cjs > "$RUNNER_TEMP/score-planner-test.log" 2>&1; then
             cat "$RUNNER_TEMP/score-planner-test.log"
@@ -116,6 +117,7 @@ jobs:
             ${{ runner.temp }}/toefl-candidate-screenshots/*.png
             ${{ runner.temp }}/toefl-candidate-screenshots/matrix/*.png
             ${{ runner.temp }}/toefl-candidate-screenshots/fullpage/*.png
+            ${{ runner.temp }}/toefl-candidate-screenshots/tools/*.png
           retention-days: 7
           if-no-files-found: ignore
 
@@ -220,7 +222,14 @@ jobs:
           SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           TESTED_BUILD_REF: ${{ github.sha }}
         run: |
-          node cloudflare/site-v2/package-candidate.mjs "$RUNNER_TEMP/historical-snapshot" cloudflare/site-v2/dist/_worker.js "$RUNNER_TEMP/unapproved-migration" "$SOURCE_COMMIT" "$TESTED_BUILD_REF" "$RUNNER_TEMP/operator-recovery/recovered" --migrate-indexes "$RUNNER_TEMP/replacement-indexes"
+          if node cloudflare/site-v2/package-candidate.mjs "$RUNNER_TEMP/historical-snapshot" cloudflare/site-v2/dist/_worker.js "$RUNNER_TEMP/unapproved-migration" "$SOURCE_COMMIT" "$TESTED_BUILD_REF" "$RUNNER_TEMP/operator-recovery/recovered" --migrate-indexes "$RUNNER_TEMP/replacement-indexes" > "$RUNNER_TEMP/migration-package.log" 2>&1; then
+            cat "$RUNNER_TEMP/migration-package.log"
+          else
+            cat "$RUNNER_TEMP/migration-package.log"
+            detail=$(tail -30 "$RUNNER_TEMP/migration-package.log" | sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g')
+            echo "::error title=Unapproved migration assembly failure::$detail"
+            exit 1
+          fi
       - name: Anchor candidate-manifest digest outside package artifact
         id: anchor
         run: |
