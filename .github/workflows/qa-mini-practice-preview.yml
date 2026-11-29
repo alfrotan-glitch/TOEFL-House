@@ -2,7 +2,7 @@ name: Exact isolated mini-practice preview acceptance
 on:
   push:
     branches: [qa/mini-practice-handoff-6c8bc6b]
-    paths: ['.github/workflows/qa-mini-practice-preview.yml']
+    paths: ['.github/workflows/qa-mini-practice-preview.yml', 'cloudflare/site-v2/mini-practice-browser.cjs']
 permissions:
   contents: read
 jobs:
@@ -60,6 +60,17 @@ jobs:
             await ctx.close();console.log('51 routes passed at width '+width);
           }}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
           JS
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TOEFL_GE_PREVIEW: https://9526e1c0.toeflhouse.pages.dev
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Lighthouse
+        run: npm install --prefix /tmp/th-qa --no-save lighthouse@12.8.2 chrome-launcher@1.2.0 --silent
       - name: Measure exact preview mobile Lighthouse
         run: |
           node --input-type=module <<'JS'
