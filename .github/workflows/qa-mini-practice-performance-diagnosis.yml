@@ -1,0 +1,46 @@
+name: Compare actual preview and live mobile performance
+on:
+  push:
+    branches: [qa/mini-practice-handoff-6c8bc6b]
+    paths: ['.github/workflows/qa-mini-practice-performance-diagnosis.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        prefix: ['/', '/fa/', '/ps/']
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/th-qa --no-save lighthouse@12.8.2 chrome-launcher@1.2.0 --silent
+      - name: Collect paired same-run measurements (read-only)
+        env:
+          PREFIX: ${{ matrix.prefix }}
+        run: |
+          node --input-type=module <<'JS'
+          import lighthouse from '/tmp/th-qa/node_modules/lighthouse/core/index.js';
+          import {launch} from '/tmp/th-qa/node_modules/chrome-launcher/dist/chrome-launcher.js';
+          import assert from 'node:assert/strict';
+          const bases={live:'https://toeflhouse.pages.dev',preview:'https://9526e1c0.toeflhouse.pages.dev'};
+          for(const path of [process.env.PREFIX,process.env.PREFIX+'courses/general-english/']){
+            for(let sample=0;sample<2;sample++){
+              for(const label of sample===0?['live','preview']:['preview','live']){
+                const url=bases[label]+path;
+                const chrome=await launch({chromePath:'/usr/bin/google-chrome',chromeFlags:['--headless','--no-sandbox','--disable-dev-shm-usage']});
+                try{
+                  const {lhr}=await lighthouse(url,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices'],formFactor:'mobile',throttlingMethod:'simulate',screenEmulation:{mobile:true,width:390,height:844,deviceScaleFactor:1,disabled:false}});
+                  assert.ok(!lhr.runtimeError);assert.equal(new URL(lhr.finalDisplayedUrl||lhr.finalUrl).href,url);
+                  const a=lhr.audits,n=id=>a[id]?.numericValue??null;
+                  const scores=Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,Math.round(v.score*100)]));
+                  const opportunities=Object.values(a).filter(x=>x.score!==null&&x.score<0.9&&x.details?.type==='opportunity').map(x=>({id:x.id,ms:x.details.overallSavingsMs??null}));
+                  console.log(JSON.stringify({label,path,sample,scores,fcp:n('first-contentful-paint'),lcp:n('largest-contentful-paint'),tbt:n('total-blocking-time'),cls:n('cumulative-layout-shift'),si:n('speed-index'),ttfb:n('server-response-time'),opportunities}));
+                }finally{await chrome.kill();}
+              }
+            }
+          }
+          JS
