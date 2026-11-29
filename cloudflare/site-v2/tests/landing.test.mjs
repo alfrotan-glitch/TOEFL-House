@@ -1198,3 +1198,13 @@ test("General English local-only practice is localized, progressively enhanced a
  const res=await worker.fetch(new Request("https://toeflhouse.pages.dev/__th/v2/mini-practice.js"),env());
  assert.equal(res.status,200);const script=await res.text();assert.match(script,/outcomes\.clear\(\)/);assert.doesNotMatch(script,/fetch\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest/);
 });
+
+test("Campus design showcase uses full responsive owner-supplied images only when both assets exist",async()=>{
+ for(const prefix of ["/","/fa/","/ps/"]){
+  const missing=await worker.fetch(new Request("https://toeflhouse.pages.dev"+prefix),env());assert.doesNotMatch(await missing.text(),/id="campus-design-title"/);
+  const withAssets=env();const requested=[];withAssets.ASSETS={async fetch(req){requested.push(new URL(req.url).pathname);assert.equal(req.method,"HEAD");return new Response(null,{status:200,headers:{"Content-Type":"image/webp"}});}};
+  const res=await worker.fetch(new Request("https://toeflhouse.pages.dev"+prefix),withAssets);const html=await res.text();assert.match(html,/id="campus-design-title"/);assert.match(html,/srcset="\/assets\/campus\/toefl-campus-640.webp 640w, \/assets\/campus\/toefl-campus-1536.webp 1536w"/);assert.match(html,/width="1536" height="864" loading="lazy"/);assert.equal(requested.length,2);
+ }
+});
+
+ test("Campus showcase fails closed if an asset is absent or has the wrong MIME type",async()=>{for(const type of ["text/html","image/webp"]){const e=env();e.ASSETS={async fetch(req){return new Response(null,{status:new URL(req.url).pathname.endsWith("640.webp")&&type==="image/webp"?404:200,headers:{"Content-Type":type}})}};const html=await (await worker.fetch(new Request("https://toeflhouse.pages.dev/fa/"),e)).text();assert.doesNotMatch(html,/id="campus-design-title"/);}});
