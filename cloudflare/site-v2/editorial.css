@@ -1,0 +1,51 @@
+.beyond-borders .beyond-borders-card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  column-gap: clamp(30px, 6vw, 96px);
+  align-items: start;
+  max-width: none;
+  padding: clamp(26px, 5vw, 72px);
+  border: 1px solid var(--line);
+  border-block-start: 5px solid var(--red);
+  border-radius: 3px;
+  background: #fff;
+}
+.beyond-borders .eyebrow { grid-column: 1 / -1; margin-block: 0 1.8rem; color: var(--red-dark); }
+.beyond-borders .ge-heading { grid-column: 1; grid-row: 2 / span 4; margin: 0; }
+.beyond-borders .ge-heading h2 { margin: 0; font-size: clamp(2.1rem, 4.25vw, 4.2rem); line-height: 1.12; text-wrap: balance; }
+[dir=rtl] .beyond-borders .ge-heading h2 { line-height: 1.55; }
+.beyond-borders-card > p:not(.eyebrow), .beyond-borders-card > details, .beyond-borders-actions { grid-column: 2; }
+.beyond-borders-card p { max-width: 67ch; font-size: 1rem; line-height: 1.8; }
+[dir=rtl] .beyond-borders-card p { line-height: 2.05; }
+.beyond-borders-card .beyond-borders-lead { margin-block: 0 .4rem; color: var(--ink); font-size: 1.2rem; font-weight: 650; }
+.beyond-borders-card details { margin-block: .4rem 1.4rem; border-block: 1px solid var(--line); }
+.beyond-borders-card summary, .book-feedback summary { color: var(--red-dark); cursor: pointer; min-height: 44px; padding-block: .65rem; font-weight: 650; }
+.beyond-borders-card details p { margin-block: .85rem; }
+.beyond-borders-card .beyond-borders-signature { color: var(--red-dark); padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
+.beyond-borders .beyond-borders-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.beyond-borders-actions .button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: .65rem 1.05rem; border-radius: .4rem; }
+.guide-layout { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 2.7fr); align-items: start; gap: clamp(24px, 5vw, 72px); }
+.guide-contents { padding: 1.2rem; border-block-start: 3px solid var(--red); background: var(--white); }
+.guide-contents p, .guide-related h2, .book-library h2 { color: var(--ink); }
+.guide-contents ol { padding-inline-start: 1.25rem; }
+.guide-contents a, .guide-course, .guide-back { display: inline-block; padding-block: .45rem; text-decoration: underline; text-underline-offset: .2em; }
+.guide-layout .growth-article { margin: 0; min-width: 0; }
+.guide-related,.book-library { margin-block-end: 3rem; }
+.guide-related { margin-block-start: 3rem; }
+.book-library .growth-card { border-inline-start: 5px solid var(--red-dark); border-radius: .25rem .6rem .6rem .25rem; }
+.book-library .growth-card small { color: var(--red-dark); }
+.book-exercise label { display: block; font-weight: 650; }
+.book-exercise textarea { display: block; width: 100%; min-height: 7rem; resize: vertical; background: white; color: var(--ink); font: inherit; padding: .8rem; border: 1px solid #777; border-radius: .35rem; }
+.book-feedback { padding: .6rem 1rem; border-inline-start: 3px solid var(--red); background: #fff7f7; }
+@media (max-width: 760px) {
+  .beyond-borders .beyond-borders-card, .guide-layout { display: block; }
+  .beyond-borders .eyebrow { margin-block-end: .8rem; }
+  .beyond-borders .ge-heading { margin-block-end: 1.4rem; }
+  .guide-contents { margin-block-end: 1.5rem; }
+}
+@media (max-width: 460px) {
+  .beyond-borders .beyond-borders-actions { display: grid; }
+  .beyond-borders-actions .button { width: 100%; }
+}
+
+.library-entry { margin-inline-start: 1.1rem; }

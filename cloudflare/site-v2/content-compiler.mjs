@@ -1,6 +1,7 @@
 // Build-time validation and compilation of separately reviewable translations.
 // This file runs in Node during the build; it is not shipped to the Worker.
 import {readFile} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {REQUIRED_CONTENT_KEYS,NON_TEXT_CONTENT_FIELDS} from './content-shape-contract.mjs';
@@ -190,7 +191,8 @@ export function compileContent(general,academic,special,guides,home,ui,contract)
  for(const key of guideKeys)localized(guides[key],'guides.'+key);
  validateReferences(general,academic,special,guides,home,ui,contract);
  return ['const V2_GENERAL_ENGLISH='+JSON.stringify(general.locales)+';', 'const V2_GE_STAGES='+JSON.stringify(general.catalog)+';', 'const V2_EAP='+JSON.stringify(academic)+';', 'const V2_SPECIAL_UI='+JSON.stringify(special.ui)+';', 'const V2_SPECIAL_COURSES='+JSON.stringify(special.courses)+';',
-  ...[['V2_GUIDE_UI','ui'],['V2_GUIDE_DATA','data'],['V2_BOOK_UI','bookUi'],['V2_BOOK_DATA','bookData'],['V2_BOOK_FEEDBACK','feedback'],['V2_GUIDE_NAV','nav']].map(([name,key])=>'const '+name+'='+JSON.stringify(guides[key])+';'),
+  'const V2_ARTICLE_PAYLOAD='+JSON.stringify(gzipSync(Buffer.from(JSON.stringify(guides.data)),{level:9}).toString('base64'))+';',
+  ...[['V2_GUIDE_UI','ui'],['V2_BOOK_UI','bookUi'],['V2_BOOK_DATA','bookData'],['V2_BOOK_FEEDBACK','feedback'],['V2_GUIDE_NAV','nav']].map(([name,key])=>'const '+name+'='+JSON.stringify(guides[key])+';'),
   ...[['V2_COPY','copy'],['V2_SEMESTER','semester'],['V2_GOALS','goals'],['V2_HOME_PATHS','paths'],['V2_LEARNING_HABITS','habits'],['V2_HOME_HEADER','header'],['V2_HOME_COURSE_CARDS','courseCards'],['V2_COURSE_GLYPHS','courseGlyphs'],['V2_HOME_REVIEWED_CARDS','reviewedCards']].map(([name,key])=>'const '+name+'='+JSON.stringify(home[key])+';'),
   ...[['V2_BREADCRUMB','breadcrumb'],['V2_CAMPUS_ALT','campusAlt'],['V2_DETAIL_LABELS','detail'],['V2_ADMISSIONS_FACTS','facts'],['V2_ADMISSIONS_FALLBACK','fallback'],['V2_GE_PRACTICE_UI','practice']].map(([name,key])=>'const '+name+'='+JSON.stringify(ui[key])+';')].join('\n');
 }

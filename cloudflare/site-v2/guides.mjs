@@ -9,7 +9,16 @@ const V2_GUIDE_SLUGS=V2_PUBLIC_GUIDES;
 // V2_GUIDE_DATA is compiled from content/guides.json.
 // V2_BOOK_UI is compiled from content/guides.json.
 // V2_BOOK_DATA is compiled from content/guides.json.
-for(const lang of ["en","fa","ps"])Object.assign(V2_GUIDE_DATA[lang],V2_BOOK_DATA[lang]);
+let v2GuideDataPromise;
+async function v2LoadGuideData(){
+ if(!v2GuideDataPromise)v2GuideDataPromise=(async()=>{
+  const bytes=Uint8Array.from(atob(V2_ARTICLE_PAYLOAD),c=>c.charCodeAt(0));
+  const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  for(const lang of ["en","fa","ps"])Object.assign(data[lang],V2_BOOK_DATA[lang]);
+  return data;
+ })().catch(error=>{v2GuideDataPromise=undefined;throw error;});
+ return v2GuideDataPromise;
+}
 // Concise display names; localized descriptive titles remain in SEO metadata.
 const V2_BOOK_NAMES={"got-it-series":"Got it! Series","active-skills-for-reading":"ACTIVE Skills for Reading","longman-academic-writing":"Longman Academic Writing Series","contemporary-topics":"Contemporary Topics"};
 // Original, low-stakes feedback for the exercises above; no publisher text is reproduced.
@@ -50,15 +59,16 @@ function v2GuideSections(item,locale){
   return '<section id="guide-section-'+(index+1)+'"'+(exercise?' class="book-exercise"':'')+'><h2>'+v2GuideText(section.heading,locale,180)+'</h2>'+section.paragraphs.map(p=>'<p>'+v2GuideText(p,locale,900)+'</p>').join('')+(section.bullets?.length?'<ul>'+section.bullets.map(x=>'<li>'+v2GuideText(x,locale,360)+'</li>').join('')+'</ul>':'')+notes+'</section>';
  }).join('');
 }
-function v2GuideCards(ids,locale,p,heading='h2'){
+function v2GuideCards(data,ids,locale,p,heading='h2'){
  const ui=V2_GUIDE_UI[locale];
- return '<div class="growth-card-grid">'+ids.map((id,index)=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?(heading==='h2'?'<bdi dir="ltr" aria-hidden="true">'+String(index+1).padStart(2,'0')+' / '+String(ids.length).padStart(2,'0')+'</bdi>':v2T(V2_BOOK_UI[locale].heading)):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small><'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
+ return '<div class="growth-card-grid">'+ids.map((id,index)=>{const card=data[locale][id],label=V2_BOOK_NAMES[id]?(heading==='h2'?'<bdi dir="ltr" aria-hidden="true">'+String(index+1).padStart(2,'0')+' / '+String(ids.length).padStart(2,'0')+'</bdi>':v2T(V2_BOOK_UI[locale].heading)):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small><'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
 }
 async function v2Guides(request,env,locale,slug){
  if(slug&&!V2_GUIDE_SLUGS.includes(slug))return null;
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
+ const data=await v2LoadGuideData();
  const p=v2Prefix(locale),route=p+"guides/"+(slug?slug+"/":"");
- const ui=V2_GUIDE_UI[locale],site=V2_COPY[locale],item=slug?V2_GUIDE_DATA[locale][slug]:null;
+ const ui=V2_GUIDE_UI[locale],site=V2_COPY[locale],item=slug?data[locale][slug]:null;
  const title=item?.title||ui.indexTitle,displayTitle=V2_BOOK_NAMES[slug]||title,description=item?.description||ui.indexDescription;
  const cms=await v2Cms(env).catch(()=>null);
  const isArticle=Boolean(slug),canon=V2_ORIGIN+route;
@@ -81,9 +91,9 @@ async function v2Guides(request,env,locale,slug){
   const official=slug==='toefl-ibt-2026'?'<p><a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026" rel="noopener noreferrer">'+v2T(nav.ets)+' <span aria-hidden="true">↗</span></a></p>':'';
   const related=V2_RELATED_GUIDES[slug];
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
-  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div><section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
+  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div><section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(data,related,locale,p,'h3')+'</section>';
  }else{
-  body='<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section><section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2>'+v2GuideCards(V2_GUIDE_SLUGS.filter(id=>!V2_BOOK_SLUGS.includes(id)),locale,p)+'</section>';
+  body='<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(data,V2_BOOK_SLUGS,locale,p)+'</section><section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2>'+v2GuideCards(data,V2_GUIDE_SLUGS.filter(id=>!V2_BOOK_SLUGS.includes(id)),locale,p)+'</section>';
  }
  const page=top+'<main id="main" class="editorial-guides"><section class="guide-hero"><div class="shell">'+crumb+'<p class="eyebrow">'+v2T(ui.section)+'</p><h1>'+v2GuideText(displayTitle,locale)+'</h1><p>'+v2GuideText(description,locale)+'</p></div></section><section class="guide-body"><div class="shell">'+body+'</div></section></main>'+v2Footer(site,locale,cms);
  return v2SubpageResponse(request,page,locale);

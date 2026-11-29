@@ -34,6 +34,20 @@ if(missing.response.status!==404||missing.response.headers.get("location"))error
 if(robots.response.status!==200)errors.push("robots.txt unavailable");
 else if(production){if(!robots.body.includes("Disallow: /admin/")||/^Disallow: \/$/m.test(robots.body))errors.push("Production robots policy incorrect");}
 else if(!/^Disallow: \/$/m.test(robots.body))errors.push("Preview robots policy incorrect");
-if(sitemap.response.status!==200||(sitemap.body.match(/<loc>/g)||[]).length!==39)errors.push("Canonical sitemap is incomplete");
+// The frozen recovery preview predates the four textbook guides. Current
+// production and new previews must include every localized guide exactly once.
+const frozenRecovery=new Set(["recovery-final-preview-20261.toeflhouse.pages.dev","restore-public-site-20261122.toeflhouse.pages.dev"]).has(new URL(base).hostname);
+const expected=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/admissions/"];
+const courses=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
+const guides=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...(frozenRecovery?[]:["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"])];
+for(const prefix of ["","fa/","ps/"]){
+ for(const id of courses)expected.push("/"+prefix+"courses/"+id+"/");
+ expected.push("/"+prefix+"guides/");
+ for(const id of guides)expected.push("/"+prefix+"guides/"+id+"/");
+}
+const actual=[...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const expectedUrls=expected.map(path=>"https://toeflhouse.pages.dev"+path);
+if(sitemap.response.status!==200||actual.length!==expectedUrls.length||new Set(actual).size!==actual.length||expectedUrls.some(url=>!actual.includes(url)))errors.push("Canonical sitemap route set differs from the expected release: "+actual.length+" vs "+expectedUrls.length);
+
 console.log(JSON.stringify({base,mode:production?"production":"preview",tested:results.length,errors,results},null,2));
 assert.deepEqual(errors,[],"Standalone canonical routing or CMS security check failed");

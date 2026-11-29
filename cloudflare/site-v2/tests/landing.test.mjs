@@ -1307,6 +1307,8 @@ test("approved Beyond Borders editorial appears once, localized with working nav
   const block=blocks[0][0];
   assert.ok(block.includes(title),route);
   assert.ok(block.includes("Google Meet"),route);
+  assert.ok(html.includes("/__th/v2/editorial.css?v="),route);
+  assert.ok(html.includes('href="'+route+'guides/#book-library-title"'),route);
   assert.ok(block.includes("<details><summary>"),route);
   assert.ok(block.includes('href="'+route+'#programs"'),route);
   assert.ok(block.includes('href="'+route+'admissions/"'),route);
