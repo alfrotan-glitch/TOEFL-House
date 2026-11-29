@@ -2,6 +2,11 @@ name: TOEFL House V2 Lighthouse Mobile Baseline
 on:
   schedule:
     - cron: '30 3 * * 1'
+  push:
+    branches: [main]
+    paths: ['cloudflare/site-v2/lighthouse-baseline.mjs']
+  pull_request:
+    paths: ['cloudflare/site-v2/lighthouse-baseline.mjs']
   workflow_dispatch:
 permissions:
   contents: read

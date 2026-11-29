@@ -114,9 +114,11 @@ jobs:
         run: node cloudflare/site-v2/accessibility-audit.cjs
 
   public-cms-recovery:
-    name: Archive only public CMS content (no credentials)
+    name: Archive public CMS content (disabled pending classification)
     needs: production-site
-    if: github.event_name != 'pull_request'
+    # An existing denylist is not a nested public-field allowlist. Do not
+    # persist real CMS payloads in GitHub until classification is verified.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

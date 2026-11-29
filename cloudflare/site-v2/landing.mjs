@@ -231,6 +231,25 @@ const V2_GOALS={
  fa:{title:"هدف شما از یادگیری انگلیسی چیست؟",hint:"هدف خود را انتخاب کنید و برنامهٔ مناسب را بشناسید.",label:"انتخاب برنامه بر اساس هدف آموزشی",items:[["general-english","از پایه شروع کنم"],["special-speaking","با اطمینان صحبت کنم"],["academic-english","برای دانشگاه آماده شوم"],["toefl-preparation","برای TOEFL آماده شوم"]]},
  ps:{title:"له انګلیسي زده‌کړې موخه مو څه ده؟",hint:"خپله موخه وټاکئ او مناسب پروګرام ومومئ.",label:"د زده‌کړې د موخې له مخې د پروګرام ټاکنه",items:[["general-english","له بنسټ څخه پیل کوم"],["special-speaking","په ډاډه زړه خبرې کوم"],["academic-english","پوهنتون ته چمتو کېږم"],["toefl-preparation","TOEFL ته چمتو کېږم"]]}
 };
+// Original, decorative program illustrations. Shared stroke geometry, no third-party assets.
+const V2_COURSE_GLYPHS=[
+ '<path d="M3 4h7a5 5 0 0 1 5 5v15a5 5 0 0 0-5-5H3zM27 4h-7a5 5 0 0 0-5 5v15a5 5 0 0 1 5-5h7z"/><path d="M6 8h4m10 0h4M6 12h4m10 0h4"/>',
+ '<path d="m2 10 13-6 13 6-13 6zM7 13v7c5 4 11 4 16 0v-7M28 10v10"/>',
+ '<circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="6"/><path d="m15 15 10-10m-1 0h4v4"/>',
+ '<path d="M4 5h22v14H14l-6 5v-5H4z"/><path d="M9 10h12M9 14h8"/>',
+ '<path d="M5 23l3-8L20 3l7 7-12 12zM8 15l7 7M17 6l7 7M5 27h22"/>',
+ '<rect x="3" y="4" width="24" height="16" rx="3"/><path d="M15 20v7m-7 0h14M8 15l5-5 4 3 5-6"/>'
+];
+function v2CourseGlyph(i){return '<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+V2_COURSE_GLYPHS[i]+'</svg>';}
+const V2_HOME_PATHS={
+ en:{label:"Start with your goal",hint:"Three direct routes to the right course",links:["Build your English","Study academic English","Prepare for TOEFL iBT"]},
+ fa:{label:"از هدف خود آغاز کنید",hint:"سه مسیر مستقیم برای انتخاب کورس مناسب",links:["تقویت انگلیسی عمومی","انگلیسی برای اهداف اکادمیک","آمادگی آزمون TOEFL iBT"]},
+ ps:{label:"له خپل هدف څخه پیل وکړئ",hint:"د مناسب کورس د ټاکلو درې مستقیمې لارې",links:["عمومي انګلیسي پیاوړې کړئ","اکاډمیکه انګلیسي زده کړئ","TOEFL iBT ته چمتو شئ"]}
+};
+function v2HomeQuickPaths(locale){
+ const c=V2_HOME_PATHS[locale],p=v2Prefix(locale),ids=["general-english","academic-english","toefl-preparation"];
+ return '<div class="shell home-paths"><nav class="goal-finder" aria-label="'+v2T(c.label)+'"><div class="goal-finder-intro"><strong>'+v2T(c.label)+'</strong><span>'+v2T(c.hint)+'</span></div><div class="goal-finder-links">'+ids.map((id,i)=>'<a href="'+p+'courses/'+id+'/">'+'<span class="home-path-label"><small lang="en" dir="ltr">'+["GENERAL ENGLISH","EAP","TOEFL iBT"][i]+'</small><strong>'+v2T(c.links[i])+'</strong></span><span aria-hidden="true">↗</span></a>').join("")+'</div></nav></div>';
+}
 function v2Programs(c,content,locale){
  const prefix=v2Prefix(locale);
  const src=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
@@ -252,7 +271,7 @@ function v2Programs(c,content,locale){
     ps:{"special-speaking":"دوه میاشتنی سمستر د Master Speaking او د خبرو ګرامر له کتابونو سره؛ ټول فیس ۲٬۰۰۰ افغانۍ.","toefl-preparation":"د ۲۰۲۶ نوې TOEFL iBT بڼې ته څلور میاشتنی چمتووالی؛ د انګلیسي څلور مهارتونه."}
   };
   if(reviewed[locale]?.[id])desc=reviewed[locale][id];
-  return '<article id="course-'+id+'" class="course-card '+(id==="toefl-preparation"?"course-featured":"")+'"><div class="course-top"><span class="course-number">'+String(i+1).padStart(2,"0")+'</span><span class="course-mark" aria-hidden="true">↗</span></div><h3>'+v2T(c.courseNames[i]||program.title||id)+'</h3>'+(id==="academic-english"?'<bdi class="course-full-name" lang="en" dir="ltr">EAP (English for Academic Purposes)</bdi>':"")+'<p class="course-copy">'+v2Short(desc,160)+'</p><div class="course-bottom"><span><small>'+v2T(c.courseDuration)+'</small><strong>'+v2Short(duration||"",85)+'</strong></span><a aria-label="'+v2T(c.courseDetail+' — '+(program.title||c.courseNames[i]))+'" href="'+prefix+'courses/'+id+'/">'+v2T(c.courseDetail)+' <span aria-hidden="true">↗</span></a></div></article>';
+  return '<article id="course-'+id+'" class="course-card '+(id==="toefl-preparation"?"course-featured":"")+'"><div class="course-top"><span class="course-number">'+v2CourseGlyph(i)+'</span><span class="course-mark" aria-hidden="true">↗</span></div><h3>'+v2T(c.courseNames[i]||program.title||id)+'</h3>'+(id==="academic-english"?'<bdi class="course-full-name" lang="en" dir="ltr">EAP (English for Academic Purposes)</bdi>':"")+'<p class="course-copy">'+v2Short(desc,160)+'</p><div class="course-bottom"><span><small>'+v2T(c.courseDuration)+'</small><strong>'+v2Short(duration||"",85)+'</strong></span><a aria-label="'+v2T(c.courseDetail+' — '+(program.title||c.courseNames[i]))+'" href="'+prefix+'courses/'+id+'/">'+v2T(c.courseDetail)+' <span aria-hidden="true">↗</span></a></div></article>';
  }).join("");
  return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div>'+goalNav+'<div class="courses-grid">'+cards+'</div></div></section>';
 }
@@ -472,19 +491,21 @@ const V2_LEARNING_HABITS={
 };
 function v2LearningHabits(locale){
  const c=V2_LEARNING_HABITS[locale]||V2_LEARNING_HABITS.en,p=v2Prefix(locale);
- return '<section class="journey-section section" id="learning-habits" aria-labelledby="learning-habits-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="learning-habits-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.habits.map(([n,h,t])=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(t)+'</p></article>').join("")+'</div><div class="section-head"><div><h3>'+v2T(c.resourceTitle)+'</h3></div><p class="section-intro">'+v2T(c.resourceIntro)+'</p></div><div class="growth-card-grid">'+c.links.map(([slug,h,t])=>'<a class="growth-card" href="'+p+'guides/'+slug+'/"><h4>'+v2T(h)+'</h4><p>'+v2T(t)+'</p><span class="growth-arrow">'+v2T(c.open)+' <span aria-hidden="true">↗</span></span></a>').join("")+'</div><a class="text-link" href="'+p+'guides/">'+v2T(c.all)+' <span aria-hidden="true">↗</span></a></div></section>';
+ return '<section class="journey-section section" id="learning-habits" aria-labelledby="learning-habits-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="learning-habits-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.habits.map(([n,h,t])=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(t)+'</p></article>').join("")+'</div><div class="section-head"><div><h3>'+v2T(c.resourceTitle)+'</h3></div><p class="section-intro">'+v2T(c.resourceIntro)+'</p></div><div class="growth-card-grid">'+c.links.map(([slug,h,t])=>'<a class="growth-card" href="'+p+'guides/'+slug+'/"><h4>'+v2T(h)+'</h4><p>'+v2T(t)+'</p><span class="growth-arrow">'+v2T(c.open)+' <span aria-hidden="true">↗</span></span></a>').join("")+'</div><a class="text-link" href="'+p+'guides/">'+v2T(c.all)+' <span aria-hidden="true">↗</span></a> <a class="text-link library-entry" href="'+p+'guides/#book-library-title">'+v2T({en:'Textbook library',fa:'کتابخانهٔ درسی',ps:'د درسي کتابونو کتابتون'}[locale])+'</a></div></section>';
 }
 function v2Page(locale,content){
  const c=V2_COPY[locale],prefix=v2Prefix(locale),title=locale==="en"?"The TOEFL House | English Classes & TOEFL Preparation in Kabul":locale==="fa"?"تافل هوس | کورس زبان انگلیسی و آمادگی تافل در کابل":"The TOEFL House | په کابل کې انګلیسي او TOEFL زده‌کړه";
  const desc=c.subtitle,canonical=V2_ORIGIN+prefix;
  const language="<link rel=\"alternate\" hreflang=\"en\" href=\""+V2_ORIGIN+"/\"><link rel=\"alternate\" hreflang=\"fa-AF\" href=\""+V2_ORIGIN+"/fa/\"><link rel=\"alternate\" hreflang=\"ps-AF\" href=\""+V2_ORIGIN+"/ps/\"><link rel=\"alternate\" hreflang=\"x-default\" href=\""+V2_ORIGIN+"/\">";
  const ld=JSON.stringify([{"@context":"https://schema.org","@type":"EducationalOrganization","name":"The TOEFL House","alternateName":"تافل هوس","url":V2_ORIGIN+"/","description":c.subtitle,"address":{"@type":"PostalAddress","streetAddress":"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi","addressLocality":"Kabul","addressCountry":"AF"},"telephone":"+93745651844","availableLanguage":["en","fa-AF","ps-AF"]},v2CourseListSchema(locale,content)]).replace(/</g,"\\u003c");
- return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<link rel="icon" href="' + V2_LOGO + '"><link rel="preload"'+(locale==="fa"?'':' media="(min-width: 761px)"')+' href="'+V2_IMG_640+'" as="image" fetchpriority="high"><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body>'
+ return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<link rel="icon" href="' + V2_LOGO + '"><link rel="preload"'+(locale==="fa"?'':' media="(min-width: 761px)"')+' href="'+V2_IMG_640+'" as="image" fetchpriority="high"><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
  +v2Header(c,locale)
  +'<main id="main"><section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" '+(locale==="fa"?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>'
- +v2SemesterCampaign(locale)
- +v2Stats(c,content,locale)
+ +v2HomeQuickPaths(locale)
+ +v2BeyondBorders(locale)
  +v2Programs(c,content,locale)
+ +v2Stats(c,content,locale)
+ +v2SemesterCampaign(locale)
  +v2LearningHabits(locale)
  +v2Schedule(c,content,locale)
  +'<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span><svg viewBox="0 0 70 70" fill="none" aria-hidden="true"><circle cx="35" cy="35" r="31" stroke="currentColor" stroke-width="1.5"/><path d="M15 35h40M35 15v40" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div></div></section>'
@@ -497,7 +518,7 @@ async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
  try{
   const data=await v2Cms(env);
-  const html=v2DariEditorial(v2Page(locale,data),locale),preview=new URL(request.url).hostname!=="toeflhouse.pages.dev";
+  const html=v2DariEditorial(v2Page(locale,data),locale).replace("</head>",v2EditorialStyles()+"</head>"),preview=new URL(request.url).hostname!=="toeflhouse.pages.dev";
   const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":V2_COPY[locale].lang,"Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
   if(preview)headers.set("X-Robots-Tag","noindex, nofollow, noarchive");
   return new Response(request.method==="HEAD"?null:html,{status:200,headers});
@@ -520,4 +541,69 @@ function v2NotFound(request){
  +v2Footer(c,locale,undefined)+'</body></html>';
  const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":c.lang,"X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
  return new Response(request.method==="HEAD"?null:v2DariEditorial(html,locale),{status:404,headers});
+}
+
+const V2_BORDERS={
+  "fa": {
+    "label": "آموزش آنلاین · تافل هوس",
+    "title": "از خانه تا جهان؛ دروازه‌ای به‌سوی فردا",
+    "lead": "دانایی را مرزی نیست و آرزو را پایانی نیست.",
+    "paragraphs": [
+      "آدمی به اندازهٔ آرزوهایش بال می‌گشاید و با نیروی دانایی، راه‌های نرفته را می‌پیماید. چه بسیار راه‌های دور که با چراغ دانش نزدیک می‌شوند و چه بسیار درهای بسته که با کلید آموختن گشوده می‌گردند.",
+      "تافل هوس، با باور به ارزش دانایی و شکوه آرزوهای انسانی، چراغ آموزش را از صنف‌های درس به خانه‌های شما آورده است تا هر کسی که شوق آموختن در دل دارد، دوریِ راه را مانع رسیدن به مقصد نبیند.",
+      "همهٔ پروگرام‌های آموزشی تافل هوس، از نخستین گام‌های یادگیری زبان انگلیسی تا سطوح پیشرفته، مکالمهٔ تخصصی، انگلیسی آکادمیک و آمادگی برای آزمون تافل، در صنف‌های زندهٔ آنلاین از طریق Google Meet در دسترس شماست.",
+      "اما رسالت ما تنها آموختن زبان نیست. زبان کلیدی است که دروازه‌های جهان را می‌گشاید و پلی است میان آنچه امروز هستیم و آنچه فردا می‌توانیم باشیم.",
+      "آرزوی ما این است که جوانان این سرزمین، با نیروی دانش و توانایی خویش، به دانشگاه‌های معتبر جهان راه یابند و فرصت‌های تحصیلی و افق‌های روشن‌تری پیش روی خود ببینند.",
+      "چه زیباست که از گوشه‌ای از این سرزمین، دریچه‌ای به پهنای جهان گشوده شود؛ و چه باشکوه است که آرزویی در خانه‌ای کوچک جوانه بزند و روزی در گسترهٔ جهان به بار بنشیند.",
+      "هر کجا که هستید، چراغ آموختن را روشن نگه دارید؛ زیرا راه‌های بزرگ از گام‌های کوچک آغاز می‌شوند و فردا از آنِ کسانی است که امروز از آموختن بازنمی‌ایستند."
+    ],
+    "signature": "تافل هوس؛ چراغ دانایی، پل آرزوها و دریچه‌ای به‌سوی جهان.",
+    "read": "متن کامل",
+    "programs": "مشاهدهٔ پروگرام‌ها",
+    "apply": "درخواست ثبت‌نام"
+  },
+  "en": {
+    "label": "Online learning · The TOEFL House",
+    "title": "From Home to the World: A Gateway to Tomorrow",
+    "lead": "Knowledge knows no borders, and aspirations know no bounds.",
+    "paragraphs": [
+      "We spread our wings with our aspirations and discover untrodden paths through knowledge. Learning brings distant destinations closer and opens doors that once seemed closed.",
+      "At The TOEFL House, our belief in the value of knowledge and the power of human aspirations extends education from our classrooms into your home, so that distance need never stand in the way of learning.",
+      "All our educational programmes, from the first steps in English to advanced levels, specialised speaking, academic English and TOEFL preparation, are available in live online classes via Google Meet.",
+      "Our mission goes beyond teaching a language. Language is a key to the world and a bridge between who we are today and who we may become tomorrow.",
+      "We hope that the young people of our country, through their own knowledge and ability, find their way to respected universities worldwide and discover educational opportunities and brighter horizons.",
+      "How wonderful it is for a window onto the world to open from a corner of our homeland, and for a dream to take root in a small home and one day flourish across the world.",
+      "Wherever you are, keep the light of learning alive. Great journeys begin with small steps, and tomorrow belongs to those who never stop learning today."
+    ],
+    "signature": "The TOEFL House: A light of knowledge, a bridge to aspirations, a window onto the world.",
+    "read": "Read the full message",
+    "programs": "Explore programmes",
+    "apply": "Apply for admission"
+  },
+  "ps": {
+    "label": "آنلاین زده‌کړه · تافل هوس",
+    "title": "له کوره تر نړۍ؛ د سبا پر لور یوه دروازه",
+    "lead": "پوهه پوله نه لري او هیلې پای نه لري.",
+    "paragraphs": [
+      "انسان د خپلو هیلو په اندازه وزرونه غوړوي او د پوهې په ځواک ناپېژندلې لارې وهي. د زده‌کړې رڼا لرې لارې نږدې کوي او تړلې دروازې پرانیزي.",
+      "تافل هوس د پوهې پر ارزښت او د انسان د هیلو پر ځواک باور لري. موږ د زده‌کړې رڼا له درسي ټولګیو څخه ستاسو کورونو ته رسولې، څو لرېوالی د زده‌کړې پر وړاندې خنډ نه شي.",
+      "د تافل هوس ټول ښوونیز پروګرامونه، د انګلیسي ژبې له لومړنیو تر پرمختللو کچو، تخصصي خبرې، اکاډمیکه انګلیسي او د تافل ازموینې چمتووالی، د Google Meet له لارې په ژوندیو آنلاین ټولګیو کې ستاسو په واک کې دي.",
+      "زموږ رسالت یوازې د ژبې تدریس نه دی. ژبه د نړۍ د دروازو کیلي او د نن او سبا ترمنځ یو پل دی.",
+      "زموږ هیله دا ده چې د دې هېواد ځوانان د خپلې پوهې او وړتیا په ځواک د نړۍ معتبر پوهنتونونو ته لار ومومي او له ښوونیزو فرصتونو او روښانه راتلونکي سره مخ شي.",
+      "څومره ښکلې ده چې د دې هېواد له یوې ګوښې څخه د نړۍ پر لور یوه کړکۍ پرانیستل شي او یوه هیله په کوچني کور کې وټوکېږي او یوه ورځ په نړۍ کې مېوه ورکړي.",
+      "هر چېرې چې یاست، د زده‌کړې څراغ روښانه وساتئ؛ ځکه سترې لارې له کوچنیو ګامونو پیلېږي او سبا د هغو کسانو دی چې نن له زده‌کړې نه درېږي."
+    ],
+    "signature": "تافل هوس؛ د پوهې څراغ، د هیلو پل او نړۍ ته یوه کړکۍ.",
+    "read": "بشپړ پیغام ولولئ",
+    "programs": "پروګرامونه وګورئ",
+    "apply": "د نوم‌لیکنې غوښتنه"
+  }
+};
+function v2BeyondBorders(locale){
+ const c=V2_BORDERS[locale],prefix=v2Prefix(locale);
+ return '<section class="beyond-borders section" aria-labelledby="beyond-borders-title"><div class="shell"><article class="ge-panel beyond-borders-card"><p class="eyebrow">'+v2T(c.label)+'</p><div class="ge-heading"><h2 id="beyond-borders-title">'+v2T(c.title)+'</h2></div><p class="beyond-borders-lead">'+v2T(c.lead)+'</p><p>'+v2T(c.paragraphs[0],1000)+'</p><details><summary>'+v2T(c.read)+'</summary>'+c.paragraphs.slice(1).map(p=>'<p>'+v2T(p,1000)+'</p>').join("")+'<p class="beyond-borders-signature"><strong>'+v2T(c.signature)+'</strong></p></details><div class="eap-actions beyond-borders-actions"><a class="button button-primary" href="'+prefix+'#programs">'+v2T(c.programs)+'</a><a class="button button-quiet" href="'+prefix+'admissions/">'+v2T(c.apply)+'</a></div></article></div></section>';
+}
+
+function v2EditorialStyles(){
+ return '<link rel="stylesheet" href="/__th/v2/editorial.css?v='+V2_EDITION_REV+'">';
 }

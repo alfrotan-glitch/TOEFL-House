@@ -9,6 +9,8 @@
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import assert from "node:assert/strict";
+// Fail before any read or write until the nested public schema and real values are independently classified.
+throw Error("Public CMS archive disabled pending reviewed nested public projection");
 const origin="https://toeflhouse.pages.dev";
 const response=await fetch(origin+"/api/content",{
   headers:{Accept:"application/json"},

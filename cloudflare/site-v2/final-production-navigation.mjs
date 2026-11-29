@@ -19,7 +19,9 @@ for(const item of cases){
 }
 const sitemap=await fetch(base+"/sitemap.xml");const xml=await sitemap.text();
 const count=(xml.match(/<loc>/g)||[]).length;
-assert.equal(sitemap.status,200);assert.equal(count,39);
+assert.equal(sitemap.status,200);
+const recovery=new URL(base).hostname==="recovery-final-preview-20261.toeflhouse.pages.dev";
+assert.equal(count,recovery?39:51);
 const [cms,legacy,admin,adminPage]=await Promise.all([fetch(base+"/api/content"),fetch(base+"/fa/tools/"),fetch(base+"/api/admin/revisions"),fetch(base+"/admin/")]);
 assert.equal(cms.status,200);assert.ok((await cms.text()).includes('"cmsStatus":"connected"'));
 assert.equal(legacy.status,503);assert.match(legacy.headers.get("X-Robots-Tag")||"",/noindex/);assert.match(await legacy.text(),/temporarily unavailable/i);
