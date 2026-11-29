@@ -11,6 +11,14 @@ async function v2Route(request,env,url){
   response.headers.set("Cache-Control","no-cache, no-store, must-revalidate");
   return response;
  }
+ // Pages canonicalizes index.html to its directory; do not discard that
+ // redirect from an ASSETS lookup or return a misleading branded 404.
+ const indexTarget={"/index.html":"/","/fa/index.html":"/fa/","/ps/index.html":"/ps/"}[url.pathname];
+ if(indexTarget&&["GET","HEAD"].includes(request.method)){
+  const headers={"Location":indexTarget+url.search,"Cache-Control":"no-store"};
+  if(noindex(url.hostname))headers["X-Robots-Tag"]="noindex, nofollow, noarchive";
+  return new Response(null,{status:308,headers});
+ }
  const homeLocale=url.pathname==="/"?"en":url.pathname==="/fa/"?"fa":url.pathname==="/ps/"?"ps":null;
  if(homeLocale){
   const page=await v2Home(request,env,homeLocale);

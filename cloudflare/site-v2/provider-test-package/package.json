@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Pinned, isolated Pages asset-routing emulator for regression tests only",
+  "devDependencies": {
+    "wrangler": "4.59.2"
+  }
+}

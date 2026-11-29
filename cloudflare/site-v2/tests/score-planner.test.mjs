@@ -36,3 +36,30 @@ test('score planner JS is a versioned, method-limited same-origin asset',async()
  response=await worker.fetch(new Request('https://toeflhouse.pages.dev/__th/v2/score-planner.js',{method:'POST'}),{});
  assert.equal(response.status,405);
 });
+
+
+test('advisor offers only current locale programs and falls back safely on CMS outage',async()=>{
+ const ids=['general-english','toefl-preparation','special-speaking'];
+ const programs=ids.map(id=>({id,title:id,summary:'Synthetic',duration:'2 months'}));
+ const main={locales:{en:{programs},fa:{programs:programs.filter(p=>p.id!=='toefl-preparation')}},media:{},timetable:{}};
+ const ps={programs};
+ const env={TOOLS_PLANNER_PREVIEW:'1',CMS_DB:{prepare(sql){return {async first(){return {body:JSON.stringify(sql.includes('pashto_content')?ps:main),revision:1};}}}}};
+ for(const [path,hasToefl] of [['/tools/',true],['/fa/tools/',false],['/ps/tools/',true]]){
+  const html=await (await worker.fetch(new Request('https://candidate.toeflhouse.pages.dev'+path),env)).text();
+  assert.equal(html.includes('<option value="toefl-preparation" data-name='),hasToefl,path);
+  assert.doesNotMatch(html,/<option value="academic-english" data-name=/);
+  assert.match(html,/<option value="undecided">/);
+ }
+ const html=await (await worker.fetch(new Request('https://candidate.toeflhouse.pages.dev/tools/'),{TOOLS_PLANNER_PREVIEW:'1'})).text();
+ assert.doesNotMatch(html,/<option value="general-english" data-name=/);
+ assert.match(html,/<option value="undecided">/);
+});
+
+
+test('target handoff form is restricted to opted-in preview admissions',async()=>{
+ for(const [host,flag,expected] of [['candidate.toeflhouse.pages.dev','1',true],['candidate.toeflhouse.pages.dev','0',false],['toeflhouse.pages.dev','1',false],['custom.example','1',false]]){
+  const html=await (await worker.fetch(new Request('https://'+host+'/admissions/'),{TOOLS_PLANNER_PREVIEW:flag})).text();
+  assert.equal(html.includes('data-score-handoff'),expected,host+' '+flag);
+  assert.equal(html.includes('/__th/v2/score-planner.js'),expected);
+ }
+});

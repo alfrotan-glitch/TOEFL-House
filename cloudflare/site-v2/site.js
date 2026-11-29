@@ -125,6 +125,11 @@ ps:["\nد زده‌کړې بڼه: ","\nوخت: ","\nمهرباني وکړئ د �
 };
 var l=labels[current]||labels.en;
 var message=(template[current]||template.en)+values[0]+l[0]+values[1]+l[1]+values[2]+l[2];
+var score=enquiry.querySelector('[data-score-include]:checked');
+if(score&&/^(?:[1-5]\.[05]|6\.0)$/.test(score.value)){
+var sections=(score.getAttribute('data-sections')||'').split(',');
+if(sections.length===4&&sections.every(x=>/^(?:[1-5]\.[05]|6\.0)$/.test(x)))message+='\n'+score.getAttribute('data-label')+': '+score.value+'/6 (R '+sections[0]+', L '+sections[1]+', S '+sections[2]+', W '+sections[3]+')';
+}
 // Only approved anonymous labels in WhatsApp drafts.
 function cleanRef(v,max){
 return typeof v==="string" && v.length<=max && /^[a-z0-9][a-z0-9_-]*$/.test(v)?v:"";

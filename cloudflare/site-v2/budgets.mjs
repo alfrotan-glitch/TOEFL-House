@@ -6,7 +6,8 @@ import {gzipSync} from 'node:zlib';
 import {buildStyles} from './build-styles.mjs';
 const here=dirname(fileURLToPath(import.meta.url));
 // CSS budgets apply to emitted bytes, not indentation or comments in source.
-export const BUDGETS=Object.freeze({workerRaw:450000,workerGzip:140000,cssRaw:84000,cssGzip:17000,clientRaw:10000,plannerClientRaw:2000});
+// Client budgets include the consent-gated target handoff and its separate tools script.
+export const BUDGETS=Object.freeze({workerRaw:450000,workerGzip:140000,cssRaw:84000,cssGzip:17000,clientRaw:10600,plannerClientRaw:5000});
 export function checkBudgets(measures){
  return Object.entries(BUDGETS).filter(([name,max])=>!Number.isSafeInteger(measures[name])||measures[name]>=max).map(([name,max])=>`${name}: ${measures[name]} must be less than ${max}`);
 }

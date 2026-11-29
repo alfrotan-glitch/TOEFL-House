@@ -111,6 +111,27 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  local-provider-routing:
+    name: Reproduce Pages asset routing locally (synthetic)
+    needs: build-and-unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-v2-release-worker
+          path: cloudflare/site-v2/dist
+      - name: Install lockfile-pinned local emulator
+        run: npm ci --prefix cloudflare/site-v2/provider-test-package --ignore-scripts --no-audit --no-fund --silent
+      - name: Exercise local ASSETS redirects and legacy tools handler
+        env:
+          WRANGLER_BIN: ${{ github.workspace }}/cloudflare/site-v2/provider-test-package/node_modules/.bin/wrangler
+        run: node cloudflare/site-v2/provider-routing-local.cjs
+
   historical-package:
     name: Assemble unapproved candidate and historical assets
     needs: build-and-unit
@@ -153,6 +174,84 @@ jobs:
           # The verifier intentionally creates no package on mismatched bytes.
           # Its failed step still fails the job; do not add a second upload error.
           if-no-files-found: ignore
+
+  migration-package:
+    name: Assemble UNAPPROVED index-migration package
+    needs: [build-and-unit, candidate-browser, local-provider-routing]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      manifest-sha256: ${{ steps.anchor.outputs.manifest-sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-v2-release-worker
+          path: cloudflare/site-v2/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-house-pages-public-snapshot
+          path: ${{ runner.temp }}/historical-snapshot
+          github-token: ${{ github.token }}
+          run-id: 44041822731
+      - uses: actions/download-artifact@v4
+        with:
+          name: operator-verified-legacy-html
+          path: ${{ runner.temp }}/operator-recovery
+          github-token: ${{ github.token }}
+          run-id: 46227663747
+      - name: Install pinned byte-verification dependency
+        run: npm ci --prefix cloudflare/site-v2 --ignore-scripts --silent
+      - name: Build synthetic-fallback replacement shells from tested Worker
+        run: node cloudflare/site-v2/build-migration-shells.mjs "$RUNNER_TEMP/replacement-indexes"
+      - name: Assemble only if all 22 retained assets match the historical identifiers
+        env:
+          SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_BUILD_REF: ${{ github.sha }}
+        run: |
+          node cloudflare/site-v2/package-candidate.mjs "$RUNNER_TEMP/historical-snapshot" cloudflare/site-v2/dist/_worker.js "$RUNNER_TEMP/unapproved-migration" "$SOURCE_COMMIT" "$TESTED_BUILD_REF" "$RUNNER_TEMP/operator-recovery/recovered" --migrate-indexes "$RUNNER_TEMP/replacement-indexes"
+      - name: Anchor candidate-manifest digest outside package artifact
+        id: anchor
+        run: |
+          digest=$(sha256sum "$RUNNER_TEMP/unapproved-migration/CANDIDATE-MANIFEST.json" | cut -d ' ' -f 1)
+          echo "manifest-sha256=$digest" >> "$GITHUB_OUTPUT"
+          echo "Unapproved candidate manifest SHA-256: $digest"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UNAPPROVED-index-migration-package
+          path: ${{ runner.temp }}/unapproved-migration/
+          retention-days: 14
+          if-no-files-found: error
+
+  migration-integrity:
+    name: Independently verify unapproved migration bytes
+    needs: migration-package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix cloudflare/site-v2 --ignore-scripts --silent
+      - uses: actions/download-artifact@v4
+        with:
+          name: UNAPPROVED-index-migration-package
+          path: ${{ runner.temp }}/transported-migration
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-v2-release-worker
+          path: ${{ runner.temp }}/tested-worker
+      - name: Verify manifest anchor, every byte, and tested Worker identity
+        env:
+          MANIFEST_SHA256: ${{ needs.migration-package.outputs.manifest-sha256 }}
+        run: |
+          node cloudflare/site-v2/verify-migration-package.mjs "$RUNNER_TEMP/transported-migration" "$MANIFEST_SHA256"
+          cmp "$RUNNER_TEMP/tested-worker/_worker.js" "$RUNNER_TEMP/transported-migration/site/_worker.js"
+          echo 'Integrity only: this is not preview or release approval.'
 
   production-site:
     name: Verify live content and security

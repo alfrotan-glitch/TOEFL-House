@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {packageCandidate} from '../package-candidate.mjs';
 import {providerAssetHash,verifyProviderHashImplementation} from '../provider-asset-hash.mjs';
 import {verifyMigrationPackage} from '../verify-migration-package.mjs';
+import {buildMigrationShells} from '../build-migration-shells.mjs';
 
 const commit='a'.repeat(40),buildRef='b'.repeat(40);
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -175,4 +176,21 @@ test('independent migration verification rejects tampering, extra files, symlink
    await assert.rejects(verifyMigrationPackage({packageDir:f.output,expectedManifestSha256:scenario==='anchor'?'0'.repeat(64):inventory.candidateManifest.sha256,manifestPath:f.manifestPath}),undefined,scenario);
   }finally{await rm(f.root,{recursive:true,force:true});}
  }
+});
+
+
+test('generated fallback shells flow through migration packaging and independent integrity verification',async()=>{
+ const f=await migrationFixture();try{
+  await rm(f.migration,{recursive:true});
+  const shells=await buildMigrationShells(f.migration);
+  const inventory=await packageCandidate(f);
+  const verification=await verifyMigrationPackage({packageDir:f.output,expectedManifestSha256:inventory.candidateManifest.sha256,manifestPath:f.manifestPath});
+  assert.equal(verification.assetCount,25);assert.match(verification.status,/unapproved/);
+  for(const entry of shells.files){
+   const packaged=inventory.files.find(file=>file.path===entry.path);
+   assert.equal(packaged.sha256,entry.sha256);
+   assert.equal(packaged.source,'intentional-index-replacement');
+   assert.deepEqual(await readFile(join(f.migration,entry.path.slice(1))),await readFile(join(f.output,'site',entry.path.slice(1))));
+  }
+ }finally{await rm(f.root,{recursive:true,force:true});}
 });

@@ -1283,3 +1283,16 @@ test('home SEO title and specialized course durations retain their existing loca
   }
  }
 });
+
+
+test('localized direct index HTML redirects to the corresponding homepage without an ASSETS round trip',async()=>{
+ for(const [file,target] of [['/index.html','/'],['/fa/index.html','/fa/'],['/ps/index.html','/ps/']]){
+  for(const host of ['https://toeflhouse.pages.dev','https://candidate.toeflhouse.pages.dev'])for(const method of ['GET','HEAD']){
+   const bindings={ASSETS:{fetch(){throw Error('must not request ASSETS');}}};
+   const response=await worker.fetch(new Request(host+file+'?campaign=example',{method}),bindings);
+   assert.equal(response.status,308);assert.equal(response.headers.get('location'),target+'?campaign=example');
+   assert.equal(await response.text(),'');assert.match(response.headers.get('cache-control'),/no-store/);
+   if(host.includes('candidate.'))assert.match(response.headers.get('x-robots-tag'),/noindex/);
+  }
+ }
+});

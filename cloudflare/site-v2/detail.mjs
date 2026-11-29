@@ -83,8 +83,12 @@ async function v2Detail(request,env,locale,kind,id){
  try{
   const cms=await v2Cms(env);
   const unavailable=kind==="course"&&!v2AvailableProgram(locale,cms,id);
-  const body=kind==="admissions"?v2AdmissionsPage(locale,cms):unavailable?v2UnavailableCourse(locale,cms,id):v2CoursePage(locale,cms,id);
+  let body=kind==="admissions"?v2AdmissionsPage(locale,cms):unavailable?v2UnavailableCourse(locale,cms,id):v2CoursePage(locale,cms,id);
   if(!body)return null;
+  // The optional score transfer exists only in the isolated tools prototype.
+  if(kind==="admissions"&&env?.TOOLS_PLANNER_PREVIEW==="1"&&new URL(request.url).hostname.endsWith(".toeflhouse.pages.dev")){
+   body=body.replace('<button class="button button-primary form-submit"',v2ScoreHandoffField(locale)+'<button class="button button-primary form-submit"').replace('</head>','<script defer src="/__th/v2/score-planner.js?v='+V2_SCORE_REV+'"></script></head>');
+  }
   const response=v2SubpageResponse(request,body,locale);
   if(unavailable&&!noindex(new URL(request.url).hostname))response.headers.set("X-Robots-Tag","noindex, follow");
   return response;
