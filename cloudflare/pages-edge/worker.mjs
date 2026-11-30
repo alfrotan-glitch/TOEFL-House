@@ -34,11 +34,18 @@ function noindex(host){return host!==CANONICAL;}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...V2_PUBLIC_BOOK_GUIDES];
-function v2PublicSitemap(request){
+function v2PublicSitemap(request,format="xml"){
   // Use the same canonical locale URLs for every alternate, including self.
   // Do not claim a modification date merely because an unrelated build ran.
   const routes=["/","/admissions/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),"/guides/",...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
   const locales=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"]];
+  // Alternate diagnostic format supported by Google. Both formats use exactly the same routes.
+  if(format==="text"){
+    const headers={"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
+    if(noindex(new URL(request.url).hostname))headers["X-Robots-Tag"]="noindex, nofollow, noarchive";
+    const body=routes.flatMap(route=>locales.map(([,prefix])=>CANONICAL_ORIGIN+prefix+route)).join("\n")+"\n";
+    return new Response(request.method==="HEAD"?null:body,{status:200,headers});
+  }
   const xml='<?xml version="1.0" encoding="UTF-8"?>'+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+routes.flatMap(route=>{
     const links=[...locales,["x-default",""]].map(([lang,prefix])=>'<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+CANONICAL_ORIGIN+prefix+route+'"/>').join("");
     return locales.map(([,prefix])=>'<url><loc>'+CANONICAL_ORIGIN+prefix+route+'</loc>'+links+'</url>');
@@ -95,6 +102,7 @@ export default {
     }
     if(url.pathname==="/robots.txt"&&["GET","HEAD"].includes(request.method))return v2PublicRobots(request);
     if(url.pathname==="/sitemap.xml"&&["GET","HEAD"].includes(request.method))return v2PublicSitemap(request);
+    if(url.pathname==="/sitemap.txt"&&["GET","HEAD"].includes(request.method))return v2PublicSitemap(request,"text");
     if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname))return v2ServeLegacyTools(request,env);
     const legacyCmsPath=/^\/(?:admin|api\/admin|api\/owner\/setup|owner\/setup|owner\/setup\.js)(?:\/|$)/i.test(url.pathname);
     const legacyMediaPath=url.pathname.startsWith("/media/");
