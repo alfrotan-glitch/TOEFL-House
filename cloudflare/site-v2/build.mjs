@@ -49,7 +49,25 @@ function v2LoadAcademicEnglish(){
 }
 `;
 });
-const specialPrograms=await readFile(join(here,"special-programs.mjs"),"utf8");
+const specialProgramsSource=await readFile(join(here,"special-programs.mjs"),"utf8");
+// Preserve the exact authored course data and decode only for its own detail routes.
+const specialPattern=/^const V2_SPECIAL_COURSES=(\{[^\n]*\});$/m;
+if(!specialPattern.test(specialProgramsSource))throw Error("Special program data missing; refusing unsafe build");
+const specialPrograms=specialProgramsSource.replace(specialPattern,(_,json)=>{
+ const payload=gzipSync(Buffer.from(JSON.stringify(JSON.parse(json))),{level:9}).toString("base64");
+ return "const V2_SPECIAL_PAYLOAD="+JSON.stringify(payload)+";\n"+`
+let v2SpecialCoursesData;
+function v2LoadSpecialCourses(){
+ if(!v2SpecialCoursesData){
+  v2SpecialCoursesData=(async()=>{
+   const bytes=Uint8Array.from(atob(V2_SPECIAL_PAYLOAD),c=>c.charCodeAt(0));
+   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  })().catch(error=>{v2SpecialCoursesData=undefined;throw error;});
+ }
+ return v2SpecialCoursesData;
+}
+`;
+});
 // Remove CSS comments and layout-only whitespace in the published asset, while
 // retaining readable, separately version-controlled CSS source for editors.
 const cssSource=await readFile(join(here,"site.css"),"utf8");

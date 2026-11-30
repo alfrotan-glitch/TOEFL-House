@@ -517,7 +517,23 @@ function v2AcademicArchive(locale){
  }[locale];
  return '<article class="journey-step" id="academic-archive"><h3>'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><p><a href="'+archive+'">'+v2T(copy[2])+'</a> · <a href="'+v2Prefix(locale)+'courses/academic-english/">'+v2T(copy[3])+'</a></p></article>';
 }
-function v2Page(locale,content){
+const V2_CAMPUS_DESIGN={
+ en:["Our learning environment","Campus design showcase","An architectural visualization of the proposed campus appearance; not a photograph of the current building.","Proposed red-and-white campus facade and landscaped courtyard"],
+ fa:["محیط آموزشی ما","نمای پیشنهادی ساختمان تافل هوس","تصویر طرح پیشنهادی نمای ساختمان و محوطه؛ عکس وضعیت فعلی ساختمان نیست.","نمای پیشنهادی سرخ و سفید ساختمان تافل هوس و محوطهٔ سبز"],
+ ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د ودانۍ او انګړ وړاندیز شوې طرحه؛ د اوسني حالت عکس نه دی.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
+};
+async function v2CampusDesignAvailable(request,env){
+ if(!env?.CAMPUS_ASSETS&&!env?.ASSETS)return false;
+ try{
+  const files=await Promise.all([640,1536].map(width=>campusPublicAsset(new Request(new URL("/assets/campus/toefl-campus-"+width+".webp",request.url),{method:"HEAD"}),env)));
+  return files.every(r=>r.ok&&/^image\/webp(?:;|$)/i.test(r.headers.get("content-type")||""));
+ }catch{return false;}
+}
+function v2CampusDesign(locale){
+ const [label,title,caption,alt]=V2_CAMPUS_DESIGN[locale];
+ return '<section class="section campus-showcase" aria-labelledby="campus-design-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(label)+'</p><h2 id="campus-design-title">'+v2T(title)+'</h2></div></div><figure><img src="/assets/campus/toefl-campus-1536.webp" srcset="/assets/campus/toefl-campus-640.webp 640w, /assets/campus/toefl-campus-1536.webp 1536w" sizes="(max-width:760px) calc(100vw - 36px), 1180px" width="1536" height="864" loading="lazy" decoding="async" alt="'+v2T(alt)+'"><figcaption>'+v2T(caption)+'</figcaption></figure></div></section>';
+}
+function v2Page(locale,content,campusDesign=false){
  const c=V2_COPY[locale],prefix=v2Prefix(locale),canonical=V2_ORIGIN+prefix;
  const [title,desc]={
   en:["English and TOEFL in Dasht-e-Barchi, Kabul | The TOEFL House","Study General English, Academic English (EAP), speaking and TOEFL iBT preparation in Dasht-e-Barchi, Kabul. Request a free placement assessment."],
@@ -536,6 +552,7 @@ function v2Page(locale,content){
  +v2Schedule(c,content,locale)
  +'<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span><svg viewBox="0 0 70 70" fill="none" aria-hidden="true"><circle cx="35" cy="35" r="31" stroke="currentColor" stroke-width="1.5"/><path d="M15 35h40M35 15v40" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale)+'</div></section>'
  +'<section class="journey-section section" id="why-us"><div class="shell"><div class="section-head" id="academic-identity"><div><p class="eyebrow">'+v2T(c.whyLabel)+'</p><h2>'+v2T(c.whyTitle)+'</h2></div><p class="section-intro">'+v2T(c.whyLead)+'</p></div><div class="journey-grid">'+c.steps.map(([n,h,p])=>'<article class="journey-step"><span class="step-no">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(p)+'</p></article>').join("")+'</div>'+v2AcademicArchive(locale)+'</div></section>'
+ +(campusDesign?v2CampusDesign(locale):'')
  +v2LearningHabits(locale)
  +v2Faq(c,content,locale)
  +'<section class="final-cta"><div class="shell final-inner"><div><p class="eyebrow">'+v2T(c.finalEyebrow)+'</p><h2>'+v2T(c.finalTitle)+'</h2><p>'+v2T(c.finalText)+'</p></div><a class="button button-white" href="'+prefix+'admissions/">'+v2T(c.finalCta)+' <span aria-hidden="true">↗</span></a></div></section>'
@@ -548,7 +565,8 @@ async function v2Home(request,env,locale){
   const url=new URL(request.url),preview=noindex(url.hostname);
   // Owner-provided public Google Search Console verification; canonical root only.
   const verification=!preview&&url.pathname==="/"&&locale==="en"?'<meta name="google-site-verification" content="7VpVk0oXF52ka_rLJz8o3fd-W4lEyYgDW86t4HMrL7I">':"";
-  const html=v2DariEditorial(v2Page(locale,data),locale).replace("</head>",v2EditorialStyles()+verification+"</head>");
+  const campusDesign=await v2CampusDesignAvailable(request,env);
+  const html=v2DariEditorial(v2Page(locale,data,campusDesign),locale).replace("</head>",v2EditorialStyles()+verification+"</head>");
   const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":V2_COPY[locale].lang,"Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
   if(preview)headers.set("X-Robots-Tag","noindex, nofollow, noarchive");
   return new Response(request.method==="HEAD"?null:html,{status:200,headers});

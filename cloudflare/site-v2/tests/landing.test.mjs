@@ -1514,3 +1514,29 @@ test("Domain migration: all 81 public pages redirect only from exact aliases and
  }
  const blocked=await worker.fetch(new Request(www+"/api/content",{method:"POST"}),env());assert.equal(blocked.status,403);
 });
+
+
+test("Campus design showcase uses full responsive owner-supplied images only when both assets exist",async()=>{
+ for(const prefix of ["/","/fa/","/ps/"]){
+  const missing=await worker.fetch(new Request("https://toeflhouse.com"+prefix),env());assert.doesNotMatch(await missing.text(),/id="campus-design-title"/);
+  const withAssets=env();const requested=[];withAssets.ASSETS={async fetch(req){requested.push(new URL(req.url).pathname);assert.equal(req.method,"HEAD");return new Response(null,{status:200,headers:{"Content-Type":"image/webp"}});}};
+  const res=await worker.fetch(new Request("https://toeflhouse.com"+prefix),withAssets);const html=await res.text();assert.match(html,/id="campus-design-title"/);assert.match(html,/srcset="\/assets\/campus\/toefl-campus-640.webp 640w, \/assets\/campus\/toefl-campus-1536.webp 1536w"/);assert.match(html,/width="1536" height="864" loading="lazy"/);assert.equal(requested.length,2);
+ }
+});
+
+ test("Campus showcase fails closed if an asset is absent or has the wrong MIME type",async()=>{for(const type of ["text/html","image/webp"]){const e=env();e.ASSETS={async fetch(req){return new Response(null,{status:new URL(req.url).pathname.endsWith("640.webp")&&type==="image/webp"?404:200,headers:{"Content-Type":type}})}};const html=await (await worker.fetch(new Request("https://toeflhouse.com/fa/"),e)).text();assert.doesNotMatch(html,/id="campus-design-title"/);}});
+
+
+test("Campus internal binding uses sanitized exact image paths and preserves preview isolation",async()=>{
+ const e=env();const seen=[];
+ e.CAMPUS_ASSETS={async fetch(req){seen.push(req);return new Response(req.method==="HEAD"?null:"webp fixture",{headers:{"Content-Type":"image/webp"}});}};
+ const h=await (await worker.fetch(new Request("https://toeflhouse.com/fa/"),e)).text();
+ assert.match(h,/id="campus-design-title"/);assert.equal(seen.length,2);
+ const p="/assets/campus/toefl-campus-640.webp";
+ const r=await worker.fetch(new Request("https://toeflhouse.com"+p+"?private=1",{headers:{Cookie:"private=1",Authorization:"Bearer synthetic"}}),e);
+ assert.equal(r.status,200);assert.match(r.headers.get("Cache-Control"),/immutable/);
+ assert.equal(seen.at(-1).headers.get("Authorization"),null);assert.equal(seen.at(-1).headers.get("Cookie"),null);assert.equal(new URL(seen.at(-1).url).search,"");
+ const count=seen.length;
+ const denied=await worker.fetch(new Request("https://toeflhouse.com"+p,{method:"POST"}),e);assert.equal(denied.status,405);assert.equal(seen.length,count);
+ const prev=await worker.fetch(new Request("https://candidate.toeflhouse.pages.dev"+p,{method:"HEAD"}),e);assert.equal(prev.status,200);assert.match(prev.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await prev.text(),"");
+});
