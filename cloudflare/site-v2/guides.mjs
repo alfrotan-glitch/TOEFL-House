@@ -62,7 +62,7 @@ async function renderGuide(request,env,locale,slug){
  const title=item?.title||ui.indexTitle,displayTitle=V2_BOOK_NAMES[slug]||title,description=item?.description||ui.indexDescription;
  const cms=await v2Cms(env).catch(()=>null);
  const isArticle=Boolean(slug),canon=V2_ORIGIN+route;
- const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"}};
+ const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"}};
  if(isArticle)record.headline=title;
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};
  if(isArticle)breadcrumbs.itemListElement.push({"@type":"ListItem","position":3,"name":title,"item":canon});
