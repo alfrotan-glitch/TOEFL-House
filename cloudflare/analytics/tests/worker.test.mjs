@@ -89,3 +89,41 @@ test("in-page event from website may count a click", async () => {
   assert.equal(r.status,204);
   assert.equal(x.written[0][1],"whatsapp");
 });
+
+
+test("new official domain and existing domain have exact, reflected CORS access", async () => {
+  for (const origin of ["https://toeflhouse.com", "https://toeflhouse.pages.dev"]) {
+    const x = testContext();
+    const preflight = await worker.fetch(new Request(base + "/e", {
+      method: "OPTIONS", headers: {"Origin": origin, "Access-Control-Request-Method": "POST"}
+    }), x.env, x.ctx);
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), origin);
+    assert.equal(preflight.headers.get("Vary"), "Origin");
+    assert.equal(x.written.length, 0);
+    const event = await worker.fetch(new Request(base + "/e", {
+      method: "POST", headers: {"Origin": origin, "Content-Type": "application/json"},
+      body: JSON.stringify({action: "admissions"})
+    }), x.env, x.ctx);
+    assert.equal(event.status, 204);
+    assert.equal(event.headers.get("Access-Control-Allow-Origin"), origin);
+    assert.equal(event.headers.get("Vary"), "Origin");
+    assert.equal(x.written.length, 1);
+  }
+});
+
+test("preview, lookalike, insecure, null and missing origins cannot record events", async () => {
+  for (const origin of ["https://preview.toeflhouse.pages.dev", "https://toeflhouse.com.evil.example", "http://toeflhouse.com", "https://www.toeflhouse.com", "null", null]) {
+    const x = testContext();
+    for (const method of ["OPTIONS", "POST"]) {
+      const headers = {"Content-Type": "application/json"};
+      if (origin !== null) headers.Origin = origin;
+      const r = await worker.fetch(new Request(base + "/e", {
+        method, headers, ...(method === "POST" ? {body: JSON.stringify({action: "admissions"})} : {})
+      }), x.env, x.ctx);
+      assert.equal(r.status, 403, String(origin) + " " + method);
+      assert.equal(r.headers.get("Access-Control-Allow-Origin"), null);
+      assert.equal(x.written.length, 0);
+    }
+  }
+});
