@@ -162,6 +162,9 @@ if(enquiry){
   link.click();
   link.remove();
  });
+ var fields=document.getElementById("assessment-fields");
+ var contact=document.getElementById("assessment-contact");
+ if(fields && contact){fields.hidden=false;contact.hidden=true;}
 }
 
 
