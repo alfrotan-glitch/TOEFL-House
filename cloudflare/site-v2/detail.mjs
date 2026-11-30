@@ -6,8 +6,75 @@ const V2_DETAIL_LABELS={
  fa:{"back":"تمام برنامه‌ها","course":"معرفی برنامهٔ آموزشی","duration":"مدت دوره","who":"این برنامه برای چه کسانی مناسب است؟","learn":"مهارت‌هایی که می‌آموزید","curriculum":"معرفی کامل برنامه","levels":"سطح‌ها و مسیر آموزشی","schedule":"تقسیم اوقات صنف‌ها","notice":"تقسیم اوقات، فیس و ظرفیت فعلی صنف‌ها را با بخش پذیرش تأیید کنید.","start":"درخواست تعیین سطح رایگان","whatsapp":"تماس با پذیرش در واتساپ","related":"برنامه‌های مرتبط","all":"دیگر برنامه‌های انگلیسی را بشناسید","proof":"مراحل ثبت‌نام","steps":["هدف آموزشی خود را مشخص کنید","تعیین سطح رایگان انجام دهید","صنف، تقسیم اوقات و فیس را تأیید کنید"],"admissionEyebrow":"ثبت‌نام و پذیرش","admissionTitle":"برنامهٔ انگلیسی متناسب با هدف‌تان را انتخاب کنید.","admissionIntro":"برنامهٔ دلخواه، شیوهٔ آموزش و وقت مناسب خود را انتخاب کنید. پس از بررسی پیام آماده‌شده، می‌توانید آن را از طریق واتساپ به بخش پذیرش بفرستید.","formTitle":"معلومات صنف مورد نظر خود را مشخص کنید","program":"برنامهٔ مورد نظر","programPlaceholder":"برنامهٔ آموزشی را انتخاب کنید","format":"شیوهٔ برگزاری صنف","campus":"حضوری در کابل","online":"آنلاین انفرادی از طریق Google Meet","when":"وقت دلخواه صنف","morning":"صبح","afternoon":"بعد از ظهر","flexible":"با پذیرش هماهنگ می‌کنم","formLink":"رفتن به فورم تعیین سطح","submit":"باز کردن پیش‌نویس در واتساپ","formNote":"این فورم صرفاً پیام واتساپ را آماده می‌سازد و معلومات شما را در سایت ذخیره نمی‌کند. پیام تنها پس از تأیید شما در واتساپ فرستاده می‌شود.","noEmail":"ایمیل ضروری نیست","free":"تعیین سطح رایگان","legacy":"دیدن ابزارهای آموزشی شاگردان","need":"برای انتخاب برنامه به رهنمایی ضرورت دارید؟","needCopy":"بخش پذیرش در انتخاب برنامه و سطح مناسب کمک‌تان می‌کند. از طریق تماس تلفونی نیز می‌توانید معلومات دریافت کنید.","call":"تماس با پذیرش","faqs":[["آیا تعیین سطح رایگان است؟","بلی. تعیین سطح رایگان است؛ صنف‌های آموزشی فیس دارند."],["آیا برای دریافت معلومات ایمیل ضروری است؟","نخیر. می‌توانید از طریق واتساپ یا تماس تلفونی با پذیرش در ارتباط شوید."],["آیا صنف آنلاین نیز برگزار می‌شود؟","صنف‌های آنلاین انفرادی از طریق Google Meet با توجه به وقت و دسترسی استاد، با هماهنگی قبلی برگزار می‌شوند."]]},
  ps:{"back":"ټول پروګرامونه","course":"د ښوونیز پروګرام پېژندنه","duration":"د کورس موده","who":"دا پروګرام د چا لپاره مناسب دی؟","learn":"د زده‌کړې مهارتونه","curriculum":"د پروګرام بشپړ معلومات","levels":"کچې او د زده‌کړې بهیر","schedule":"د ټولګیو مهالوېش","notice":"د ټولګیو مهالوېش، فیس او شته ځایونه له نوم‌لیکنې څانګې سره تایید کړئ.","start":"د سویې د وړیا ارزونې غوښتنه","whatsapp":"د واټساپ له لارې اړیکه","related":"اړوند پروګرامونه","all":"د انګلیسي نور پروګرامونه وګورئ","proof":"د نوم‌لیکنې پړاوونه","steps":["خپله زده‌کړیزه موخه وټاکئ","د سویې وړیا ارزونه ترسره کړئ","ټولګی، مهالوېش او فیس تایید کړئ"],"admissionEyebrow":"نوم‌لیکنه","admissionTitle":"د خپلې موخې لپاره مناسب انګلیسي پروګرام وټاکئ.","admissionIntro":"خپل پروګرام، د زده‌کړې بڼه او مناسب وخت وټاکئ. چمتو شوی پیغام وڅېړئ او د واټساپ له لارې یې د نوم‌لیکنې څانګې ته واستوئ.","formTitle":"د خپلې خوښې ټولګي معلومات وټاکئ","program":"د خوښې پروګرام","programPlaceholder":"یو ښوونیز پروګرام وټاکئ","format":"د ټولګي بڼه","campus":"په کابل کې حضوري","online":"انفرادي آنلاین ټولګي د Google Meet له لارې","when":"د ټولګي مناسب وخت","morning":"سهار","afternoon":"ماسپښین","flexible":"له ادارې سره همغږي کوم","formLink":"د سویې معلومولو فورم ته لاړ شئ","submit":"په واټساپ کې مسوده پرانیزئ","formNote":"دا فورم یوازې د واټساپ پیغام چمتو کوي؛ ستاسو معلومات په ویب‌سایټ کې نه ساتل کېږي. پیغام ستاسو له تایید وروسته استول کېږي.","noEmail":"ایمیل ته اړتیا نشته","free":"د سویې وړیا ارزونه","legacy":"د زده‌کوونکو روزنیز وسایل","need":"د پروګرام په ټاکلو کې لارښوونې ته اړتیا لرئ؟","needCopy":"د نوم‌لیکنې څانګه د مناسب پروګرام او کچې په ټاکلو کې مرسته کوي. په ټیلیفون هم معلومات ترلاسه کولای شئ.","call":"ادارې ته زنګ ووهئ","faqs":[["ایا د سویې ارزونه وړیا ده؟","هو. د سویې ارزونه وړیا ده."],["ایا ایمیل اړین دی؟","نه. د واټساپ یا ټیلیفون له لارې معلومات ترلاسه کولای شئ."],["ایا آنلاین ټولګي شته؟","انفرادي آنلاین ټولګي د Google Meet له لارې د ښوونکو د شتون او د وختونو د همغږۍ له مخې برابرېږي."]]}
 };
+// Editorial metadata for stable, publicly described routes. Keep localized page content and CMS untouched.
+const V2_SEARCH_TITLES={
+ "admissions/": [
+  "English Course Admissions in Kabul | The TOEFL House",
+  "ثبت‌نام و تعیین سویه رایگان | تافل هوس کابل",
+  "نوم‌لیکنه او د سویې وړیا ارزونه | تافل هوس"
+ ],
+ "courses/academic-english/": [
+  "Academic English (EAP) in Kabul | The TOEFL House",
+  "انگلیسی آکادمیک (EAP) در کابل | تافل هوس",
+  "اکاډمیکه انګلیسي (EAP) په کابل کې | تافل هوس"
+ ],
+ "courses/online-individual-zoom/": [
+  "Private Online English Classes | The TOEFL House",
+  "صنف‌های آنلاین انفرادی انگلیسی | تافل هوس",
+  "انفرادي آنلاین انګلیسي ټولګي | تافل هوس"
+ ],
+ "courses/special-speaking/": [
+  "Special Speaking in Kabul | The TOEFL House",
+  "اسپیشل اسپیکینگ در کابل | تافل هوس",
+  "Special Speaking په کابل کې | تافل هوس"
+ ],
+ "courses/toefl-preparation/": [
+  "TOEFL iBT Preparation in Kabul | The TOEFL House",
+  "آمادگی TOEFL iBT در کابل | تافل هوس",
+  "د TOEFL iBT چمتووالی په کابل کې | تافل هوس"
+ ],
+ "guides/active-skills-for-reading/": [
+  "ACTIVE Skills for Reading | The TOEFL House",
+  "ACTIVE Skills for Reading | تافل هوس",
+  "ACTIVE Skills for Reading | د لوستلو لارښود"
+ ],
+ "guides/contemporary-topics/": [
+  "Contemporary Topics: Academic Listening | TOEFL House",
+  "Contemporary Topics؛ شنیدن آکادمیک | تافل هوس",
+  "Contemporary Topics: اکاډمیک اورېدل | تافل هوس"
+ ],
+ "guides/got-it-series/": [
+  "Got it! Series: General English | The TOEFL House",
+  "مجموعهٔ Got it! برای انگلیسی عمومی | تافل هوس",
+  "Got it! Series: عمومي انګلیسي | تافل هوس"
+ ],
+ "guides/longman-academic-writing/": [
+  "Longman Academic Writing Series | The TOEFL House",
+  "Longman Academic Writing؛ نگارش آکادمیک | تافل هوس",
+  "Longman Academic Writing: اکاډمیکه لیکنه | تافل هوس"
+ ],
+ "guides/english-courses-kabul/": [
+  "How to Choose English Courses in Kabul | TOEFL House",
+  "انتخاب کورس مناسب انگلیسی در کابل | تافل هوس",
+  "په کابل کې د انګلیسي مناسب کورس ټاکل | تافل هوس"
+ ],
+ "guides/speaking-practice/": [
+  "Build English Speaking Habits | The TOEFL House",
+  "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",
+  "د انګلیسي خبرو تمرین | تافل هوس"
+ ],
+ "guides/toefl-ibt-2026/": [
+  "TOEFL iBT in 2026: Test Format Guide | TOEFL House",
+  "راهنمای ساختار TOEFL iBT در سال ۲۰۲۶ | تافل هوس",
+  "د TOEFL iBT د ۲۰۲۶ بڼې لارښود | تافل هوس"
+ ]
+};
+const V2_SEARCH_EN_DESCRIPTIONS={"courses/general-english/":"Learn practical English in five stages with Oxford Got it! lessons and speaking practice. Start with a free placement assessment in Kabul.","courses/special-speaking/":"Build fluency in Kabul with a two-month Special Speaking program, Master Speaking and practical grammar. Request a free placement assessment."};
 function v2SubpageHead(locale,route,title,description,schema){
- const c=V2_COPY[locale],url=V2_ORIGIN+route,clean=v2T(title,200),desc=v2T(description,420);
+ const slug=route.replace(/^\/(?:fa\/|ps\/)?/,""),index={en:0,fa:1,ps:2}[locale];
+ const authored=V2_SEARCH_TITLES[slug]?.[index];
+ const summary=locale==="en"?V2_SEARCH_EN_DESCRIPTIONS[slug]||description:description;
+ const c=V2_COPY[locale],url=V2_ORIGIN+route,clean=v2T(authored||title,200),desc=v2T(summary,420);
  const alternate=(localeRoot)=>V2_ORIGIN+localeRoot+(route.startsWith("/fa/")?route.slice(4):route.startsWith("/ps/")?route.slice(4):route.slice(1));
  const hreflangs=[["en","/"],["fa-AF","/fa/"],["ps-AF","/ps/"],["x-default","/"]].map(([tag,root])=>'<link rel="alternate" hreflang="'+tag+'" href="'+alternate(root)+'">').join("");
  const json=JSON.stringify(schema).replace(/</g,"\\u003c");
