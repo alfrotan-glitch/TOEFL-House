@@ -1320,3 +1320,12 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
  const h=await worker.fetch(new Request(origin+"/sitemap.txt",{method:"HEAD"}),env());assert.equal(h.status,200);assert.equal(await h.text(),"");assert.equal(h.headers.get("Content-Type"),r.headers.get("Content-Type"));
  const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/sitemap.txt"),env());assert.equal(preview.status,200);assert.match(preview.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await preview.text(),body);
 });
+
+
+test("Localized academic identity highlights EAP and professional instruction without unsupported national-first claims",async()=>{
+ for(const [root,title] of [["/","Academic English. A tradition of purpose."],["/fa/","انگلیسی آکادمیک؛ فراتر از یادگیری یک زبان."],["/ps/","اکاډمیکه انګلیسي؛ تر ژبې زده‌کړې پراخه موخه."]]){
+  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root),env());assert.equal(r.status,200);
+  const html=await r.text();assert.ok(html.includes('id="academic-identity"'),root);assert.ok(html.includes(title),root);assert.ok(html.includes('href="'+root+'courses/academic-english/"'),root);
+  assert.doesNotMatch(html,/first (?:in|institute in) Afghanistan to introduce Academic English/i);
+ }
+});
