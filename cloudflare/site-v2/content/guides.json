@@ -367,6 +367,100 @@
             ]
           }
         ]
+      },
+      "english-listening-practice": {
+        "title": "English listening practice: understand real speech",
+        "description": "Improve English listening with practical exercises for main ideas, details and everyday conversations.",
+        "intro": "Listening is an active skill. You do not need to understand every word to follow the message. Choose audio that is close to your level and listen with a clear purpose.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "Listen for the main idea first",
+            "paragraphs": [
+              "Choose a short recording, ideally with a transcript. On the first listen, put the text away and ask who is speaking, what they are discussing and why. Write one sentence about the main idea."
+            ]
+          },
+          {
+            "heading": "Listen again for details",
+            "paragraphs": [
+              "Listen a second time to identify numbers, times, places and reasons. Check the transcript only after your attempt. Note one phrase that sounded different from what you expected."
+            ]
+          },
+          {
+            "heading": "Practise with a short dialogue",
+            "paragraphs": [
+              "Ask a partner to read this dialogue aloud while you look away: “The class starts at nine, but I need to arrive fifteen minutes early.” Answer the questions before checking the text."
+            ],
+            "bullets": [
+              "What time does the class start?",
+              "When should the speaker arrive?",
+              "Answers: nine; eight forty-five."
+            ]
+          }
+        ]
+      },
+      "english-job-interview": {
+        "title": "English for job interviews: questions and practice",
+        "description": "Prepare for job interviews in English with practical questions, clear answers and a structured speaking exercise.",
+        "intro": "Interview English is about communicating your experience and listening carefully. Prepare truthful examples from work, education or volunteering instead of memorizing long answers.",
+        "program": "special-speaking",
+        "sections": [
+          {
+            "heading": "Introduce yourself briefly",
+            "paragraphs": [
+              "Mention your relevant education or experience and one skill that fits the role. Avoid listing everything in your life. A beginner could say: “I studied computer science. I enjoy solving problems and working with a team.” Adapt the answer to your actual background."
+            ]
+          },
+          {
+            "heading": "Answer with an example",
+            "paragraphs": [
+              "For questions about your skills, describe a situation, your responsibility, what you did and the result. If you have no formal work experience, use an example from a class or project. Never invent achievements."
+            ]
+          },
+          {
+            "heading": "Rehearse a short interview",
+            "paragraphs": [
+              "Record answers of 30 to 60 seconds, then listen for clarity and specific examples. Ask a partner to ask a follow-up question."
+            ],
+            "bullets": [
+              "Tell me about yourself.",
+              "Why are you interested in this position?",
+              "Describe a problem you solved.",
+              "Could you tell me more about the role?"
+            ]
+          }
+        ]
+      },
+      "everyday-english-conversation": {
+        "title": "Everyday English for travel and daily life",
+        "description": "Practise English for directions, shopping, appointments and polite requests using original examples.",
+        "intro": "Everyday English becomes more useful when you can ask questions, understand responses and clarify misunderstandings. Start with situations that are relevant to you.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "Ask for information politely",
+            "paragraphs": [
+              "Use simple patterns such as “Where is…?”, “How much is…?” and “Could you help me…?” For directions, listen for words such as straight, left and right. If you miss a detail, ask the speaker to repeat it."
+            ]
+          },
+          {
+            "heading": "Practise common situations",
+            "paragraphs": [
+              "Take turns as a customer and a shop assistant, or a visitor and a receptionist. Change the details each time rather than memorizing a fixed conversation."
+            ],
+            "bullets": [
+              "Excuse me, where is the bus stop?",
+              "How much does this cost?",
+              "I would like to make an appointment."
+            ]
+          },
+          {
+            "heading": "Repair a misunderstanding",
+            "paragraphs": [
+              "If you are not sure, say “Could you say that more slowly, please?” or repeat the information as a question: “Did you say Tuesday at ten?” Practise listening and answering with a partner."
+            ]
+          }
+        ]
       }
     },
     "fa": {
@@ -704,6 +798,100 @@
             ]
           }
         ]
+      },
+      "english-listening-practice": {
+        "title": "تقویت مهارت شنیداری زبان انگلیسی",
+        "description": "تمرین لیسنینگ انگلیسی برای فهم مفکورۀ اصلی، جزئیات و گفت‌وگوهای روزمره.",
+        "intro": "برای فهمیدن پیام لازم نیست معنی تمام لغات را بدانید. فایل صوتی متناسب با سطح خود انتخاب کنید و هر بار با هدف مشخص به آن گوش بدهید.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "نخست مفکورۀ اصلی را پیدا کنید",
+            "paragraphs": [
+              "فایل صوتی کوتاهی را که متن آن نیز موجود است انتخاب کنید. بار اول بدون دیدن متن گوش بدهید. مشخص کنید چه کسی صحبت می‌کند، موضوع چیست و چرا دربارۀ آن صحبت می‌کند. مفکورۀ اصلی را در یک جمله بنویسید."
+            ]
+          },
+          {
+            "heading": "بار دوم به جزئیات گوش بدهید",
+            "paragraphs": [
+              "این بار اعداد، وقت‌ها، مکان‌ها و دلایل را پیدا کنید. بعد از کوشش خود، متن فایل صوتی را بررسی کنید. یک عبارتی را که تلفظ آن برایتان غیرمنتظره بود یادداشت کنید."
+            ]
+          },
+          {
+            "heading": "تمرین با گفت‌وگوی کوتاه",
+            "paragraphs": [
+              "از هم‌صنفی خود بخواهید این جمله را با صدای بلند بخواند و شما بدون دیدن متن به سوال‌ها پاسخ بدهید: The class starts at nine, but I need to arrive fifteen minutes early."
+            ],
+            "bullets": [
+              "صنف چه وقت آغاز می‌شود؟",
+              "گوینده باید چه وقت برسد؟",
+              "پاسخ: ساعت ۹؛ ساعت ۸:۴۵."
+            ]
+          }
+        ]
+      },
+      "english-job-interview": {
+        "title": "انگلیسی برای مصاحبۀ کاری؛ سوال و تمرین",
+        "description": "آمادگی برای مصاحبۀ کاری به انگلیسی با سوال‌های کاربردی، جواب‌های روشن و تمرین مکالمه.",
+        "intro": "در مصاحبۀ کاری باید تجربۀ واقعی خود را به روش روشن بیان کنید و به سوال‌ها دقیق گوش بدهید. به جای حفظ جواب‌های طولانی، مثال‌های واقعی از کار، تحصیل یا فعالیت‌های داوطلبانه آماده کنید.",
+        "program": "special-speaking",
+        "sections": [
+          {
+            "heading": "خود را کوتاه معرفی کنید",
+            "paragraphs": [
+              "از تحصیلات یا تجربۀ مرتبط و یک مهارت مناسب وظیفه یاد کنید. نمونه: I studied computer science. I enjoy solving problems and working with a team. جواب را مطابق تجربۀ واقعی خود تغییر بدهید."
+            ]
+          },
+          {
+            "heading": "با یک مثال جواب بدهید",
+            "paragraphs": [
+              "در سوال‌های مربوط به مهارت‌ها، وضعیت، مسئولیت، کار انجام‌شده و نتیجۀ آن را شرح بدهید. اگر تجربۀ رسمی کاری ندارید، از یک پروژه یا فعالیت درسی مثال بیاورید. دستاورد غیرواقعی بیان نکنید."
+            ]
+          },
+          {
+            "heading": "مصاحبۀ کوتاه تمرین کنید",
+            "paragraphs": [
+              "جواب‌های ۳۰ تا ۶۰ ثانیه‌ای خود را ضبط کنید و وضوح و مشخص بودن مثال‌ها را بررسی کنید. از هم‌تمرینی خود بخواهید سوال تکمیلی بپرسد."
+            ],
+            "bullets": [
+              "Tell me about yourself.",
+              "Why are you interested in this position?",
+              "Describe a problem you solved.",
+              "Could you tell me more about the role?"
+            ]
+          }
+        ]
+      },
+      "everyday-english-conversation": {
+        "title": "مکالمۀ انگلیسی برای سفر و زندگی روزمره",
+        "description": "تمرین مکالمۀ انگلیسی برای پرسیدن آدرس، خرید، گرفتن وقت ملاقات و درخواست مؤدبانه.",
+        "intro": "انگلیسی روزمره زمانی کاربردی‌تر می‌شود که بتوانید سوال بپرسید، پاسخ را بفهمید و سوءتفاهم را برطرف کنید. از موقعیت‌هایی شروع کنید که در زندگی به آن‌ها ضرورت دارید.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "معلومات را مؤدبانه بپرسید",
+            "paragraphs": [
+              "از ساختارهایی مانند Where is…? و How much is…? و Could you help me…? استفاده کنید. هنگام پرسیدن آدرس به کلماتی مانند straight، left و right گوش بدهید. اگر جزئیاتی را نفهمیدید، درخواست تکرار کنید."
+            ]
+          },
+          {
+            "heading": "موقعیت‌های روزمره را تمرین کنید",
+            "paragraphs": [
+              "به نوبت نقش مشتری و فروشنده یا مراجعه‌کننده و مسئول پذیرش را بازی کنید. هر بار جزئیات را تغییر بدهید تا مکالمه را صرفاً حفظ نکنید."
+            ],
+            "bullets": [
+              "Excuse me, where is the bus stop?",
+              "How much does this cost?",
+              "I would like to make an appointment."
+            ]
+          },
+          {
+            "heading": "سوءتفاهم را برطرف کنید",
+            "paragraphs": [
+              "اگر مطمئن نیستید، بگویید Could you say that more slowly, please? یا معلومات را در قالب سوال تکرار کنید: Did you say Tuesday at ten? با یک هم‌تمرین گوش دادن و پاسخ دادن را تمرین کنید."
+            ]
+          }
+        ]
       }
     },
     "ps": {
@@ -1038,6 +1226,100 @@
               "اصلي ادعا: منظم تمرین په یادولو کې مرسته کولای شي.",
               "دلیل: د لغتونو د بیا یادولو او کارولو فرصتونه.",
               "وڅېړئ چې هره جمله له موضوع سره تړاو لري."
+            ]
+          }
+        ]
+      },
+      "english-listening-practice": {
+        "title": "د انګلیسي اورېدو مهارت او عملي تمرین",
+        "description": "د اصلي مفکورې، جزئیاتو او ورځنیو خبرو د درک لپاره د انګلیسي اورېدو تمرین.",
+        "intro": "د پیغام د درک لپاره د ټولو لغتونو پېژندل اړین نه دي. د خپلې سویې غږیز مواد وټاکئ او هر ځل له یوې ټاکلې موخې سره غوږ ورته ونیسئ.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "لومړی اصلي مفکوره پیدا کړئ",
+            "paragraphs": [
+              "لنډ غږیز مواد له لیکلي متن سره وټاکئ. لومړی له متن پرته واورئ. څوک خبرې کوي، موضوع څه ده او ولې پرې خبرې کوي؟ اصلي مفکوره په یوه جمله ولیکئ."
+            ]
+          },
+          {
+            "heading": "بیا جزئیاتو ته غوږ ونیسئ",
+            "paragraphs": [
+              "دویم ځل شمېرې، وختونه، ځایونه او دلیلونه پیدا کړئ. له خپلې هڅې وروسته لیکلی متن وګورئ. هغه عبارت ولیکئ چې غږ یې درته نوی و."
+            ]
+          },
+          {
+            "heading": "له لنډې جملې سره تمرین",
+            "paragraphs": [
+              "له ملګري وغواړئ چې دا جمله ولولي او تاسې له متن پرته پوښتنو ته ځواب ورکړئ: The class starts at nine, but I need to arrive fifteen minutes early."
+            ],
+            "bullets": [
+              "ټولګی څه وخت پیلېږي؟",
+              "ویونکی څه وخت باید ورسېږي؟",
+              "ځوابونه: نهه بجې؛ اته بجې او پنځه څلوېښت دقیقې."
+            ]
+          }
+        ]
+      },
+      "english-job-interview": {
+        "title": "د کار مرکې لپاره انګلیسي او تمرین",
+        "description": "په انګلیسي د کار مرکې لپاره عامې پوښتنې، روښانه ځوابونه او د خبرو تمرین.",
+        "intro": "د کار په مرکه کې خپله رښتینې تجربه په روښانه توګه بیان کړئ او پوښتنو ته غوږ ونیسئ. د اوږدو ځوابونو د حفظ پر ځای له کار، زده‌کړې یا رضاکارانه فعالیتونو څخه بېلګې چمتو کړئ.",
+        "program": "special-speaking",
+        "sections": [
+          {
+            "heading": "ځان په لنډ ډول معرفي کړئ",
+            "paragraphs": [
+              "اړونده زده‌کړه یا تجربه او د دندې لپاره یو مناسب مهارت یاد کړئ. بېلګه: I studied computer science. I enjoy solving problems and working with a team. ځواب له خپلې رښتینې تجربې سره برابر کړئ."
+            ]
+          },
+          {
+            "heading": "له بېلګې سره ځواب ورکړئ",
+            "paragraphs": [
+              "د مهارتونو په اړه پوښتنه کې حالت، خپل مسوولیت، ترسره شوی کار او پایله بیان کړئ. که رسمي کاري تجربه نه لرئ، له درسي پروژې څخه بېلګه ورکړئ. ناسمې لاسته راوړنې مه بیانوئ."
+            ]
+          },
+          {
+            "heading": "لنډه مرکه تمرین کړئ",
+            "paragraphs": [
+              "د ۳۰ تر ۶۰ ثانیو ځوابونه ثبت کړئ او روښانتیا یې وڅېړئ. له ملګري وغواړئ چې بله اړونده پوښتنه وکړي."
+            ],
+            "bullets": [
+              "Tell me about yourself.",
+              "Why are you interested in this position?",
+              "Describe a problem you solved.",
+              "Could you tell me more about the role?"
+            ]
+          }
+        ]
+      },
+      "everyday-english-conversation": {
+        "title": "د سفر او ورځني ژوند لپاره انګلیسي خبرې",
+        "description": "د لارې پوښتلو، پېرودلو، لیدنې وخت ټاکلو او مؤدبانه غوښتنو لپاره د انګلیسي تمرین.",
+        "intro": "ورځنۍ انګلیسي هغه مهال ډېره ګټوره ده چې پوښتنه کولای، ځواب درک کولای او ناسم پوهاوی سمولای شئ. له هغو حالتونو پیل وکړئ چې په ژوند کې ورته اړتیا لرئ.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "معلومات په ادب وغواړئ",
+            "paragraphs": [
+              "د Where is…? او How much is…? او Could you help me…? په څېر جوړښتونه وکاروئ. د لارې پوښتلو پر مهال straight، left او right ته غوږ ونیسئ. که جزئیات مو درک نه کړل، د تکرار غوښتنه وکړئ."
+            ]
+          },
+          {
+            "heading": "ورځني حالتونه تمرین کړئ",
+            "paragraphs": [
+              "یو ځل د پېرودونکي او بل ځل د پلورونکي رول ولوبوئ. هر ځل معلومات بدل کړئ ترڅو خبرې یوازې حفظ نه کړئ."
+            ],
+            "bullets": [
+              "Excuse me, where is the bus stop?",
+              "How much does this cost?",
+              "I would like to make an appointment."
+            ]
+          },
+          {
+            "heading": "ناسم پوهاوی سم کړئ",
+            "paragraphs": [
+              "که ډاډه نه یاست، ووایئ Could you say that more slowly, please? یا معلومات په پوښتنه کې تکرار کړئ: Did you say Tuesday at ten? له ملګري سره اورېدل او ځواب ورکول تمرین کړئ."
             ]
           }
         ]
