@@ -6,7 +6,7 @@ function v2AcademicEnglishPage(locale,cms){
  const title=locale==="en"?"English for Academic Purposes (EAP) in Kabul | Four Levels | The TOEFL House":locale==="fa"?"انگلیسی اکادمیک EAP در کابل | چهار سطح، سه مجموعهٔ درسی و فیس | تافل هوس":"اکاډمیکه انګلیسي EAP | څلور کچې او فیس | تافل هوس";
  const desc=locale==="en"?"EAP 1–4 at The TOEFL House: four two-month levels; three instructors, three textbook series per level. AFN 1,000/month, AFN 2,000/level. Free assessment.":locale==="fa"?"EAP تافل هوس: چهار سطح دوماهه، سه استاد و سه مجموعهٔ درسی در هر سطح. فیس ماهانه ۱٬۰۰۰ افغانی؛ تعیین سطح رایگان.":"EAP د تافل هوس څلور دوه میاشتني کچې، په هره کچه درې ښوونکي او درې درسي لړۍ لري. میاشتنی فیس ۱٬۰۰۰ او د هرې کچې فیس ۲٬۰۰۰ افغانۍ.";
  const schema=[{"@context":"https://schema.org","@type":"Course","name":"English for Academic Purposes (EAP)","description":desc,"courseCode":"EAP","educationalLevel":"EAP 1–EAP 4","provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The TOEFL House","item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":"English for Academic Purposes","item":V2_ORIGIN+route}]}];
- const heading=v2SubpageHead(locale,route,title,desc,schema),apply=p+"admissions/?program=academic-english";
+ const heading=v2SubpageHead(locale,route,title,desc,schema),apply=v2AdmissionHref(locale,"academic-english");
  const feeMonth=locale==="en"?"AFN 1,000":locale==="fa"?"۱٬۰۰۰ افغانی":"۱٬۰۰۰ افغانۍ";
  const feeLevel=locale==="en"?"AFN 2,000":locale==="fa"?"۲٬۰۰۰ افغانی":"۲٬۰۰۰ افغانۍ";
  const facts=c.facts.map(([n,desc])=>'<div class="eap-fact"><strong>'+v2T(n)+'</strong><span>'+v2T(desc)+'</span></div>').join("");
@@ -28,5 +28,5 @@ function v2AcademicEnglishPage(locale,cms){
  '<section class="eap-fees section" id="eap-fees"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+v2T(c.feeLabel)+'</p><h2>'+v2T(c.feeTitle)+'</h2></div><div class="eap-fee-grid"><div class="eap-fee-card"><small>'+v2T(c.feeMonth)+'</small><strong>'+v2T(feeMonth)+'</strong></div><div class="eap-fee-card eap-fee-featured"><small>'+v2T(c.feeTerm)+'</small><strong>'+v2T(feeLevel)+'</strong></div></div><p class="eap-fee-note">'+v2T(c.feeNote)+'</p></div></section>'+
  '<section class="eap-faq section"><div class="shell eap-faq-grid"><div><p class="eyebrow">'+v2T(c.faqLabel)+'</p><h2>'+v2T(c.faqTitle)+'</h2></div><div class="eap-faq-list">'+questions+'</div></div></section>'+
  '<section class="eap-bottom"><div class="shell eap-bottom-inner"><div><p class="eyebrow">'+v2T(c.ctaLabel)+'</p><h2>'+v2T(c.ctaTitle)+'</h2><p>'+v2T(c.ctaText)+'</p></div><div class="eap-bottom-actions"><a class="button button-white" href="'+apply+'">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a><a class="eap-bottom-link" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.secondary)+'</a></div></div></section></main>'+
- v2Footer(site,locale,cms);
+ v2Footer(site,locale,cms,false,"academic-english");
 }
