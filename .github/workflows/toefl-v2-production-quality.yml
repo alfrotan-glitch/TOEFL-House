@@ -41,6 +41,7 @@ jobs:
         run: |
           node --check cloudflare/site-v2/dist/_worker.js
           node --check cloudflare/site-v2/site.js
+          node --check cloudflare/site-v2/study-tools.js
       - name: Verify CMS, multilingual pages, conversion tracking and fallback
         run: |
           node --test cloudflare/site-v2/tests/*.test.mjs

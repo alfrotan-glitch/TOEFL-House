@@ -3,13 +3,14 @@
 "use strict";
 // Preserve anonymous campaign attribution across same-tab course navigation,
 // including previews where production analytics are intentionally disabled.
+var safeSource="",safeCampaign="";
 try{
  var utm=new URLSearchParams(location.search);
  var utmSource=utm.get("utm_source")||utm.get("s");
  var utmCampaign=utm.get("utm_campaign")||utm.get("c");
  function safeUtm(x,max){return typeof x==="string"&&x.length<=max&&/^[a-z0-9][a-z0-9_-]*$/.test(x)?x:"";}
- var safeSource=safeUtm(utmSource,32);
- var safeCampaign=safeUtm(utmCampaign,48);
+ safeSource=safeUtm(utmSource,32);
+ safeCampaign=safeUtm(utmCampaign,48);
  if(safeSource||safeCampaign){
   sessionStorage.setItem("th_campaign",JSON.stringify({source:safeSource||"website",campaign:safeCampaign||"site_cta"}));
  }
@@ -90,6 +91,8 @@ if(enquiry){
    if(allowed(courseChoice,courseChoice.value))params.set("program",courseChoice.value);
    if(allowed(formatChoice,formatChoice.value))params.set("format",formatChoice.value);
    if(allowed(timeChoice,timeChoice.value))params.set("when",timeChoice.value);
+   if(safeSource)params.set("utm_source",safeSource);
+   if(safeCampaign)params.set("utm_campaign",safeCampaign);
    link.setAttribute("href",dest.pathname+(params.size?"?"+params.toString():""));
   });
  }

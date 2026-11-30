@@ -258,7 +258,7 @@ function v2HomeQuickPaths(locale){
  const c=V2_HOME_PATHS[locale],p=v2Prefix(locale),ids=["general-english","academic-english","toefl-preparation"];
  return '<div class="shell home-paths"><nav class="goal-finder" aria-label="'+v2T(c.label)+'"><div class="goal-finder-intro"><strong>'+v2T(c.label)+'</strong><span>'+v2T(c.hint)+'</span></div><div class="goal-finder-links">'+ids.map((id,i)=>'<a href="'+p+'courses/'+id+'/">'+'<span class="home-path-label"><small lang="en" dir="ltr">'+["GENERAL ENGLISH","EAP","TOEFL iBT"][i]+'</small><strong>'+v2T(c.links[i])+'</strong></span><span aria-hidden="true">↗</span></a>').join("")+'</div></nav></div>';
 }
-function v2Programs(c,content,locale){
+function v2Programs(c,content,locale,compareHtml=""){
  const prefix=v2Prefix(locale);
  const src=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
  const goal=V2_GOALS[locale],goalNav='<nav class="goal-finder" aria-label="'+v2T(goal.label)+'"><div class="goal-finder-intro"><strong>'+v2T(goal.title)+'</strong><span>'+v2T(goal.hint)+'</span></div><div class="goal-finder-links">'+goal.items.map(([id,label])=>'<a href="#course-'+id+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a>').join("")+'</div></nav>';
@@ -281,7 +281,7 @@ function v2Programs(c,content,locale){
   if(reviewed[locale]?.[id])desc=reviewed[locale][id];
   return '<article id="course-'+id+'" class="course-card '+(id==="toefl-preparation"?"course-featured":"")+'"><div class="course-top"><span class="course-number">'+v2CourseGlyph(i)+'</span><span class="course-mark" aria-hidden="true">↗</span></div><h3>'+v2T(c.courseNames[i]||program.title||id)+'</h3>'+(id==="academic-english"?'<bdi class="course-full-name" lang="en" dir="ltr">EAP (English for Academic Purposes)</bdi>':"")+'<p class="course-copy">'+v2Short(desc,160)+'</p><div class="course-bottom"><span><small>'+v2T(c.courseDuration)+'</small><strong>'+v2Short(duration||"",85)+'</strong></span><a aria-label="'+v2T(c.courseDetail+' — '+(program.title||c.courseNames[i]))+'" href="'+prefix+'courses/'+id+'/">'+v2T(c.courseDetail)+' <span aria-hidden="true">↗</span></a></div></article>';
  }).join("");
- return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div>'+goalNav+'<div class="courses-grid">'+cards+'</div></div></section>';
+ return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div>'+goalNav+'<div class="courses-grid">'+cards+'</div>'+compareHtml+'</div></section>';
 }
 function v2ShiftParts(shift,locale){
  const raw=locale==="fa"?(shift.timeFa||shift.timeEn||""):(shift.timeEn||"");
@@ -320,7 +320,7 @@ function v2Schedule(c,content,locale){
 function v2CleanFaqAnswer(value){
  return String(value||"").replace(/\s*(?:رایگان‌بودن تعیین سطح به معنای رایگان‌بودن صنف‌ها نیست|It does not make course tuition free|د سویې وړیا ارزونه د دې معنا نه لري چې درسي ټولګي هم وړیا دي)\.?/gi,"").trim();
 }
-function v2Faq(c,content,locale){
+function v2FaqEntries(c,content,locale){
  const raw=locale==="ps"?content.pashto.faq:content.main.locales[locale].faq;
  const items=(Array.isArray(raw)?raw:raw?.items)||[];
  const prioritized=[
@@ -329,7 +329,13 @@ function v2Faq(c,content,locale){
   items.find(x=>/آنلاین|online|آنلاين/i.test(x.q||x.question||""))
  ].filter(Boolean);
  const list=prioritized.length===3?prioritized:items.slice(0,3);
- const entries=list.length?list.map(x=>[x.q||x.question,x.a||x.answer]):c.fallbackFaq;
+ return list.length?list.map(x=>[x.q||x.question,x.a||x.answer]):c.fallbackFaq;
+}
+function v2FaqSchema(entries){
+ return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":entries.map(([q,a])=>({"@type":"Question","name":String(q??"").replace(/خانه موفقیت/g,"تافل هوس").trim().slice(0,220),"acceptedAnswer":{"@type":"Answer","text":v2CleanFaqAnswer(String(a??"").replace(/خانه موفقیت/g,"تافل هوس")).slice(0,800)}}))};
+}
+function v2Faq(c,content,locale){
+ const entries=v2FaqEntries(c,content,locale);
  return '<section class="faq-section section" id="faq"><div class="shell faq-layout"><div class="faq-aside"><p class="eyebrow">'+v2T(c.faqLabel)+'</p><h2>'+v2T(c.faqTitle)+'</h2><p>'+v2T(c.faqLead)+'</p><a class="text-link" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.faqMore)+' <span aria-hidden="true">↗</span></a></div><div class="faq-list">'+entries.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2Short(q,160)+'<span class="faq-plus" aria-hidden="true"></span></summary><p>' +v2T(v2CleanFaqAnswer(a),680)+'</p></details>').join("")+'</div></div></section>';
 }
 const V2_SOCIAL=Object.freeze({facebook:"https://www.facebook.com/thetoeflhouse",instagram:"https://www.instagram.com/the_toefl_house_/"});
@@ -523,18 +529,23 @@ const V2_CAMPUS_DESIGN={
  fa:["محیط آموزشی ما","نمای پیشنهادی ساختمان تافل هوس","تصویر طرح پیشنهادی نمای ساختمان و محوطه؛ عکس وضعیت فعلی ساختمان نیست.","نمای پیشنهادی سرخ و سفید ساختمان تافل هوس و محوطهٔ سبز"],
  ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د ودانۍ او انګړ وړاندیز شوې طرحه؛ د اوسني حالت عکس نه دی.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
 };
+const v2CampusBindingCache=new WeakMap();
 async function v2CampusDesignAvailable(request,env){
- if(!env?.CAMPUS_ASSETS&&!env?.ASSETS)return false;
+ const store=env?.CAMPUS_ASSETS||env?.ASSETS;
+ if(!store)return false;
+ if(v2CampusBindingCache.get(store)===true)return true;
  try{
   const files=await Promise.all([640,1536].map(width=>campusPublicAsset(new Request(new URL("/assets/campus/toefl-campus-"+width+".webp",request.url),{method:"HEAD"}),env)));
-  return files.every(r=>r.ok&&/^image\/webp(?:;|$)/i.test(r.headers.get("content-type")||""));
+  const ok=files.every(r=>r.ok&&/^image\/webp(?:;|$)/i.test(r.headers.get("content-type")||""));
+  if(ok)v2CampusBindingCache.set(store,true);
+  return ok;
  }catch{return false;}
 }
 function v2CampusDesign(locale){
  const [label,title,caption,alt]=V2_CAMPUS_DESIGN[locale];
  return '<section class="section campus-showcase" aria-labelledby="campus-design-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(label)+'</p><h2 id="campus-design-title">'+v2T(title)+'</h2></div></div><figure><img src="/assets/campus/toefl-campus-1536.webp" srcset="/assets/campus/toefl-campus-640.webp 640w, /assets/campus/toefl-campus-1536.webp 1536w" sizes="(max-width:760px) calc(100vw - 36px), 1180px" width="1536" height="864" loading="lazy" decoding="async" alt="'+v2T(alt)+'"><figcaption>'+v2T(caption)+'</figcaption></figure></div></section>';
 }
-function v2Page(locale,content,campusDesign=false){
+function v2Page(locale,content,campusDesign=false,compareHtml=""){
  const c=V2_COPY[locale],prefix=v2Prefix(locale),canonical=V2_ORIGIN+prefix;
  const [title,desc]={
   en:["English and TOEFL in Dasht-e-Barchi, Kabul | The TOEFL House","Study General English, Academic English (EAP), speaking and TOEFL iBT preparation in Dasht-e-Barchi, Kabul. Request a free placement assessment."],
@@ -542,12 +553,13 @@ function v2Page(locale,content,campusDesign=false){
   ps:["په دشت برچي، کابل کې د انګلیسي او TOEFL کورسونه | تافل هوس","په دشت برچي، کابل کې عمومي او اکاډمیکه انګلیسي (EAP)، خبرې اترې او د TOEFL iBT چمتووالی. د سویې د وړیا ارزونې غوښتنه وکړئ."]
  }[locale];
  const language="<link rel=\"alternate\" hreflang=\"en\" href=\""+V2_ORIGIN+"/\"><link rel=\"alternate\" hreflang=\"fa-AF\" href=\""+V2_ORIGIN+"/fa/\"><link rel=\"alternate\" hreflang=\"ps-AF\" href=\""+V2_ORIGIN+"/ps/\"><link rel=\"alternate\" hreflang=\"x-default\" href=\""+V2_ORIGIN+"/\">";
- const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),v2CourseListSchema(locale,content)]).replace(/</g,"\\u003c");
+ const webSiteSchema={"@context":"https://schema.org","@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"The TOEFL House","url":canonical,"inLanguage":c.lang,"publisher":{"@id":V2_ORG_ID}};
+ const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),v2CourseListSchema(locale,content),webSiteSchema,v2FaqSchema(v2FaqEntries(c,content,locale))]).replace(/</g,"\\u003c");
  return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<link rel="icon" href="' + V2_LOGO + '"><link rel="preload"'+(locale==="fa"?'':' media="(min-width: 761px)"')+' href="'+V2_IMG_640+'" as="image" fetchpriority="high"><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
  +v2Header(c,locale)
  +'<main id="main"><section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" '+(locale==="fa"?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>'
  +v2HomeQuickPaths(locale)
- +v2Programs(c,content,locale)
+ +v2Programs(c,content,locale,compareHtml)
  +v2Stats(c,content,locale)
  +v2SemesterCampaign(locale)
  +v2Schedule(c,content,locale)
@@ -562,13 +574,12 @@ function v2Page(locale,content,campusDesign=false){
 async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
  try{
-  const data=await v2Cms(env);
+  const [data,campusDesign,compareHtml]=await Promise.all([v2Cms(env),v2CampusDesignAvailable(request,env),v2ProgramComparison(locale)]);
   const url=new URL(request.url),preview=noindex(url.hostname);
   // Owner-provided public Google Search Console verification; canonical root only.
   const verification=!preview&&url.pathname==="/"&&locale==="en"?'<meta name="google-site-verification" content="7VpVk0oXF52ka_rLJz8o3fd-W4lEyYgDW86t4HMrL7I">':"";
-  const campusDesign=await v2CampusDesignAvailable(request,env);
-  const html=v2DariEditorial(v2Page(locale,data,campusDesign),locale).replace("</head>",v2EditorialStyles()+verification+"</head>");
-  const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":V2_COPY[locale].lang,"Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
+  const html=v2DariEditorial(v2Page(locale,data,campusDesign,compareHtml),locale).replace("</head>",v2EditorialStyles()+verification+"</head>");
+  const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Cross-Origin-Opener-Policy":"same-origin","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":V2_COPY[locale].lang,"Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' https://d2ol7oe51mr4n9.cloudfront.net; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
   if(preview)headers.set("X-Robots-Tag","noindex, nofollow, noarchive");
   return new Response(request.method==="HEAD"?null:html,{status:200,headers});
  }catch(error){
@@ -588,7 +599,7 @@ function v2NotFound(request){
  +v2Header(c,locale,"404/")
  +'<main id="main"><section class="notfound-section"><div class="shell"><div class="notfound-inner"><span class="notfound-code" dir="ltr" aria-hidden="true">404</span><h1>'+v2T(c.notFoundTitle)+'</h1><p>'+v2T(c.notFoundText)+'</p><div class="notfound-actions"><a class="button button-primary button-xl" href="'+prefix+'">'+v2T(c.notFoundHome)+'</a><a class="button button-quiet button-xl" href="'+prefix+'#programs">'+v2T(c.navPrograms)+'</a></div></div></div></section></main>'
  +v2Footer(c,locale,undefined)+'</body></html>';
- const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":c.lang,"X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
+ const headers=new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache, no-store, must-revalidate","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Cross-Origin-Opener-Policy":"same-origin","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Language":c.lang,"X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://toefl-house-conversions.alfrotan2.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me"});
  return new Response(request.method==="HEAD"?null:v2DariEditorial(html,locale),{status:404,headers});
 }
 
@@ -654,5 +665,5 @@ function v2BeyondBorders(locale){
 }
 
 function v2EditorialStyles(){
- return '<link rel="stylesheet" href="/__th/v2/editorial.css?v='+V2_EDITION_REV+'">';
+ return '';
 }
