@@ -51,6 +51,28 @@ function publicMigrationRedirect(request,url){
   // Concatenate only fixed trusted origin with an allowlisted path and its query.
   return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+path+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
 }
+const CAMPUS_PUBLIC_PATHS=new Set(["/assets/campus/toefl-campus-640.webp","/assets/campus/toefl-campus-1536.webp"]);
+// Exact public assets only. Never forward credentials, arbitrary paths or request bodies.
+async function campusPublicAsset(request,env){
+ const url=new URL(request.url);
+ if(!CAMPUS_PUBLIC_PATHS.has(url.pathname))return null;
+ if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{"Allow":"GET, HEAD","Cache-Control":"no-store"}});
+ const clean=new Request(new URL(url.pathname,url.origin),{method:request.method});
+ for(const store of [env?.CAMPUS_ASSETS,env?.ASSETS]){
+  if(!store)continue;
+  try{
+   const r=await store.fetch(clean);
+   if(!r.ok||!/^image\/webp(?:;|$)/i.test(r.headers.get("Content-Type")||""))continue;
+   const headers=new Headers(r.headers);
+   headers.set("Cache-Control","public,max-age=31536000,immutable");
+   headers.set("Cross-Origin-Resource-Policy","same-origin");
+   headers.set("X-Content-Type-Options","nosniff");
+   if(noindex(url.hostname))headers.set("X-Robots-Tag","noindex");
+   return new Response(request.method==="HEAD"?null:r.body,{status:200,headers});
+  }catch(error){console.error("Campus image unavailable",String(error));}
+ }
+ return new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
+}
 function v2PublicSitemap(request,format="xml"){
   // Use the same canonical locale URLs for every alternate, including self.
   // Do not claim a modification date merely because an unrelated build ran.
@@ -125,6 +147,7 @@ export default {
     if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname))return v2ServeLegacyTools(request,env);
     const legacyCmsPath=/^\/(?:admin|api\/admin|api\/owner\/setup|owner\/setup|owner\/setup\.js)(?:\/|$)/i.test(url.pathname);
     const legacyMediaPath=url.pathname.startsWith("/media/");
+    if(CAMPUS_PUBLIC_PATHS.has(url.pathname))return campusPublicAsset(request,env);
     const legacyAssetPath=url.pathname.startsWith("/assets/");
     if(legacyAssetPath&&["GET","HEAD"].includes(request.method)&&env?.ASSETS){
       try{

@@ -523,9 +523,9 @@ const V2_CAMPUS_DESIGN={
  ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د ودانۍ او انګړ وړاندیز شوې طرحه؛ د اوسني حالت عکس نه دی.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
 };
 async function v2CampusDesignAvailable(request,env){
- if(!env?.ASSETS)return false;
+ if(!env?.CAMPUS_ASSETS&&!env?.ASSETS)return false;
  try{
-  const files=await Promise.all([640,1536].map(width=>env.ASSETS.fetch(new Request(new URL("/assets/campus/toefl-campus-"+width+".webp",request.url),{method:"HEAD"}))));
+  const files=await Promise.all([640,1536].map(width=>campusPublicAsset(new Request(new URL("/assets/campus/toefl-campus-"+width+".webp",request.url),{method:"HEAD"}),env)));
   return files.every(r=>r.ok&&/^image\/webp(?:;|$)/i.test(r.headers.get("content-type")||""));
  }catch{return false;}
 }
