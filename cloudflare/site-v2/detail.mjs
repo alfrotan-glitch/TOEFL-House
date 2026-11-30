@@ -150,7 +150,7 @@ async function v2Detail(request,env,locale,kind,id){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
  try{
   const cms=await v2Cms(env);
-  const body=kind==="admissions"?v2AdmissionsPage(locale,cms):v2CoursePage(locale,cms,id);
+  const body=kind==="admissions"?v2AdmissionsPage(locale,cms):await v2CoursePage(locale,cms,id);
   if(!body)return null;
   return v2SubpageResponse(request,body,locale);
  }catch(error){
