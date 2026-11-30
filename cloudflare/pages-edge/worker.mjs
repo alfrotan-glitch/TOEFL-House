@@ -37,6 +37,20 @@ function noindex(host){return !isProductionHost(host);}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
+// Only published, idempotent public URLs migrate. Legacy staff and API sessions
+// remain host-bound and operational; previews and lookalike hosts never redirect.
+function publicMigrationRedirect(request,url){
+  if(!["GET","HEAD"].includes(request.method))return null;
+  if(![LEGACY_PUBLIC_HOST,"www.toeflhouse.com"].includes(url.hostname))return null;
+  const path=url.pathname;
+  const normalized=path.endsWith("/")?path:path+"/";
+  const publicRoutes=["/","/admissions/","/guides/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
+  const isPublic=["","/fa","/ps"].some(prefix=>publicRoutes.some(route=>normalized===prefix+route));
+  const isDiscovery=["/sitemap.xml","/sitemap.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
+  if(!isPublic&&!isDiscovery)return null;
+  // Concatenate only fixed trusted origin with an allowlisted path and its query.
+  return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+path+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
+}
 function v2PublicSitemap(request,format="xml"){
   // Use the same canonical locale URLs for every alternate, including self.
   // Do not claim a modification date merely because an unrelated build ran.
@@ -99,6 +113,8 @@ function staticResponse(request,content,type,revision){
 export default {
   async fetch(request,env,ctx){
     const url=new URL(request.url);
+    const migration=publicMigrationRedirect(request,url);
+    if(migration)return migration;
     // Preview deployments are strictly read-only; enforce before every route, including internal CMS.
     if(noindex(url.hostname)&&!["GET","HEAD","OPTIONS"].includes(request.method)){
       return new Response("Preview is read-only",{status:403,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
