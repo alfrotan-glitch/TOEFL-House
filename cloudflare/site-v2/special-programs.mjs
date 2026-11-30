@@ -8,7 +8,7 @@ function v2SpecialProgramPage(locale,cms,id){
  const isSpeaking=id==="special-speaking",apply=prefix+"admissions/?program="+id,detailAnchor="#program-detail";
  const safe=v2T;
  const schema=[
- {"@context":"https://schema.org","@type":"Course","name":isSpeaking?"Special Speaking":"TOEFL iBT Preparation","description":page.description,"provider":{"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route,"timeRequired":isSpeaking?"P2M":"P4M","inLanguage":[site.lang,"en"],"offers":isSpeaking?{"@type":"Offer","price":"2000","priceCurrency":"AFN","description":"Full two-month semester; tuition only"}:undefined},
+ {"@context":"https://schema.org","@type":"Course","name":isSpeaking?"Special Speaking":"TOEFL iBT Preparation","description":page.description,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route,"timeRequired":isSpeaking?"P2M":"P4M","inLanguage":[site.lang,"en"],"offers":isSpeaking?{"@type":"Offer","price":"2000","priceCurrency":"AFN","description":"Full two-month semester; tuition only"}:undefined},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":page.title,"item":V2_ORIGIN+route}]}
  ];
  const heading=v2SubpageHead(locale,route,page.meta,page.description,schema);
