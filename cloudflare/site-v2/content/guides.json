@@ -242,6 +242,131 @@
             ]
           }
         ]
+      },
+      "english-grammar-practice": {
+        "title": "English grammar: learn through practice",
+        "description": "Practise present and past tenses, question forms and sentence structure with original English grammar exercises.",
+        "intro": "Grammar helps you express meaning accurately. Start with one useful contrast, then use it in your own speech and writing.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "Present simple or past simple?",
+            "paragraphs": [
+              "Use the present simple for routines and general facts, and the past simple for completed events in the past. Compare “I study English every day” and “I studied English yesterday.” Irregular verbs change differently: go → went."
+            ]
+          },
+          {
+            "heading": "Form questions and negatives",
+            "paragraphs": [
+              "With ordinary verbs, use do or does for present simple questions and did for past simple questions. After did, use the base form: “Did you go?” not “Did you went?” The verb be follows a different pattern: “Are you ready?”"
+            ]
+          },
+          {
+            "heading": "Try it and check your answers",
+            "paragraphs": [
+              "Complete the sentences before reading the answers. Then write three sentences about your own week and turn one into a question."
+            ],
+            "bullets": [
+              "She ___ English every day. (study)",
+              "Yesterday we ___ to class. (go)",
+              "___ you watch the lesson yesterday?",
+              "Answers: studies; went; Did."
+            ]
+          }
+        ]
+      },
+      "english-vocabulary-practice": {
+        "title": "How to build English vocabulary",
+        "description": "Learn new English words with context, spaced review, common word combinations and an active vocabulary exercise.",
+        "intro": "Knowing a word means more than recognizing its translation. Learn how it sounds, how it behaves in a sentence and which words commonly accompany it.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "Learn expressions, not isolated lists",
+            "paragraphs": [
+              "Instead of memorizing decision alone, learn make a decision. Read an example, say it aloud, then create your own sentence. Other examples include take notes and pay attention."
+            ]
+          },
+          {
+            "heading": "Review from memory",
+            "paragraphs": [
+              "Write the meaning or a question on one side of a card and the expression on the other. Try recalling the expression before checking. Review after a day, later in the week and again when recall becomes difficult."
+            ]
+          },
+          {
+            "heading": "A practical exercise",
+            "paragraphs": [
+              "Read: “Before the lecture, I make a plan. During the lecture, I take notes and pay attention to examples.” Close the text and explain the routine using three expressions. Then write a sentence about your own learning."
+            ],
+            "bullets": [
+              "make a plan",
+              "take notes",
+              "pay attention to"
+            ]
+          }
+        ]
+      },
+      "english-pronunciation-practice": {
+        "title": "Improve English pronunciation and clarity",
+        "description": "Practise English pronunciation through word stress, listening, sound contrasts and short recordings.",
+        "intro": "The aim is understandable speech, not copying a particular accent. Choose one feature at a time and listen for differences before trying to produce them.",
+        "program": "special-speaking",
+        "sections": [
+          {
+            "heading": "Notice word stress",
+            "paragraphs": [
+              "Listen to a dictionary recording and mark the stronger syllable. For example, in TAble the first syllable is stressed; in beGIN the second is stressed. Say each word inside a short sentence."
+            ]
+          },
+          {
+            "heading": "Listen for sound contrasts",
+            "paragraphs": [
+              "Try ship and sheep. Listen to reliable audio examples, then record yourself saying “I saw a ship” and “I saw a sheep.” Compare the vowel sounds, not just their spelling."
+            ]
+          },
+          {
+            "heading": "Practise short meaningful speech",
+            "paragraphs": [
+              "Read a short sentence, listen to an example and repeat it at a comfortable speed. Then record a new sentence without reading. Ask a listener whether the meaning is clear and focus on one correction at a time."
+            ],
+            "bullets": [
+              "I need a little more time.",
+              "Could you explain that again?",
+              "I will meet you after class."
+            ]
+          }
+        ]
+      },
+      "academic-reading-writing": {
+        "title": "Academic reading and writing in English",
+        "description": "Learn to identify main ideas, take useful notes and write a clear academic paragraph with an original exercise.",
+        "intro": "Academic English requires more than difficult vocabulary. It helps you understand evidence, distinguish claims from support and communicate an organized argument.",
+        "program": "academic-english",
+        "sections": [
+          {
+            "heading": "Read for structure and evidence",
+            "paragraphs": [
+              "Before reading closely, look at the title and headings. Identify the main claim, then distinguish examples and evidence from the writer’s opinion. Note a question if something is unclear."
+            ]
+          },
+          {
+            "heading": "Write a focused paragraph",
+            "paragraphs": [
+              "Begin with a clear topic sentence, add supporting reasons or evidence and explain how they relate to the main point. When using another writer’s ideas, paraphrase accurately and acknowledge the source."
+            ]
+          },
+          {
+            "heading": "Apply the method",
+            "paragraphs": [
+              "Read this original example: “Regular practice can help learners remember useful expressions. Short review sessions give learners opportunities to recall words and use them again.” Identify the main claim and supporting reason. Write a paragraph about your own study routine and revise it for clarity."
+            ],
+            "bullets": [
+              "Main claim: regular practice can support recall.",
+              "Supporting reason: repeated opportunities to retrieve and use expressions.",
+              "Check whether each sentence supports your topic."
+            ]
+          }
+        ]
       }
     },
     "fa": {
@@ -454,6 +579,131 @@
             ]
           }
         ]
+      },
+      "english-grammar-practice": {
+        "title": "آموزش و تمرین گرامر زبان انگلیسی",
+        "description": "گرامر انگلیسی را با تمرین زمان حال و گذشته، سوال‌سازی و ساختار جمله یاد بگیرید.",
+        "intro": "گرامر به شما کمک می‌کند مفهوم را دقیق بیان کنید. از یک ساختار کاربردی آغاز کنید و آن را در صحبت و نوشتهٔ خود به کار ببرید.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "حال ساده و گذشتۀ ساده",
+            "paragraphs": [
+              "برای عادت‌ها و واقعیت‌های عمومی از حال ساده و برای رویدادهای پایان‌یافته در گذشته از گذشتۀ ساده استفاده کنید. دو مثال: I study English every day. و I studied English yesterday. بعضی افعال بی‌قاعده‌اند، مانند go که در گذشته went می‌شود."
+            ]
+          },
+          {
+            "heading": "ساختن سوال و جملۀ منفی",
+            "paragraphs": [
+              "برای سوال‌های حال ساده با افعال عادی از do یا does و برای گذشتۀ ساده از did استفاده کنید. بعد از did فعل به شکل اصلی می‌آید: Did you go? فعل be ساختار دیگری دارد، مانند Are you ready?"
+            ]
+          },
+          {
+            "heading": "تمرین با پاسخ",
+            "paragraphs": [
+              "پیش از دیدن پاسخ‌ها، جای خالی را تکمیل کنید. سپس سه جمله دربارۀ هفتۀ خود بنویسید و یکی را به سوال تبدیل کنید."
+            ],
+            "bullets": [
+              "She ___ English every day. (study)",
+              "Yesterday we ___ to class. (go)",
+              "___ you watch the lesson yesterday?",
+              "پاسخ‌ها: studies؛ went؛ Did."
+            ]
+          }
+        ]
+      },
+      "english-vocabulary-practice": {
+        "title": "چگونه لغات انگلیسی را یاد بگیریم؟",
+        "description": "روش یادگیری لغات انگلیسی در جمله، مرور فاصله‌دار و تمرین کاربردی واژگان.",
+        "intro": "دانستن یک لغت تنها به معنای شناختن ترجمۀ آن نیست. تلفظ، کاربرد در جمله و کلماتی را که معمولاً در کنار آن می‌آیند نیز یاد بگیرید.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "عبارت‌ها را یاد بگیرید، نه فهرست‌های جداگانه",
+            "paragraphs": [
+              "به جای حفظ decision به تنهایی، عبارت make a decision را یاد بگیرید. یک جمله بخوانید، با صدای بلند تکرار کنید و مثال خود را بسازید. take notes و pay attention نیز نمونه‌های کاربردی‌اند."
+            ]
+          },
+          {
+            "heading": "از حافظه جواب بدهید",
+            "paragraphs": [
+              "معنی یا سوال را روی یک طرف کارت و عبارت انگلیسی را روی طرف دیگر بنویسید. نخست تلاش کنید جواب را به یاد بیاورید، سپس کارت را ببینید. فردا، در جریان هفته و زمانی که یادآوری دشوار می‌شود، مرور کنید."
+            ]
+          },
+          {
+            "heading": "تمرین کاربردی",
+            "paragraphs": [
+              "این متن را بخوانید: Before the lecture, I make a plan. During the lecture, I take notes and pay attention to examples. متن را ببندید و با سه عبارت آن، روند مطالعه را توضیح بدهید. یک جمله دربارۀ یادگیری خود بنویسید."
+            ],
+            "bullets": [
+              "make a plan — پلان ساختن",
+              "take notes — یادداشت گرفتن",
+              "pay attention to — توجه کردن به"
+            ]
+          }
+        ]
+      },
+      "english-pronunciation-practice": {
+        "title": "تقویت تلفظ زبان انگلیسی با تمرین عملی",
+        "description": "تمرین تلفظ انگلیسی، تکیۀ کلمات، تفاوت صداها و ضبط مکالمه برای گفتار واضح‌تر.",
+        "intro": "هدف، واضح صحبت کردن و رساندن مفهوم است، نه تقلید کامل یک لهجه. هر بار روی یک ویژگی تمرکز کنید و پیش از تلفظ، تفاوت صداها را بشنوید.",
+        "program": "special-speaking",
+        "sections": [
+          {
+            "heading": "به تکیۀ کلمات توجه کنید",
+            "paragraphs": [
+              "تلفظ یک کلمه را در دیکشنری صوتی بشنوید و هجای قوی‌تر را مشخص کنید. در TAble هجای اول و در beGIN هجای دوم تکیه دارد. هر کلمه را در یک جمله تمرین کنید."
+            ]
+          },
+          {
+            "heading": "تفاوت صداها را بشنوید",
+            "paragraphs": [
+              "کلمات ship و sheep را با فایل صوتی معتبر مقایسه کنید. سپس جمله‌های I saw a ship و I saw a sheep را ضبط کنید. به تفاوت صدای واکه‌ها توجه کنید، نه فقط املای کلمات."
+            ]
+          },
+          {
+            "heading": "گفتار کوتاه تمرین کنید",
+            "paragraphs": [
+              "یک جمله بخوانید، نمونۀ صوتی را بشنوید و با سرعت مناسب تکرار کنید. سپس بدون خواندن، جملۀ تازه‌ای ضبط کنید. از شنونده بپرسید آیا مفهوم روشن است و هر بار روی یک اصلاح تمرکز کنید."
+            ],
+            "bullets": [
+              "I need a little more time.",
+              "Could you explain that again?",
+              "I will meet you after class."
+            ]
+          }
+        ]
+      },
+      "academic-reading-writing": {
+        "title": "خواندن و نوشتن اکادمیک به زبان انگلیسی",
+        "description": "رهنمای درک مفکورۀ اصلی، یادداشت‌گیری و نوشتن پاراگراف اکادمیک با تمرین عملی.",
+        "intro": "انگلیسی اکادمیک تنها لغات دشوار نیست؛ بلکه توانایی فهم شواهد، تشخیص ادعا از دلایل و بیان منظم مفکوره‌هاست.",
+        "program": "academic-english",
+        "sections": [
+          {
+            "heading": "ساختار متن و شواهد را تشخیص بدهید",
+            "paragraphs": [
+              "پیش از خواندن دقیق، عنوان و سرعنوان‌ها را ببینید. ادعای اصلی را پیدا کنید و مثال‌ها و شواهد را از نظر نویسنده جدا سازید. برای بخش‌های نامفهوم سوال یادداشت کنید."
+            ]
+          },
+          {
+            "heading": "پاراگراف متمرکز بنویسید",
+            "paragraphs": [
+              "با جملۀ موضوعی روشن آغاز کنید، دلیل یا شواهد بیاورید و ارتباط آن را با مفکورۀ اصلی توضیح بدهید. هنگام استفاده از نظر نویسندۀ دیگر، مفهوم را با کلمات خود بیان و منبع را ذکر کنید."
+            ]
+          },
+          {
+            "heading": "روش را تمرین کنید",
+            "paragraphs": [
+              "این مثال را بخوانید: Regular practice can help learners remember useful expressions. Short review sessions give learners opportunities to recall words and use them again. ادعای اصلی و دلیل آن را پیدا کنید و دربارۀ عادت مطالعۀ خود یک پاراگراف بنویسید."
+            ],
+            "bullets": [
+              "ادعای اصلی: تمرین منظم می‌تواند به یادآوری کمک کند.",
+              "دلیل: فرصت‌های تکراری برای یادآوری و کاربرد عبارت‌ها.",
+              "بررسی کنید هر جمله با موضوع ارتباط دارد."
+            ]
+          }
+        ]
       }
     },
     "ps": {
@@ -663,6 +913,131 @@
             "heading": "هره اوونۍ پرمختګ وڅېړئ",
             "paragraphs": [
               "په کتابچه کې ولیکئ چې څه مو درک کړل، کومه جمله مو له مرستې پرته وویل او کومه تېروتنه سمول غواړئ. خپل ثبت شوی غږ یا پاراګراف د تېرې اوونۍ له کار سره پرتله کړئ. د امکان په صورت کې د ښوونکي نظر واخلئ."
+            ]
+          }
+        ]
+      },
+      "english-grammar-practice": {
+        "title": "د انګلیسي ګرامر زده‌کړه او تمرین",
+        "description": "د انګلیسي د اوسني او تېر مهال، پوښتنو او جملو جوړښت تمرین کړئ.",
+        "intro": "ګرامر د مفهوم په دقیق بیان کې مرسته کوي. له یوه ګټور جوړښت پیل وکړئ او په خپلو خبرو او لیکلو کې یې وکاروئ.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "ساده اوسنی او ساده تېر مهال",
+            "paragraphs": [
+              "ساده اوسنی مهال د عادتونو او عمومي حقیقتونو لپاره، او ساده تېر مهال د پای ته رسېدلو پېښو لپاره وکاروئ. بېلګې: I study English every day. او I studied English yesterday. ځینې فعلونه بې‌قاعدې دي، لکه go → went."
+            ]
+          },
+          {
+            "heading": "پوښتنې جوړې کړئ",
+            "paragraphs": [
+              "د عادي فعلونو په اوسني مهال کې do یا does او په تېر مهال کې did وکاروئ. له did وروسته د فعل اصلي بڼه راځي: Did you go? د be فعل بله تګلاره لري: Are you ready?"
+            ]
+          },
+          {
+            "heading": "تمرین او ځوابونه",
+            "paragraphs": [
+              "له ځوابونو مخکې تش ځایونه ډک کړئ. بیا د خپلې اوونۍ په اړه درې جملې ولیکئ او یوه پوښتنې ته واړوئ."
+            ],
+            "bullets": [
+              "She ___ English every day. (study)",
+              "Yesterday we ___ to class. (go)",
+              "___ you watch the lesson yesterday?",
+              "ځوابونه: studies؛ went؛ Did."
+            ]
+          }
+        ]
+      },
+      "english-vocabulary-practice": {
+        "title": "د انګلیسي لغتونه څنګه زده کړو؟",
+        "description": "د جملو، ګټورو عبارتونو او په بېلابېلو وختونو کې د مرور له لارې لغتونه زده کړئ.",
+        "intro": "د لغت زده‌کړه یوازې د ژباړې پېژندل نه دي. د هغه غږ، په جمله کې کارونه او ورسره عامې کلمې هم زده کړئ.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "عبارتونه زده کړئ",
+            "paragraphs": [
+              "د decision پر ځای make a decision عبارت زده کړئ. یوه بېلګه ولولئ، په لوړ غږ یې ووایئ او خپله جمله جوړه کړئ. take notes او pay attention هم ګټور عبارتونه دي."
+            ]
+          },
+          {
+            "heading": "له حافظې ځواب ورکړئ",
+            "paragraphs": [
+              "د کارت پر یوه خوا مانا یا پوښتنه او پر بله خوا عبارت ولیکئ. تر کتلو مخکې د عبارت د یادولو هڅه وکړئ. سبا، د اوونۍ په اوږدو کې او د اړتیا پر مهال بیا مرور وکړئ."
+            ]
+          },
+          {
+            "heading": "عملي تمرین",
+            "paragraphs": [
+              "ولولئ: Before the lecture, I make a plan. During the lecture, I take notes and pay attention to examples. متن پټ کړئ او درې عبارتونه په خپلو خبرو کې وکاروئ. د خپلې زده‌کړې په اړه یوه جمله ولیکئ."
+            ],
+            "bullets": [
+              "make a plan — پلان جوړول",
+              "take notes — یادښت اخیستل",
+              "pay attention to — پام کول"
+            ]
+          }
+        ]
+      },
+      "english-pronunciation-practice": {
+        "title": "د انګلیسي تلفظ د ښه کولو تمرین",
+        "description": "د کلمو پر ټینګار، د غږونو پر توپیر او لنډو غږیزو ثبتونو کار وکړئ.",
+        "intro": "موخه د پوهېدو وړ خبرې دي، نه د یوې لهجې بشپړ تقلید. هر ځل پر یوه ځانګړتیا تمرکز وکړئ او لومړی د غږونو توپیر واورئ.",
+        "program": "special-speaking",
+        "sections": [
+          {
+            "heading": "د کلمې ټینګار ته پام وکړئ",
+            "paragraphs": [
+              "په غږیز قاموس کې یوه کلمه واورئ. په TAble کې لومړۍ هجا او په beGIN کې دویمه هجا ټینګار لري. کلمې په لنډو جملو کې ووایئ."
+            ]
+          },
+          {
+            "heading": "د غږونو توپیر واورئ",
+            "paragraphs": [
+              "ship او sheep په باوري غږیزو بېلګو کې واورئ. بیا I saw a ship او I saw a sheep ثبت کړئ. یوازې لیکدود ته نه، د غږونو توپیر ته پام وکړئ."
+            ]
+          },
+          {
+            "heading": "لنډې خبرې تمرین کړئ",
+            "paragraphs": [
+              "یوه جمله ولولئ، بېلګه واورئ او په مناسب سرعت یې تکرار کړئ. بیا نوې جمله له متن پرته ثبت کړئ. له اورېدونکي وپوښتئ چې مفهوم روښانه دی که نه."
+            ],
+            "bullets": [
+              "I need a little more time.",
+              "Could you explain that again?",
+              "I will meet you after class."
+            ]
+          }
+        ]
+      },
+      "academic-reading-writing": {
+        "title": "په انګلیسي اکاډمیک لوستل او لیکل",
+        "description": "د اصلي مفکورې، یادښت اخیستلو او منظم اکاډمیک پاراګراف لیکلو تمرین.",
+        "intro": "اکاډمیکه انګلیسي یوازې سخت لغتونه نه دي؛ د شواهدو درک، د ادعا او دلیل توپیر او منظم بیان هم پکې شامل دي.",
+        "program": "academic-english",
+        "sections": [
+          {
+            "heading": "د متن جوړښت او شواهد وپېژنئ",
+            "paragraphs": [
+              "له دقیق لوستلو مخکې سرلیکونه وګورئ. اصلي ادعا پیدا کړئ او شواهد او بېلګې د لیکوال له نظر څخه جلا کړئ. د ناپېژندل شویو برخو لپاره پوښتنې ولیکئ."
+            ]
+          },
+          {
+            "heading": "متمرکز پاراګراف ولیکئ",
+            "paragraphs": [
+              "له روښانه موضوعي جملې پیل وکړئ، دلیل یا شواهد ورزیات کړئ او له اصلي مفکورې سره یې تړاو روښانه کړئ. د بل لیکوال نظر په خپلو کلمو بیان او سرچینه یاده کړئ."
+            ]
+          },
+          {
+            "heading": "عملي تمرین",
+            "paragraphs": [
+              "دا بېلګه ولولئ: Regular practice can help learners remember useful expressions. Short review sessions give learners opportunities to recall words and use them again. اصلي ادعا او دلیل پیدا کړئ. د خپل ورځني تمرین په اړه پاراګراف ولیکئ."
+            ],
+            "bullets": [
+              "اصلي ادعا: منظم تمرین په یادولو کې مرسته کولای شي.",
+              "دلیل: د لغتونو د بیا یادولو او کارولو فرصتونه.",
+              "وڅېړئ چې هره جمله له موضوع سره تړاو لري."
             ]
           }
         ]

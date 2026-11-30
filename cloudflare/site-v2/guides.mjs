@@ -36,12 +36,16 @@ function v2GuideText(text,locale,max=1000){
 const V2_RELATED_GUIDES={
  'english-courses-kabul':['english-for-beginners','learn-english-online'],
  'toefl-ibt-2026':['english-courses-kabul','speaking-practice'],
- 'speaking-practice':['english-for-beginners','daily-english-study-plan'],
+ 'speaking-practice':['english-pronunciation-practice','daily-english-study-plan'],
  'english-for-beginners':['daily-english-study-plan','speaking-practice'],
  'learn-english-online':['english-for-beginners','daily-english-study-plan'],
- 'daily-english-study-plan':['speaking-practice','learn-english-online'],
+ 'daily-english-study-plan':['english-grammar-practice','english-vocabulary-practice'],
+ 'english-grammar-practice':['english-vocabulary-practice','english-for-beginners'],
+ 'english-vocabulary-practice':['english-grammar-practice','daily-english-study-plan'],
+ 'english-pronunciation-practice':['speaking-practice','english-vocabulary-practice'],
+ 'academic-reading-writing':['active-skills-for-reading','longman-academic-writing'],
  'got-it-series':['speaking-practice','active-skills-for-reading'],
- 'active-skills-for-reading':['longman-academic-writing','contemporary-topics'],
+ 'active-skills-for-reading':['academic-reading-writing','contemporary-topics'],
  'longman-academic-writing':['active-skills-for-reading','contemporary-topics'],
  'contemporary-topics':['active-skills-for-reading','longman-academic-writing']
 };
