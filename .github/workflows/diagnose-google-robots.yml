@@ -1,0 +1,44 @@
+name: Diagnose Google robots fetch and sitemap
+on:
+  push:
+    branches: [release/handoff-128b14e]
+    paths: ['.github/workflows/diagnose-google-robots.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check actual robots responses for ordinary and Google user agents
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const hosts=['https://toeflhouse.com','http://toeflhouse.com','https://www.toeflhouse.com','http://www.toeflhouse.com'];
+          const agents=['Mozilla/5.0','Googlebot/2.1 (+http://www.google.com/bot.html)','Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0;)'];
+          let errors=[];
+          for (const host of hosts) for(const agent of agents){
+            try{
+              const r=await fetch(host+'/robots.txt',{headers:{'user-agent':agent},signal:AbortSignal.timeout(20000)});
+              const body=await r.text();
+              console.log(JSON.stringify({host,agent,status:r.status,url:r.url,cache:r.headers.get('cf-cache-status'),age:r.headers.get('age'),ray:r.headers.get('cf-ray'),type:r.headers.get('content-type'),body:body.slice(0,5000)}));
+              assert.equal(r.status,200);
+              assert.match(r.headers.get('content-type')||'',/text\/plain/i);
+              assert.doesNotMatch(body,/^\s*Disallow:\s*\/\s*$/mi);
+              assert.match(body,/Sitemap:\s*https:\/\/toeflhouse\.com\/sitemap\.xml/i);
+              assert.match(body,/Disallow:\s*\/admin\//i);
+            }catch(e){errors.push(host+' '+agent+': '+e.message);}
+          }
+          for(const agent of agents){
+            try{
+              const r=await fetch('https://toeflhouse.com/sitemap.xml',{headers:{'user-agent':agent},redirect:'manual',signal:AbortSignal.timeout(20000)});
+              const body=await r.text();const urls=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+              console.log(JSON.stringify({agent,status:r.status,type:r.headers.get('content-type'),cache:r.headers.get('cf-cache-status'),count:urls.length}));
+              assert.equal(r.status,200);assert.equal(urls.length,81);assert.equal(new Set(urls).size,81);assert.ok(urls.every(x=>x.startsWith('https://toeflhouse.com/')));
+            }catch(e){errors.push(agent+': '+e.message);}
+          }
+          console.log(JSON.stringify({errors}));assert.deepEqual(errors,[]);
+          JS
