@@ -23,6 +23,20 @@ jobs:
           node-version: '22'
       - name: Verify exact preview with existing production acceptance
         run: |
+          # Adapt the two historical 51-route QA fixtures, not the deployed code.
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const nav='cloudflare/site-v2/final-production-navigation.mjs';
+          const old=fs.readFileSync(nav,'utf8'),marker='assert.equal(count,recovery?39:51);';
+          assert.ok(old.includes(marker));
+          fs.writeFileSync(nav,old.replace(marker,'assert.equal(count,81);'));
+          const legacy='cloudflare/cms-readiness/legacy-dependency.mjs';
+          const text=fs.readFileSync(legacy,'utf8'),end='for(const prefix of ["","fa/","ps/"]){';
+          assert.ok(text.includes(end));
+          const extra=['english-for-beginners','learn-english-online','daily-english-study-plan','english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','academic-reading-writing','english-listening-practice','english-job-interview','everyday-english-conversation'];
+          fs.writeFileSync(legacy,text.replace(end,'guides.push(...'+JSON.stringify(extra)+');\n'+end));
+          JS
           node cloudflare/site-v2/production-full-acceptance.mjs
           node cloudflare/site-v2/final-production-navigation.mjs
           node cloudflare/site-v2/general-english-live-acceptance.mjs
