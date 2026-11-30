@@ -8,6 +8,7 @@ use App\Modules\Audit\AttemptedOperation;
 use App\Modules\Audit\AuditRecorder;
 use App\Modules\Reporting\Domain\MetricCalculator;
 use App\Modules\Reporting\Domain\MetricCatalog;
+use App\Modules\Reporting\Domain\ReportingScope;
 use App\Modules\Reporting\Models\MetricDefinition;
 use App\Modules\Reporting\Models\MetricProjection;
 use App\Modules\Reporting\Models\MetricVersion;
@@ -31,12 +32,13 @@ final class ComputeProjection
 
     public function __construct(
         private readonly AccessDecision $access,
+        private readonly ReportingScope $scopes,
         private readonly IdempotentExecution $idempotency,
         private readonly AuditRecorder $audit,
         private readonly AttemptedOperation $attemptedOperation,
     ) {}
 
-    /** @return array{projection_id: string, value: string, correlation_id: string} */
+    /** @return array{projection_id: string, value: string, completeness: 'complete'|'incomplete', correlation_id: string} */
     public function compute(Actor $actor, string $metricKey, string $periodKey, string $scopeType, ?string $scopeId, string $idempotencyKey): array
     {
         $payload = hash('sha256', implode('|', ['reporting.projection.compute', $metricKey, $periodKey, $scopeType, (string) $scopeId, $actor->actorId]));
@@ -44,8 +46,6 @@ final class ComputeProjection
         try {
             return $this->idempotency->execute('reporting.projection.compute', $idempotencyKey, $payload,
                 fn (): array => DB::transaction(function () use ($actor, $metricKey, $periodKey, $scopeType, $scopeId): array {
-                    $this->require($actor);
-
                     $entry = MetricCatalog::entry($metricKey);
                     if (! in_array($scopeType, $entry['scopes'], true)) {
                         throw BusinessRejection::forCode('reporting.scope_not_allowed', sprintf('metric %s allows scopes %s', $metricKey, implode(', ', $entry['scopes'])));
@@ -56,9 +56,17 @@ final class ComputeProjection
                     if ($scopeId === '') {
                         throw BusinessRejection::forCode('reporting.scope_shape', 'the scope id may not be empty');
                     }
+                    if ($scopeType === 'global') {
+                        // Global is explicit platform scope. Every target-bound
+                        // scope, including Finance-owned funds, is resolved and
+                        // authorized by ReportingScope below.
+                        $this->require($actor);
+                    }
+                    $organizationId = $this->scopes->authorize($actor, self::CAPABILITY, $scopeType, $scopeId);
 
                     /** @var MetricDefinition $metric */
                     $metric = MetricDefinition::query()->where('key', $metricKey)->firstOrFail();
+                    MetricCatalog::assertDefinitionLineage($metric, $entry);
                     $periodId = MetricCatalog::resolvePeriod($entry['authority'], $periodKey);
 
                     /** @var MetricVersion $version */
@@ -67,6 +75,10 @@ final class ComputeProjection
                     /** @var MetricCalculator $calculator */
                     $calculator = app($entry['calculator']);
                     $computed = $calculator->compute($periodId, $scopeId);
+                    $completeness = (string) ($computed['completeness'] ?? 'complete');
+                    if (! in_array($completeness, ['complete', 'incomplete'], true)) {
+                        throw new \LogicException('a metric calculator returned an unsupported projection completeness state');
+                    }
 
                     /** @var MetricProjection|null $projection */
                     $projection = MetricProjection::query()
@@ -76,6 +88,14 @@ final class ComputeProjection
                         ->where(fn ($query) => $scopeId === null ? $query->whereNull('scope_id') : $query->where('scope_id', $scopeId))
                         ->lockForUpdate()
                         ->first();
+                    $projectionOrganizationId = trim((string) ($projection?->organization_id ?? ''));
+                    if ($projection !== null && (($organizationId === null && $projectionOrganizationId !== '') || ($organizationId !== null && $projectionOrganizationId !== $organizationId))) {
+                        // Do not overwrite an old unknown/wrong tenant snapshot
+                        // during a rebuild. It is evidence requiring explicit
+                        // reconciliation, never a field that can be silently
+                        // repaired by the projection process.
+                        throw BusinessRejection::forCode('reporting.projection_scope_conflict', 'the existing metric projection has different organization provenance');
+                    }
                     if ($projection === null) {
                         $projection = MetricProjection::query()->create([
                             'id' => RandomIdentifier::new(),
@@ -83,16 +103,18 @@ final class ComputeProjection
                             'period_key' => $periodKey,
                             'scope_type' => $scopeType,
                             'scope_id' => $scopeId,
+                            'organization_id' => $organizationId,
                             'value' => $computed['value'],
-                            'completeness' => 'complete',
+                            'completeness' => $completeness,
                             'meta' => $computed['meta'],
                             'computed_at' => now(),
                             'computed_by' => $actor->actorId,
                         ]);
                     } else {
                         $projection->forceFill([
+                            'organization_id' => $organizationId,
                             'value' => $computed['value'],
-                            'completeness' => 'complete',
+                            'completeness' => $completeness,
                             'meta' => $computed['meta'],
                             'computed_at' => now(),
                             'computed_by' => $actor->actorId,
@@ -100,10 +122,16 @@ final class ComputeProjection
                         $projection->save();
                     }
                     $event = $this->audit->record($actor->actorId, 'reporting.projection.compute', 'metric_projection', $projection->id, null, [
-                        'metric' => $metricKey, 'period' => $periodKey, 'value' => $computed['value'],
+                        'metric' => $metricKey, 'period' => $periodKey, 'scope_type' => $scopeType, 'scope_id' => $scopeId, 'organization_id' => $organizationId,
+                        'value' => $computed['value'], 'completeness' => $completeness, 'meta' => $computed['meta'],
                     ]);
 
-                    return ['projection_id' => $projection->id, 'value' => $computed['value'], 'correlation_id' => $event->correlation_id];
+                    return [
+                        'projection_id' => $projection->id,
+                        'value' => $computed['value'],
+                        'completeness' => $completeness,
+                        'correlation_id' => $event->correlation_id,
+                    ];
                 }),
             );
         } catch (AuthorizationDenied $denial) {

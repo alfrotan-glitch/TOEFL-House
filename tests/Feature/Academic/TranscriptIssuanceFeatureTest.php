@@ -12,6 +12,9 @@ use App\Modules\Academic\Commands\MaintainClass;
 use App\Modules\Academic\Commands\MaintainEnrollment;
 use App\Modules\Academic\Commands\ManageAssessmentResult;
 use App\Modules\Academic\Commands\RecordAttendance;
+use App\Modules\Academic\Domain\TranscriptComposer;
+use App\Modules\Academic\Placement\Commands\DecidePlacement;
+use App\Modules\Academic\Placement\Models\PlacementProfile;
 use App\Modules\Academic\Models\AcademicPeriod;
 use App\Modules\Academic\Models\AssessmentAttempt;
 use App\Modules\Academic\Models\AssessmentResult;
@@ -63,7 +66,6 @@ final class TranscriptIssuanceFeatureTest extends TestCase
 
     private string $levelA1Id;
 
-    private string $levelA2Id;
 
     private string $classId;
 
@@ -75,7 +77,6 @@ final class TranscriptIssuanceFeatureTest extends TestCase
         $programId = (string) Program::query()->where('name', 'IELTS Preparation')->value('id');
         $this->programVersionId = (string) ProgramVersion::query()->where('program_id', $programId)->value('id');
         $this->levelA1Id = (string) ProgramVersionLevel::query()->where('program_version_id', $this->programVersionId)->where('level_key', 'A1')->value('id');
-        $this->levelA2Id = (string) ProgramVersionLevel::query()->where('program_version_id', $this->programVersionId)->where('level_key', 'A2')->value('id');
 
         $officer = $this->academicOfficer('trx-officer');
         $this->periodId = (string) app(MaintainAcademicStructure::class)->definePeriod($officer, 'Transcript Term', new CarbonImmutable('2026-09-01'), new CarbonImmutable('2026-12-31'), 'trx-period')['period_id'];
@@ -150,7 +151,7 @@ final class TranscriptIssuanceFeatureTest extends TestCase
             ->where('operation', 'academic.transcript.issue')
             ->where('target_id', $issued['transcript_id'])
             ->firstOrFail();
-        $this->assertSame($issued['content_hash'], $event->after_state['content_hash']);
+        $this->assertSame($issued['content_hash'], $event->after_state['content_hash'] ?? null);
     }
 
     public function test_corrected_result_supersedes_the_original_score(): void
@@ -265,6 +266,31 @@ final class TranscriptIssuanceFeatureTest extends TestCase
         $this->assertSame(1, Document::query()->where('id', $first['document_id'])->count());
     }
 
+    public function test_transcript_entry_uses_the_students_immutable_consumed_snapshot_not_a_later_retake(): void
+    {
+        $studentId = $this->studentWithEntry('entry-lineage');
+        /** @var Student $student */
+        $student = Student::query()->findOrFail($studentId);
+        $entrySnapshotId = (string) $student->academic_eligibility_snapshot_id;
+        /** @var PlacementProfile $entryProfile */
+        $entryProfile = PlacementProfile::query()->findOrFail($student->placement_profile_id);
+
+        // A later released retake is valid Placement history, but it has not
+        // been consumed by this Student's admission and cannot rewrite an
+        // official academic document.
+        app(DecidePlacement::class)->supersede(
+            $this->placementReleaser('trx-entry-supersede'),
+            $entryProfile,
+            'trx-entry-supersede',
+        );
+        $retake = $this->completeReleasedPlacement((string) $student->person_id, 'trx-entry-retake');
+        $this->assertNotSame($entrySnapshotId, (string) $retake->academic_eligibility_snapshot_id);
+
+        $payload = app(TranscriptComposer::class)->compose($studentId, $this->programVersionId);
+        $this->assertSame($entrySnapshotId, (string) ($payload['entry']['snapshot_id'] ?? ''));
+        $this->assertSame('academic-context-snapshot-v2', (string) ($payload['entry']['snapshot_schema_version'] ?? ''));
+    }
+
     public function test_transcript_issue_and_print_over_http(): void
     {
         $studentId = $this->studentWithEntry('web');
@@ -307,7 +333,7 @@ final class TranscriptIssuanceFeatureTest extends TestCase
         $profile = $this->completeReleasedPlacement($personId, 'tp-'.substr(md5($seed), 0, 6));
 
         $registered = app(RegisterApplicant::class)->register(
-            $this->admissionsClerk('trx-clerk-'.$seed), $personId, 'IELTS Preparation', 'trx-reg-'.$seed, $profile->id,
+            $this->admissionsClerk('trx-clerk-'.$seed), $personId, 'IELTS Preparation', 'trx-reg-'.$seed, $profile->id, $this->placementBranchId,
         );
         /** @var Applicant $applicant */
         $applicant = Applicant::query()->findOrFail($registered['applicant_id']);

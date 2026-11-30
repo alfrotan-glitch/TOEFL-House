@@ -18,12 +18,13 @@ final class SchemaInvariantFeatureTest extends TestCase
     /** @return list<string> */
     private function indexNames(string $table): array
     {
-        return DB::table('pg_indexes')->where('tablename', $table)->pluck('indexname')->all();
+        return array_values(DB::table('pg_indexes')->where('tablename', $table)->pluck('indexname')->all());
     }
 
     public function test_partial_unique_indexes_protect_the_core_invariants(): void
     {
         $this->assertContains('campus_assignments_one_open_per_branch', $this->indexNames('campus_assignments'));
+        $this->assertContains('campus_assignments_no_effective_overlap', $this->constraintNames('campus_assignments'), 'a branch must have exactly one effective campus attribution at any instant');
         $this->assertContains('people_single_verified_identity', $this->indexNames('people'));
         $this->assertContains('user_accounts_one_active_per_person', $this->indexNames('user_accounts'));
         $this->assertContains('position_assignments_one_open_per_person_position', $this->indexNames('position_assignments'));
@@ -82,19 +83,33 @@ final class SchemaInvariantFeatureTest extends TestCase
         $this->assertContains('visitors_one_active_per_person', $this->indexNames('visitors'));
         $this->assertContains('visitors_one_active_per_contact', $this->indexNames('visitors'));
         $this->assertContains('visitor_conversions_visitor_id_unique', $this->indexNames('visitor_conversions'));
+        $this->assertContains('visitor_conversion_handoffs_visitor_index', $this->indexNames('visitor_conversion_handoffs'));
+        $this->assertContains('visitor_conversion_handoffs_source_unique', $this->indexNames('visitor_conversion_handoffs'));
+        $this->assertContains('visitor_conversion_handoffs_student_unique', $this->indexNames('visitor_conversion_handoffs'));
+        $this->assertContains('visitor_conversion_handoffs_authority_event_unique', $this->indexNames('visitor_conversion_handoffs'));
         $this->assertContains('visitor_sources_key_unique', $this->indexNames('visitor_sources'));
         $this->assertContains('visitor_campaigns_key_unique', $this->indexNames('visitor_campaigns'));
         $this->assertContains('visitor_automation_rules_key_unique', $this->indexNames('visitor_automation_rules'));
     }
 
     /** @return list<string> */
+    private function constraintNames(string $table): array
+    {
+        return array_values(DB::table('pg_constraint')
+            ->join('pg_class', 'pg_class.oid', '=', 'pg_constraint.conrelid')
+            ->where('pg_class.relname', $table)
+            ->pluck('pg_constraint.conname')
+            ->all());
+    }
+
+    /** @return list<string> */
     private function triggerNames(string $table): array
     {
-        return DB::table('pg_trigger')
+        return array_values(DB::table('pg_trigger')
             ->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')
             ->where('pg_class.relname', $table)
             ->where('pg_trigger.tgisinternal', false)
-            ->pluck('pg_trigger.tgname')->all();
+            ->pluck('pg_trigger.tgname')->all());
     }
 
     public function test_skill_scale_contract_and_delivery_guards_exist_at_schema_level(): void
@@ -110,6 +125,8 @@ final class SchemaInvariantFeatureTest extends TestCase
         $this->assertContains('visitors_contact_key_guard', $this->triggerNames('visitors'));
         $this->assertContains('visitors_originating_immutable', $this->triggerNames('visitors'));
         $this->assertContains('visitor_interactions_append_only', $this->triggerNames('visitor_interactions'));
+        $this->assertContains('visitor_conversion_handoff_guard', $this->triggerNames('visitor_conversion_handoffs'));
+        $this->assertContains('visitor_conversion_handoffs_append_only', $this->triggerNames('visitor_conversion_handoffs'));
     }
 
     public function test_retired_legacy_compensation_tables_are_absent_from_the_schema(): void
@@ -303,6 +320,62 @@ final class SchemaInvariantFeatureTest extends TestCase
         ]);
     }
 
+    public function test_reporting_canonical_metric_owner_lineage_is_constrained_by_the_schema(): void
+    {
+        $now = now();
+        foreach ([
+            ['00000000-0000-4000-8000-00000000030c', 'visitor_capture_count', 'crm', 'academic_period'],
+            ['00000000-0000-4000-8000-00000000030d', 'placement_profile_count', 'placement', 'academic_period'],
+            ['00000000-0000-4000-8000-00000000030e', 'active_enrollment_count', 'enrollment', 'academic_period'],
+            ['00000000-0000-4000-8000-00000000030f', 'fund_utilization', 'finance', 'financial_period'],
+        ] as [$id, $key, $owner, $periodAuthority]) {
+            DB::table('metric_definitions')->insert([
+                'id' => $id,
+                'key' => $key,
+                'name' => 'Canonical '.str_replace('_', ' ', $key),
+                'source_owner' => $owner,
+                'canonical_source_owner' => $owner,
+                'period_authority' => $periodAuthority,
+                'current_version' => 1,
+                'defined_by' => '00000000-0000-4000-8000-00000000030b',
+                'lineage_status' => 'aligned',
+                'lineage_basis' => 'catalog_2026_09_07',
+                'lineage_recorded_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
+
+        // Legacy labels remain representable for immutable old rows, but a
+        // new metric cannot claim the superseded Funding authority for a
+        // Finance-owned utilization calculation.
+        try {
+            DB::table('metric_definitions')->insert([
+                'id' => '00000000-0000-4000-8000-00000000030g',
+                'key' => 'fund_utilization',
+                'name' => 'Forged legacy funding metric',
+                'source_owner' => 'funding',
+                'canonical_source_owner' => 'funding',
+                'period_authority' => 'financial_period',
+                'current_version' => 1,
+                'defined_by' => '00000000-0000-4000-8000-00000000030b',
+                'lineage_status' => 'aligned',
+                'lineage_basis' => 'catalog_2026_09_07',
+                'lineage_recorded_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $this->fail('a new fund-utilization definition must name Finance as its canonical owner');
+        } catch (QueryException $exception) {
+            $this->assertStringContainsString('new metric definition lineage must match its canonical owner', $exception->getMessage());
+        }
+
+        $this->expectException(QueryException::class);
+        DB::table('metric_definitions')->where('id', '00000000-0000-4000-8000-00000000030f')->update([
+            'source_owner' => 'funding',
+        ]);
+    }
+
     public function test_reporting_period_authority_is_constrained_by_the_schema(): void
     {
         $this->expectException(QueryException::class);
@@ -315,6 +388,19 @@ final class SchemaInvariantFeatureTest extends TestCase
             'current_version' => 1,
             'defined_by' => '00000000-0000-4000-8000-00000000031b',
         ]);
+    }
+
+    public function test_placement_release_temporal_authority_exists_at_schema_level(): void
+    {
+        $this->assertContains('placement_profile_temporal_facts_guard_trigger', $this->triggerNames('placement_profiles'), 'profile creation and release-event clocks must be immutable at the schema level');
+        $this->assertContains('placement_profiles_release_time_shape_check', $this->constraintNames('placement_profiles'), 'a release timestamp must retain its authoritative basis');
+        $this->assertContains('placement_profiles_released_at_index', $this->indexNames('placement_profiles'), 'release-period reporting requires an indexed immutable event clock');
+    }
+
+    public function test_placement_decision_fact_immutability_exists_at_schema_level(): void
+    {
+        $this->assertContains('placement_profile_decision_facts_guard_trigger', $this->triggerNames('placement_profiles'), 'a profile recommendation projection and decision actors must remain immutable across later lifecycle transitions');
+        $this->assertContains('placement_profiles_decision_fact_version_check', $this->constraintNames('placement_profiles'), 'only database-guarded placement decision-fact provenance may be labeled v3');
     }
 
     public function test_reporting_projection_completeness_is_constrained_by_the_schema(): void
@@ -330,6 +416,12 @@ final class SchemaInvariantFeatureTest extends TestCase
             'completeness' => 'approximate',
             'computed_by' => '00000000-0000-4000-8000-00000000032c',
         ]);
+    }
+
+    public function test_report_run_completeness_is_constrained_by_the_schema(): void
+    {
+        $this->assertContains('report_runs_completeness_check', $this->constraintNames('report_runs'), 'a report run must retain whether its source evidence was complete');
+        $this->assertContains('report_runs_completeness_guard_trigger', $this->triggerNames('report_runs'), 'new report runs must persist calculation completeness and explanatory metadata');
     }
 
     public function test_reporting_reconciliation_variance_identity_is_constrained_by_the_schema(): void
@@ -351,6 +443,9 @@ final class SchemaInvariantFeatureTest extends TestCase
 
     public function test_reporting_immutability_triggers_exist(): void
     {
+        $definitionTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'metric_definitions')->pluck('tgname')->all();
+        $this->assertContains('metric_definitions_lineage_guard_trigger', $definitionTriggers, 'metric owner claims and canonical lineage must be immutable at the schema level');
+
         $versionTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'metric_versions')->pluck('tgname')->all();
         $this->assertContains('metric_versions_immutable_trigger', $versionTriggers, 'metric versions must be immutable at the schema level');
 
@@ -362,6 +457,7 @@ final class SchemaInvariantFeatureTest extends TestCase
 
         $reconciliationTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'metric_reconciliations')->pluck('tgname')->all();
         $this->assertContains('metric_reconciliations_immutable_trigger', $reconciliationTriggers, 'reconciliation evidence must be immutable at the schema level');
+        $this->assertContains('metric_reconciliations_provenance_guard_trigger', $reconciliationTriggers, 'new reconciliation evidence must retain target and compared-projection provenance at the schema level');
 
         $pinTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'dashboard_pins')->pluck('tgname')->all();
         $this->assertContains('dashboard_pins_immutable_trigger', $pinTriggers, 'dashboard pins must be immutable at the schema level');
@@ -718,9 +814,39 @@ final class SchemaInvariantFeatureTest extends TestCase
 
     public function test_work_order_states_are_constrained_by_the_schema(): void
     {
+        // Resource-root provenance is an earlier guard than the lifecycle
+        // check. Establish a valid active topology first so this probe tests
+        // only the intended invalid state rather than a missing branch.
+        DB::table('organizations')->insert([
+            'id' => '00000000-0000-4000-8000-00000000036c',
+            'name' => 'Schema Probe Organization',
+            'lifecycle_state' => 'active',
+        ]);
+        DB::table('campuses')->insert([
+            'id' => '00000000-0000-4000-8000-00000000036d',
+            'organization_id' => '00000000-0000-4000-8000-00000000036c',
+            'name' => 'Schema Probe Campus',
+            'lifecycle_state' => 'active',
+        ]);
+        DB::table('branches')->insert([
+            'id' => '00000000-0000-4000-8000-00000000036e',
+            'name' => 'Schema Probe Branch',
+            'lifecycle_state' => 'active',
+        ]);
+        DB::table('campus_assignments')->insert([
+            'id' => '00000000-0000-4000-8000-00000000036f',
+            'branch_id' => '00000000-0000-4000-8000-00000000036e',
+            'campus_id' => '00000000-0000-4000-8000-00000000036d',
+            'effective_from' => '2026-01-01',
+            'effective_to' => null,
+            'transfer_correlation_id' => 'schema-probe',
+        ]);
+
         $this->expectException(QueryException::class);
         DB::table('work_orders')->insert([
             'id' => '00000000-0000-4000-8000-00000000036a',
+            'organization_id' => '00000000-0000-4000-8000-00000000036c',
+            'originating_branch_id' => '00000000-0000-4000-8000-00000000036e',
             'facility_note' => 'probe',
             'description' => 'probe',
             'lifecycle_state' => 'daydreaming',
@@ -766,8 +892,8 @@ final class SchemaInvariantFeatureTest extends TestCase
         $payrollAdjustmentTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'payroll_adjustments')->pluck('tgname')->all();
         $this->assertContains('payroll_adjustments_append_only_trigger', $payrollAdjustmentTriggers, 'payroll adjustments must be append-only at the schema level');
 
-        $settlementTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'final_settlements')->pluck('tgname')->all();
-        $this->assertContains('final_settlements_immutable_trigger', $settlementTriggers, 'final settlements must be immutable at the schema level');
+        $settlementTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'employment_settlements')->pluck('tgname')->all();
+        $this->assertContains('employment_settlements_immutable_trigger', $settlementTriggers, 'final settlements must be immutable at the schema level');
 
         $accountTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'accounts')->pluck('tgname')->all();
         $this->assertContains('accounts_immutable_trigger', $accountTriggers, 'chart-of-accounts entries must be immutable at the schema level');
@@ -790,7 +916,7 @@ final class SchemaInvariantFeatureTest extends TestCase
         $refundTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'refunds')->pluck('tgname')->all();
         // Recorded refunds are immutable; the lifecycle guard enforces that
         // plus the proposal -> approval path (a refund is born proposed).
-        $this->assertContains('refunds_lifecycle_guard_trigger', $refundTriggers, 'recorded refunds must be immutable at the schema level');
+        $this->assertContains('finance_refunds_lifecycle_guard_trigger', $refundTriggers, 'recorded refunds must be immutable at the schema level');
 
         $discountTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'discounts')->pluck('tgname')->all();
         $this->assertContains('discounts_approved_immutable_trigger', $discountTriggers, 'approved discounts must be immutable at the schema level');
@@ -827,12 +953,12 @@ final class SchemaInvariantFeatureTest extends TestCase
         // to settle a payment/obligation for more than it owes: the balance
         // guards enforce BR-FIN-001/002 at the authoritative database boundary.
         $allocationTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'payment_allocations')->pluck('tgname')->all();
-        $this->assertContains('payment_allocations_balance_guard_trigger', $allocationTriggers, 'payment allocations must be balance-capped at the schema level');
+        $this->assertContains('finance_payment_allocations_balance_guard_trigger', $allocationTriggers, 'payment allocations must be balance-capped at the schema level');
 
         $refundTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'refunds')->pluck('tgname')->all();
         // The same guard caps proposed and approved refunds at the amount
         // received, checking the remainder under the payment row lock.
-        $this->assertContains('refunds_lifecycle_guard_trigger', $refundTriggers, 'refunds must be balance-capped at the schema level');
+        $this->assertContains('finance_refunds_lifecycle_guard_trigger', $refundTriggers, 'refunds must be balance-capped at the schema level');
     }
 
     public function test_student_invariants_exist_at_schema_level(): void
@@ -900,8 +1026,8 @@ final class SchemaInvariantFeatureTest extends TestCase
         $adjustmentTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'payroll_adjustments')->pluck('tgname')->all();
         $this->assertContains('payroll_adjustments_guard_trigger', $adjustmentTriggers, 'payroll adjustments must respect period closure and reversal rules at the schema level');
 
-        $settlementTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'final_settlements')->pluck('tgname')->all();
-        $this->assertContains('final_settlements_guard_trigger', $settlementTriggers, 'final settlements must respect clearance, SoD and uniqueness at the schema level');
+        $settlementTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'employment_settlements')->pluck('tgname')->all();
+        $this->assertContains('employment_settlements_guard_trigger', $settlementTriggers, 'final settlements must respect clearance, SoD and uniqueness at the schema level');
     }
 
     public function test_finance_accounting_guards_exist_at_schema_level(): void
@@ -909,7 +1035,7 @@ final class SchemaInvariantFeatureTest extends TestCase
         // Fund allocations are capped (pool, line, obligation, restriction);
         // journals must balance; obligation lines must total the amount.
         $fundTriggers = DB::table('pg_trigger')->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')->where('pg_class.relname', 'fund_allocations')->pluck('tgname')->all();
-        $this->assertContains('fund_allocations_balance_guard_trigger', $fundTriggers, 'fund allocations must be capped at the schema level');
+        $this->assertContains('finance_fund_allocations_balance_guard_trigger', $fundTriggers, 'fund allocations must be capped at the schema level');
 
         $journalConstraint = DB::table('pg_constraint')->where('conname', 'journal_lines_balance_guard')->first();
         $this->assertNotNull($journalConstraint, 'journals must balance exactly at the schema level');

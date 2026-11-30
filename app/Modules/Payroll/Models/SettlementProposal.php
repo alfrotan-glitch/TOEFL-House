@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Staged termination settlement: a proposal is born 'proposed' (a
  * preparer session) and only an approver session closes it — approval
- * records the immutable FinalSettlement fact (guarded by 000103).
+ * records the immutable Finance EmploymentSettlement fact (guarded by 000142).
  *
  * @property string $id
  * @property string $employment_id
- * @property string $amount
+ * @property numeric-string $amount
  * @property string $basis
  * @property string $lifecycle_state
  * @property string $prepared_by

@@ -14,8 +14,8 @@ use Illuminate\Support\Collection;
 
 /**
  * Read-only branch × level × term catalogue: active/closed availabilities
- * with their open offerings and seat utilisation. No result is an authority
- * to mutate.
+ * with their open offerings and server-derived live seat-claim utilisation.
+ * No result is an authority to mutate.
  */
 final class OfferingCatalogQuery
 {
@@ -41,7 +41,7 @@ final class OfferingCatalogQuery
 
             /** @var ProgramVersionLevel|null $level */
             $level = ProgramVersionLevel::query()->find($availability->program_version_level_id);
-            $prerequisites = LevelPrerequisite::query()
+            $prerequisites = array_values(LevelPrerequisite::query()
                 ->where('target_level_id', $availability->program_version_level_id)
                 ->where('lifecycle_state', LevelPrerequisite::STATE_ACTIVE)
                 ->orderBy('defined_by')
@@ -50,7 +50,7 @@ final class OfferingCatalogQuery
                     'required_level_id' => trim((string) $p->required_level_id),
                     'lifecycle_state' => $p->lifecycle_state,
                 ])
-                ->all();
+                ->all());
             /** @var LevelProgressionRule|null $rule */
             $rule = LevelProgressionRule::query()
                 ->where('program_version_level_id', $availability->program_version_level_id)
@@ -78,12 +78,14 @@ final class OfferingCatalogQuery
                     'offering_id' => trim((string) $offering->id),
                     'capacity' => (int) $offering->capacity,
                     'lifecycle_state' => $offering->lifecycle_state,
-                    'active_seats' => Enrollment::query()->where('offering_id', $offering->id)->where('lifecycle_state', 'active')->count(),
                     'requested_seats' => Enrollment::query()->where('offering_id', $offering->id)->where('lifecycle_state', 'requested')->count(),
+                    'active_seats' => Enrollment::query()->where('offering_id', $offering->id)->where('lifecycle_state', 'active')->count(),
+                    'frozen_seats' => Enrollment::query()->where('offering_id', $offering->id)->where('lifecycle_state', 'frozen')->count(),
+                    'claimed_seats' => Enrollment::query()->where('offering_id', $offering->id)->whereIn('lifecycle_state', ['requested', 'active', 'frozen'])->count(),
                 ])->all(),
             ];
         })->all();
 
-        return ['availabilities' => $rows];
+        return ['availabilities' => array_values($rows)];
     }
 }

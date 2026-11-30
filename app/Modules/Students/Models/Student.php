@@ -6,6 +6,7 @@ namespace App\Modules\Students\Models;
 
 use App\Modules\Academic\Placement\Models\AcademicEligibilitySnapshot;
 use App\Modules\Academic\Placement\Models\PlacementProfile;
+use App\Modules\Admissions\Models\AdmissionDecision;
 use App\Modules\Identity\Models\Person;
 use App\Modules\Organization\Models\Branch;
 use Illuminate\Database\Eloquent\Model;
@@ -25,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $current_home_branch_id
  * @property string|null $placement_profile_id
  * @property string|null $academic_eligibility_snapshot_id
+ * @property-read string|null $current_status
  */
 final class Student extends Model
 {
@@ -44,6 +46,12 @@ final class Student extends Model
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);
+    }
+
+    /** @return BelongsTo<AdmissionDecision, $this> */
+    public function admissionDecision(): BelongsTo
+    {
+        return $this->belongsTo(AdmissionDecision::class, 'admission_decision_id');
     }
 
     /** @return BelongsTo<Branch, $this> */

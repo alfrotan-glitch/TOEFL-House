@@ -58,7 +58,10 @@ final class FinanceBackOfficeWorkflowFeatureTest extends TestCase
         $this->periodId = $period['period_id'];
     }
 
-    /** @return array{0: Person, 1: UserAccount} */
+    /**
+     * @param list<string> $capabilities
+     * @return array{0: Person, 1: UserAccount}
+     */
     private function makeEmployee(string $personId, array $capabilities, string $username): array
     {
         $person = $this->personWithAuthority($personId, $capabilities);
@@ -351,6 +354,7 @@ final class FinanceBackOfficeWorkflowFeatureTest extends TestCase
 
         // A restricted fund without its restriction note is refused.
         $this->post('/finance/funds', [
+            'organization_id' => $this->bootstrapOrganizationId,
             'name' => 'Grant A', 'agreement_ref' => 'grant/A',
             'committed_amount' => '1000.00', 'restricted_category' => 'tuition',
         ], ['referer' => 'http://localhost/finance'])
@@ -360,6 +364,7 @@ final class FinanceBackOfficeWorkflowFeatureTest extends TestCase
 
         // Restricted to tuition, and an unrestricted pool.
         $this->post('/finance/funds', [
+            'organization_id' => $this->bootstrapOrganizationId,
             'name' => 'Grant A', 'agreement_ref' => 'grant/A',
             'committed_amount' => '1000.00', 'restricted_category' => 'tuition',
             'restriction_note' => 'grant agreement A: tuition only',
@@ -367,6 +372,7 @@ final class FinanceBackOfficeWorkflowFeatureTest extends TestCase
         $restrictedId = DB::table($funds)->where('name', 'Grant A')->value('id');
 
         $this->post('/finance/funds', [
+            'organization_id' => $this->bootstrapOrganizationId,
             'name' => 'General pool', 'agreement_ref' => 'gen/1',
             'committed_amount' => '1000.00',
         ])->assertRedirect('/finance');

@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 namespace App\Modules\Reporting\Queries;
 
+use App\Modules\Finance\Models\FinancialPeriod;
 use App\Modules\Finance\Models\FundingSource;
+use App\Modules\Organization\Models\Organization;
+use App\Modules\Finance\Queries\FinancialBalanceQuery;
 use App\Modules\Reporting\Domain\MetricCalculator;
 use App\Support\Errors\BusinessRejection;
-use Illuminate\Support\Facades\DB;
 
 /**
- * Funding utilization (lineage registry): allocated share of a fund's
- * committed pool as-of a financial period's end (agreement/as-of
- * semantics).
+ * Reporting adapter for Finance's fund utilization calculation. Corrections
+ * and as-of semantics stay in Finance rather than being duplicated here.
  */
 final class FundUtilizationCalculator implements MetricCalculator
 {
+    public function __construct(private readonly ?FinancialBalanceQuery $balances = null) {}
+
     public function compute(string $periodId, ?string $scopeId): array
     {
         if ($scopeId === null) {
@@ -23,15 +26,25 @@ final class FundUtilizationCalculator implements MetricCalculator
         }
         /** @var FundingSource|null $fund */
         $fund = FundingSource::query()->find($scopeId);
-        if ($fund === null) {
-            throw BusinessRejection::forCode('reporting.fund_unknown', 'the scoped fund does not exist');
+        $organizationId = trim((string) ($fund?->organization_id ?? ''));
+        if ($fund === null || $organizationId === '' || ! Organization::query()
+            ->whereKey($organizationId)
+            ->where('lifecycle_state', 'active')
+            ->exists()) {
+            // The calculator can also be invoked by internal rebuild jobs.
+            // It must not turn a legacy, unlabeled Finance source into an
+            // unscoped report merely because a caller skipped ReportingScope.
+            throw BusinessRejection::forCode('reporting.fund_unknown', 'the scoped fund requires active organization provenance');
         }
-        $periodEnd = DB::table('financial_periods')->where('id', $periodId)->value('date_to');
-        $allocated = (string) DB::table('fund_allocations')
-            ->where('fund_id', $fund->id)
-            ->whereDate('created_at', '<=', (string) $periodEnd)
-            ->sum('amount');
+        $periodEnd = FinancialPeriod::query()->whereKey($periodId)->value('date_to');
+        if ($periodEnd === null) {
+            throw BusinessRejection::forCode('reporting.period_unknown', 'the financial period does not exist');
+        }
+        $result = ($this->balances ?? new FinancialBalanceQuery())->fundUtilization($fund, (string) $periodEnd);
 
-        return ['value' => bcdiv($allocated, (string) $fund->committed_amount, 4), 'meta' => ['allocated' => $allocated, 'committed' => (string) $fund->committed_amount]];
+        return ['value' => $result['utilization'], 'meta' => [
+            'allocated' => $result['allocated'], 'committed' => $result['committed'],
+            'organization_id' => $organizationId,
+        ]];
     }
 }
