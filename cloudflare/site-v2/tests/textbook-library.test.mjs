@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import worker from "../dist/_worker.js";
 
 const books=["got-it-series","active-skills-for-reading","contemporary-topics","longman-academic-writing"];
-const canonical="https://toeflhouse.pages.dev";
+const canonical="https://toeflhouse.com";
 const fixture={programs:["general-english","academic-english"].map(id=>({id,title:id}))};
 const env={CMS_DB:{prepare(sql){return {async first(){return {
  body:JSON.stringify(sql.includes("pashto_content")?fixture:{locales:{en:fixture,fa:fixture},media:{},timetable:{}}),revision:1
