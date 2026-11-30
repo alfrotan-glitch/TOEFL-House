@@ -7,8 +7,8 @@
       "start": "Request a free placement assessment",
       "ctaTitle": "Choose the right next step",
       "ctaText": "Tell us your goal and take the free placement assessment. Our team can help you identify the appropriate program.",
-      "indexTitle": "Learning guides",
-      "indexDescription": "Clear, practical guidance to help you choose an English program, understand the current TOEFL iBT format and build stronger speaking habits."
+      "indexTitle": "English learning library",
+      "indexDescription": "Free English learning guides and practice for beginners, grammar, vocabulary, pronunciation, listening, speaking, academic English and TOEFL iBT."
     },
     "fa": {
       "section": "رهنماهای آموزشی",
@@ -17,8 +17,8 @@
       "start": "درخواست تعیین سطح رایگان",
       "ctaTitle": "گام بعدی را درست انتخاب کنید",
       "ctaText": "هدف خود را مشخص کنید و در ارزیابی رایگان سطح زبان شرکت کنید. تیم ما برای انتخاب برنامهٔ مناسب راهنمایی‌تان می‌کند.",
-      "indexTitle": "رهنماهای یادگیری زبان انگلیسی",
-      "indexDescription": "رهنماهای روشن و کاربردی برای انتخاب کورس انگلیسی، آشنایی با ساختار تازهٔ TOEFL iBT و تقویت مهارت مکالمه."
+      "indexTitle": "کتابخانۀ یادگیری زبان انگلیسی",
+      "indexDescription": "رهنماها و تمرین‌های رایگان انگلیسی برای مبتدیان، گرامر، لغات، تلفظ، شنیدن، مکالمه، انگلیسی اکادمیک و آمادگی تافل."
     },
     "ps": {
       "section": "د زده‌کړې لارښودونه",
@@ -27,8 +27,8 @@
       "start": "د سویې د وړیا ارزونې غوښتنه",
       "ctaTitle": "راتلونکی ګام په سمه توګه وټاکئ",
       "ctaText": "خپل هدف روښانه کړئ او د انګلیسي ژبې په وړیا ارزونه کې ګډون وکړئ. زموږ ډله د مناسب پروګرام په ټاکلو کې لارښوونه کوي.",
-      "indexTitle": "د انګلیسي ژبې د زده‌کړې لارښودونه",
-      "indexDescription": "د انګلیسي کورس د ټاکلو، د TOEFL iBT د اوسني جوړښت د پېژندلو او د خبرو اترو د پیاوړتیا لپاره روښانه او عملي لارښوونې."
+      "indexTitle": "د انګلیسي ژبې د زده‌کړې کتابتون",
+      "indexDescription": "د انګلیسي وړیا لارښودونه او تمرینونه: لومړنۍ زده‌کړه، ګرامر، لغتونه، تلفظ، اورېدل، خبرې، اکاډمیکه انګلیسي او TOEFL."
     }
   },
   "data": {
@@ -1680,6 +1680,74 @@
       "all": "د زده‌کړې ټول لارښودونه",
       "course": "اړوند پروګرام وګورئ",
       "ets": "د ETS د ازموینې رسمي معلومات"
+    }
+  },
+  "library": {
+    "en": {
+      "nav": "Explore by learning goal",
+      "intro": "Choose a topic that fits your goal. All guides are free to read; course tuition is separate.",
+      "groups": {
+        "start": [
+          "Start learning English",
+          "Choose the right level, course and study routine."
+        ],
+        "skills": [
+          "Build your language skills",
+          "Practise grammar, vocabulary, pronunciation, listening and speaking."
+        ],
+        "academic": [
+          "Academic English and TOEFL",
+          "Develop university-level language skills and understand the current exam."
+        ],
+        "life": [
+          "English for work and daily life",
+          "Practise real conversations, travel and job interviews."
+        ]
+      }
+    },
+    "fa": {
+      "nav": "انتخاب بر اساس هدف یادگیری",
+      "intro": "موضوعی را انتخاب کنید که با هدف شما سازگار باشد. مطالعۀ تمام رهنماها رایگان است؛ فیس کورس جداگانه می‌باشد.",
+      "groups": {
+        "start": [
+          "شروع یادگیری انگلیسی",
+          "سطح، کورس و پلان مطالعۀ مناسب خود را انتخاب کنید."
+        ],
+        "skills": [
+          "تقویت مهارت‌های زبان",
+          "گرامر، لغات، تلفظ، شنیدن و مکالمه را تمرین کنید."
+        ],
+        "academic": [
+          "انگلیسی اکادمیک و تافل",
+          "مهارت‌های مورد نیاز تحصیلات عالی و ساختار امتحان فعلی را بشناسید."
+        ],
+        "life": [
+          "انگلیسی برای کار و زندگی روزمره",
+          "مکالمات واقعی، سفر و مصاحبۀ کاری را تمرین کنید."
+        ]
+      }
+    },
+    "ps": {
+      "nav": "د زده‌کړې موخې له مخې ټاکنه",
+      "intro": "له خپلې موخې سره سم موضوع وټاکئ. ټول لارښودونه وړیا لوستلای شئ؛ د کورس فیس جلا دی.",
+      "groups": {
+        "start": [
+          "د انګلیسي زده‌کړې پیل",
+          "خپله سویه، مناسب کورس او د مطالعې پلان وټاکئ."
+        ],
+        "skills": [
+          "د ژبې مهارتونه پیاوړي کړئ",
+          "ګرامر، لغتونه، تلفظ، اورېدل او خبرې تمرین کړئ."
+        ],
+        "academic": [
+          "اکاډمیکه انګلیسي او TOEFL",
+          "د لوړو زده‌کړو مهارتونه او د اوسنۍ ازموینې جوړښت وپېژنئ."
+        ],
+        "life": [
+          "د کار او ورځني ژوند انګلیسي",
+          "ورځنۍ خبرې، سفر او د کار مرکې تمرین کړئ."
+        ]
+      }
     }
   }
 }
