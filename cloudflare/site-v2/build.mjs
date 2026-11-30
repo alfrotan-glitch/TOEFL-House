@@ -64,7 +64,7 @@ const matching="    const url=new URL(request.url);";
 const render=[
 "    // Public browser token, not an API credential. Only canonical public HTML is measured.",
 "    const v2WebAnalytics=async(page)=>{",
-"      if(url.hostname!==CANONICAL||request.method!==\"GET\"||page.status!==200||!/^text\\/html\\b/i.test(page.headers.get(\"Content-Type\")||\"\"))return page;",
+"      if(!isProductionHost(url.hostname)||request.method!==\"GET\"||page.status!==200||!/^text\\/html\\b/i.test(page.headers.get(\"Content-Type\")||\"\"))return page;",
 "      const html=await page.text();",
 "      const beacon=\"<script defer src=\\\"https://static.cloudflareinsights.com/beacon.min.js\\\" data-cf-beacon='{\\\"token\\\":\\\"f63742f84d8c4d899732c8faed7f5f73\\\"}'></script>\";",
 "      const output=/data-cf-beacon\\s*=/i.test(html)?html:html.replace(\"</head>\",beacon+\"</head>\");",
