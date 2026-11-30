@@ -800,7 +800,13 @@ test("Home publishes six genuine localized courses in valid search structured da
   assert.equal(org.telephone,"+93794357509");
   assert.deepEqual(org.contactPoint.map(x=>x.telephone),["+93794357509","+93745651844"]);
   assert.ok(org.sameAs.includes(maps));
+  assert.deepEqual(org.alternateName,["TOEFL House","تافل هوس","تافل هاوس"]);
   assert.ok(org.sameAs.includes("https://www.facebook.com/thetoeflhouse"));
+  const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer,"localized footer missing");
+  for(const href of ["https://www.facebook.com/thetoeflhouse","https://www.instagram.com/the_toefl_house_/","tel:+93794357509","tel:+93745651844"])assert.ok(footer.includes('href="'+href+'"'),href);
+  assert.ok(footer.includes('<bdi dir="ltr">0794 357 509</bdi>'));
+  assert.ok(footer.includes('<bdi dir="ltr">0745 651 844</bdi>'));
   assert.ok(org.logo.startsWith("https://toeflhouse.com/__th/v2/brand.webp"));
   assert.ok(org.image.startsWith("https://toeflhouse.com/assets/"));
 
