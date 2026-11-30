@@ -172,9 +172,9 @@ function v2DariEditorial(html,locale){
 
 function v2Short(s,max=140){const text=String(s??"").replace(/\s+/g," ").trim();return v2T(text.length>max?text.slice(0,max-1).replace(/\s+\S*$/,"")+"…":text,max+3);}
 async function v2FallbackCms(){
- const ids=V2_COURSE_IDS;
+ const ids=[...V2_COURSE_IDS,"online-individual-zoom"];
  const duration={en:["Pre-Starter: 1 month; other levels: 2 months","2 months per level","4 months","2 months","2 months","2 months"],fa:["Pre-Starter: یک ماه؛ سایر سطح‌ها: دو ماه","دو ماه برای هر سطح","چهار ماه","دو ماه","دو ماه","دو ماه"],ps:["Pre-Starter: یوه میاشت؛ نورې کچې: دوه میاشتې","د هرې کچې لپاره دوه میاشتې","څلور میاشتې","دوه میاشتې","دوه میاشتې","دوه میاشتې"]};
- const programs=locale=>ids.map((id,i)=>({id,title:V2_COPY[locale].courseNames[i]||id,summary:V2_COPY[locale].subtitle,duration:duration[locale][i]||""}));
+ const programs=locale=>ids.map((id,i)=>({id,title:V2_COPY[locale].courseNames[i]||V2_COPY[locale].onlineLabel,summary:V2_ADMISSIONS_FACTS[locale][id],duration:duration[locale][i]||({en:"By arrangement",fa:"با هماهنگی قبلی",ps:"له همغږۍ سره"}[locale])}));
  return {main:{locales:{en:{programs:programs("en")},fa:{programs:programs("fa")}},media:{},timetable:{}},pashto:{programs:programs("ps")},revision:0,psRevision:0,cmsStatus:"fallback"};
 }
 async function v2Cms(env){
@@ -186,7 +186,7 @@ async function v2Cms(env){
   ]);
   if(!main?.body||!ps?.body)throw Error("Published CMS not available");
   const parsed=JSON.parse(main.body),pashto=JSON.parse(ps.body);
-  if(!parsed?.locales?.en?.programs||!parsed?.locales?.fa?.programs||!pashto?.programs)throw Error("Unexpected CMS schema");
+  if(![parsed?.locales?.en?.programs,parsed?.locales?.fa?.programs,pashto?.programs].every(Array.isArray))throw Error("Unexpected CMS schema");
   for(const locale of [parsed.locales.en,parsed.locales.fa,pashto])v2OnlineProgramCopy(locale);
   return {main:parsed,pashto,revision:main.revision,psRevision:ps.revision};
  }catch(error){
