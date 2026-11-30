@@ -4,7 +4,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const {chromium}=require("/tmp/toefl-eap-browser/node_modules/playwright-core");
-const base=(process.env.TH_EAP_URL||"https://toeflhouse.pages.dev").replace(/\/$/,"");
+const base=(process.env.TH_EAP_URL||"https://toeflhouse.com").replace(/\/$/,"");
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
  const results=[],errors=[],dir="/tmp/eap-browser-evidence";
@@ -42,10 +42,10 @@ const base=(process.env.TH_EAP_URL||"https://toeflhouse.pages.dev").replace(/\/$
    if(lang==="fa-AF")assert.doesNotMatch(await page.locator("body").innerText(),/پوهنتون/);
    assert.equal(await page.locator("main.editorial-guides").count(),1,route+" must use canonical site shell");
    assert.equal(await page.locator(".site-header").count(),1);
-   const expectedGuides=["english-courses-kabul","toefl-ibt-2026","speaking-practice","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
+   const expectedGuides=["english-courses-kabul","toefl-ibt-2026","speaking-practice","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
    const cards=page.locator("main.editorial-guides .growth-card");
-   assert.equal(await cards.count(),expectedGuides.length,"all seven published guides must be present");
-   assert.equal(await cards.locator("h2,h3").count(),expectedGuides.length,"guide cards must expose headings");
+   assert.equal(await cards.count(),expectedGuides.length,"all 17 published guides must be present");
+   assert.equal(await cards.locator("h2,h3,h4").count(),expectedGuides.length,"guide cards must expose headings");
    const links=await cards.evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")).sort());
    assert.deepEqual(links,expectedGuides.map(slug=>prefix+"guides/"+slug+"/").sort(),"exact localized guide catalog");
    const small=await page.locator(".growth-card p").first().evaluate(x=>parseFloat(getComputedStyle(x).fontSize));
