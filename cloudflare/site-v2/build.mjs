@@ -53,7 +53,7 @@ const render=[
 "      if(url.hostname!==CANONICAL||request.method!==\"GET\"||page.status!==200||!/^text\\/html\\b/i.test(page.headers.get(\"Content-Type\")||\"\"))return page;",
 "      const html=await page.text();",
 "      const beacon=\"<script defer src=\\\"https://static.cloudflareinsights.com/beacon.min.js\\\" data-cf-beacon='{\\\"token\\\":\\\"f63742f84d8c4d899732c8faed7f5f73\\\"}'></script>\";",
-"      const output=/data-cf-beacon\\s*=/i.test(html)?html:html.replace(\"</body>\",beacon+\"</body>\");",
+"      const output=/data-cf-beacon\\s*=/i.test(html)?html:html.replace(\"</head>\",beacon+\"</head>\");",
 "      const headers=new Headers(page.headers);",
 "      headers.delete(\"Content-Length\");",
 "      return new Response(output,{status:page.status,statusText:page.statusText,headers});",
