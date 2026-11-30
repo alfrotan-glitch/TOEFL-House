@@ -1198,3 +1198,36 @@ test("General English local-only practice is localized, progressively enhanced a
  const res=await worker.fetch(new Request("https://toeflhouse.pages.dev/__th/v2/mini-practice.js"),env());
  assert.equal(res.status,200);const script=await res.text();assert.match(script,/outcomes\.clear\(\)/);assert.doesNotMatch(script,/fetch\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest/);
 });
+
+
+test("Web Analytics tracks canonical public pages once and excludes previews and private endpoints",async()=>{
+ const token='f63742f84d8c4d899732c8faed7f5f73';
+ const beacon='https://static.cloudflareinsights.com/beacon.min.js';
+ const canonical='https://toeflhouse.pages.dev';
+ const preview='https://analytics-preview.toeflhouse.pages.dev';
+ const sitemap=await worker.fetch(new Request(canonical+'/sitemap.xml'),env());
+ const routes=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+ assert.ok(routes.length>=39);
+ for(const path of routes){
+  const response=await worker.fetch(new Request(canonical+path),env());
+  assert.equal(response.status,200,path);
+  const csp=response.headers.get('Content-Security-Policy');
+  assert.match(csp,/script-src[^;]*https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(csp,/connect-src[^;]*https:\/\/cloudflareinsights\.com/);
+  const html=await response.text();
+  assert.equal(html.split(beacon).length-1,1,path);
+  assert.equal(html.split(token).length-1,1,path);
+  assert.match(html,/data-cf-beacon=/);
+ }
+ for(const path of ['/', '/fa/', '/ps/', '/admissions/']){
+  const response=await worker.fetch(new Request(preview+path),env());
+  assert.equal(response.status,200,path);
+  assert.ok(!(await response.text()).includes(token),path);
+ }
+ for(const path of ['/api/content','/sitemap.xml','/__th/v2/site.js','/not-a-real-route/']){
+  const response=await worker.fetch(new Request(canonical+path),env());
+  assert.ok(!(await response.text()).includes(token),path);
+ }
+ const head=await worker.fetch(new Request(canonical+'/',{method:'HEAD'}),env());
+ assert.equal(await head.text(),'');
+});
