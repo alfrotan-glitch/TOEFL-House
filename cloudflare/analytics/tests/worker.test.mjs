@@ -36,7 +36,7 @@ test("admissions link redirects and records date, campaign, source and course", 
   const x = testContext();
   const r = await worker.fetch(new Request(base + "/apply?s=facebook&c=launch2026&p=toefl-preparation"), x.env, x.ctx);
   assert.equal(r.status, 302);
-  assert.equal(r.headers.get("Location"), "https://toeflhouse.pages.dev/admissions/");
+  assert.equal(r.headers.get("Location"), "https://toeflhouse.com/admissions/");
   await Promise.all(x.pending);
   assert.equal(x.written.length, 1);
   assert.equal(x.written[0][1], "admissions");
@@ -126,4 +126,14 @@ test("preview, lookalike, insecure, null and missing origins cannot record event
       assert.equal(x.written.length, 0);
     }
   }
+});
+
+
+test("admissions HEAD goes directly to official domain without recording a click", async () => {
+  const x = testContext();
+  const r = await worker.fetch(new Request(base + "/apply?s=facebook&next=https%3A%2F%2Fevil.example", {method:"HEAD"}), x.env, x.ctx);
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Location"), "https://toeflhouse.com/admissions/");
+  assert.equal(x.pending.length, 0);
+  assert.deepEqual(x.written, []);
 });
