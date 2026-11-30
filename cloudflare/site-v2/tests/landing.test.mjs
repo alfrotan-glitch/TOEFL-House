@@ -932,17 +932,29 @@ test("Retired anchor-only routes show the branded 404",async()=>{
  }
 });
 
-test("Sitemap carries a truthful lastmod on every URL",async()=>{
- const r=await worker.fetch(new Request("https://toeflhouse.pages.dev/sitemap.xml"),env());
+test("Sitemap lists canonical URLs and reciprocal language alternates without unverified modification dates",async()=>{
+ const origin="https://toeflhouse.pages.dev";
+ const r=await worker.fetch(new Request(origin+"/sitemap.xml"),env());
  assert.equal(r.status,200);
+ assert.match(r.headers.get("Content-Type"),/application\/xml/);
  const xml=await r.text();
- assert.equal((xml.match(/<loc>/g)||[]).length,51);
- const lastmods=xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)||[];
- assert.equal(lastmods.length,51,"every sitemap URL must carry lastmod");
- assert.equal(new Set(lastmods).size,1,"all lastmod dates must be the single build date");
- const date=lastmods[0].replace(/<\/?lastmod>/g,"");
- assert.ok(!Number.isNaN(Date.parse(date+"T00:00:00Z")),"lastmod must be a valid date");
- assert.ok(Date.parse(date+"T00:00:00Z")<=Date.now(),"lastmod must not be in the future");
+ assert.match(xml,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
+ assert.doesNotMatch(xml,/<lastmod>|<changefreq>/);
+ const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
+ assert.equal(entries.length,51);
+ assert.equal(new Set(entries.map(m=>m[1])).size,51);
+ for(const [,loc,links] of entries){
+  const path=new URL(loc).pathname.replace(/^\/(?:fa|ps)(?=\/)/,"");
+  const expected=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"],["x-default",""]];
+  const actual=[...links.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(m=>[m[1],m[2]]);
+  assert.deepEqual(actual,expected.map(([lang,prefix])=>[lang,origin+prefix+path]));
+  for(const [,url] of actual)assert.ok(entries.some(m=>m[1]===url),url);
+ }
+ const robots=await worker.fetch(new Request(origin+"/robots.txt"),env());
+ assert.equal(robots.status,200);
+ assert.match(await robots.text(),/Sitemap: https:\/\/toeflhouse\.pages\.dev\/sitemap\.xml/);
+ const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/robots.txt"),env());
+ assert.match(await preview.text(),/Disallow: \//);
 });
 
 test("TOEFL Listening tasks render as separate lines in English; FA/PS bilingual lines unchanged",async()=>{
