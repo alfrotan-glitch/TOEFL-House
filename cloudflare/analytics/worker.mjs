@@ -1,6 +1,6 @@
-const ORIGIN = "https://toeflhouse.pages.dev";
-// Transitional exact allowlist: preserve old-domain conversions while the new canonical is validated.
-const ALLOWED_EVENT_ORIGINS = new Set([ORIGIN, "https://toeflhouse.com"]);
+const ORIGIN = "https://toeflhouse.com";
+// Keep exact legacy-origin compatibility for existing open tabs; all new admission links use the official domain.
+const ALLOWED_EVENT_ORIGINS = new Set([ORIGIN, "https://toeflhouse.pages.dev"]);
 const REDIRECTS = {
   "/wa": { event: "whatsapp", destination: "https://wa.me/93794357509" },
   "/call": { event: "phone", destination: "tel:+93745651844" },
