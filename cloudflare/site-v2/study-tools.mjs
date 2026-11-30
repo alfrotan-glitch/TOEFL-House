@@ -543,7 +543,7 @@ async function v2ToeflBandPlanner(locale) {
   '<div class="study-tool-presets" role="group" aria-label="' + v2T(c.presetLabel) + '"><span>' + v2T(c.presetLabel) + '</span>' + presets + '</div>' +
   '<div class="study-tool-grid">' + fields + '</div>' +
   '<div class="study-tool-output" role="status" aria-live="polite"><strong>' + v2T(c.resultTitle) + ' <bdi dir="ltr" data-toefl-overall>4.5 / 6.0</bdi></strong><p data-toefl-meta>' + v2T(c.cefrLabel) + ': <bdi dir="ltr">B2</bdi> · ' + v2T(c.legacyLabel) + ': <bdi dir="ltr">83–94</bdi></p><p data-toefl-advice>' + v2T(c.advice.academic, 320) + '</p></div>' +
-  '<div class="program-compare-wrap" tabindex="0"><table class="band-scale-table"><thead><tr>' + tHead + '</tr></thead><tbody>' + tRows + '</tbody></table></div>' +
+  '<div class="program-compare-wrap" tabindex="0" role="region" aria-label="' + v2T(c.title) + '"><table class="band-scale-table"><thead><tr>' + tHead + '</tr></thead><tbody>' + tRows + '</tbody></table></div>' +
   '<p class="study-tool-disclaimer">' + v2T(c.disclaimer, 400) + '</p></section>';
 }
 

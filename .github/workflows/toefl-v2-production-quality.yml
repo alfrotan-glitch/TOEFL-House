@@ -88,8 +88,6 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -100,26 +98,57 @@ jobs:
           npm install --prefix /tmp/toefl-lighthouse --no-save lighthouse@13.6.0 chrome-launcher@1.2.0 --silent
       - name: Compile candidate and baseline preview servers, verify 81 routes, browser UX, WCAG AA & Lighthouse
         run: |
+          run_gate() {
+            local label="$1"
+            shift
+            if "$@" > /tmp/gate.out 2>&1; then
+              cat /tmp/gate.out
+              echo "::notice title=PASS - ${label}::Verified cleanly"
+            else
+              cat /tmp/gate.out >&2
+              local msg
+              msg=$(tail -n 20 /tmp/gate.out | tr '\n' ' ' | cut -c1-900)
+              echo "::error title=FAIL - ${label}::${msg}"
+              exit 1
+            fi
+          }
+
           node cloudflare/site-v2/build.mjs
-          PORT=8788 node cloudflare/site-v2/preview-server.mjs &
+          PORT=8788 node cloudflare/site-v2/preview-server.mjs > /tmp/cand-server.log 2>&1 &
           CAND_PID=$!
 
-          git worktree add /tmp/baseline-main origin/main
+          git fetch origin main:refs/remotes/origin/main --depth=1
+          git worktree add --detach /tmp/baseline-main refs/remotes/origin/main
           cp cloudflare/site-v2/preview-server.mjs /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs
           (cd /tmp/baseline-main && node cloudflare/site-v2/build.mjs)
-          PORT=8789 node /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs &
+          PORT=8789 node /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs > /tmp/base-server.log 2>&1 &
           BASE_PID=$!
 
           trap "kill $CAND_PID $BASE_PID 2>/dev/null || true" EXIT
-          sleep 2
 
-          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
-          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
-          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/general-english-live-acceptance.mjs
-          TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/accessibility-audit.cjs
-          TH_DARI_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/dari-typography-browser.cjs
-          TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/world-class-browser-qa.cjs
-          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_BASELINE_BASE=http://127.0.0.1:8789 node cloudflare/site-v2/isolated-preview-lighthouse.mjs
+          for port in 8788 8789; do
+            ready=0
+            for i in $(seq 1 40); do
+              if curl -fsS "http://127.0.0.1:${port}/__th/health" >/dev/null 2>&1; then
+                ready=1
+                break
+              fi
+              sleep 0.5
+            done
+            if [ "$ready" -ne 1 ]; then
+              echo "::error title=Preview Startup Failed::Port ${port} did not become ready"
+              cat /tmp/cand-server.log /tmp/base-server.log >&2 || true
+              exit 1
+            fi
+          done
+
+          run_gate "81-Route Full Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
+          run_gate "Trilingual Navigation" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
+          run_gate "General English Trilingual Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/general-english-live-acceptance.mjs
+          run_gate "WCAG 2.1 A/AA Axe Audit" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/accessibility-audit.cjs
+          run_gate "Dari & Pashto Typography Browser QA" env TH_DARI_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/dari-typography-browser.cjs
+          run_gate "World-Class Browser & Interactive Study Tools E2E" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/world-class-browser-qa.cjs
+          run_gate "Lighthouse 13.6.0 Mobile Baseline vs Candidate" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_BASELINE_BASE=http://127.0.0.1:8789 node cloudflare/site-v2/isolated-preview-lighthouse.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
