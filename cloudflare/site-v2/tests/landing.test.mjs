@@ -1377,3 +1377,19 @@ test("Learning library cards are subordinate to their collection headings",async
   for(const id of ["book-library-title","practical-guides-title"]){const section=html.match(new RegExp('<section[^>]*aria-labelledby="'+id+'">([\\s\\S]*?)<\\/section>'))?.[1];assert.ok(section,root+id);assert.equal((section.match(/<h2(?:>| )/g)||[]).length,1,root+id);assert.ok(section.includes("<h3>"),root+id);}
  }
 });
+
+
+test("Academic heritage links to the dated newspaper advertisement and current EAP in all locales",async()=>{
+ const archive="https://www.etilaatroz.com/wp-content/uploads/2019/02/1679.pdf";
+ for(const [root,label] of [["/","Academic English in our public record"],["/fa/","پیشینۀ مستند انگلیسی اکادمیک"],["/ps/","د اکاډمیکې انګلیسي مستند مخینه"]]){
+  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root),env());
+  assert.equal(r.status,200);
+  const html=await r.text();
+  const section=html.match(/<article[^>]*id="academic-archive">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(section,root);
+  assert.ok(section.includes(label),root);
+  assert.ok(section.includes('href="'+archive+'"'),root);
+  assert.ok(section.includes('href="'+root+'courses/academic-english/"'),root);
+  assert.equal((html.match(/id="academic-archive"/g)||[]).length,1);
+ }
+});
