@@ -2,7 +2,7 @@ const assert=require("node:assert/strict");
 const {createHash}=require("node:crypto");
 const fs=require("node:fs");
 const {chromium}=require("/tmp/toefl-dari-browser/node_modules/playwright-core");
-const base=(process.env.TH_DARI_BASE||"https://76c73b0a.the-toefl-house.pages.dev").replace(/\/$/,"");
+const base=(process.env.TH_DARI_BASE||"https://toeflhouse.com").replace(/\/$/,"");
 const fontPath="/__th/v2/font/vazirmatn-33.003.woff2";
 const expected="4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92";
 async function checkFont(){
@@ -16,7 +16,8 @@ async function checkFont(){
  const head=await fetch(base+fontPath,{method:"HEAD",signal:AbortSignal.timeout(15000)});
  assert.equal(head.status,200);
  const blocked=await fetch(base+fontPath,{method:"POST",signal:AbortSignal.timeout(15000)});
- assert.equal(blocked.status,405);
+ const expectedBlocked=["toeflhouse.com","toeflhouse.pages.dev"].includes(new URL(base).hostname)?405:403;
+ assert.equal(blocked.status,expectedBlocked);
 }
 (async()=>{
  await checkFont();
