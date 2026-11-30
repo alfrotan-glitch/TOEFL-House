@@ -49,3 +49,13 @@
 }
 
 .library-entry { margin-inline-start: 1.1rem; }
+
+/* Goal-based library navigation; native anchors work without JavaScript. */
+.guide-index-nav { margin-block: 1.25rem 2rem; }
+.guide-index-nav ul { display:flex; flex-wrap:wrap; gap:.65rem; list-style:none; padding:0; margin:0; }
+.guide-index-nav a { display:inline-flex; align-items:center; min-height:44px; padding:.5rem .9rem; border:1px solid currentColor; border-radius:1.5rem; color:var(--red-dark); text-decoration:none; font-weight:600; }
+.guide-index-nav a:hover { text-decoration:underline; }
+.learning-path { margin-block:2rem 3rem; }
+.learning-path > h3 { color:var(--ink); margin-block-end:.5rem; }
+.learning-path > p { margin-block:0 1.1rem; }
+.learning-path .growth-card h4 { margin:0; color:var(--ink); font-size:1.05rem; line-height:1.55; }

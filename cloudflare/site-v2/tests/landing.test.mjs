@@ -1438,3 +1438,35 @@ test("Learning intent guides are indexable, useful and interconnected in all thr
   }
  }
 });
+
+test("Learning library offers complete, distinct goal pathways without JavaScript",async()=>{
+ const origin="https://toeflhouse.pages.dev",groups={
+  start:["english-for-beginners","english-courses-kabul","daily-english-study-plan","learn-english-online"],
+  skills:["english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice"],
+  academic:["academic-reading-writing","toefl-ibt-2026"],
+  life:["everyday-english-conversation","english-job-interview"]
+ };
+ for(const root of ["/","/fa/","/ps/"]){
+  const response=await worker.fetch(new Request(origin+root+"guides/"),env());
+  assert.equal(response.status,200);
+  const html=await response.text();
+  const practical=html.match(/<section aria-labelledby="practical-guides-title">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(practical,root);
+  assert.equal((practical.match(/class="growth-card"/g)||[]).length,13,root);
+  assert.equal((practical.match(/<h3>/g)||[]).length,4,root);
+  assert.equal((practical.match(/<h4>/g)||[]).length,13,root);
+  for(const [group,ids] of Object.entries(groups)){
+   assert.ok(practical.includes('href="#learning-'+group+'"'),root+group);
+   const start=practical.indexOf('id="learning-'+group+'"'),end=practical.indexOf('<div class="learning-path"',start);
+   assert.ok(start>=0,root+group);
+   const block=practical.slice(start,end<0?undefined:end);
+   for(const id of ids){
+    const link='href="'+root+'guides/'+id+'/"';
+    assert.ok(block.includes(link),root+id);
+    assert.equal(practical.split(link).length-1,1,root+id);
+   }
+  }
+  assert.ok(practical.includes('href="#book-library-title"'));
+  assert.ok(html.indexOf('id="practical-guides-title"')<html.indexOf('id="book-library-title"'));
+ }
+});
