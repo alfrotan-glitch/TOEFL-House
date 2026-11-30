@@ -14,7 +14,9 @@ const newGuideIds=["english-for-beginners","learn-english-online","daily-english
 const requireNew=process.env.TOEFL_QA_REQUIRE_NEW_GUIDES==="1"||paths.some(path=>newGuideIds.some(id=>path.endsWith("/guides/"+id+"/")));
 const skillGuideIds=["english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing"];
 const requireSkills=process.env.TOEFL_QA_REQUIRE_SKILL_GUIDES==="1"||paths.some(path=>skillGuideIds.some(id=>path.endsWith("/guides/"+id+"/")));
-const guideIds=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...(requireNew||requireSkills?newGuideIds:[]),...(requireSkills?skillGuideIds:[])];
+const practicalGuideIds=["english-listening-practice","english-job-interview","everyday-english-conversation"];
+const requirePractical=process.env.TOEFL_QA_REQUIRE_PRACTICAL_GUIDES==="1"||paths.some(path=>practicalGuideIds.some(id=>path.endsWith("/guides/"+id+"/")));
+const guideIds=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...(requireNew||requireSkills||requirePractical?newGuideIds:[]),...(requireSkills||requirePractical?skillGuideIds:[]),...(requirePractical?practicalGuideIds:[])];
 const expectedPaths=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/admissions/"];
 for(const lang of ["","fa/","ps/"]){for(const id of ids)expectedPaths.push("/"+lang+"courses/"+id+"/");}
 for(const lang of ["","fa/","ps/"]){expectedPaths.push("/"+lang+"guides/");for(const id of guideIds)expectedPaths.push("/"+lang+"guides/"+id+"/");}
