@@ -1,0 +1,102 @@
+name: Strict 81-route preview acceptance
+on:
+  push:
+    branches: [release/handoff-4a03ccb]
+    paths: ['.github/workflows/release-preview-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TOEFL_QA_BASE: https://da42d2de.toeflhouse.pages.dev
+      TOEFL_QA_CANONICAL: https://toeflhouse.com
+      TOEFL_QA_EXPECTED_SITEMAP_COUNT: '81'
+      TOEFL_QA_REQUIRE_NEW_GUIDES: '1'
+      TOEFL_QA_REQUIRE_SKILL_GUIDES: '1'
+      TOEFL_QA_REQUIRE_PRACTICAL_GUIDES: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a03ccbb3e4f5ea6c75c497f9c0531607a36cb29
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact preview with existing production acceptance
+        run: |
+          node cloudflare/site-v2/production-full-acceptance.mjs
+          node cloudflare/site-v2/final-production-navigation.mjs
+          node cloudflare/site-v2/general-english-live-acceptance.mjs
+          node cloudflare/cms-readiness/public-auth-readonly.mjs
+          node cloudflare/cms-readiness/legacy-dependency.mjs
+      - name: Verify all reciprocal alternates, preview isolation and resource paths
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base=process.env.TOEFL_QA_BASE,origin='https://toeflhouse.com';
+          const xml=await (await fetch(base+'/sitemap.xml')).text();
+          const paths=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
+          assert.equal(paths.length,81);assert.equal(new Set(paths).size,81);
+          for(let i=0;i<paths.length;i+=6)await Promise.all(paths.slice(i,i+6).map(async p=>{
+            const r=await fetch(base+p,{redirect:'manual'}),h=await r.text();
+            assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')||'',/noindex/,p);
+            assert.ok(h.includes('rel="canonical" href="'+origin+p+'"'),p);
+            const clean=p.replace(/^\/(fa|ps)(?=\/)/,'');
+            for(const [lang,pre] of [['en',''],['fa-AF','/fa'],['ps-AF','/ps']])assert.ok(h.includes('hreflang="'+lang+'"')&&h.includes('href="'+origin+pre+clean+'"'),p+lang);
+            assert.ok(!h.includes('data-cf-beacon='),p+' preview beacon');
+            assert.ok(r.headers.get('content-security-policy'),p);
+            if(p.endsWith('/guides/'))for(const group of ['start','skills','academic','life'])assert.ok(h.includes('id="learning-'+group+'"')&&h.includes('href="#learning-'+group+'"'),p+group);
+          }));
+          console.log('81/81 unique preview routes, canonicals, language links and security headers verified; library pathways in 3 languages.');
+          JS
+      - name: Verify exact live campus images and localized markup
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const base=process.env.TOEFL_QA_BASE;
+          for(const [width,size,hash] of [[1536,171346,'4047738117299f7102f9faee0242f0e3a2b1fe459a429797c762a055ae57f17f'],[640,70286,'2e4d83b3f39f44cce6e5e0ec921fcaa69f132d77496b33a7447290a714388464']]){
+            const url=base+'/assets/campus/toefl-campus-'+width+'.webp';
+            const r=await fetch(url),b=Buffer.from(await r.arrayBuffer());
+            assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/^image\/webp/);assert.equal(b.length,size);assert.equal(createHash('sha256').update(b).digest('hex'),hash);
+            const head=await fetch(url,{method:'HEAD'});assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);assert.match(head.headers.get('x-robots-tag')||'',/noindex/);
+            console.log('Exact campus asset verified: '+width+'px, '+size+' bytes');
+          }
+          for(const [path,caption] of [['/','not a photograph of the current building'],['/fa/','عکس وضعیت فعلی ساختمان نیست'],['/ps/','د اوسني حالت عکس نه دی']]){
+            const r=await fetch(base+path),html=await r.text();
+            assert.equal(r.status,200);assert.match(html,/id="campus-design-title"/);assert.ok(html.includes(caption),path);assert.ok(html.includes('toefl-campus-640.webp 640w')&&html.includes('toefl-campus-1536.webp 1536w'));assert.match(html,/width="1536" height="864" loading="lazy"/);
+          }
+          console.log('Localized campus showcase and exact binary images verified.');
+          JS
+      - name: Install isolated browser test dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/campus-browser"
+          cd "$RUNNER_TEMP/campus-browser"
+          npm install --no-audit --no-fund playwright@1.51.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium
+      - name: Check responsive image decoding, layout and accessibility
+        run: |
+          cd "$RUNNER_TEMP/campus-browser"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          const browser=await chromium.launch({headless:true});
+          try{
+            for(const path of ['/','/fa/','/ps/'])for(const width of [320,390,768,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+              await page.goto(process.env.TOEFL_QA_BASE+path,{waitUntil:'domcontentloaded'});
+              const image=page.locator('.campus-showcase img');
+              await image.scrollIntoViewIfNeeded();
+              const metrics=await image.evaluate(async el=>{await el.decode();return {naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,alt:el.alt,src:el.currentSrc,rect:el.getBoundingClientRect().toJSON(),scroll:document.documentElement.scrollWidth,viewport:innerWidth}});
+              assert.ok(metrics.naturalWidth>0&&metrics.naturalHeight>0&&metrics.alt.length>0);
+              assert.ok(metrics.src.includes('/assets/campus/toefl-campus-'));assert.ok(Math.abs(metrics.rect.width/metrics.rect.height-16/9)<0.05);
+              assert.ok(metrics.rect.left>=-1&&metrics.rect.right<=width+1&&metrics.scroll<=metrics.viewport+1,JSON.stringify(metrics));
+              const a11y=await new AxeBuilder({page}).include('.campus-showcase').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+              assert.deepEqual(a11y.violations.map(v=>v.id),[],path+' '+width);
+              console.log(path+' '+width+'px decoded '+metrics.src+'; scoped WCAG checks passed');
+              await page.close();
+            }
+          }finally{await browser.close();}
+          JS
