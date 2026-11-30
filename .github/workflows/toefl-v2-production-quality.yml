@@ -41,6 +41,10 @@ jobs:
         run: |
           node --check cloudflare/site-v2/dist/_worker.js
           node --check cloudflare/site-v2/site.js
+          node --check cloudflare/site-v2/study-tools.js
+          node --check cloudflare/site-v2/preview-server.mjs
+          node --check cloudflare/site-v2/world-class-browser-qa.cjs
+          node --check cloudflare/site-v2/isolated-preview-lighthouse.mjs
       - name: Verify CMS, multilingual pages, conversion tracking and fallback
         run: |
           node --test cloudflare/site-v2/tests/*.test.mjs
@@ -64,6 +68,7 @@ jobs:
           # Guide layouts, localization and CMS content are server-rendered; visitors download only compressed CSS/JS.
           # The Worker embeds reviewed EN/FA/PS editorial copy, course detail modules and learning guides.
           # Keep a 400 KB source budget; client downloads remain the separately versioned CSS/JS below.
+          test $(wc -c < cloudflare/pages-edge/worker.mjs) -lt 25000
           test $(wc -c < cloudflare/site-v2/dist/_worker.js) -lt 400000
           # Readable source includes goal-based navigation and is compacted before delivery.
           # CI checkout measures 74,206 bytes; the deployed minified CSS is 73,147 bytes.
@@ -75,6 +80,53 @@ jobs:
           name: toefl-v2-release-worker
           path: cloudflare/site-v2/dist/_worker.js
           retention-days: 14
+
+  isolated-preview-release-gate:
+    name: Isolated Preview — 81 Routes, Trilingual Browser, WCAG AA & Lighthouse
+    needs: build-and-unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright, Axe-core and Lighthouse 13.6.0
+        run: |
+          npm install --prefix /tmp/toefl-accessibility --no-save playwright-core@1.56.0 axe-core@4.10.3 --silent
+          ln -sfn /tmp/toefl-accessibility /tmp/toefl-dari-browser
+          npm install --prefix /tmp/toefl-lighthouse --no-save lighthouse@13.6.0 chrome-launcher@1.2.0 --silent
+      - name: Compile candidate and baseline preview servers, verify 81 routes, browser UX, WCAG AA & Lighthouse
+        run: |
+          node cloudflare/site-v2/build.mjs
+          PORT=8788 node cloudflare/site-v2/preview-server.mjs &
+          CAND_PID=$!
+
+          git worktree add /tmp/baseline-main origin/main
+          cp cloudflare/site-v2/preview-server.mjs /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs
+          (cd /tmp/baseline-main && node cloudflare/site-v2/build.mjs)
+          PORT=8789 node /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs &
+          BASE_PID=$!
+
+          trap "kill $CAND_PID $BASE_PID 2>/dev/null || true" EXIT
+          sleep 2
+
+          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
+          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
+          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/general-english-live-acceptance.mjs
+          TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/accessibility-audit.cjs
+          TH_DARI_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/dari-typography-browser.cjs
+          TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/world-class-browser-qa.cjs
+          TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_BASELINE_BASE=http://127.0.0.1:8789 node cloudflare/site-v2/isolated-preview-lighthouse.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toefl-v2-isolated-preview-lighthouse
+          path: lighthouse-results/*.json
+          retention-days: 14
+          if-no-files-found: ignore
 
   production-site:
     name: Verify live content and security

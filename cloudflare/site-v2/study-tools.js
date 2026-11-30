@@ -1,0 +1,110 @@
+(function(){"use strict";
+/* Study tools: all calculations stay strictly in page memory; zero storage or network requests. */
+var BAND_MAP={
+ "1.0":["A1","0–11","foundation"],
+ "1.5":["A1","12–21","foundation"],
+ "2.0":["A1–A2","22–31","foundation"],
+ "2.5":["A2","32–41","foundation"],
+ "3.0":["B1","42–53","foundation"],
+ "3.5":["B1+","54–68","academic"],
+ "4.0":["B2","69–82","academic"],
+ "4.5":["B2","83–94","academic"],
+ "5.0":["C1","95–106","advanced"],
+ "5.5":["C1+","107–113","advanced"],
+ "6.0":["C2","114–120","advanced"]
+};
+var planner=document.querySelector("[data-toefl-planner]");
+if(planner){
+ var selects=[...planner.querySelectorAll("[data-toefl-skill]")];
+ var overallEl=planner.querySelector("[data-toefl-overall]");
+ var metaEl=planner.querySelector("[data-toefl-meta]");
+ var adviceEl=planner.querySelector("[data-toefl-advice]");
+ var d=planner.dataset;
+ var renderPlanner=function(){
+  if(!selects.length)return;
+  var sum=0;
+  for(var i=0;i<selects.length;i++){var v=parseFloat(selects[i].value);sum+=isFinite(v)?v:4.5;}
+  var rounded=(Math.round((sum/selects.length)*2)/2).toFixed(1);
+  var info=BAND_MAP[rounded]||BAND_MAP["4.5"];
+  if(overallEl)overallEl.textContent=rounded+" / 6.0";
+  if(metaEl)metaEl.textContent=d.cefrLabel+": "+info[0]+" · "+d.legacyLabel+": "+info[1];
+  if(adviceEl){
+   var key=info[2]==="foundation"?d.adviceFoundation:info[2]==="advanced"?d.adviceAdvanced:d.adviceAcademic;
+   if(key)adviceEl.textContent=key;
+  }
+ };
+ selects.forEach(function(s){s.addEventListener("change",renderPlanner);});
+ planner.querySelectorAll("[data-toefl-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   var t=btn.getAttribute("data-toefl-preset");
+   if(!BAND_MAP[t])return;
+   selects.forEach(function(s){s.value=t;});
+   renderPlanner();
+  });
+ });
+ renderPlanner();
+}
+
+var advisor=document.querySelector("[data-pathway-advisor]");
+if(advisor){
+ var comfortEl=advisor.querySelector("[data-advisor-comfort]");
+ var goalEl=advisor.querySelector("[data-advisor-goal]");
+ var formatEl=advisor.querySelector("[data-advisor-format]");
+ var titleEl=advisor.querySelector("[data-advisor-title]");
+ var reasonEl=advisor.querySelector("[data-advisor-reason]");
+ var courseLink=advisor.querySelector("[data-advisor-course]");
+ var applyLink=advisor.querySelector("[data-advisor-apply]");
+ var ad=advisor.dataset;
+ var renderAdvisor=function(){
+  if(!comfortEl||!goalEl||!formatEl)return;
+  var comfort=comfortEl.value;
+  var goal=goalEl.value||"general-english";
+  var format=formatEl.value||"campus";
+  var chosenId=goal;
+  var chosenName=(goalEl.selectedOptions&&goalEl.selectedOptions[0]&&goalEl.selectedOptions[0].getAttribute("data-program-name"))||ad.generalName;
+  var reason=ad.reasonDirect;
+  if(format==="online"){
+   chosenId="online-individual-zoom";
+   chosenName=ad.onlineName;
+   reason=ad.reasonOnline;
+  }else if(comfort==="beginner"&&goal!=="general-english"){
+   chosenId="general-english";
+   chosenName=ad.generalName;
+   reason=ad.reasonFoundation;
+  }
+  var prefix=ad.prefix||"/";
+  if(titleEl)titleEl.textContent=chosenName;
+  if(reasonEl)reasonEl.textContent=reason;
+  if(courseLink)courseLink.setAttribute("href",prefix+"courses/"+chosenId+"/");
+  if(applyLink){
+   var q="?program="+encodeURIComponent(chosenId)+(format==="online"?"&format=online":"");
+   applyLink.setAttribute("href",prefix+"admissions/"+q);
+   applyLink.dataset.chosenProgram=chosenId;
+   applyLink.dataset.chosenFormat=format==="online"?"online":"campus";
+  }
+ };
+ [comfortEl,goalEl,formatEl].forEach(function(el){if(el)el.addEventListener("change",renderAdvisor);});
+ if(applyLink){
+  applyLink.addEventListener("click",function(event){
+   var form=document.getElementById("v2-enquiry-form");
+   var progSelect=form&&form.querySelector("#v2-program");
+   var fmtSelect=form&&form.querySelector("#v2-format");
+   if(!form||!progSelect)return;
+   var targetProg=applyLink.dataset.chosenProgram||"general-english";
+   var targetFmt=applyLink.dataset.chosenFormat||"campus";
+   if(Array.prototype.some.call(progSelect.options,function(o){return o.value===targetProg;})){
+    event.preventDefault();
+    progSelect.value=targetProg;
+    if(fmtSelect&&Array.prototype.some.call(fmtSelect.options,function(o){return o.value===targetFmt;})){
+     fmtSelect.value=targetFmt;
+    }
+    progSelect.dispatchEvent(new Event("change",{bubbles:true}));
+    var box=document.getElementById("assessment-form");
+    if(box&&typeof box.scrollIntoView==="function")box.scrollIntoView({block:"start"});
+    progSelect.focus();
+   }
+  });
+ }
+ renderAdvisor();
+}
+})();
