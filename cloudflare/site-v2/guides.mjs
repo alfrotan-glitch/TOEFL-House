@@ -50,7 +50,7 @@ function v2GuideSections(item,locale){
   return '<section id="guide-section-'+(index+1)+'"'+(exercise?' class="book-exercise"':'')+'><h2>'+v2GuideText(section.heading,locale,180)+'</h2>'+section.paragraphs.map(p=>'<p>'+v2GuideText(p,locale,900)+'</p>').join('')+(section.bullets?.length?'<ul>'+section.bullets.map(x=>'<li>'+v2GuideText(x,locale,360)+'</li>').join('')+'</ul>':'')+notes+'</section>';
  }).join('');
 }
-function v2GuideCards(ids,locale,p,heading='h2'){
+function v2GuideCards(ids,locale,p,heading='h3'){
  const ui=V2_GUIDE_UI[locale];
  return '<div class="growth-card-grid">'+ids.map(id=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?v2T(card.publisher):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small><'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
 }

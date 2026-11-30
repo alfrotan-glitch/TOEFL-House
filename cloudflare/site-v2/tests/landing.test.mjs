@@ -1354,3 +1354,26 @@ test("Admissions copy is independent of the homepage and every course CTA retain
   }
  }
 });
+
+
+test("Every public course and admission option survives unavailable or malformed published CMS",async()=>{
+ const invalid=env({locales:{en:{programs:{}},fa:{programs:[]}}},ps);
+ for(const fallback of [{},invalid])for(const root of ["/","/fa/","/ps/"]){
+  const home=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root),fallback);assert.equal(home.status,200,root);
+  const admission=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"admissions/"),fallback);assert.equal(admission.status,200,root);
+  const html=await admission.text();
+  for(const id of allIds){
+   assert.ok(html.includes('value="'+id+'"'),root+" missing "+id);
+   const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"courses/"+id+"/"),fallback);assert.equal(r.status,200,root+id);
+   const page=await r.text();assert.ok(page.includes('rel="canonical" href="https://toeflhouse.pages.dev'+root+'courses/'+id+'/"'),root+id);
+   if(id==="online-individual-zoom"){assert.ok(page.includes("Google Meet"));assert.ok(page.includes("program=online-individual-zoom&amp;format=online"));}
+  }
+  const api=await worker.fetch(new Request("https://toeflhouse.pages.dev/api/content"),fallback);assert.equal(api.status,503,"do not present fallback as published CMS");
+ }
+});
+test("Learning library cards are subordinate to their collection headings",async()=>{
+ for(const root of ["/","/fa/","/ps/"]){
+  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"guides/"),env());assert.equal(r.status,200);const html=await r.text();
+  for(const id of ["book-library-title","practical-guides-title"]){const section=html.match(new RegExp('<section[^>]*aria-labelledby="'+id+'">([\\s\\S]*?)<\\/section>'))?.[1];assert.ok(section,root+id);assert.equal((section.match(/<h2(?:>| )/g)||[]).length,1,root+id);assert.ok(section.includes("<h3>"),root+id);}
+ }
+});
