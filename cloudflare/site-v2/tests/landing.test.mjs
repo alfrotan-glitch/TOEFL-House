@@ -1277,3 +1277,20 @@ test("Google ownership verification is present exactly once in canonical homepag
   assert.doesNotMatch(await other.text(),/google-site-verification/);
  }
 });
+
+
+test("Every public course detail and learning guide references the same verified institution",async()=>{
+ for(const root of ["/","/fa/","/ps/"]){
+  for(const slug of allIds){
+   const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"courses/"+slug+"/"),env());
+   assert.equal(r.status,200);
+   const html=await r.text();
+   const nodes=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1]));
+   assert.equal(nodes.find(x=>x["@type"]==="Course")?.provider?.["@id"],"https://toeflhouse.pages.dev/#organization",root+slug);
+  }
+  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"guides/english-courses-kabul/"),env());
+  assert.equal(r.status,200);
+  const nodes=[...(await r.text()).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1]));
+  assert.equal(nodes.find(x=>x.publisher)?.publisher?.["@id"],"https://toeflhouse.pages.dev/#organization",root);
+ }
+});
