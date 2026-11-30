@@ -3,7 +3,7 @@
  * The original interactive portal remains reachable at /tools/ per language.
  */
 // This is the only public/canonical website host; legacy origin stays internal to the edge worker.
-const V2_ORIGIN="https://toeflhouse.pages.dev";
+const V2_ORIGIN=CANONICAL_ORIGIN;
 const V2_ORG_ID=V2_ORIGIN+"/#organization";
 const V2_MAP="https://maps.google.com/maps?cid=13523662540834377854";
 const V2_IMG="/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg";
@@ -545,7 +545,7 @@ async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
  try{
   const data=await v2Cms(env);
-  const url=new URL(request.url),preview=url.hostname!=="toeflhouse.pages.dev";
+  const url=new URL(request.url),preview=noindex(url.hostname);
   // Owner-provided public Google Search Console verification; canonical root only.
   const verification=!preview&&url.pathname==="/"&&locale==="en"?'<meta name="google-site-verification" content="7VpVk0oXF52ka_rLJz8o3fd-W4lEyYgDW86t4HMrL7I">':"";
   const html=v2DariEditorial(v2Page(locale,data),locale).replace("</head>",v2EditorialStyles()+verification+"</head>");
