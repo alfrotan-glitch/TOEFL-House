@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.pages.dev").replace(/\/$/,"");
-const production=base==="https://toeflhouse.pages.dev";
+const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
+const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
+assert.ok(["https://toeflhouse.com","https://toeflhouse.pages.dev"].includes(expectedOrigin),"Unexpected canonical origin fixture");
 const sitemap=await fetch(base+"/sitemap.xml",{signal:AbortSignal.timeout(20000)});
 assert.equal(sitemap.status,200);
 const xml=await sitemap.text();
-const urls=[...xml.matchAll(/<loc>(https:\/\/toeflhouse\.pages\.dev[^<]+)<\/loc>/g)].map(x=>x[1]);
+const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+assert.ok(urls.every(url=>new URL(url).origin===expectedOrigin),"Unexpected sitemap host");
+assert.equal(new Set(urls).size,urls.length,"Duplicate sitemap entry");
 const paths=[...new Set(urls.map(s=>new URL(s).pathname))];
 const ids=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const newGuideIds=["english-for-beginners","learn-english-online","daily-english-study-plan"];
@@ -21,6 +25,7 @@ const expectedPaths=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/adm
 for(const lang of ["","fa/","ps/"]){for(const id of ids)expectedPaths.push("/"+lang+"courses/"+id+"/");}
 for(const lang of ["","fa/","ps/"]){expectedPaths.push("/"+lang+"guides/");for(const id of guideIds)expectedPaths.push("/"+lang+"guides/"+id+"/");}
 const check=new Set(paths),failures=[],rows=[];
+if(process.env.TOEFL_QA_REQUIRE_PRACTICAL_GUIDES==="1"&&urls.length!==81)failures.push("Expected exactly 81 sitemap URLs");
 for(const path of expectedPaths)if(!check.has(path))failures.push("missing sitemap entry "+path);
 for(const path of paths){
  try{
@@ -41,7 +46,7 @@ for(const path of paths){
   if(isV2){
    if(!body.includes("/__th/v2/site.css"))failures.push("V2 style not loaded "+path);
    if((body.match(/<h1(?:\s|>)/gi)||[]).length!==1)failures.push("H1 count "+path);
-   if(!canonical?.startsWith("https://toeflhouse.pages.dev")||!canonical.endsWith(path))failures.push("Wrong canonical "+path+" "+canonical);
+   if(canonical!==expectedOrigin+path)failures.push("Wrong canonical "+path+" "+canonical);
    if(/href=["'][^"']*\/(?:fa\/|ps\/)?tools\/?["']/i.test(body))failures.push("Retired tools link exposed "+path);
    if(body.includes("the-toefl-house.pages.dev"))failures.push("Retired Pages origin leaked into "+path);
   }

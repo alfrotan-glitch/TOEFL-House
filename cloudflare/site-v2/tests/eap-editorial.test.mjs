@@ -4,7 +4,7 @@ import worker from "../dist/_worker.js";
 const env={CMS_DB:{prepare(sql){assert.match(sql,/SELECT body,revision/);return{async first(){return {body:"{}",revision:40}}}}}};
 test("EAP editorial identity exposes full English name in each locale and retains real facts",async()=>{
  for(const [root,books] of [["/","3 textbook series"],["/fa/","۳ مجموعهٔ درسی"],["/ps/","۳ درسي لړۍ"]]){
-  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"courses/academic-english/"),env);
+  const r=await worker.fetch(new Request("https://toeflhouse.com"+root+"courses/academic-english/"),env);
   assert.equal(r.status,200);
   const h=await r.text();
   assert.match(h,/<p class="eyebrow eap-program-name" lang="en" dir="ltr">English for Academic Purposes \(EAP\)<\/p>/);
@@ -16,7 +16,7 @@ test("EAP editorial identity exposes full English name in each locale and retain
  }
 });
 test("Academic fact grid is shared and editorial motion is preference-gated",async()=>{
- const r=await worker.fetch(new Request("https://toeflhouse.pages.dev/__th/v2/site.css"),env);
+ const r=await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env);
  assert.equal(r.status,200);
  const css=await r.text();
  assert.match(css,/\.eap-facts\{[^}]*gap:1px/);
@@ -24,7 +24,7 @@ test("Academic fact grid is shared and editorial motion is preference-gated",asy
 });
 
 test("Narrow EAP layouts align actions and preserve readable introduction spacing",async()=>{
- const r=await worker.fetch(new Request("https://toeflhouse.pages.dev/__th/v2/site.css"),env);
+ const r=await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env);
  assert.equal(r.status,200);
  const css=await r.text();
  assert.match(css,/@media\(max-width:460px\)\{\.eap-editorial \.eap-hero \.breadcrumbs\{margin-bottom:20px\}[^}]*\}[^}]*\.eap-actions\{display:grid;grid-template-columns:1fr\}/);

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../worker.mjs";
 
-const canonical="https://toeflhouse.pages.dev";
+const canonical="https://toeflhouse.com";
 const preview="https://f3d23a88.toeflhouse.pages.dev";
 
 const nativeFetch=globalThis.fetch;
@@ -61,7 +61,7 @@ test("the same-origin event script avoids PII and supports click types",async()=
     assert.match(s,/\"whatsapp\"/);
     assert.match(s,/\"phone\"/);
     assert.match(s,/\"admissions\"/);
-    assert.match(s,/location\.hostname!==\"toeflhouse\.pages\.dev\"/);
+    assert.match(s,/location\.hostname!==\"toeflhouse\.com\"/);
     assert.doesNotMatch(s,/form\.elements|formData|localStorage/i);
   });
 });

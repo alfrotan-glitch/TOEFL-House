@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.pages.dev").replace(/\/$/,"");
-const production=base==="https://toeflhouse.pages.dev";
+const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
+const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
+assert.ok(["https://toeflhouse.com","https://toeflhouse.pages.dev"].includes(expectedOrigin),"Unexpected canonical origin fixture");
 const cases=[
 {path:"/fa/courses/toefl-preparation/",paths:["/courses/toefl-preparation/","/fa/courses/toefl-preparation/","/ps/courses/toefl-preparation/","/fa/#programs"],lang:"fa-AF"},
 {path:"/ps/courses/special-speaking/",paths:["/courses/special-speaking/","/fa/courses/special-speaking/","/ps/courses/special-speaking/","/ps/#programs"],lang:"ps-AF"},
@@ -21,7 +23,11 @@ const sitemap=await fetch(base+"/sitemap.xml");const xml=await sitemap.text();
 const count=(xml.match(/<loc>/g)||[]).length;
 assert.equal(sitemap.status,200);
 const recovery=new URL(base).hostname==="recovery-final-preview-20261.toeflhouse.pages.dev";
-assert.equal(count,recovery?39:51);
+const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(recovery?39:81));
+assert.equal(count,expectedCount);
+const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(urls).size,count);
+assert.ok(urls.every(url=>new URL(url).origin===expectedOrigin),"Wrong sitemap origin");
 const [cms,legacy,admin,adminPage]=await Promise.all([fetch(base+"/api/content"),fetch(base+"/fa/tools/"),fetch(base+"/api/admin/revisions"),fetch(base+"/admin/")]);
 assert.equal(cms.status,200);assert.ok((await cms.text()).includes('"cmsStatus":"connected"'));
 assert.equal(legacy.status,503);assert.match(legacy.headers.get("X-Robots-Tag")||"",/noindex/);assert.match(await legacy.text(),/temporarily unavailable/i);
