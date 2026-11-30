@@ -148,6 +148,100 @@
             ]
           }
         ]
+      },
+      "english-for-beginners": {
+        "title": "Learn English from zero: a beginner’s guide",
+        "description": "Start learning English with simple listening, speaking, vocabulary and reading exercises. Build a realistic beginner study plan.",
+        "intro": "You do not need to know all the grammar rules before you start speaking. Begin with words and short sentences that help you express real needs. Use a placement assessment if you are unsure about your level.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "Start with useful sentences",
+            "paragraphs": [
+              "Learn greetings, numbers, personal information and classroom expressions. Listen to a short example, repeat it aloud and change one detail to make it your own. For example: “My name is Ali. I live in Kabul.”"
+            ],
+            "bullets": [
+              "I am a student.",
+              "I need help.",
+              "Could you repeat that, please?"
+            ]
+          },
+          {
+            "heading": "A 20-minute practice routine",
+            "paragraphs": [
+              "Spend five minutes listening and repeating, five reviewing five useful words, five reading a short dialogue and five speaking without looking at the text. Practise regularly rather than trying to memorize an entire dictionary."
+            ]
+          },
+          {
+            "heading": "Check your progress",
+            "paragraphs": [
+              "Record a short introduction today and again after a week. Can you introduce yourself, ask a question and understand a simple answer? If not, revisit the same dialogue. A structured General English course and feedback can help you choose the next step."
+            ]
+          }
+        ]
+      },
+      "learn-english-online": {
+        "title": "How to learn English online effectively",
+        "description": "Learn how to choose online English lessons, prepare for a live class and practise between sessions, wherever you live.",
+        "intro": "Online English learning can combine live conversation, teacher feedback and independent practice. A useful course should fit your level, goals, time zone and internet connection.",
+        "program": "online-individual-zoom",
+        "sections": [
+          {
+            "heading": "Choose a course that matches your goal",
+            "paragraphs": [
+              "Ask whether lessons include speaking time, feedback, a structured curriculum and homework. If you need academic English, ask for reading and writing practice. If you need conversation, ask for interaction rather than only recorded lectures."
+            ]
+          },
+          {
+            "heading": "Prepare for an online lesson",
+            "paragraphs": [
+              "Test your microphone and connection, keep a notebook nearby and prepare two questions. Join from a quiet place when possible. If your internet is weak, ask about audio-only participation or downloadable materials before enrolling."
+            ]
+          },
+          {
+            "heading": "Practice between lessons",
+            "paragraphs": [
+              "Review the teacher’s corrections, record a one-minute response to a question and write three sentences using new vocabulary. At the next lesson, ask for feedback on one specific difficulty."
+            ],
+            "bullets": [
+              "Example question: What did you do yesterday?",
+              "Check your time zone and class times with admissions.",
+              "The TOEFL House arranges private one-to-one lessons via Google Meet subject to availability. Confirm tuition, time and format before enrolling."
+            ]
+          }
+        ]
+      },
+      "daily-english-study-plan": {
+        "title": "Daily English study plan: four skills",
+        "description": "Practise English at home with a 30-minute routine for listening, speaking, reading, writing, vocabulary and grammar.",
+        "intro": "A realistic daily routine can make learning easier to sustain. Use material you mostly understand and focus on a small number of useful expressions. Adjust the time and difficulty to your level.",
+        "program": "",
+        "sections": [
+          {
+            "heading": "A 30-minute routine",
+            "paragraphs": [
+              "Choose one short text or audio clip as your topic. Spend eight minutes listening, seven reading, seven speaking and eight writing. Use the same topic so the vocabulary appears in meaningful contexts."
+            ],
+            "bullets": [
+              "Listen: identify the main idea and one detail.",
+              "Read: underline two useful expressions.",
+              "Speak: explain the topic in your own words.",
+              "Write: write three to five connected sentences."
+            ]
+          },
+          {
+            "heading": "Learn grammar and vocabulary through use",
+            "paragraphs": [
+              "Choose one structure from the material, such as the past simple. Write two new examples and say them aloud. Review the vocabulary the next day and again later in the week; do not try to learn dozens of unrelated words at once."
+            ]
+          },
+          {
+            "heading": "Measure progress each week",
+            "paragraphs": [
+              "Keep a small journal. Record what you understood, which sentence you could say without help and which error you want to correct next. Compare a short recording or paragraph with your work from the previous week. Seek teacher feedback when possible."
+            ]
+          }
+        ]
       }
     },
     "fa": {
@@ -266,6 +360,100 @@
             ]
           }
         ]
+      },
+      "english-for-beginners": {
+        "title": "آموزش زبان انگلیسی از صفر؛ رهنمای مبتدیان",
+        "description": "یادگیری انگلیسی را با تمرین‌های سادهٔ مکالمه، لغات، شنیدن و خواندن آغاز کنید و یک پلان عملی بسازید.",
+        "intro": "برای شروع مکالمه لازم نیست تمام قواعد گرامر را بلد باشید. از کلمات و جمله‌هایی آغاز کنید که نیازهای روزمرۀ شما را بیان می‌کنند. اگر سطح خود را نمی‌دانید، تعیین سطح می‌تواند به انتخاب مسیر کمک کند.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "از جمله‌های کاربردی شروع کنید",
+            "paragraphs": [
+              "سلام و احوال‌پرسی، اعداد، معرفی خود و اصطلاحات صنف را یاد بگیرید. یک مثال کوتاه را بشنوید، با صدای بلند تکرار کنید و بخشی از آن را تغییر بدهید تا دربارۀ زندگی خودتان باشد."
+            ],
+            "bullets": [
+              "My name is Ali. — نام من علی است.",
+              "I need help. — به کمک ضرورت دارم.",
+              "Could you repeat that, please? — لطفاً دوباره بگویید."
+            ]
+          },
+          {
+            "heading": "پلان تمرین ۲۰ دقیقه‌ای",
+            "paragraphs": [
+              "پنج دقیقه شنیدن و تکرار، پنج دقیقه مرور پنج لغت کاربردی، پنج دقیقه خواندن یک گفت‌وگوی کوتاه و پنج دقیقه صحبت بدون نگاه به متن. تمرین منظم بهتر از حفظ کردن یک فهرست بزرگ کلمات است."
+            ]
+          },
+          {
+            "heading": "پیشرفت خود را بررسی کنید",
+            "paragraphs": [
+              "امروز معرفی کوتاهی از خود ثبت صوتی کنید و یک هفته بعد دوباره آن را انجام دهید. آیا می‌توانید خود را معرفی کنید، سوال بپرسید و جواب ساده را بفهمید؟ اگر دشوار است، همان گفت‌وگو را تمرین کنید. کورس منظم انگلیسی عمومی و بازخورد استاد می‌تواند در انتخاب گام بعدی کمک کند."
+            ]
+          }
+        ]
+      },
+      "learn-english-online": {
+        "title": "آموزش آنلاین زبان انگلیسی؛ چگونه یاد بگیریم؟",
+        "description": "رهنمای انتخاب کورس آنلاین، آمادگی برای صنف زنده و تمرین مستقل انگلیسی در خانه یا خارج از کشور.",
+        "intro": "آموزش آنلاین می‌تواند مکالمۀ زنده، بازخورد استاد و تمرین مستقل را یکجا سازد. کورس مناسب باید با سطح زبان، هدف، تفاوت زمانی و کیفیت انترنت شما سازگار باشد.",
+        "program": "online-individual-zoom",
+        "sections": [
+          {
+            "heading": "کورس متناسب با هدف خود را انتخاب کنید",
+            "paragraphs": [
+              "بپرسید چه مقدار وقت برای صحبت کردن، بازخورد استاد، نصاب منظم و کارخانگی در نظر گرفته شده است. برای هدف اکادمیک، تمرین خواندن و نوشتن و برای مکالمه، فرصت گفت‌وگوی واقعی بخواهید."
+            ]
+          },
+          {
+            "heading": "برای صنف آنلاین آماده شوید",
+            "paragraphs": [
+              "مایکروفون و اتصال انترنت را بررسی کنید، کتابچه و دو سوال آماده داشته باشید و در جای آرام بنشینید. اگر انترنت ضعیف است، پیش از ثبت‌نام دربارۀ امکان اشتراک صوتی یا دریافت مواد درسی بپرسید."
+            ]
+          },
+          {
+            "heading": "بین دو جلسه تمرین کنید",
+            "paragraphs": [
+              "اصلاحات استاد را مرور کنید، پاسخ یک دقیقه‌ای به یک سوال ضبط کنید و سه جمله با لغات جدید بنویسید. در جلسۀ بعدی دربارۀ یکی از مشکلات مشخص خود بازخورد بخواهید."
+            ],
+            "bullets": [
+              "What did you do yesterday? — دیروز چه کردید؟",
+              "تفاوت زمانی و تقسیم اوقات را با بخش پذیرش بررسی کنید.",
+              "تافل هوس صنف‌های خصوصی آنلاین از طریق Google Meet را نظر به ظرفیت تنظیم می‌کند. فیس و وقت صنف را پیش از ثبت‌نام تأیید کنید."
+            ]
+          }
+        ]
+      },
+      "daily-english-study-plan": {
+        "title": "پلان روزانۀ یادگیری انگلیسی در خانه",
+        "description": "تمرین روزانۀ ۳۰ دقیقه‌ای مکالمه، شنیدن، خواندن، نوشتن، لغات و گرامر برای خودآموزی زبان انگلیسی.",
+        "intro": "پلان واقع‌بینانه به شما کمک می‌کند تمرین را ادامه بدهید. از متن و فایل صوتی متناسب با سطح خود استفاده کنید و روی چند اصطلاح کاربردی تمرکز داشته باشید.",
+        "program": "",
+        "sections": [
+          {
+            "heading": "پلان تمرین ۳۰ دقیقه‌ای",
+            "paragraphs": [
+              "یک متن کوتاه یا فایل صوتی را انتخاب کنید. هشت دقیقه شنیدن، هفت دقیقه خواندن، هفت دقیقه صحبت و هشت دقیقه نوشتن را به همان موضوع اختصاص بدهید تا لغات در چند موقعیت معنادار تکرار شوند."
+            ],
+            "bullets": [
+              "شنیدن: مفکورۀ اصلی و یک جزئیات را پیدا کنید.",
+              "خواندن: دو اصطلاح کاربردی را مشخص کنید.",
+              "صحبت: موضوع را با کلمات خود توضیح بدهید.",
+              "نوشتن: سه تا پنج جملۀ مرتبط بنویسید."
+            ]
+          },
+          {
+            "heading": "گرامر و لغات را در جمله یاد بگیرید",
+            "paragraphs": [
+              "یک ساختار مانند زمان گذشتۀ ساده را از متن انتخاب کنید. دو مثال تازه بنویسید و با صدای بلند بخوانید. لغات را فردا و دوباره در جریان هفته مرور کنید؛ لازم نیست ده‌ها لغت نامرتبط را یکجا حفظ کنید."
+            ]
+          },
+          {
+            "heading": "پیشرفت هفتگی را بسنجید",
+            "paragraphs": [
+              "در یک کتابچه بنویسید چه چیزی را فهمیدید، کدام جمله را بدون کمک گفتید و کدام اشتباه را می‌خواهید اصلاح کنید. ضبط صوتی یا پاراگراف این هفته را با هفتۀ پیش مقایسه کنید و در صورت امکان از استاد بازخورد بگیرید."
+            ]
+          }
+        ]
       }
     },
     "ps": {
@@ -381,6 +569,100 @@
             "paragraphs": [
               "د تافل هوس Special Speaking پروګرام دوه میاشتنی سمستر دی. په زده‌کړیزو موادو کې د Master Speaking مهالویش او د Grammar جلا ۱۶ درسي کتاب شامل دي. د سمستر ټول فیس ۲٬۰۰۰ افغانۍ دی؛ د کتاب احتمالي جلا بیه له نوم‌لیکنې سره تایید کړئ.",
               "منظم ټولګی لارښوول شوی تمرین او ارزونه برابروي، خو د روانو خبرو پرمختګ نه تضمینوي. دوامداره ګډون او د ټولګي ترمنځ تمرین هم مهم دي."
+            ]
+          }
+        ]
+      },
+      "english-for-beginners": {
+        "title": "له صفره د انګلیسي زده‌کړه: د نويو زده‌کوونکو لارښود",
+        "description": "انګلیسي د خبرو، اورېدو، لوستلو او لغتونو له ساده تمرینونو سره پیل کړئ.",
+        "intro": "د خبرو د پیل لپاره د ګرامر پر ټولو اصولو پوهېدل اړین نه دي. له هغو کلمو او جملو پیل وکړئ چې ورځنۍ اړتیاوې مو بیانوي. که خپله سویه نه پېژنئ، د سویې ارزونه درسره مرسته کولای شي.",
+        "program": "general-english",
+        "sections": [
+          {
+            "heading": "له ګټورو جملو پیل وکړئ",
+            "paragraphs": [
+              "سلامونه، شمېرې، د ځان پېژندنه او د ټولګي عبارتونه زده کړئ. یوه لنډه بېلګه واورئ، په لوړ غږ یې تکرار کړئ او د خپل ژوند اړوند معلومات پکې بدل کړئ."
+            ],
+            "bullets": [
+              "My name is Ali. — زما نوم علي دی.",
+              "I need help. — زه مرستې ته اړتیا لرم.",
+              "Could you repeat that, please? — مهرباني وکړئ بیا یې ووایئ."
+            ]
+          },
+          {
+            "heading": "د شلو دقیقو تمرین",
+            "paragraphs": [
+              "پنځه دقیقې اورېدل او تکرار، پنځه دقیقې د ګټورو لغتونو مرور، پنځه دقیقې د لنډو خبرو لوستل او پنځه دقیقې له متن پرته خبرې. هره ورځ لږ تمرین وکړئ."
+            ]
+          },
+          {
+            "heading": "خپل پرمختګ وڅېړئ",
+            "paragraphs": [
+              "نن د ځان لنډه پېژندنه ثبت کړئ او یوه اوونۍ وروسته یې بیا ثبت کړئ. ایا ځان پېژندلای، پوښتنه کولای او ساده ځواب درک کولای شئ؟ که نه، هماغه خبرې بیا تمرین کړئ. منظم کورس او د ښوونکي نظر مرسته کولای شي."
+            ]
+          }
+        ]
+      },
+      "learn-english-online": {
+        "title": "انلاین انګلیسي څنګه په اغېزمن ډول زده کړو؟",
+        "description": "د انلاین کورس ټاکلو، ژوندۍ درس ته چمتووالي او په کور کې د انګلیسي تمرین لارښود.",
+        "intro": "انلاین زده‌کړه ژوندۍ خبرې، د ښوونکي نظر او خپلواک تمرین سره یوځای کولای شي. داسې کورس وټاکئ چې ستاسو له سویې، موخې، وخت او انټرنېټ سره برابر وي.",
+        "program": "online-individual-zoom",
+        "sections": [
+          {
+            "heading": "د خپلې موخې لپاره کورس وټاکئ",
+            "paragraphs": [
+              "د خبرو فرصت، د ښوونکي نظر، منظم نصاب او کورنۍ دندې په اړه پوښتنه وکړئ. د پوهنتون لپاره لوستل او لیکل، او د مکالمې لپاره ژوندۍ خبرې مهمې دي."
+            ]
+          },
+          {
+            "heading": "انلاین درس ته چمتووالی ونیسئ",
+            "paragraphs": [
+              "مایکروفون او انټرنېټ وازمویئ، کتابچه او دوه پوښتنې چمتو کړئ. که انټرنېټ کمزوری وي، د نوم‌لیکنې مخکې د غږ له لارې ګډون او درسي موادو په اړه پوښتنه وکړئ."
+            ]
+          },
+          {
+            "heading": "د درسونو ترمنځ تمرین وکړئ",
+            "paragraphs": [
+              "د ښوونکي سمونې مرور کړئ، د یوې پوښتنې یو دقیقه ځواب ثبت کړئ او له نویو لغتونو سره درې جملې ولیکئ. په راتلونکي درس کې د یوې ځانګړې ستونزې په اړه نظر وغواړئ."
+            ],
+            "bullets": [
+              "What did you do yesterday? — پرون مو څه وکړل؟",
+              "د وخت توپیر او مهالوېش له نوم‌لیکنې څانګې سره تایید کړئ.",
+              "تافل هوس د شته ظرفیت له مخې په Google Meet کې خصوصي انلاین درسونه تنظیموي. فیس او وخت مخکې تایید کړئ."
+            ]
+          }
+        ]
+      },
+      "daily-english-study-plan": {
+        "title": "په کور کې د انګلیسي زده‌کړې ورځنی پلان",
+        "description": "د اورېدو، خبرو، لوستلو، لیکلو، لغتونو او ګرامر لپاره دېرش دقیقې ورځنی تمرین.",
+        "intro": "د عملي ورځني پلان په مرسته تمرین ته دوام ورکول اسانه کېږي. د خپلې سویې مواد وکاروئ او پر څو ګټورو عبارتونو تمرکز وکړئ.",
+        "program": "",
+        "sections": [
+          {
+            "heading": "د دېرشو دقیقو تمرین",
+            "paragraphs": [
+              "یو لنډ متن یا غږیز درس وټاکئ. اته دقیقې اورېدل، اووه لوستل، اووه خبرې او اته لیکل وکړئ. ټول تمرینونه له یوې موضوع سره وتړئ."
+            ],
+            "bullets": [
+              "اورېدل: اصلي مفکوره او یو جز پیدا کړئ.",
+              "لوستل: دوه ګټور عبارتونه په نښه کړئ.",
+              "خبرې: موضوع په خپلو کلمو بیان کړئ.",
+              "لیکل: له دریو تر پنځو تړلې جملې ولیکئ."
+            ]
+          },
+          {
+            "heading": "ګرامر او لغتونه په جملو کې زده کړئ",
+            "paragraphs": [
+              "له متن څخه یو ګرامري جوړښت لکه ساده تېر مهال وټاکئ. دوه نوې بېلګې ولیکئ او په لوړ غږ یې ووایئ. لغتونه سبا او د اوونۍ په اوږدو کې بیا مرور کړئ."
+            ]
+          },
+          {
+            "heading": "هره اوونۍ پرمختګ وڅېړئ",
+            "paragraphs": [
+              "په کتابچه کې ولیکئ چې څه مو درک کړل، کومه جمله مو له مرستې پرته وویل او کومه تېروتنه سمول غواړئ. خپل ثبت شوی غږ یا پاراګراف د تېرې اوونۍ له کار سره پرتله کړئ. د امکان په صورت کې د ښوونکي نظر واخلئ."
             ]
           }
         ]
