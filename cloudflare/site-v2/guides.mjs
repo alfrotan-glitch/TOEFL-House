@@ -60,6 +60,20 @@ function v2GuideSections(item,locale){
   return '<section id="guide-section-'+(index+1)+'"'+(exercise?' class="book-exercise"':'')+'><h2>'+v2GuideText(section.heading,locale,180)+'</h2>'+section.paragraphs.map(p=>'<p>'+v2GuideText(p,locale,900)+'</p>').join('')+(section.bullets?.length?'<ul>'+section.bullets.map(x=>'<li>'+v2GuideText(x,locale,360)+'</li>').join('')+'</ul>':'')+notes+'</section>';
  }).join('');
 }
+const V2_LEARNING_PATHS={
+ start:['english-for-beginners','english-courses-kabul','daily-english-study-plan','learn-english-online'],
+ skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice'],
+ academic:['academic-reading-writing','toefl-ibt-2026'],
+ life:['everyday-english-conversation','english-job-interview']
+};
+function v2LibraryPaths(locale,p){
+ const copy=content.library[locale],groups=Object.entries(V2_LEARNING_PATHS);
+ const expected=V2_GUIDE_SLUGS.filter(id=>!V2_BOOK_SLUGS.includes(id)),actual=groups.flatMap(([,ids])=>ids);
+ if(new Set(actual).size!==actual.length||actual.length!==expected.length||expected.some(id=>!actual.includes(id)))throw Error('Incomplete learning pathways');
+ const nav='<nav class="guide-index-nav" aria-label="'+v2T(copy.nav)+'"><ul>'+groups.map(([id])=>'<li><a href="#learning-'+id+'">'+v2T(copy.groups[id][0])+'</a></li>').join('')+'<li><a href="#book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</a></li></ul></nav>';
+ const sections=groups.map(([id,ids])=>'<div class="learning-path" id="learning-'+id+'"><h3>'+v2T(copy.groups[id][0])+'</h3><p>'+v2T(copy.groups[id][1])+'</p>'+v2GuideCards(ids,locale,p,'h4')+'</div>').join('');
+ return '<section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2><p>'+v2T(copy.intro)+'</p>'+nav+sections+'</section>';
+}
 function v2GuideCards(ids,locale,p,heading='h3'){
  const ui=V2_GUIDE_UI[locale];
  return '<div class="growth-card-grid">'+ids.map(id=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?v2T(card.publisher):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small><'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
@@ -93,7 +107,7 @@ async function renderGuide(request,env,locale,slug){
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
   body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div><section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
  }else{
-  body='<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section><section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2>'+v2GuideCards(V2_GUIDE_SLUGS.filter(id=>!V2_BOOK_SLUGS.includes(id)),locale,p)+'</section>';
+  body=v2LibraryPaths(locale,p)+'<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section>';
  }
  const page=top+'<main id="main" class="editorial-guides"><section class="guide-hero"><div class="shell">'+crumb+'<p class="eyebrow">'+v2T(ui.section)+'</p><h1>'+v2GuideText(displayTitle,locale)+'</h1><p>'+v2GuideText(description,locale)+'</p></div></section><section class="guide-body"><div class="shell">'+body+'</div></section></main>'+v2Footer(site,locale,cms);
  return v2SubpageResponse(request,page,locale);
