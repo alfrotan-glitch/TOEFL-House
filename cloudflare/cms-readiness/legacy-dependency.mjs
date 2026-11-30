@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
  * Pages origin. The CMS service is a first-party Worker bound to the existing
  * production D1 database; private routes remain authenticated.
  */
-const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.pages.dev").replace(/\/$/,"");
+const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.com").replace(/\/$/,"");
 const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
 const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
 assert.ok(["https://toeflhouse.com","https://toeflhouse.pages.dev"].includes(expectedOrigin),"Unexpected canonical origin fixture");
