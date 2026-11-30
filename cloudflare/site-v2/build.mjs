@@ -62,6 +62,8 @@ const buildDate=new Date().toISOString().slice(0,10);
 const entry="export default {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
 const render=[
+'    const publicRedirect=publicMigrationRedirect(request,url);',
+'    if(publicRedirect)return publicRedirect;',
 "    // Public browser token, not an API credential. Only canonical public HTML is measured.",
 "    const v2WebAnalytics=async(page)=>{",
 "      if(!isProductionHost(url.hostname)||request.method!==\"GET\"||page.status!==200||!/^text\\/html\\b/i.test(page.headers.get(\"Content-Type\")||\"\"))return page;",
