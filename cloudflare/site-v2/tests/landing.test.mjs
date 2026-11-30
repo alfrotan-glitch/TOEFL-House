@@ -1310,3 +1310,13 @@ test("Editorial search snippets are unique, localized and review access is volun
   if(/\/(admissions|academic-english|online-individual-zoom|special-speaking|toefl-preparation|active-skills-for-reading|contemporary-topics|got-it-series|longman-academic-writing|english-courses-kabul|speaking-practice|toefl-ibt-2026)\/$/.test(url))assert.ok(title.length<=70,url+" "+title);
  }
 });
+
+
+test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and preview safety",async()=>{
+ const origin="https://toeflhouse.pages.dev";
+ const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
+ const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+ const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,51);
+ const h=await worker.fetch(new Request(origin+"/sitemap.txt",{method:"HEAD"}),env());assert.equal(h.status,200);assert.equal(await h.text(),"");assert.equal(h.headers.get("Content-Type"),r.headers.get("Content-Type"));
+ const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/sitemap.txt"),env());assert.equal(preview.status,200);assert.match(preview.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await preview.text(),body);
+});
