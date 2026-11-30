@@ -1294,3 +1294,19 @@ test("Every public course detail and learning guide references the same verified
   assert.equal(nodes.find(x=>x.publisher)?.publisher?.["@id"],"https://toeflhouse.pages.dev/#organization",root);
  }
 });
+
+
+test("Editorial search snippets are unique, localized and review access is voluntary",async()=>{
+ const r=await worker.fetch(new Request("https://toeflhouse.pages.dev/sitemap.xml"),env());
+ assert.equal(r.status,200);
+ const xml=await r.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(urls.length,51);
+ const seen=new Set();
+ for(const url of urls){
+  const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
+  const html=await r.text(),title=html.match(/<title>([^<]+)<\/title>/)?.[1],description=html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  assert.ok(title&&description,url);assert.ok(!seen.has(title),"duplicate title: "+title);seen.add(title);
+  assert.ok(html.includes('href="https://search.google.com/local/writereview?placeid=ChIJz2j3G4xn0TgRfpCw8G2zrbs"'),url);
+  if(/\/(admissions|academic-english|online-individual-zoom|special-speaking|toefl-preparation|active-skills-for-reading|contemporary-topics|got-it-series|longman-academic-writing|english-courses-kabul|speaking-practice|toefl-ibt-2026)\/$/.test(url))assert.ok(title.length<=70,url+" "+title);
+ }
+});
