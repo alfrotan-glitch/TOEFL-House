@@ -4,7 +4,7 @@ on:
     - cron: '30 3 * * 1'
   push:
     branches: [main]
-    paths: ['cloudflare/site-v2/lighthouse-baseline.mjs']
+    paths: ['cloudflare/site-v2/lighthouse-baseline.mjs', '.github/workflows/toefl-v2-lighthouse-baseline.yml']
   pull_request:
     paths: ['cloudflare/site-v2/lighthouse-baseline.mjs']
   workflow_dispatch:
@@ -12,8 +12,8 @@ permissions:
   contents: read
 jobs:
   measure:
-    runs-on: ubuntu-latest
-    timeout-minutes: 16
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,5 +27,5 @@ jobs:
         with:
           name: toefl-house-lighthouse-mobile-baseline
           path: lighthouse-results/*.json
-          retention-days: 7
+          retention-days: 30
           if-no-files-found: ignore
