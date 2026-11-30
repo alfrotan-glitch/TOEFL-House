@@ -33,7 +33,7 @@ function v2CoursePage(locale,cms,id){
  const highlights=ge?ge.heroSkills:Array.isArray(program.highlights)?program.highlights.slice(0,6):[];
  const route=prefix+"courses/"+id+"/";
  const summary=ge?ge.heroIntro:(program.summary||"");
- const structured=[{"@context":"https://schema.org","@type":"Course","name":title,"description":summary||title,"provider":{"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":c.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":title,"item":V2_ORIGIN+route}]}];
+ const structured=[{"@context":"https://schema.org","@type":"Course","name":title,"description":summary||title,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":c.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":title,"item":V2_ORIGIN+route}]}];
  const meta=ge?{title:ge.seoTitle,description:ge.seoDescription}:null;
  const head=v2SubpageHead(locale,route,meta?meta.title:title+" | The TOEFL House · Kabul",meta?meta.description:summary||title,structured);
  const related=V2_COURSE_IDS.filter(x=>x!==id).slice(0,3).map(x=>{const item=source.find(y=>y.id===x);return '<a class="related-course" href="'+prefix+'courses/'+x+'/">'+v2T(item?.title||x)+' <span aria-hidden="true">↗</span></a>'}).join("");

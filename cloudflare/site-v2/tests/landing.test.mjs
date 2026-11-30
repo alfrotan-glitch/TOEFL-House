@@ -792,6 +792,18 @@ test("Home publishes six genuine localized courses in valid search structured da
   const nodes=JSON.parse(match[1]);
   assert.ok(Array.isArray(nodes),prefix+" must expose Organization and ItemList");
   assert.equal(nodes[0]["@type"],"EducationalOrganization");
+  const org=nodes[0],id="https://toeflhouse.pages.dev/#organization",maps="https://maps.google.com/maps?cid=13523662540834377854";
+  assert.equal(org["@id"],id);
+  assert.equal(org.location.hasMap,maps);
+  assert.ok(html.includes('href="'+maps+'"'));
+  assert.ok(!html.includes('https://www.google.com/maps/search/?'));
+  assert.equal(org.telephone,"+93794357509");
+  assert.deepEqual(org.contactPoint.map(x=>x.telephone),["+93794357509","+93745651844"]);
+  assert.ok(org.sameAs.includes(maps));
+  assert.ok(org.sameAs.includes("https://www.facebook.com/thetoeflhouse"));
+  assert.ok(org.logo.startsWith("https://toeflhouse.pages.dev/__th/v2/brand.webp"));
+  assert.ok(org.image.startsWith("https://toeflhouse.pages.dev/assets/"));
+
   const list=nodes.find(x=>x["@type"]==="ItemList");
   assert.ok(list,"course list missing");
   assert.equal(list.itemListElement.length,6);
@@ -804,6 +816,7 @@ test("Home publishes six genuine localized courses in valid search structured da
    assert.ok(row.item.name.length>=3);
    assert.ok(row.item.description.length>=10);
    assert.equal(row.item.provider.name,"The TOEFL House");
+   assert.equal(row.item.provider["@id"],id);
   }
   assert.equal(list.itemListElement.some(x=>x.url.includes("online-individual-zoom")),false,"online is a format not a seventh course");
  }
