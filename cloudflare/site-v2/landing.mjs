@@ -202,7 +202,9 @@ function v2Header(c,locale,suffix=""){
  const l=v2Languages(locale,suffix);
  const anchorBase=suffix?v2Prefix(locale):"";
  const courseMatch=/^courses\/([a-z0-9-]+)\/$/.exec(suffix);
- const applyHref=prefix+"admissions/"+(courseMatch&&V2_COURSE_IDS.includes(courseMatch[1])?"?program="+courseMatch[1]:"");
+ const inAdmissions=suffix==="admissions/";
+ const applyLabel=inAdmissions?V2_DETAIL_LABELS[locale].formLink:c.navApply;
+ const applyHref=inAdmissions?"#assessment-form":prefix+"admissions/"+(courseMatch&&V2_COURSE_IDS.includes(courseMatch[1])?"?program="+courseMatch[1]:"");
  const compactLabel=locale==="fa"?"تعیین سطح":locale==="ps"?"وړیا ارزونه":"Free assessment";
  const nav=[[anchorBase+"#programs",c.navPrograms],[prefix+"guides/",c.navGuides],[anchorBase+"#why-us",c.navWhy],[anchorBase+"#online",c.navOnline],[anchorBase+"#faq",c.navFaq],[anchorBase+"#contact",c.navContact]];
  const links=nav.map(([href,label])=>'<a href="'+href+'">'+v2T(label)+'</a>').join("");
@@ -210,9 +212,9 @@ function v2Header(c,locale,suffix=""){
   +'<div class="topline"><div class="shell topline-inner"><span class="top-dots"></span><span>'+v2T(c.badge)+'</span><a class="toplink" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+' <span aria-hidden="true">↗</span></a></div></div>'
   +'<header class="site-header"><div class="shell header-inner"><a class="brand" href="'+prefix+'" aria-label="'+v2T(c.name)+'"><img src="'+V2_LOGO+'" width="48" height="48" alt="" decoding="async"><span><strong>THE TOEFL HOUSE</strong><small>'+v2T(c.localName)+'</small></span></a>'
   +'<nav class="main-nav" aria-label="'+v2T(c.navMenu)+'">'+links+'</nav>'
-  +'<div class="header-actions"><div class="language-links" role="group" aria-label="'+v2T(locale==="en"?"Choose language":locale==="fa"?"انتخاب زبان":"ژبه وټاکئ")+'">'+l+'</div><a class="button button-primary desktop-apply" href="'+applyHref+'">'+v2T(c.navApply)+' <span aria-hidden="true">↗</span></a></div>'
-  +'<a class="mobile-quick-apply" href="'+applyHref+'" aria-label="'+v2T(compactLabel)+' — '+v2T(c.heroCta)+'">'+v2T(compactLabel)+'</a>'
-  +'<details class="mobile-menu"><summary aria-label="'+v2T(c.navMenu)+'"><span></span><span></span><span></span></summary><nav aria-label="'+v2T(c.navMenu)+'">'+links+'<div class="mobile-language">'+l+'</div><a class="mobile-apply" href="'+applyHref+'">'+v2T(c.navApply)+'</a></nav></details></div></header>';
+  +'<div class="header-actions"><div class="language-links" role="group" aria-label="'+v2T(locale==="en"?"Choose language":locale==="fa"?"انتخاب زبان":"ژبه وټاکئ")+'">'+l+'</div><a class="button button-primary desktop-apply" href="'+applyHref+'">'+v2T(applyLabel)+' <span aria-hidden="true">↗</span></a></div>'
+  +'<a class="mobile-quick-apply" href="'+applyHref+'" aria-label="'+v2T(compactLabel)+' — '+v2T(inAdmissions?applyLabel:c.heroCta)+'">'+v2T(compactLabel)+'</a>'
+  +'<details class="mobile-menu"><summary aria-label="'+v2T(c.navMenu)+'"><span></span><span></span><span></span></summary><nav aria-label="'+v2T(c.navMenu)+'">'+links+'<div class="mobile-language">'+l+'</div><a class="mobile-apply" href="'+applyHref+'">'+v2T(applyLabel)+'</a></nav></details></div></header>';
 }
 function v2Stats(c,content,locale){
  const stats=locale==="ps"?content.pashto.statistics:content.main.locales[locale].stats;
@@ -324,7 +326,7 @@ function v2Faq(c,content,locale){
  const entries=list.length?list.map(x=>[x.q||x.question,x.a||x.answer]):c.fallbackFaq;
  return '<section class="faq-section section" id="faq"><div class="shell faq-layout"><div class="faq-aside"><p class="eyebrow">'+v2T(c.faqLabel)+'</p><h2>'+v2T(c.faqTitle)+'</h2><p>'+v2T(c.faqLead)+'</p><a class="text-link" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.faqMore)+' <span aria-hidden="true">↗</span></a></div><div class="faq-list">'+entries.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2Short(q,160)+'<span class="faq-plus" aria-hidden="true"></span></summary><p>' +v2T(v2CleanFaqAnswer(a),680)+'</p></details>').join("")+'</div></div></section>';
 }
-function v2Footer(c,locale,content){
+function v2Footer(c,locale,content,inAdmissions=false){
  const prefix=v2Prefix(locale);
  const contact=locale==="ps"?content?.pashto?.contact:content?.main?.locales?.[locale]?.contact;
  const published=(value,fallback,max)=>typeof value==="string"&&value.trim()&&value.length<=max?value:fallback;
@@ -341,7 +343,7 @@ function v2Footer(c,locale,content){
  };
  const visitHours=storedHours===outdatedHours[locale]?c.hours:storedHours;
  const maps="https://www.google.com/maps/search/?api=1&query=The%20TOEFL%20House%20Dasht-e-Barchi%20Kabul";
- return '<footer class="footer" id="contact"><div class="shell"><div class="footer-main"><div class="footer-brand"><span class="eyebrow">'+v2T(c.visitLabel)+'</span><h2>'+v2T(visitTitle)+'</h2><p>'+v2T(visitAddress)+'</p><span class="footer-hours">'+v2T(visitHours)+'</span><a class="button button-primary footer-cta" href="'+prefix+'admissions/">'+v2T(c.finalCta)+' <span aria-hidden="true">↗</span></a></div><div class="footer-links"><a href="'+prefix+'#programs">'+v2T(c.footPrograms)+'</a><a href="'+prefix+'guides/">'+v2T(c.navGuides)+'</a><a href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+'</a><a href="tel:+93745651844">'+v2T(c.phone)+'</a><a href="'+maps+'" target="_blank" rel="noopener noreferrer">'+v2T(c.map)+' ↗</a></div></div><div class="footer-bottom"><span>© '+new Date().getUTCFullYear()+' THE TOEFL HOUSE · '+v2T(c.footerRights)+'</span></div></div></footer>';
+ return '<footer class="footer" id="contact"><div class="shell"><div class="footer-main"><div class="footer-brand"><span class="eyebrow">'+v2T(c.visitLabel)+'</span><h2>'+v2T(visitTitle)+'</h2><p>'+v2T(visitAddress)+'</p><span class="footer-hours">'+v2T(visitHours)+'</span><a class="button button-primary footer-cta" href="'+(inAdmissions?"#assessment-form":prefix+"admissions/")+'">'+v2T(inAdmissions?V2_DETAIL_LABELS[locale].formLink:c.finalCta)+' <span aria-hidden="true">↗</span></a></div><div class="footer-links"><a href="'+prefix+'#programs">'+v2T(c.footPrograms)+'</a><a href="'+prefix+'guides/">'+v2T(c.navGuides)+'</a><a href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+'</a><a href="tel:+93745651844">'+v2T(c.phone)+'</a><a href="'+maps+'" target="_blank" rel="noopener noreferrer">'+v2T(c.map)+' ↗</a></div></div><div class="footer-bottom"><span>© '+new Date().getUTCFullYear()+' THE TOEFL HOUSE · '+v2T(c.footerRights)+'</span></div></div></footer>';
 }
 // Google Course list: only six real, publicly described curricula; online is a format, not a seventh course.
 function v2CourseListSchema(locale,content){

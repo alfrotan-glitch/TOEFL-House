@@ -108,6 +108,12 @@ for(const [prefix,lang] of [["/","en"],["/fa/","fa-AF"],["/ps/","ps-AF"]]){
   const html=await r.text();
   assert.equal((html.match(/<h1>/g)||[]).length,1);
   assert.match(html,/id="v2-enquiry-form"/);
+  for(const action of ["desktop-apply","mobile-quick-apply","mobile-apply","footer-cta"]){
+   assert.ok(html.includes(action+'" href="#assessment-form"'),action+" should keep the form state");
+  }
+  assert.match(html,/id="assessment-form" tabindex="-1"/);
+  assert.match(html,/id="assessment-fields" hidden><form/);
+  assert.match(html,/id="assessment-contact"><a[^>]+href="https:\/\/wa\.me\/93794357509"/);
   assert.doesNotMatch(html,/Tuition is charged separately|فیس صنف‌های آموزشی جداگانه است|درسي ټولګي فیس لري|tuition is payable for courses|صنف‌ها فیس دارند|درسي ټولګي فیس لري/);
   if(prefix==="fa/")assert.ok(html.includes("Grammar (۱۶ درس)"),"Dari Special Speaking book details");
   if(prefix==="ps/")assert.ok(html.includes("Grammar ۱۶ درسي کتاب"),"Pashto Special Speaking book details");
