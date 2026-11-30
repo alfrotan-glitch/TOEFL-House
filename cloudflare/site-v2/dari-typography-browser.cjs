@@ -50,9 +50,11 @@ async function checkFont(){
     assert.ok(view.font.startsWith("THDari"),"Dari font must be selected: "+view.font);
     assert.equal(view.pehCp,0x067e);
     assert.equal(view.wordPeh,true,"FAQ heading must use genuine Unicode Peh");
-    const count=await page.evaluate(()=>document.fonts.load("400 16px THDari").then(x=>x.length));
-    assert.ok(count>=1,"FontFace failed to load");
-   }else assert.ok(view.font.startsWith("THArabic"),"Pashto font must remain original: "+view.font);
+   }else{
+    assert.ok(view.font.startsWith("THDari"),"Pashto must use verified variable Arabic-script font (91002c5): "+view.font);
+   }
+   const loadedCount=await page.evaluate(()=>document.fonts.load("400 16px THDari").then(x=>x.length));
+   assert.ok(loadedCount>=1,"THDari FontFace failed to load");
    await page.screenshot({path:"/tmp/toefl-dari-evidence/"+locale+"-faq-"+width+".png",fullPage:false});
    assert.deepEqual(errors,[],root+" "+width+" browser errors");
    summary.push({locale,width,...view});
