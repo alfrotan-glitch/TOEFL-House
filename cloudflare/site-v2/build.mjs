@@ -30,11 +30,25 @@ const editionRev=createHash("sha256").update(editorialCss).digest("hex").slice(0
 const guides="const V2_PRACTICE_JS="+JSON.stringify(practiceJs)+";\nconst V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_CSS="+JSON.stringify(editorialCss)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
 const academicEnglishSource=await readFile(join(here,"academic-english.mjs"),"utf8");
-// Keep the three-language editorial source readable in Git, but compact its
-// static JSON data in the deployed Worker to stay below the safe Pages budget.
-if(!/const V2_EAP=\{/.test(academicEnglishSource))throw Error("EAP data missing; refusing unsafe build");
-// academic-english.mjs already stores its three-language static data as compact JSON.
-const academicEnglish=academicEnglishSource;
+// Compress reviewed EAP copy at build time, just like the learning guides.
+// Decode lazily only on EAP detail requests; preserve the exact authored JSON.
+const eapPattern=/^const V2_EAP=(\{[^\n]*\});$/m;
+if(!eapPattern.test(academicEnglishSource))throw Error("EAP data missing; refusing unsafe build");
+const academicEnglish=academicEnglishSource.replace(eapPattern,(_,json)=>{
+ const payload=gzipSync(Buffer.from(JSON.stringify(JSON.parse(json))),{level:9}).toString("base64");
+ return "const V2_EAP_PAYLOAD="+JSON.stringify(payload)+";\n"+`
+let v2AcademicEnglishData;
+function v2LoadAcademicEnglish(){
+ if(!v2AcademicEnglishData){
+  v2AcademicEnglishData=(async()=>{
+   const bytes=Uint8Array.from(atob(V2_EAP_PAYLOAD),c=>c.charCodeAt(0));
+   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  })().catch(error=>{v2AcademicEnglishData=undefined;throw error;});
+ }
+ return v2AcademicEnglishData;
+}
+`;
+});
 const specialPrograms=await readFile(join(here,"special-programs.mjs"),"utf8");
 // Remove CSS comments and layout-only whitespace in the published asset, while
 // retaining readable, separately version-controlled CSS source for editors.

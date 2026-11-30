@@ -34,9 +34,12 @@ function v2GuideText(text,locale,max=1000){
 // One curated learning pathway per guide. These are navigation, not a claim
 // that a book is required or a substitute for institutional advice.
 const V2_RELATED_GUIDES={
- 'english-courses-kabul':['toefl-ibt-2026','speaking-practice'],
+ 'english-courses-kabul':['english-for-beginners','learn-english-online'],
  'toefl-ibt-2026':['english-courses-kabul','speaking-practice'],
- 'speaking-practice':['english-courses-kabul','got-it-series'],
+ 'speaking-practice':['english-for-beginners','daily-english-study-plan'],
+ 'english-for-beginners':['daily-english-study-plan','speaking-practice'],
+ 'learn-english-online':['english-for-beginners','daily-english-study-plan'],
+ 'daily-english-study-plan':['speaking-practice','learn-english-online'],
  'got-it-series':['speaking-practice','active-skills-for-reading'],
  'active-skills-for-reading':['longman-academic-writing','contemporary-topics'],
  'longman-academic-writing':['active-skills-for-reading','contemporary-topics'],

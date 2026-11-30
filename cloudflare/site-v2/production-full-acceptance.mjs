@@ -7,7 +7,12 @@ const xml=await sitemap.text();
 const urls=[...xml.matchAll(/<loc>(https:\/\/toeflhouse\.pages\.dev[^<]+)<\/loc>/g)].map(x=>x[1]);
 const paths=[...new Set(urls.map(s=>new URL(s).pathname))];
 const ids=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
-const guideIds=["english-courses-kabul","toefl-ibt-2026","speaking-practice"];
+const newGuideIds=["english-for-beginners","learn-english-online","daily-english-study-plan"];
+// Existing live and immutable recovery previews intentionally predate this change.
+// For the exact new release candidate set TOEFL_QA_REQUIRE_NEW_GUIDES=1.
+// If even one new route is visible, require the complete localized set.
+const requireNew=process.env.TOEFL_QA_REQUIRE_NEW_GUIDES==="1"||paths.some(path=>newGuideIds.some(id=>path.endsWith("/guides/"+id+"/")));
+const guideIds=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...(requireNew?newGuideIds:[])];
 const expectedPaths=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/admissions/"];
 for(const lang of ["","fa/","ps/"]){for(const id of ids)expectedPaths.push("/"+lang+"courses/"+id+"/");}
 for(const lang of ["","fa/","ps/"]){expectedPaths.push("/"+lang+"guides/");for(const id of guideIds)expectedPaths.push("/"+lang+"guides/"+id+"/");}

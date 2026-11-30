@@ -33,7 +33,7 @@ const GUIDE_A11Y_STYLE='a[href="#content"][style*="-9999px"]{left:0!important;to
 function noindex(host){return host!==CANONICAL;}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
-const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...V2_PUBLIC_BOOK_GUIDES];
+const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice","english-for-beginners","learn-english-online","daily-english-study-plan",...V2_PUBLIC_BOOK_GUIDES];
 function v2PublicSitemap(request,format="xml"){
   // Use the same canonical locale URLs for every alternate, including self.
   // Do not claim a modification date merely because an unrelated build ran.
