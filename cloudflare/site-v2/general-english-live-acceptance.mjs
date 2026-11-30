@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.pages.dev").replace(/\/$/,"");
+const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.com").replace(/\/$/,"");
 const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
 const cases=[
  {path:"/courses/general-english/",lang:"en",two:"2 instructors",month:"500 AFN",semester:"1,000 AFN",total:"4,500 AFN"},
