@@ -5,7 +5,9 @@ import assert from "node:assert/strict";
  * production D1 database; private routes remain authenticated.
  */
 const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.pages.dev").replace(/\/$/,"");
-const production=base==="https://toeflhouse.pages.dev";
+const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
+const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
+assert.ok(["https://toeflhouse.com","https://toeflhouse.pages.dev"].includes(expectedOrigin),"Unexpected canonical origin fixture");
 const results=[],errors=[];
 async function read(path){
  const response=await fetch(base+path,{method:"GET",redirect:"manual",signal:AbortSignal.timeout(20000)});
@@ -39,14 +41,19 @@ else if(!/^Disallow: \/$/m.test(robots.body))errors.push("Preview robots policy 
 const frozenRecovery=new Set(["recovery-final-preview-20261.toeflhouse.pages.dev","restore-public-site-20261122.toeflhouse.pages.dev"]).has(new URL(base).hostname);
 const expected=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/admissions/"];
 const courses=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
-const guides=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...(frozenRecovery?[]:["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"])];
+const guideBaseline=["english-courses-kabul","toefl-ibt-2026","speaking-practice"];
+const textbooks=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
+const expanded=["english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation"];
+const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(frozenRecovery?39:81));
+assert.ok([39,51,81].includes(expectedCount),"Unsupported historical sitemap fixture");
+const guides=[...guideBaseline,...(expectedCount>=51?textbooks:[]),...(expectedCount===81?expanded:[])];
 for(const prefix of ["","fa/","ps/"]){
  for(const id of courses)expected.push("/"+prefix+"courses/"+id+"/");
  expected.push("/"+prefix+"guides/");
  for(const id of guides)expected.push("/"+prefix+"guides/"+id+"/");
 }
 const actual=[...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-const expectedUrls=expected.map(path=>"https://toeflhouse.pages.dev"+path);
+const expectedUrls=expected.map(path=>expectedOrigin+path);
 if(sitemap.response.status!==200||actual.length!==expectedUrls.length||new Set(actual).size!==actual.length||expectedUrls.some(url=>!actual.includes(url)))errors.push("Canonical sitemap route set differs from the expected release: "+actual.length+" vs "+expectedUrls.length);
 
 console.log(JSON.stringify({base,mode:production?"production":"preview",tested:results.length,errors,results},null,2));
