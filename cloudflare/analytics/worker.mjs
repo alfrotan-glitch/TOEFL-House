@@ -1,4 +1,6 @@
 const ORIGIN = "https://toeflhouse.pages.dev";
+// Transitional exact allowlist: preserve old-domain conversions while the new canonical is validated.
+const ALLOWED_EVENT_ORIGINS = new Set([ORIGIN, "https://toeflhouse.com"]);
 const REDIRECTS = {
   "/wa": { event: "whatsapp", destination: "https://wa.me/93794357509" },
   "/call": { event: "phone", destination: "tel:+93745651844" },
@@ -48,9 +50,9 @@ export default {
     }
     if (path === "/e" && request.method === "OPTIONS") {
       const origin = request.headers.get("Origin");
-      if (origin !== ORIGIN) return pageResponse("Forbidden",403);
+      if (!ALLOWED_EVENT_ORIGINS.has(origin)) return pageResponse("Forbidden",403);
       return new Response(null,{status:204,headers:{
-        ...baseHeaders,"Access-Control-Allow-Origin":ORIGIN,
+        ...baseHeaders,"Access-Control-Allow-Origin":origin,
         "Access-Control-Allow-Methods":"POST, OPTIONS",
         "Access-Control-Allow-Headers":"Content-Type",
         "Access-Control-Max-Age":"600","Vary":"Origin"
@@ -58,7 +60,7 @@ export default {
     }
     if (path === "/e" && request.method === "POST") {
       const origin = request.headers.get("Origin");
-      if (origin !== ORIGIN) return pageResponse("Forbidden",403);
+      if (!ALLOWED_EVENT_ORIGINS.has(origin)) return pageResponse("Forbidden",403);
       const contentType = request.headers.get("Content-Type")||"";
       if (!/^(application\/json|text\/plain)/i.test(contentType)) return pageResponse("Unsupported Media Type",415);
       if (Number(request.headers.get("Content-Length")||0)>1024) return pageResponse("Too large",413);
@@ -78,7 +80,7 @@ export default {
         console.error("Conversion storage failed:",String(error));
         return pageResponse("Unavailable",503);
       }
-      return new Response(null,{status:204,headers:{...baseHeaders,"Access-Control-Allow-Origin":ORIGIN,"Vary":"Origin"}});
+      return new Response(null,{status:204,headers:{...baseHeaders,"Access-Control-Allow-Origin":origin,"Vary":"Origin"}});
     }
     return pageResponse("Not found",404);
   }
