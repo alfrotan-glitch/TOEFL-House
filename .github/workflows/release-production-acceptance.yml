@@ -124,7 +124,8 @@ jobs:
           const browser=await chromium.launch({headless:true});
           try{
             for(const path of ['/','/fa/','/ps/'])for(const width of [320,390,768,1440]){
-              const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+              const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1});
+              const page=await context.newPage();
               await page.goto(process.env.TOEFL_QA_BASE+path,{waitUntil:'domcontentloaded'});
               const image=page.locator('.campus-showcase img');
               await image.scrollIntoViewIfNeeded();
@@ -135,7 +136,7 @@ jobs:
               const a11y=await new AxeBuilder({page}).include('.campus-showcase').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
               assert.deepEqual(a11y.violations.map(v=>v.id),[],path+' '+width);
               console.log(path+' '+width+'px decoded '+metrics.src+'; scoped WCAG checks passed');
-              await page.close();
+              await context.close();
             }
           }finally{await browser.close();}
           JS
