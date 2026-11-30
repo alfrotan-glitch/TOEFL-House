@@ -1249,3 +1249,18 @@ test("Web Analytics tracks canonical public pages once and excludes previews and
  const head=await worker.fetch(new Request(canonical+'/',{method:'HEAD'}),env());
  assert.equal(await head.text(),'');
 });
+
+
+test("Google ownership verification is present exactly once in canonical homepage head only",async()=>{
+ const tag='<meta name="google-site-verification" content="7VpVk0oXF52ka_rLJz8o3fd-W4lEyYgDW86t4HMrL7I">';
+ const origin="https://toeflhouse.pages.dev";
+ const response=await worker.fetch(new Request(origin+"/"),env());
+ assert.equal(response.status,200);
+ const html=await response.text();
+ assert.equal(html.split(tag).length-1,1);
+ assert.ok(html.slice(0,html.indexOf("</head>")).includes(tag));
+ for(const url of [origin+"/fa/",origin+"/ps/",origin+"/admissions/","https://preview.toeflhouse.pages.dev/"]){
+  const other=await worker.fetch(new Request(url),env());
+  assert.doesNotMatch(await other.text(),/google-site-verification/);
+ }
+});
