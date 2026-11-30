@@ -1,0 +1,27 @@
+name: Verify direct admissions destination without counting clicks
+on:
+  push:
+    branches: [release/handoff-128b14e]
+    paths: ['.github/workflows/release-direct-admissions.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://toefl-house-conversions.alfrotan2.workers.dev';
+          const r=await fetch(base+'/apply',{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(20000)});
+          assert.equal(r.status,302);assert.equal(r.headers.get('location'),'https://toeflhouse.com/admissions/');
+          for(const [origin,status] of [['https://toeflhouse.com',204],['https://toeflhouse.pages.dev',204],['https://preview.toeflhouse.pages.dev',403]]){
+            const res=await fetch(base+'/e',{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});
+            assert.equal(res.status,status);assert.equal(res.headers.get('access-control-allow-origin'),status===204?origin:null);
+          }
+          console.log('Direct admissions HEAD destination and exact CORS verified without recording clicks.');
+          JS
