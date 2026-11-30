@@ -191,7 +191,7 @@ test("Learning guides are reachable from main header and footer in all languages
 test("Afghan Dari V2 public marketing uses the current TOEFL House name",async()=>{
  const home=await worker.fetch(new Request("https://toeflhouse.pages.dev/fa/"),env());
  const html=await home.text();
- assert.match(html,/<title>تافل هوس \| کورس زبان انگلیسی و آمادگی تافل در کابل<\/title>/);
+ assert.match(html,/<title>کورس زبان انگلیسی و آمادگی تافل در برچی، کابل \| تافل هوس<\/title>/);
  assert.match(html,/تافل هوس/);
  const admissions=await worker.fetch(new Request("https://toeflhouse.pages.dev/fa/admissions/"),env());
  assert.match(await admissions.text(),/تافل هوس/);
@@ -1391,5 +1391,28 @@ test("Academic heritage links to the dated newspaper advertisement and current E
   assert.ok(section.includes('href="'+archive+'"'),root);
   assert.ok(section.includes('href="'+root+'courses/academic-english/"'),root);
   assert.equal((html.match(/id="academic-archive"/g)||[]).length,1);
+ }
+});
+
+
+test("Home search metadata describes local programs and free assessment in each locale",async()=>{
+ for(const [root,area,assessment,brand] of [
+  ["/","Dasht-e-Barchi, Kabul","free placement assessment","The TOEFL House"],
+  ["/fa/","دشت برچی، کابل","تعیین سطح رایگان","تافل هوس"],
+  ["/ps/","دشت برچي، کابل","د سویې د وړیا ارزونې","تافل هوس"]
+ ]){
+  const origin="https://toeflhouse.pages.dev";
+  const response=await worker.fetch(new Request(origin+root),env());
+  assert.equal(response.status,200);
+  const html=await response.text();
+  const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description=html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  assert.ok(title?.includes(brand)&&title.length<=70,root);
+  assert.ok(description?.includes(area)&&description.includes("EAP")&&description.includes("TOEFL iBT")&&description.includes(assessment),root);
+  assert.ok(description.length<=160,root);
+  assert.ok(html.includes('<meta property="og:title" content="'+title+'">'),root);
+  assert.ok(html.includes('<meta property="og:description" content="'+description+'">'),root);
+  assert.ok(html.includes('<link rel="canonical" href="'+origin+root+'">'),root);
+  assert.ok(html.includes('href="'+root+'admissions/"'),root);
  }
 });
