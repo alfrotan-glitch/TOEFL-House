@@ -1514,3 +1514,14 @@ test("Domain migration: all 81 public pages redirect only from exact aliases and
  }
  const blocked=await worker.fetch(new Request(www+"/api/content",{method:"POST"}),env());assert.equal(blocked.status,403);
 });
+
+
+test("Campus design showcase uses full responsive owner-supplied images only when both assets exist",async()=>{
+ for(const prefix of ["/","/fa/","/ps/"]){
+  const missing=await worker.fetch(new Request("https://toeflhouse.com"+prefix),env());assert.doesNotMatch(await missing.text(),/id="campus-design-title"/);
+  const withAssets=env();const requested=[];withAssets.ASSETS={async fetch(req){requested.push(new URL(req.url).pathname);assert.equal(req.method,"HEAD");return new Response(null,{status:200,headers:{"Content-Type":"image/webp"}});}};
+  const res=await worker.fetch(new Request("https://toeflhouse.com"+prefix),withAssets);const html=await res.text();assert.match(html,/id="campus-design-title"/);assert.match(html,/srcset="\/assets\/campus\/toefl-campus-640.webp 640w, \/assets\/campus\/toefl-campus-1536.webp 1536w"/);assert.match(html,/width="1536" height="864" loading="lazy"/);assert.equal(requested.length,2);
+ }
+});
+
+ test("Campus showcase fails closed if an asset is absent or has the wrong MIME type",async()=>{for(const type of ["text/html","image/webp"]){const e=env();e.ASSETS={async fetch(req){return new Response(null,{status:new URL(req.url).pathname.endsWith("640.webp")&&type==="image/webp"?404:200,headers:{"Content-Type":type}})}};const html=await (await worker.fetch(new Request("https://toeflhouse.com/fa/"),e)).text();assert.doesNotMatch(html,/id="campus-design-title"/);}});

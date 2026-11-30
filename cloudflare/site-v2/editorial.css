@@ -59,3 +59,10 @@
 .learning-path > h3 { color:var(--ink); margin-block-end:.5rem; }
 .learning-path > p { margin-block:0 1.1rem; }
 .learning-path .growth-card h4 { margin:0; color:var(--ink); font-size:1.05rem; line-height:1.55; }
+
+
+/* Owner-supplied campus composition: preserve the complete architectural view. */
+.campus-showcase figure{margin:0;border:1px solid var(--line);border-block-start:4px solid var(--red);background:#fff;border-radius:4px;overflow:hidden}
+.campus-showcase img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.campus-showcase figcaption{padding:clamp(14px,2vw,24px);font-size:1rem;line-height:1.8;color:var(--ink)}
+.campus-showcase .section-head{margin-block-end:clamp(18px,3vw,36px)}
