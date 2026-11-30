@@ -1322,10 +1322,20 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
 });
 
 
-test("Localized academic identity highlights EAP and professional instruction without unsupported national-first claims",async()=>{
- for(const [root,title] of [["/","Academic English. A tradition of purpose."],["/fa/","انگلیسی آکادمیک؛ فراتر از یادگیری یک زبان."],["/ps/","اکاډمیکه انګلیسي؛ تر ژبې زده‌کړې پراخه موخه."]]){
+test("Academic identity is integrated into the existing hero and why-us sections; online mission is consolidated",async()=>{
+ for(const [root,title,why] of [["/","From everyday English","An academic approach to learning."],["/fa/","از انگلیسی عمومی","آموزش با رویکرد آکادمیک."],["/ps/","له عمومي انګلیسي","د زده‌کړې اکاډمیکه تګلاره."]]){
   const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root),env());assert.equal(r.status,200);
-  const html=await r.text();assert.ok(html.includes('id="academic-identity"'),root);assert.ok(html.includes(title),root);assert.ok(html.includes('href="'+root+'courses/academic-english/"'),root);
+  const html=await r.text();assert.ok(html.includes(title),root);assert.ok(html.includes(why),root);
+  assert.equal((html.match(/id="academic-identity"/g)||[]).length,1,root);
+  assert.doesNotMatch(html,/<section[^>]*id="academic-identity"/);
+  assert.equal((html.match(/id="why-us"/g)||[]).length,1,root);
+  assert.equal((html.match(/id="online"/g)||[]).length,1,root);
+  assert.doesNotMatch(html,/<section class="beyond-borders section"|<div class="tools-strip">/);
+  const online=html.match(/<section class="online-section section" id="online">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(online?.includes('<details class="beyond-borders-card">'),root);
+  assert.ok(html.indexOf('id="programs"')<html.indexOf('id="why-us"'),root);
+  assert.ok(html.indexOf('id="schedule"')<html.indexOf('id="learning-habits"'),root);
+  assert.ok(html.includes('href="'+root+'courses/academic-english/"'),root);
   assert.doesNotMatch(html,/first (?:in|institute in) Afghanistan to introduce Academic English/i);
  }
 });
