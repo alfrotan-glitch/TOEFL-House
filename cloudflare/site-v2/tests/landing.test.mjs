@@ -1374,6 +1374,6 @@ test("Every public course and admission option survives unavailable or malformed
 test("Learning library cards are subordinate to their collection headings",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const r=await worker.fetch(new Request("https://toeflhouse.pages.dev"+root+"guides/"),env());assert.equal(r.status,200);const html=await r.text();
-  for(const id of ["book-library-title","practical-guides-title"]){const section=html.match(new RegExp('<section[^>]*aria-labelledby="'+id+'">([\\s\\S]*?)<\\/section>'))?.[1];assert.ok(section,root+id);assert.equal((section.match(/<h2\\b/g)||[]).length,1,root+id);assert.ok(section.includes("<h3>"),root+id);}
+  for(const id of ["book-library-title","practical-guides-title"]){const section=html.match(new RegExp('<section[^>]*aria-labelledby="'+id+'">([\\s\\S]*?)<\\/section>'))?.[1];assert.ok(section,root+id);assert.equal((section.match(/<h2(?:>| )/g)||[]).length,1,root+id);assert.ok(section.includes("<h3>"),root+id);}
  }
 });
