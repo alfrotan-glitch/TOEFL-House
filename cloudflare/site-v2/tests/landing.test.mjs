@@ -1472,32 +1472,45 @@ test("Learning library offers complete, distinct goal pathways without JavaScrip
 });
 
 
-test("Domain cutover: exact official hosts remain available and share the new canonical; previews are isolated",async()=>{
- const origin="https://toeflhouse.com",legacy="https://toeflhouse.pages.dev";
+test("Domain migration: all 81 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
+ const origin="https://toeflhouse.com",legacy="https://toeflhouse.pages.dev",www="https://www.toeflhouse.com";
  const sitemap=await worker.fetch(new Request(origin+"/sitemap.xml"),env());
  assert.equal(sitemap.status,200);
  const xml=await sitemap.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,81);
- assert.equal(new Set(urls).size,81);
+ assert.equal(urls.length,81);assert.equal(new Set(urls).size,81);
  assert.ok(urls.every(url=>new URL(url).origin===origin));
  for(const url of urls){
   const path=new URL(url).pathname;
-  for(const host of [origin,legacy]){
-   const r=await worker.fetch(new Request(host+path),env());
-   assert.equal(r.status,200,host+path);
-   assert.doesNotMatch(r.headers.get("X-Robots-Tag")||"",/noindex/i);
-   const html=await r.text();
-   assert.ok(html.includes('rel="canonical" href="'+url+'"'),host+path);
-   assert.equal(html.split('data-cf-beacon=').length-1,1,host+path);
+  const canonical=await worker.fetch(new Request(url),env());
+  assert.equal(canonical.status,200,url);assert.equal(canonical.headers.get("Location"),null);
+  const html=await canonical.text();
+  assert.ok(html.includes('rel="canonical" href="'+url+'"'),url);
+  assert.equal(html.split('data-cf-beacon=').length-1,1,url);
+  for(const host of [legacy,www])for(const method of ["GET","HEAD"]){
+   const query="?utm_source=facebook&next=https%3A%2F%2Fevil.example";
+   const r=await worker.fetch(new Request(host+path+query,{method}),env());
+   assert.equal(r.status,301,host+path+" "+method);
+   assert.equal(r.headers.get("Location"),url+query);
+   assert.equal(await r.text(),"");
   }
  }
- for(const host of ["https://www.toeflhouse.com","https://preview.toeflhouse.pages.dev","https://toeflhouse.com.evil.example"]){
-  const r=await worker.fetch(new Request(host+"/"),env());
-  assert.match(r.headers.get("X-Robots-Tag")||"",/noindex/i);
-  assert.doesNotMatch(await r.text(),/data-cf-beacon=/);
-  const post=await worker.fetch(new Request(host+"/api/content",{method:"POST"}),env());
-  assert.equal(post.status,403);
+ for(const host of [legacy,www])for(const path of ["/sitemap.xml","/sitemap.txt"]){
+  const r=await worker.fetch(new Request(host+path),env());assert.equal(r.status,301);assert.equal(r.headers.get("Location"),origin+path);
  }
- const old=await worker.fetch(new Request(legacy+"/"),env());
- assert.match(await old.text(),/google-site-verification/);
+ const oldRobots=await worker.fetch(new Request(legacy+"/robots.txt"),env());
+ assert.equal(oldRobots.status,200);assert.match(await oldRobots.text(),/Allow: \//);
+ const wwwRobots=await worker.fetch(new Request(www+"/robots.txt"),env());
+ assert.equal(wwwRobots.status,301);assert.equal(wwwRobots.headers.get("Location"),origin+"/robots.txt");
+ for(const host of ["https://preview.toeflhouse.pages.dev","https://toeflhouse.com.evil.example"]){
+  const r=await worker.fetch(new Request(host+"/"),env());
+  assert.equal(r.status,200);assert.match(r.headers.get("X-Robots-Tag")||"",/noindex/i);
+  assert.doesNotMatch(await r.text(),/data-cf-beacon=/);assert.equal(r.headers.get("Location"),null);
+ }
+ for(const host of [legacy,www]){
+  for(const path of ["/api/content","/admin/","/api/admin/revisions","//evil.example/","/unknown/"]){
+   const r=await worker.fetch(new Request(host+path),env());assert.notEqual(r.status,301,host+path);assert.equal(r.headers.get("Location"),null);
+  }
+  const write=await worker.fetch(new Request(host+"/admissions/",{method:"POST"}),env());assert.notEqual(write.status,301);assert.equal(write.headers.get("Location"),null);
+ }
+ const blocked=await worker.fetch(new Request(www+"/api/content",{method:"POST"}),env());assert.equal(blocked.status,403);
 });
