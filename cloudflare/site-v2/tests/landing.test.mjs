@@ -954,8 +954,8 @@ test("Sitemap lists canonical URLs and reciprocal language alternates without un
  assert.match(xml,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
  assert.doesNotMatch(xml,/<lastmod>|<changefreq>/);
  const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
- assert.equal(entries.length,51);
- assert.equal(new Set(entries.map(m=>m[1])).size,51);
+ assert.equal(entries.length,60);
+ assert.equal(new Set(entries.map(m=>m[1])).size,60);
  for(const [,loc,links] of entries){
   const path=new URL(loc).pathname.replace(/^\/(?:fa|ps)(?=\/)/,"");
   const expected=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"],["x-default",""]];
@@ -1300,7 +1300,7 @@ test("Editorial search snippets are unique, localized and review access is volun
  const r=await worker.fetch(new Request("https://toeflhouse.pages.dev/sitemap.xml"),env());
  assert.equal(r.status,200);
  const xml=await r.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,51);
+ assert.equal(urls.length,60);
  const seen=new Set();
  for(const url of urls){
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
@@ -1316,7 +1316,7 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
  const origin="https://toeflhouse.pages.dev";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,51);
+ const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,60);
  const h=await worker.fetch(new Request(origin+"/sitemap.txt",{method:"HEAD"}),env());assert.equal(h.status,200);assert.equal(await h.text(),"");assert.equal(h.headers.get("Content-Type"),r.headers.get("Content-Type"));
  const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/sitemap.txt"),env());assert.equal(preview.status,200);assert.match(preview.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await preview.text(),body);
 });
@@ -1414,5 +1414,27 @@ test("Home search metadata describes local programs and free assessment in each 
   assert.ok(html.includes('<meta property="og:description" content="'+description+'">'),root);
   assert.ok(html.includes('<link rel="canonical" href="'+origin+root+'">'),root);
   assert.ok(html.includes('href="'+root+'admissions/"'),root);
+ }
+});
+
+test("Learning intent guides are indexable, useful and interconnected in all three languages",async()=>{
+ const origin="https://toeflhouse.pages.dev",slugs=["english-for-beginners","learn-english-online","daily-english-study-plan"];
+ const sitemap=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
+ for(const root of ["/","/fa/","/ps/"]){
+  const index=await (await worker.fetch(new Request(origin+root+"guides/"),env())).text();
+  for(const slug of slugs){
+   const path=root+"guides/"+slug+"/",url=origin+path;
+   assert.ok(sitemap.includes("<loc>"+url+"</loc>"),path);
+   assert.ok(index.includes('href="'+path+'"'),path);
+   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,path);
+   assert.equal(r.headers.get("X-Robots-Tag"),null,path);
+   const html=await r.text();
+   assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),path);
+   assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,path);
+   assert.equal((html.match(/<section id="guide-section-\d+"/g)||[]).length,3,path);
+   assert.ok(html.includes('href="'+root+'admissions/'),path);
+   assert.ok(html.includes('id="guide-related-title"'),path);
+   for(const alternate of ["/","/fa/","/ps/"])assert.ok(html.includes('href="'+origin+alternate+'guides/'+slug+'/"'),path);
+  }
  }
 });
