@@ -154,6 +154,8 @@ test("AI / Answer Engine Optimization manifests (/llms.txt and /llms-full.txt) s
     const res = await worker.fetch(new Request("https://toeflhouse.com" + path), env());
     assert.equal(res.status, 200, path);
     assert.match(res.headers.get("Content-Type") || "", /^text\/plain;\s*charset=utf-8/i);
+    assert.match(res.headers.get("Strict-Transport-Security") || "", /max-age=31536000/);
+    assert.equal(res.headers.get("Cross-Origin-Opener-Policy"), "same-origin");
     const body = await res.text();
     assert.match(body, /The TOEFL House/);
     assert.match(body, /Dasht-e-Barchi, Kabul/);

@@ -190,7 +190,7 @@
       assert.ok(formRect && formRect.y < 570, admRoute + " formbox pushed too low: " + formRect?.y);
       assert.ok(selectRect && selectRect.y < 844, admRoute + " program selector below fold: " + selectRect?.y);
 
-      await page.locator("[data-advisor-comfort]").selectOption("upper");
+      await page.locator("[data-advisor-comfort]").selectOption("academic");
       await page.locator("[data-advisor-goal]").selectOption("academic-english");
       await page.locator("[data-advisor-format]").selectOption("campus");
       await page.locator("[data-advisor-apply]").click();
