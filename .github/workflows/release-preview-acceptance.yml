@@ -1,0 +1,50 @@
+name: Strict 81-route preview acceptance
+on:
+  push:
+    branches: [release/handoff-15c58c2]
+    paths: ['.github/workflows/release-preview-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TOEFL_QA_BASE: https://2f081fda.toeflhouse.pages.dev
+      TOEFL_QA_REQUIRE_NEW_GUIDES: '1'
+      TOEFL_QA_REQUIRE_SKILL_GUIDES: '1'
+      TOEFL_QA_REQUIRE_PRACTICAL_GUIDES: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 15c58c2840bee1b40e06b2cd03c0396f6a9afa91
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact preview with existing production acceptance
+        run: |
+          node cloudflare/site-v2/production-full-acceptance.mjs
+          node cloudflare/site-v2/final-production-navigation.mjs
+          node cloudflare/site-v2/general-english-live-acceptance.mjs
+          node cloudflare/cms-readiness/public-auth-readonly.mjs
+          node cloudflare/cms-readiness/legacy-dependency.mjs
+      - name: Verify all reciprocal alternates, preview isolation and resource paths
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base=process.env.TOEFL_QA_BASE,origin='https://toeflhouse.pages.dev';
+          const xml=await (await fetch(base+'/sitemap.xml')).text();
+          const paths=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
+          assert.equal(paths.length,81);assert.equal(new Set(paths).size,81);
+          for(let i=0;i<paths.length;i+=6)await Promise.all(paths.slice(i,i+6).map(async p=>{
+            const r=await fetch(base+p,{redirect:'manual'}),h=await r.text();
+            assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')||'',/noindex/,p);
+            assert.ok(h.includes('rel="canonical" href="'+origin+p+'"'),p);
+            const clean=p.replace(/^\/(fa|ps)(?=\/)/,'');
+            for(const [lang,pre] of [['en',''],['fa-AF','/fa'],['ps-AF','/ps']])assert.ok(h.includes('hreflang="'+lang+'"')&&h.includes('href="'+origin+pre+clean+'"'),p+lang);
+            assert.ok(!h.includes('data-cf-beacon='),p+' preview beacon');
+            assert.ok(r.headers.get('content-security-policy'),p);
+            if(p.endsWith('/guides/'))for(const group of ['start','skills','academic','life'])assert.ok(h.includes('id="learning-'+group+'"')&&h.includes('href="#learning-'+group+'"'),p+group);
+          }));
+          console.log('81/81 unique preview routes, canonicals, language links and security headers verified; library pathways in 3 languages.');
+          JS
