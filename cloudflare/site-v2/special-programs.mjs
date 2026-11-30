@@ -5,7 +5,7 @@ function v2SpecialProgramPage(locale,cms,id){
  const page=V2_SPECIAL_COURSES[locale]?.[id==="special-speaking"?"special":"toefl"];
  if(!page)return null;
  const u=V2_SPECIAL_UI[locale],site=V2_COPY[locale],prefix=v2Prefix(locale),route=prefix+"courses/"+id+"/";
- const isSpeaking=id==="special-speaking",apply=prefix+"admissions/?program="+id,detailAnchor="#program-detail";
+ const isSpeaking=id==="special-speaking",apply=v2AdmissionHref(locale,id),detailAnchor="#program-detail";
  const safe=v2T;
  const schema=[
  {"@context":"https://schema.org","@type":"Course","name":isSpeaking?"Special Speaking":"TOEFL iBT Preparation","description":page.description,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route,"timeRequired":isSpeaking?"P2M":"P4M","inLanguage":[site.lang,"en"],"offers":isSpeaking?{"@type":"Offer","price":"2000","priceCurrency":"AFN","description":"Full two-month semester; tuition only"}:undefined},
@@ -34,5 +34,5 @@ function v2SpecialProgramPage(locale,cms,id){
  '<section class="eap-fees section" id="program-fee"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+safe(u.price)+'</p><h2>'+safe(page.feeTitle)+'</h2></div><div class="eap-fee-grid"><div class="eap-fee-card eap-fee-featured"><small>'+safe(u.duration)+'</small><strong>'+safe(isSpeaking?locale==="fa"?"۲ ماه":locale==="ps"?"۲ میاشتې":"2 months":locale==="fa"?"۴ ماه":locale==="ps"?"۴ میاشتې":"4 months")+'</strong></div><div class="eap-fee-card"><small>'+safe(u.price)+'</small><strong>'+safe(page.feeMain)+'</strong></div></div><p class="eap-fee-note">'+safe(page.feeSub)+' · '+safe(u.feeNote)+'</p></div></section>'+
  '<section class="eap-faq section"><div class="shell eap-faq-grid"><div><p class="eyebrow">'+safe(u.questions)+'</p><h2>'+safe(page.faqTitle)+'</h2></div><div class="eap-faq-list">'+questions+'</div></div></section>'+
  '<section class="eap-bottom"><div class="shell eap-bottom-inner"><div><p class="eyebrow">'+safe(u.last)+'</p><h2>'+safe(page.ctaTitle)+'</h2><p>'+safe(page.ctaText)+'</p></div><div class="eap-bottom-actions"><a class="button button-white" href="'+apply+'">'+safe(u.cta)+' <span aria-hidden="true">↗</span></a><a class="eap-bottom-link" href="https://wa.me/93794357509" rel="noopener noreferrer">'+safe(u.admissions)+'</a></div></div></section></main>'+
- v2Footer(site,locale,cms);
+ v2Footer(site,locale,cms,false,id);
 }
