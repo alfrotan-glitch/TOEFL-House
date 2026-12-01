@@ -213,7 +213,8 @@ const legacyCmsStub = {
     }
     if (p.startsWith("/assets/aistudio/")) {
       const cached = upstreamAssetCache.get(p);
-      const isWebp = p.endsWith(".webp") || ALLOW_PREVIEW_IFRAME;
+      const acceptsWebp = /\bimage\/webp\b/i.test(request.headers.get("accept") || "");
+      const isWebp = p.endsWith(".webp") || (ALLOW_PREVIEW_IFRAME && acceptsWebp);
       const bytes = cached ? cached.bytes : isWebp ? campus640 : OFFLINE_JPEG;
       const type = cached ? cached.type : isWebp ? "image/webp" : "image/jpeg";
       return new Response(request.method === "HEAD" ? null : bytes, {

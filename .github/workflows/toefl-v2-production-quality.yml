@@ -105,9 +105,10 @@ jobs:
               cat /tmp/gate.out
               echo "::notice title=PASS - ${label}::Verified cleanly"
             else
+              grep '^::' /tmp/gate.out || true
               cat /tmp/gate.out >&2
               local msg
-              msg=$(tail -n 20 /tmp/gate.out | tr '\n' ' ' | cut -c1-900)
+              msg=$(grep -v '^::' /tmp/gate.out | tail -n 15 | tr '\n' ' ' | cut -c1-900)
               echo "::error title=FAIL - ${label}::${msg}"
               exit 1
             fi

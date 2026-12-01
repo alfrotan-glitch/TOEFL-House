@@ -858,7 +858,7 @@ test("Course cards use concise localized headings, whole-card native hit areas, 
   assert.equal(response.status,200);
   const page=await response.text();
   assert.ok(page.includes('<meta property="og:locale" content="'+ogLocale+'">'),root+" missing correct OpenGraph locale");
-  assert.ok(page.includes('alt="'+photoAlt+'" loading="'+(root!=="/"?"eager\" fetchpriority=\"high":"lazy")+'"'),root+" campus image requires meaningful native language alt");
+  assert.ok(page.includes('alt="'+photoAlt+'" loading="lazy"'),root+" campus image requires meaningful native language alt");
   const card=page.match(/<article id="course-special-speaking" class="course-card [^"]*">([\s\S]*?)<\/article>/);
   assert.ok(card,root+" missing Special Speaking card");
   assert.ok(card[1].includes("<h3>"+speakingTitle+"</h3>"),root+" course card title too verbose");
@@ -1127,21 +1127,16 @@ test("Dari and Pashto homepages discover their pinned font early without preload
  }
 });
 
-test("RTL homepages (/fa/ and /ps/) eagerly prioritize their mobile LCP hero photo while English retains desktop-only preload",async()=>{
+test("All three homepages scope the hero JPEG preload to desktop while prioritizing CSS and RTL font discovery on mobile",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
   const hero=html.match(/<div class="photo-frame">(<img[^>]+>)/)?.[1];
   assert.ok(hero);
+  assert.match(hero,/loading="lazy"/);
   const imagePreload=html.match(/<link rel="preload"[^>]*as="image"[^>]*>/)?.[0];
   assert.ok(imagePreload);
-  if(root!=="/"){
-   assert.match(hero,/loading="eager" fetchpriority="high"/);
-   assert.doesNotMatch(imagePreload,/media=/);
-   assert.ok(html.indexOf(imagePreload)<html.indexOf("vazirmatn-33.003.woff2"));
-  }else{
-   assert.match(hero,/loading="lazy"/);
-   assert.match(imagePreload,/media="\(min-width: 761px\)"/);
-  }
+  assert.match(imagePreload,/media="\(min-width: 761px\)"/);
+  assert.ok(html.indexOf('rel="stylesheet"')<html.indexOf(imagePreload));
  }
 });
 
@@ -1156,7 +1151,7 @@ test("Campus photo describes only a real asset in responsive image markup",async
   assert.doesNotMatch(image[0],/\bsrcset=|\bsizes=/,"Do not claim nonexistent derivative images");
   const preloads=[...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)];
   for(const preload of preloads)assert.doesNotMatch(preload[0],/\bimagesrcset=|\bimagesizes=/);
-  if(prefix==="/fa/")assert.match(image[0],/loading="eager" fetchpriority="high"/);
+  assert.match(image[0],/loading="lazy"/);
  }
 });
 
