@@ -14,7 +14,7 @@
  const routes=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
  assert.equal(routes.length,81);assert.equal(new Set(routes).size,81);
  const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- let views=0,scans=0;const attempts=[];
+ let views=0,scans=0,plannerFlows=0,advisorFlows=0,practiceFlows=0;const attempts=[];
  try{
   for(const width of [320,768,1280]){
    const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
@@ -43,7 +43,119 @@
   }
   const context=await browser.newContext({serviceWorkers:'block'});
   await context.route('**/*',route=>{const req=route.request(),url=new URL(req.url());if(url.origin===origin&&['GET','HEAD','OPTIONS'].includes(req.method()))return route.continue();attempts.push(req.method()+' '+url.origin);return route.abort();});
-  const page=await context.newPage();await page.goto(base+'/admissions/');
+  const page=await context.newPage();
+  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
+  for(const prefix of ['/','/fa/','/ps/']){
+   await page.goto(base+prefix+'courses/general-english/',{waitUntil:'load'});
+   const panel=page.locator('[data-ge-practice]'),questions=panel.locator('[data-ge-question]');
+   assert.equal(await questions.count(),3);
+   const labels=await panel.evaluate(el=>({...el.dataset}));
+   const progress=(n,score)=>labels.progressLabel+': '+n+'/3 · '+labels.scoreLabel+': '+score+'/3';
+   assert.equal(await panel.locator('[data-ge-progress]').textContent(),progress(0,0));
+   let score=0;
+   for(let i=0;i<3;i++){
+    const question=questions.nth(i),correct=await question.getAttribute('data-correct');
+    const values=await question.locator('input').evaluateAll(items=>items.map(el=>el.value));
+    const choice=i===1?values.find(value=>value!==correct):correct;
+    assert.ok(values.includes(choice));
+    assert.equal(await question.locator('[data-ge-check]').isDisabled(),true);
+    await question.locator('input').nth(values.indexOf(choice)).check();
+    await question.locator('[data-ge-check]').click();
+    if(choice===correct)score++;
+    assert.equal(await question.locator('[data-ge-feedback]').textContent(),choice===correct?labels.correctLabel:labels.incorrectLabel);
+    assert.equal(await question.locator('input:disabled').count(),values.length);
+    assert.equal(await question.locator('[data-ge-answer]').evaluate(el=>el.open&&!el.hidden),true);
+    assert.equal(await panel.locator('[data-ge-progress]').textContent(),progress(i+1,score));
+   }
+   await panel.locator('[data-ge-reset]').click();
+   assert.equal(await panel.locator('[data-ge-progress]').textContent(),progress(0,0));
+   assert.equal(await panel.locator('input:checked').count(),0);
+   assert.equal(await panel.locator('input:disabled').count(),0);
+   assert.equal(await panel.locator('[data-ge-answer][hidden]').count(),3);
+   assert.equal(await questions.first().locator('input').first().evaluate(el=>el===document.activeElement),true);
+   practiceFlows++;
+   for(const path of [prefix+'courses/toefl-preparation/',prefix+'guides/toefl-ibt-2026/']){
+    await page.goto(base+path,{waitUntil:'load'});
+    const skills=page.locator('[data-toefl-skill]');
+    assert.equal(await skills.count(),4,path);
+    await page.locator('[data-toefl-preset="5.5"]').click();
+    assert.equal(await page.locator('[data-toefl-overall]').textContent(),'5.5 / 6.0');
+    assert.match(await page.locator('[data-toefl-meta]').textContent(),/C1/);
+    assert.equal(await page.locator('[data-toefl-preset="5.5"]').getAttribute('aria-pressed'),'true');
+    // 5.0 + 5.0 + 5.5 + 5.5 = 5.25: ETS half-point rounding => 5.5.
+    await skills.nth(0).selectOption('5.0');await skills.nth(1).selectOption('5.0');
+    assert.equal(await page.locator('[data-toefl-overall]').textContent(),'5.5 / 6.0');
+    assert.equal(await page.locator('[data-toefl-preset="5.5"]').getAttribute('aria-pressed'),'false');
+    await skills.nth(2).selectOption('5.0');
+    assert.equal(await page.locator('[data-toefl-overall]').textContent(),'5.0 / 6.0');
+    plannerFlows++;
+   }
+   await page.goto(base+prefix+'guides/',{waitUntil:'load'});
+   await page.locator('[data-advisor-comfort]').selectOption('beginner');
+   await page.locator('[data-advisor-goal]').selectOption('toefl-preparation');
+   assert.equal(await page.locator('[data-advisor-apply]').getAttribute('href'),prefix+'admissions/?program=general-english');
+   await page.locator('[data-advisor-comfort]').selectOption('everyday');
+   await page.locator('[data-advisor-goal]').selectOption('teacher-training');
+   assert.equal(await page.locator('[data-advisor-apply]').getAttribute('href'),prefix+'admissions/?program=academic-english');
+   await page.locator('[data-advisor-format]').selectOption('online');
+   assert.equal(await page.locator('[data-advisor-apply]').getAttribute('href'),prefix+'admissions/?program=online-individual-zoom&format=online');
+   await page.locator('[data-advisor-apply]').click();
+   assert.equal(new URL(page.url()).pathname,prefix+'admissions/');
+   assert.equal(await page.locator('#v2-program').inputValue(),'online-individual-zoom');
+   assert.equal(await page.locator('#v2-format').inputValue(),'online');
+   assert.equal(await page.locator('#v2-format option[value="campus"]').isDisabled(),true);
+   // Switch the in-page advisor from online-only to campus: the chosen format
+   // must not be overwritten by the form's prior online-only state.
+   await page.locator('[data-advisor-comfort]').selectOption('academic');
+   await page.locator('[data-advisor-goal]').selectOption('academic-english');
+   await page.locator('[data-advisor-format]').selectOption('campus');
+   const modified=await page.evaluate(()=>{
+    const link=document.querySelector('[data-advisor-apply]');let prevented;
+    link.addEventListener('click',event=>{prevented=event.defaultPrevented;event.preventDefault();},{once:true});
+    link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,ctrlKey:true,button:0}));
+    return prevented;
+   });
+   assert.equal(modified,false,'modified click must retain native behavior');
+   await page.locator('[data-advisor-apply]').click();
+   assert.equal(await page.locator('#v2-program').inputValue(),'academic-english');
+   assert.equal(await page.locator('#v2-format').inputValue(),'campus');
+   assert.equal(await page.locator('#v2-format option[value="campus"]').isDisabled(),false);
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'v2-program');
+   assert.equal(await page.locator('#v2-program-preview').isVisible(),true);
+   // Keyboard activation must apply the same transition and move focus.
+   await page.locator('[data-advisor-format]').selectOption('online');
+   await page.locator('[data-advisor-apply]').focus();
+   await page.keyboard.press('Enter');
+   assert.equal(await page.locator('#v2-program').inputValue(),'online-individual-zoom');
+   assert.equal(await page.locator('#v2-format').inputValue(),'online');
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'v2-program');
+   await page.locator('[data-advisor-format]').selectOption('campus');
+   await page.locator('[data-advisor-apply]').focus();
+   await page.keyboard.press('Enter');
+   assert.equal(await page.locator('#v2-program').inputValue(),'academic-english');
+   assert.equal(await page.locator('#v2-format').inputValue(),'campus');
+   const links=await page.locator('.language-links a[hreflang]').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+   assert.ok(links.length>=2);
+   for(const href of links){const url=new URL(href,base);assert.equal(url.searchParams.get('program'),'academic-english');assert.equal(url.searchParams.get('format'),'campus');}
+   // Capture the synthetic WhatsApp draft without allowing navigation or sending it.
+   await page.locator('#v2-when').selectOption('morning');
+   const selected=await page.evaluate(()=>Object.fromEntries(['program','format','when'].map(id=>[id,document.querySelector('#v2-'+id).selectedOptions[0].textContent.trim()])));
+   await page.evaluate(()=>{
+    window.__syntheticDraft=null;
+    document.addEventListener('click',event=>{
+     const link=event.target.closest?.('a[href]');
+     if(link&&new URL(link.href).hostname==='wa.me'){window.__syntheticDraft=link.href;event.preventDefault();}
+    },true);
+   });
+   await page.locator('#v2-enquiry-form button[type="submit"]').click();
+   const draft=new URL(await page.evaluate(()=>window.__syntheticDraft));
+   assert.equal(draft.origin,'https://wa.me');assert.equal(draft.pathname,'/93794357509');
+   const text=draft.searchParams.get('text');
+   for(const label of Object.values(selected))assert.ok(text.includes(label),prefix+' synthetic draft missing selected option');
+   advisorFlows++;
+  }
+  assert.deepEqual(errors,[]);
+  await page.goto(base+'/admissions/');
   assert.equal(await page.evaluate(()=>typeof document.querySelector('#v2-enquiry-form')?.requestSubmit),'function');
   const result=await page.evaluate(()=>{
    let prevented=false;
@@ -54,7 +166,22 @@
   });
   assert.deepEqual(result,{externalClickPrevented:true,externalFormPrevented:true});
   await context.close();
+  const noJs=await browser.newContext({javaScriptEnabled:false,serviceWorkers:'block'});
+  await noJs.route('**/*',route=>{const req=route.request(),url=new URL(req.url());if(url.origin===origin&&['GET','HEAD','OPTIONS'].includes(req.method()))return route.continue();attempts.push(req.method()+' '+url.origin);return route.abort();});
+  const fallback=await noJs.newPage();
+  for(const prefix of ['/','/fa/','/ps/']){
+   await fallback.goto(base+prefix+'admissions/',{waitUntil:'load'});
+   assert.equal(await fallback.locator('#assessment-fields').isVisible(),false);
+   assert.equal(await fallback.locator('#assessment-contact a').isVisible(),true);
+   assert.equal(await fallback.locator('#assessment-contact a').getAttribute('href'),'https://wa.me/93794357509');
+   await fallback.goto(base+prefix+'courses/general-english/',{waitUntil:'load'});
+   const panel=fallback.locator('[data-ge-practice]');
+   assert.equal(await panel.locator('[data-ge-fallback]:visible').count(),3);
+   await panel.locator('[data-ge-answer] summary').first().click();
+   assert.equal(await panel.locator('[data-ge-answer]').first().evaluate(el=>el.open),true);
+  }
+  await noJs.close();
   assert.deepEqual(attempts,[], 'external or write requests attempted during synthetic QA');
-  console.log(JSON.stringify({status:'PASS',kind:'synthetic-only',routes:routes.length,viewports:[320,768,1280],views,axeScans:scans,externalOrWriteAttempts:attempts.length}));
+  console.log(JSON.stringify({status:'PASS',kind:'synthetic-only',routes:routes.length,viewports:[320,768,1280],views,axeScans:scans,plannerFlows,advisorFlows,practiceFlows,externalOrWriteAttempts:attempts.length}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

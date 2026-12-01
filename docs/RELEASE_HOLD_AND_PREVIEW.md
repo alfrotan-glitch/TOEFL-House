@@ -6,7 +6,7 @@ This repository is **not release-qualified**. The local preview is useful for sy
 
 Run locally after `node cloudflare/site-v2/build.mjs` with `PORT=8788 node cloudflare/site-v2/preview-server.mjs`. Set `TOEFL_ARENA_PREVIEW_IFRAME=1` only to allow embedding in a trusted preview viewer. There is **no authentication**; restrict access at the network/platform layer. It forces a synthetic host, strips credentials, refuses mutating methods, disables server-side network and inserts a click/form guard. These controls and CSP are not a security boundary: use an independently isolated browser/network that blocks external requests and writes, and do not rely on this server to contain arbitrary JavaScript or deliberate navigation.
 
-`synthetic-preview-browser.cjs` requires Playwright Core, axe-core and Chromium; point `NODE_PATH` to their installation, `BROWSER_PATH` to Chromium and optionally set `TOEFL_QA_BASE`. It blocks external and mutating browser requests. Its responsive and automated accessibility checks are smoke tests, not a substitute for manual assistive-technology, language or live review.
+`synthetic-preview-browser.cjs` requires Playwright Core, axe-core and Chromium; point `NODE_PATH` to their installation, `BROWSER_PATH` to Chromium and optionally set `TOEFL_QA_BASE`. It blocks external and mutating browser requests. It exercises trilingual TOEFL rounding, the pathway/admissions transition (including keyboard and modified-click behavior), synthetic WhatsApp draft generation, mini-practice and JavaScript-disabled fallbacks. These flows, responsive checks and automated accessibility checks are smoke tests, not a substitute for manual assistive-technology, language or live review.
 
 ## Blockers before publication
 

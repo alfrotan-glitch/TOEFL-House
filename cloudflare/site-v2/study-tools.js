@@ -98,19 +98,24 @@ if(advisor){
  [comfortEl,goalEl,formatEl].forEach(function(el){if(el)el.addEventListener("change",renderAdvisor);});
  if(applyLink){
   applyLink.addEventListener("click",function(event){
+   // Keep standard open-in-new-tab/window and modified-click behavior.
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    var form=document.getElementById("v2-enquiry-form");
    var progSelect=form&&form.querySelector("#v2-program");
    var fmtSelect=form&&form.querySelector("#v2-format");
-   if(!form||!progSelect)return;
+   if(!form||!progSelect||!form.getClientRects().length)return;
    var targetProg=applyLink.dataset.chosenProgram||"general-english";
    var targetFmt=applyLink.dataset.chosenFormat||"campus";
-   if(Array.prototype.some.call(progSelect.options,function(o){return o.value===targetProg;})){
+   if(Array.prototype.some.call(progSelect.options,function(o){return o.value===targetProg&&!o.disabled;})){
     event.preventDefault();
     progSelect.value=targetProg;
-    if(fmtSelect&&Array.prototype.some.call(fmtSelect.options,function(o){return o.value===targetFmt;})){
-     fmtSelect.value=targetFmt;
-    }
+    // Program change first releases the online-only format constraint. Setting
+    // the requested format before it would be overwritten by the prior value.
     progSelect.dispatchEvent(new Event("change",{bubbles:true}));
+    if(fmtSelect&&Array.prototype.some.call(fmtSelect.options,function(o){return o.value===targetFmt&&!o.disabled;})){
+     fmtSelect.value=targetFmt;
+     fmtSelect.dispatchEvent(new Event("change",{bubbles:true}));
+    }
     var box=document.getElementById("assessment-form");
     if(box&&typeof box.scrollIntoView==="function")box.scrollIntoView({block:"start"});
     progSelect.focus();
