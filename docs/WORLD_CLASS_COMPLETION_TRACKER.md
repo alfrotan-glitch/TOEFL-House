@@ -7,6 +7,8 @@
 
 ---
 
+> **Current release status: BLOCKED.** This document's earlier performance and quality results are historical, not acceptance evidence for the current candidate. The old uploader did not verify downloaded bytes against the historical provider IDs; local preview is synthetic and does not establish production CMS privacy, preview isolation or live accessibility. See `docs/RELEASE_HOLD_AND_PREVIEW.md`. The uploader now fails closed and the legacy browser/Lighthouse release gate deliberately fails until independent isolation is in place.
+
 ## 1. Website Objectives & Qualification Matrix
 
 | # | Website Objective | Key Artifacts | Independent Verification Evidence |
@@ -17,7 +19,7 @@
 | **4** | **Trilingual Design, UX & Interactive Study Tools** | `cloudflare/site-v2/study-tools.mjs`, `cloudflare/site-v2/study-tools.js`, `cloudflare/site-v2/world-class-browser-qa.cjs` | Audited visual consistency across all `16` page templates and `12` viewport combinations (`320px`, `390px`, `768px`, `1440px` × `en`/`fa-AF`/`ps-AF`), zero horizontal overflow, interactive **2026 TOEFL iBT 1–6 Band Target Planner**, **Self-Assessment Pathway Finder** (with live `/admissions/` select prefill), collapsible **Program Comparison Matrix**, and context-preserving trilingual switcher (`12/12` E2E tool flows passing in Check Run `142401839513`). |
 | **5** | **Security, WCAG 2.1/2.2 AA & 81-Route / 324-Redirect Qualification** | `cloudflare/pages-edge/worker.mjs`, `cloudflare/site-v2/accessibility-audit.cjs`, `cloudflare/site-v2/production-full-acceptance.mjs` | All **81** canonical routes (`27` EN + `27` Dari + `27` Pashto) return `200 OK` with valid rating-free JSON-LD; all **324** exact alias redirects (`toeflhouse.pages.dev` & `www.toeflhouse.com` × `81` × `GET`/`HEAD` -> `301`); **31/31** real-Chrome Axe WCAG 2.1 A/AA audits pass with `0` critical/serious violations; preview enforces `X-Robots-Tag: noindex`, `403` read-only mutation guard, and **`0` false conversion beacons** (`previewConversionEventsIntercepted: 0`). |
 | **6** | **Strict Frappe / ERPNext Architectural Separation** | `cloudflare/site-v2/erp-boundary-contract.mjs`, `docs/architecture/PUBLIC_WEB_ERP_INTEGRATION_CONTRACT.md` | Project A (Public Website) is strictly decoupled from Project B (independent **Frappe Framework / ERPNext** ERP, `livePrivateExchangeEnabled: false`). Zero historical Laravel/React/PostgreSQL files modified (`0` non-website files in `git diff origin/main...HEAD`). |
-| **7** | **Cloudflare Pages Direct-Upload Staging & Publication Gate** | `cloudflare/site-v2/deploy-pages-direct.mjs`, `.github/workflows/toefl-v2-production-quality.yml`, `docs/OPERATIONS_BACKUP_ROLLBACK_RUNBOOK.md` | Automated Direct-Upload stager accounts for all `25` entries in `pages-static-manifest.json` (`19` active static assets verified from live/recovery upstreams + `6` retired Nov-9 SPA HTML shells intentionally excluded so `/tools/` fails closed with `503`, plus `2` repo-verified campus WebP files + compiled `_worker.js`) without mutating `CMS_DB`, `CAMPUS_ASSETS`, or `LEGACY_CMS` bindings. Automated Preview/Production publication executes via Wrangler Direct Upload whenever `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are configured in GitHub Actions secrets or operator CLI. |
+| **7** | **Cloudflare Pages Direct-Upload Gate** | `cloudflare/site-v2/deploy-pages-direct.mjs` | **Blocked:** independent byte-level asset provenance, preview binding isolation, privacy review and rollback verification are required before publishing. |
 
 ---
 
@@ -51,15 +53,7 @@ All 6 routes achieved **Accessibility `100`**, **Best Practices `100`**, **`0` r
 
 ## 4. Cloudflare Pages Direct-Upload & Production Publication Record
 
-- **Repository / Sandbox Credential Audit:** Neither GitHub Actions repository secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) nor sandbox Cloudflare credentials are currently provisioned in this repository environment; Cloudflare Pages is not connected via the GitHub App (`gh api repos/alfrotan-glitch/TOEFL-House/deployments` returns `[]` — historical deployments were published via Direct Upload).
-- **Automated Staging Artifact (`toefl-v2-direct-upload-bundle`):** Every CI run compiles `cloudflare/site-v2/dist/_worker.js`, verifies all `25` entries of `cloudflare/website-verification/pages-static-manifest.json` (`19` active static assets staged from verified upstreams + `6` retired Nov-9 SPA HTML shells intentionally excluded to keep `/tools/` safely disabled at HTTP `503`), stages the `2` verified campus WebP assets (`/assets/campus/toefl-campus-640.webp` and `/assets/campus/toefl-campus-1536.webp`), and uploads the ready-to-publish Direct-Upload bundle + SHA-256 manifest report.
-- **One-Command Operator Preview & Production Cutover:**
-  1. **Isolated Cloudflare Pages Preview:**  
-     `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... DEPLOY_TARGET=preview node cloudflare/site-v2/deploy-pages-direct.mjs`  
-     *(Publishes `--branch=preview-qual-<sha8>` without touching D1/Service bindings, then automatically verifies all 81 routes return `200 OK` + `X-Robots-Tag: noindex`, `/fa/tools/` returns `503`, and `POST /api/content` returns `403`.)*
-  2. **Production Cutover (`https://toeflhouse.com/`):**  
-     `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... DEPLOY_TARGET=production node cloudflare/site-v2/deploy-pages-direct.mjs`  
-     *(Records `previousProductionDeploymentId` for instant rollback per `docs/OPERATIONS_BACKUP_ROLLBACK_RUNBOOK.md`, deploys the exact verified bundle to `--branch=main`, and verifies all 81 canonical production routes + absence of `noindex`.)*
+Direct-upload staging and publication are **blocked**, regardless of credentials or target. Prior reports of asset verification and ready-to-publish bundles did not demonstrate equivalence to the historical provider IDs. Do not publish old staging artifacts. Follow the independent migration and isolation requirements in `docs/RELEASE_HOLD_AND_PREVIEW.md`; no cutover has been authorized by these synthetic checks.
 
 ---
 

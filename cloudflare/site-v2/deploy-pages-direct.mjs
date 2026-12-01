@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hash-Verified Cloudflare Pages Direct-Upload Stager & Conditional Preview/Production Publisher.
+// Legacy Cloudflare Pages stager/publisher: BLOCKED until independent migration verification.
 // 1. Accounts for all 25 entries in `cloudflare/website-verification/pages-static-manifest.json`:
 //    - Stages all 19 active public static assets (`/assets/aistudio/*`, `/assets/fonts/*`,
 //      `/assets/index-*`, `/default-content.json`) from verified production/recovery upstreams.
@@ -18,6 +18,14 @@ import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+// Fail closed before reading assets, writing artifacts, contacting Cloudflare, or
+// spawning Wrangler. The 32-character historical provider IDs are not checked
+// against downloaded bytes below; a computed SHA-256 alone is not verification.
+// Preview bindings also require independent isolation from production CMS.
+// Remove this stop only as part of a reviewed, tested migration with verified
+// byte-level provenance, rollback and genuinely isolated preview bindings.
+throw new Error("Direct upload blocked: independently verified asset migration and preview isolation are required");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..", "..");

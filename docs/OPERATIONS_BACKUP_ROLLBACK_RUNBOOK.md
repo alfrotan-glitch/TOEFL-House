@@ -6,6 +6,8 @@
 
 ---
 
+> **Release hold:** The legacy direct-upload script is deliberately blocked before staging or deployment. Its downloaded bytes were not independently checked against the historical provider IDs, and shared preview bindings have not been proven isolated. Do not remove the stop or publish a preview/production bundle until the migration, privacy and isolation evidence in `docs/RELEASE_HOLD_AND_PREVIEW.md` is independently reviewed. The local preview is synthetic and cannot qualify a release.
+
 ## 1. Pre-Publication Mandatory Release Gate
 
 Before any Cloudflare Pages production deployment to `https://toeflhouse.com/`:
@@ -39,7 +41,7 @@ Before any Cloudflare Pages production deployment to `https://toeflhouse.com/`:
    ```bash
    PORT=8788 node cloudflare/site-v2/preview-server.mjs
    ```
-   - Confirm `production-full-acceptance.mjs` (all 81 routes `200 OK`, `X-Robots-Tag: noindex, nofollow, noarchive` on preview), `final-production-navigation.mjs`, `general-english-live-acceptance.mjs`, `accessibility-audit.cjs` (WCAG A/AA), `dari-typography-browser.cjs` (`THDari` OFL font + zero `پوهنتون` in Dari), `world-class-browser-qa.cjs`, and `isolated-preview-lighthouse.mjs` (Lighthouse 13.6.0 mobile audit).
+   - These historical checks use synthetic fixtures and cannot qualify production. Browser and Lighthouse suites require independently verified network isolation before they are re-enabled in the release gate. Confirm `production-full-acceptance.mjs` (all 81 routes `200 OK`, `X-Robots-Tag: noindex, nofollow, noarchive` on preview), `final-production-navigation.mjs`, `general-english-live-acceptance.mjs`, `accessibility-audit.cjs` (WCAG A/AA), `dari-typography-browser.cjs` (`THDari` OFL font + zero `پوهنتون` in Dari), `world-class-browser-qa.cjs`, and `isolated-preview-lighthouse.mjs` (Lighthouse 13.6.0 mobile audit).
 
 ---
 

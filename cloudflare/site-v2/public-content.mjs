@@ -39,8 +39,9 @@ async function v2PublicContent(request,env){
   if(body.length>3_000_000)throw Error("Public content exceeds safe size");
   headers.set("Content-Language","en");
   return new Response(request.method==="HEAD"?null:body,{status:200,headers});
- }catch(error){
-  console.error("Read-only published CMS response failed",String(error));
+ }catch{
+  // D1/JSON exceptions can include record fragments; never log their contents.
+  console.error("Read-only published CMS response failed");
   return new Response(request.method==="HEAD"?null:JSON.stringify({error:"Public content temporarily unavailable"}),{status:503,headers});
  }
 }

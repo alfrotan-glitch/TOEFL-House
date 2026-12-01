@@ -1542,3 +1542,19 @@ test("Campus internal binding uses sanitized exact image paths and preserves pre
  const denied=await worker.fetch(new Request("https://toeflhouse.com"+p,{method:"POST"}),e);assert.equal(denied.status,405);assert.equal(seen.length,count);
  const prev=await worker.fetch(new Request("https://candidate.toeflhouse.pages.dev"+p,{method:"HEAD"}),e);assert.equal(prev.status,200);assert.match(prev.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await prev.text(),"");
 });
+
+test('CMS exceptions never disclose record fragments in logs or responses',async()=>{
+ const marker='SYNTHETIC_PRIVATE_DIAGNOSTIC_48352';
+ const fixture={CMS_DB:{prepare(){throw new Error(marker);}}};
+ const messages=[],original=console.error;
+ console.error=(...args)=>messages.push(args.join(' '));
+ try{
+  for(const path of ['/api/content','/fa/']){
+   const response=await worker.fetch(new Request('https://toeflhouse.com'+path),fixture);
+   assert.equal(response.status,path==='/api/content'?503:200);
+   assert.doesNotMatch(await response.text(),new RegExp(marker));
+  }
+  assert.ok(messages.length>=2);
+  assert.doesNotMatch(messages.join('\n'),new RegExp(marker));
+ }finally{console.error=original;}
+});

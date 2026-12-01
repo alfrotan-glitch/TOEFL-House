@@ -8,7 +8,15 @@ let browser;
 const results=[],failures=[];
 try{
  browser=await chromium.launch({headless:true,executablePath:"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
- const context=await browser.newContext({viewport:{width:390,height:844},bypassCSP:true});
+ const context=await browser.newContext({viewport:{width:390,height:844},bypassCSP:true,serviceWorkers:"block"});
+ // Audit scripts run with CSP bypassed; do not permit conversions, external
+ // navigation, third-party requests or writes, including on live audits.
+ const origin=new URL(base).origin;
+ await context.route("**/*",route=>{
+  const req=route.request();
+  if(new URL(req.url()).origin===origin && ["GET","HEAD","OPTIONS"].includes(req.method()))return route.continue();
+  return route.abort();
+ });
  for(const path of pages){
   const page=await context.newPage();
   const response=await page.goto(base+path,{waitUntil:"networkidle",timeout:30000});

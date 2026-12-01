@@ -189,8 +189,9 @@ async function v2Cms(env){
   if(![parsed?.locales?.en?.programs,parsed?.locales?.fa?.programs,pashto?.programs].every(Array.isArray))throw Error("Unexpected CMS schema");
   for(const locale of [parsed.locales.en,parsed.locales.fa,pashto])v2OnlineProgramCopy(locale);
   return {main:parsed,pashto,revision:main.revision,psRevision:ps.revision};
- }catch(error){
-  console.error("Published CMS read failed; serving reviewed static fallback",String(error));
+ }catch{
+  // Error text can contain database details or published record fragments.
+  console.error("Published CMS read failed; serving reviewed static fallback");
   return v2FallbackCms();
  }
 }

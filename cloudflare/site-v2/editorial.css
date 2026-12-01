@@ -85,9 +85,9 @@
 html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-height: 1.65; }
 .study-tool-lead { margin: 0 0 18px; color: #55555b; font-size: 15px; line-height: 1.85; max-width: 72ch; }
 .study-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-bottom: 18px; }
-.study-tool-field { display: flex; flex-direction: column; gap: 6px; }
+.study-tool-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .study-tool-field label { font-size: 14px; font-weight: 800; color: #292629; }
-.study-tool-field select { min-height: 48px; padding: 10px 14px; border: 1px solid #d0cacc; border-radius: 8px; background: #faf9f8; color: #242427; font-size: 15px; }
+.study-tool-field select { width: 100%; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid #d0cacc; border-radius: 8px; background: #faf9f8; color: #242427; font-size: 15px; }
 .study-tool-field select:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-color: var(--red); }
 .study-tool-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; align-items: center; }
 .study-tool-presets button { min-height: 44px; padding: 8px 14px; border: 1px solid #f8d7dc; border-radius: 8px; background: #faf9f8; color: var(--red-dark); font-weight: 800; font-size: 13px; cursor: pointer; }
@@ -102,7 +102,7 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 .band-scale-table th, .band-scale-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: start; color: #424247; }
 .band-scale-table thead th { background: #f4f2f1; color: #242427; font-weight: 800; }
 @media (max-width: 760px) {
-  .study-tool-grid { grid-template-columns: 1fr; }
+  .study-tool-grid { grid-template-columns: minmax(0, 1fr); }
   .program-compare-details > summary { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 @media (forced-colors: active) {

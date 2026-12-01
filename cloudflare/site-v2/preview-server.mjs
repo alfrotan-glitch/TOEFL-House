@@ -6,11 +6,13 @@
  * on an isolated HTTP port (`0.0.0.0:8788` by default) with:
  * - Real verified `CAMPUS_ASSETS` WebP bindings (`toefl-campus-640.webp`, `toefl-campus-1536.webp`)
  * - Authentic pinned OFL Vazirmatn 33.003 WOFF2 font in Worker cache (`/__th/v2/font/vazirmatn-33.003.woff2`)
- * - Read-only `CMS_DB` D1 binding (hydrated from public `https://toeflhouse.com/api/content` when reachable,
- *   or deterministic trilingual 7-program fixture in offline sandboxes)
+ * - Synthetic trilingual `CMS_DB` fixture; no production bindings or hydration
  * - Safe read-only `LEGACY_CMS` stub for `/admin/`, `/api/admin/*`, `/__th/engagement-v1.js`, and `/assets/aistudio/*`
  *
- * Zero private ERP dependencies, zero write mutations, and strict preview `noindex` isolation.
+ * No live services are bound and server-side network access is blocked. A
+ * preview-only browser guard blocks ordinary external links and forms; it is
+ * not a security boundary or access control. Browser network interception is
+ * still required for acceptance, and HTML is deliberately modified in preview.
  */
 import http from "node:http";
 import zlib from "node:zlib";
@@ -36,7 +38,6 @@ const [fontB64, campus640, campus1536] = await Promise.all([
 const fontBytes = Buffer.from(fontB64.trim(), "base64");
 
 // Intercept pinned OFL Dari font fetch so `serveDariFont` verifies SHA-256 locally without external CDN flakiness
-const nativeFetch = globalThis.fetch.bind(globalThis);
 globalThis.fetch = async function previewFetch(input, init) {
   const targetUrl = typeof input === "string" ? input : input instanceof URL ? input.href : input?.url;
   if (targetUrl === FONT_UPSTREAM) {
@@ -48,7 +49,7 @@ globalThis.fetch = async function previewFetch(input, init) {
       }
     });
   }
-  return nativeFetch(input, init);
+  throw new Error("External network is disabled in the synthetic preview");
 };
 
 const ALL_IDS = [
@@ -142,36 +143,6 @@ const OFFLINE_JPEG = Buffer.from(
   "base64"
 );
 
-const upstreamAssetCache = new Map();
-
-async function tryHydrateUpstreamAssets() {
-  if (process.env.TOEFL_PREVIEW_OFFLINE === "1") return;
-  try {
-    const res = await fetch("https://toeflhouse.com/api/content", { signal: AbortSignal.timeout(4000) });
-    if (res.ok) {
-      const json = await res.json();
-      if (json?.locales?.en && json?.locales?.fa) cmsMain = { locales: { en: json.locales.en, fa: json.locales.fa } };
-      if (json?.locales?.ps) cmsPashto = json.locales.ps;
-    }
-    for (const assetPath of [
-      "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg",
-      "/assets/aistudio/teacher-training-poster.webp"
-    ]) {
-      const a = await fetch("https://toeflhouse.com" + assetPath, { signal: AbortSignal.timeout(5000) });
-      if (a.ok) {
-        upstreamAssetCache.set(assetPath, {
-          bytes: Buffer.from(await a.arrayBuffer()),
-          type: a.headers.get("content-type") || (assetPath.endsWith(".webp") ? "image/webp" : "image/jpeg")
-        });
-      }
-    }
-  } catch {
-    // Offline sandbox environment; deterministic local fixtures remain active.
-  }
-}
-
-await tryHydrateUpstreamAssets();
-
 const campusWorker = createCampusAssetWorker({
   "/assets/campus/toefl-campus-640.webp": campus640,
   "/assets/campus/toefl-campus-1536.webp": campus1536
@@ -212,11 +183,10 @@ const legacyCmsStub = {
       });
     }
     if (p.startsWith("/assets/aistudio/")) {
-      const cached = upstreamAssetCache.get(p);
       const acceptsWebp = /\bimage\/webp\b/i.test(request.headers.get("accept") || "");
       const isWebp = p.endsWith(".webp") || (ALLOW_PREVIEW_IFRAME && acceptsWebp);
-      const bytes = cached ? cached.bytes : isWebp ? campus640 : OFFLINE_JPEG;
-      const type = cached ? cached.type : isWebp ? "image/webp" : "image/jpeg";
+      const bytes = isWebp ? campus640 : OFFLINE_JPEG;
+      const type = isWebp ? "image/webp" : "image/jpeg";
       return new Response(request.method === "HEAD" ? null : bytes, {
         status: 200,
         headers: {
@@ -252,38 +222,66 @@ const env = {
   }
 };
 
+// This extra preview-only script makes ordinary clicks/forms inert outside the
+// local preview. It is not a sandbox against arbitrary JavaScript or navigation.
+const PREVIEW_GUARD = `(function(){
+ function outside(value){try {return new URL(value,location.href).origin!==location.origin;}catch(_){return true;}}
+ document.addEventListener("click",function(event){var link=event.target.closest&&event.target.closest("a[href],area[href]");if(link&&outside(link.href))event.preventDefault();},true);
+ document.addEventListener("submit",function(event){var form=event.target;if(outside(form.action))event.preventDefault();},true);
+})();`;
+function previewCsp(policy) {
+ let result=policy;
+ for(const directive of ["script-src", "connect-src", "media-src", "form-action"]) {
+  const pattern=new RegExp("(?:^|;)\\s*"+directive+"\\s+[^;]*", "i");
+  result=pattern.test(result)?result.replace(pattern,"; "+directive+" 'self'"):result+"; "+directive+" 'self'";
+ }
+ return result.replace(/^;\s*/, "");
+}
 const server = http.createServer(async (req, res) => {
   try {
-    const rawHost = req.headers.host || `127.0.0.1:${PORT}`;
-    const proto = req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
-    const fullUrl = `${proto}://${rawHost}${req.url || "/"}`;
+    // The inbound Host and proxy headers are untrusted: even a forged production
+    // hostname must never enable production-only paths, analytics or mutations.
+    const target = req.url || "/";
+    if (!target.startsWith("/") || target.startsWith("//") || target.includes("\\")) {
+      res.writeHead(400, {"Cache-Control": "no-store"}); res.end(); return;
+    }
+    if (!["GET", "HEAD", "OPTIONS"].includes(req.method || "GET")) {
+      res.writeHead(403, {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow, noarchive"}); res.end(); return;
+    }
+    const fullUrl = new URL(target, "https://preview.invalid");
+    if (fullUrl.origin !== "https://preview.invalid") {
+      res.writeHead(400, {"Cache-Control": "no-store"}); res.end(); return;
+    }
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
       if (Array.isArray(v)) headers.set(k, v.join(", "));
       else if (typeof v === "string") headers.set(k, v);
     }
+    for (const name of ["host", "cookie", "authorization", "proxy-authorization", "forwarded", "x-forwarded-host", "x-forwarded-proto", "x-forwarded-for"]) headers.delete(name);
     const method = req.method || "GET";
-    const chunks = [];
-    if (!["GET", "HEAD"].includes(method)) {
-      for await (const c of req) chunks.push(c);
+    const cfReq = new Request(fullUrl, { method, headers });
+    if (new URL(fullUrl).pathname === "/__synthetic-preview-guard.js" && ["GET", "HEAD"].includes(method)) {
+      res.writeHead(200, {"Content-Type":"application/javascript; charset=utf-8", "Cache-Control":"no-store", "X-Content-Type-Options":"nosniff", "X-Robots-Tag":"noindex"});
+      res.end(method === "HEAD" ? undefined : PREVIEW_GUARD); return;
     }
-    const cfReq = new Request(fullUrl, {
-      method,
-      headers,
-      body: chunks.length ? Buffer.concat(chunks) : undefined
-    });
     const cfRes = await worker.fetch(cfReq, env, { waitUntil() {} });
     res.statusCode = cfRes.status;
+    res.setHeader("X-Synthetic-Preview", "fixture-only; not release acceptance");
     for (const [k, v] of cfRes.headers.entries()) {
       if (ALLOW_PREVIEW_IFRAME && k.toLowerCase() === "x-frame-options") continue;
-      if (ALLOW_PREVIEW_IFRAME && k.toLowerCase() === "content-security-policy") {
-        res.setHeader(k, v.replace(/;\s*frame-ancestors\s+'none'/gi, ""));
+      if (k.toLowerCase() === "content-security-policy") {
+        const restricted=previewCsp(v);
+        res.setHeader(k, ALLOW_PREVIEW_IFRAME ? restricted.replace(/;\s*frame-ancestors\s+'none'/gi, "") : restricted);
         continue;
       }
       res.setHeader(k, v);
     }
-    const buf = Buffer.from(await cfRes.arrayBuffer());
     const ctype = (cfRes.headers.get("content-type") || "").toLowerCase();
+    let buf = Buffer.from(await cfRes.arrayBuffer());
+    if (method === "GET" && ctype.startsWith("text/html")) {
+      const html=buf.toString("utf8").replace("<head>", '<head><script defer src="/__synthetic-preview-guard.js"></script>');
+      buf=Buffer.from(html);
+    }
     const acceptEnc = (req.headers["accept-encoding"] || "").toLowerCase();
     const isCompressible =
       buf.byteLength >= 512 &&
@@ -309,10 +307,10 @@ const server = http.createServer(async (req, res) => {
     }
     res.setHeader("Content-Length", String(buf.byteLength));
     res.end(method === "HEAD" ? undefined : buf);
-  } catch (err) {
+  } catch {
     res.statusCode = 500;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
-    res.end("Preview error: " + String(err));
+    res.end("Preview temporarily unavailable");
   }
 });
 
@@ -321,9 +319,10 @@ server.listen(PORT, HOST, () => {
     JSON.stringify({
       status: "listening",
       host: HOST,
-      port: PORT,
+      port: server.address().port,
       previewIframeAllowed: ALLOW_PREVIEW_IFRAME,
-      upstreamAssetsCached: upstreamAssetCache.size
+      contentSource: "synthetic fixtures",
+      serverNetwork: "disabled"
     })
   );
 });
