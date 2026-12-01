@@ -290,20 +290,23 @@ const V2_STUDY_DATA = {
    "skills": ["Reading", "Listening", "Writing", "Speaking"],
    "resultTitle": "Planned overall TOEFL iBT band:",
    "cefrLabel": "ETS CEFR level",
-   "legacyLabel": "Suggested self-study",
+   "studyLabel": "Suggested self-study",
+   "hoursUnit": "hrs / wk",
+   "sourceLabel": "ETS: 1–6 score scale and CEFR alignment",
+   "fallback": "Interactive calculations need JavaScript. The score and study guide below remains available.",
    "advice": {
     "foundation": "Bands 1.0–3.0 (CEFR A1–B1): Build core comprehension, vocabulary and sentence control in General English or EAP 1–2 before intensive exam timing.",
     "academic": "Bands 3.5–4.5 (CEFR B1–B2): Strengthen academic reading, lecture note-taking and structured writing in EAP and targeted four-month TOEFL iBT Preparation.",
     "advanced": "Bands 5.0–6.0 (CEFR C1–C2): Focus on timed adaptive Reading/Listening accuracy, concise academic discussion writing and spontaneous interview delivery."
    },
-   "tableCols": ["2026 Band (1–6)", "ETS CEFR Level", "Weekly Self-Study", "Recommended Track at The TOEFL House"],
+   "tableCols": ["2026 Band (1–6)", "ETS CEFR Level", "Suggested Weekly Self-Study", "Recommended Track at The TOEFL House"],
    "tableRows": [
-    ["6.0", "C2", "10–12 hrs / wk", "Timed TOEFL iBT mastery, academic synthesis & interview precision"],
-    ["5.0 – 5.5", "C1", "8–10 hrs / wk", "Four-month TOEFL iBT Preparation (adaptive Reading/Listening & tasks)"],
-    ["4.0 – 4.5", "B2", "6–8 hrs / wk", "EAP upper levels + four-month TOEFL iBT Preparation"],
-    ["3.0 – 3.5", "B1", "5–7 hrs / wk", "Academic English (EAP 1–2) foundation before full exam pacing"],
-    ["2.0 – 2.5", "A2", "5–6 hrs / wk", "General English (Starter–Prep stages) + Special Speaking"],
-    ["1.0 – 1.5", "A1", "5–6 hrs / wk", "General English (Pre-Starter / Starter) core foundation first"]
+    ["6.0", "C2", "10–12", "Timed TOEFL iBT mastery, academic synthesis & interview precision"],
+    ["5.0 – 5.5", "C1", "8–10", "Four-month TOEFL iBT Preparation (adaptive Reading/Listening & tasks)"],
+    ["4.0 – 4.5", "B2", "6–8", "EAP upper levels + four-month TOEFL iBT Preparation"],
+    ["3.0 – 3.5", "B1", "5–7", "Academic English (EAP 1–2) foundation before full exam pacing"],
+    ["2.0 – 2.5", "A2", "5–6", "General English (Starter–Prep stages) + Special Speaking"],
+    ["1.0 – 1.5", "A1", "5–6", "General English (Pre-Starter / Starter) core foundation first"]
    ],
    "disclaimer": "Educational planning aid only: overall 1–6 band is the mean of four section bands rounded to the nearest 0.5 band. Official scoring, adaptive scaling, comparable 0–120 transition reporting and admission cutoffs are set solely by ETS (ets.org/toefl) and receiving universities. Selections stay in this page only."
   },
@@ -315,20 +318,23 @@ const V2_STUDY_DATA = {
    "skills": ["خواندن (Reading)", "شنیدن (Listening)", "نوشتن (Writing)", "صحبت‌کردن (Speaking)"],
    "resultTitle": "نمرهٔ کلی هدف در TOEFL iBT:",
    "cefrLabel": "سطح رسمی CEFR",
-   "legacyLabel": "مطالعهٔ مستقل هفتگی",
+   "studyLabel": "مطالعهٔ مستقل پیشنهادی",
+   "hoursUnit": "ساعت در هفته",
+   "sourceLabel": "منبع رسمی ETS: مقیاس ۱ تا ۶ و تطابق CEFR",
+   "fallback": "محاسبهٔ تعاملی به جاواسکریپت نیاز دارد. جدول نمره و راهنمای مطالعه در پایین در دسترس است.",
    "advice": {
     "foundation": "بند ۱٫۰ تا ۳٫۰ (CEFR A1–B1): پیش از تمرین زمان‌دار امتحان، پایهٔ واژگان، درک مطلب و جمله‌سازی را در انگلیسی عمومی یا سطوح آغازین EAP تقویت کنید.",
     "academic": "بند ۳٫۵ تا ۴٫۵ (CEFR B1–B2): خواندن متون علمی، نوت‌برداری لکچر و نگارش منظم را در EAP و برنامهٔ چهارماههٔ آمادگی TOEFL iBT دنبال کنید.",
     "advanced": "بند ۵٫۰ تا ۶٫۰ (CEFR C1–C2): بر دقت بالا در بخش‌های انطباقی Reading و Listening، بحث اکادمیک نوشتاری و پاسخ مصاحبه‌ای تمرکز نمایید."
    },
-   "tableCols": ["بند ۲۰۲۶ (۱ تا ۶)", "سطح رسمی CEFR", "مطالعهٔ مستقل هفتگی", "مسیر پیشنهادی در تافل هوس"],
+   "tableCols": ["بند ۲۰۲۶ (۱ تا ۶)", "سطح رسمی CEFR", "مطالعهٔ مستقل پیشنهادی", "مسیر پیشنهادی در تافل هوس"],
    "tableRows": [
-    ["6.0", "C2", "10–12 hrs / wk", "تسلط زمان‌دار TOEFL iBT، تحلیل اکادمیک و دقت مصاحبه‌ای"],
-    ["5.0 – 5.5", "C1", "8–10 hrs / wk", "برنامهٔ چهارماههٔ آمادگی TOEFL iBT (مهارت‌های انطباقی و تسک‌های جدید)"],
-    ["4.0 – 4.5", "B2", "6–8 hrs / wk", "سطوح بالای EAP + برنامهٔ چهارماههٔ آمادگی TOEFL iBT"],
-    ["3.0 – 3.5", "B1", "5–7 hrs / wk", "تقویت پایهٔ اکادمیک در EAP 1–2 پیش از تمرین فشردهٔ امتحان"],
-    ["2.0 – 2.5", "A2", "5–6 hrs / wk", "انگلیسی عمومی (Starter تا Prep) و مکالمهٔ ویژه"],
-    ["1.0 – 1.5", "A1", "5–6 hrs / wk", "ساختن پایهٔ آغازین در انگلیسی عمومی (Pre-Starter / Starter)"]
+    ["6.0", "C2", "10–12", "تسلط زمان‌دار TOEFL iBT، تحلیل اکادمیک و دقت مصاحبه‌ای"],
+    ["5.0 – 5.5", "C1", "8–10", "برنامهٔ چهارماههٔ آمادگی TOEFL iBT (مهارت‌های انطباقی و تسک‌های جدید)"],
+    ["4.0 – 4.5", "B2", "6–8", "سطوح بالای EAP + برنامهٔ چهارماههٔ آمادگی TOEFL iBT"],
+    ["3.0 – 3.5", "B1", "5–7", "تقویت پایهٔ اکادمیک در EAP 1–2 پیش از تمرین فشردهٔ امتحان"],
+    ["2.0 – 2.5", "A2", "5–6", "انگلیسی عمومی (Starter تا Prep) و مکالمهٔ ویژه"],
+    ["1.0 – 1.5", "A1", "5–6", "ساختن پایهٔ آغازین در انگلیسی عمومی (Pre-Starter / Starter)"]
    ],
    "disclaimer": "ابزار راهنمای برنامه‌ریزی آموزشی: نمرهٔ کلی میانگین چهار مهارت است که به نزدیک‌ترین ۰٫۵ گرد می‌شود. نمره‌دهی رسمی، جدول معادل ۰ تا ۱۲۰ دورهٔ انتقالی و حدنصاب پذیرش منحصراً توسط ETS و دانشگاه‌ها تعیین می‌گردد. انتخاب‌های شما فقط در همین صفحه می‌ماند."
   },
@@ -340,20 +346,23 @@ const V2_STUDY_DATA = {
    "skills": ["لوستل (Reading)", "اورېدل (Listening)", "لیکل (Writing)", "خبرې (Speaking)"],
    "resultTitle": "د TOEFL iBT پلان شوې ټولیزه نومره:",
    "cefrLabel": "د ETS د CEFR کچه",
-   "legacyLabel": "اونیزه ځاني مطالعه",
+   "studyLabel": "وړاندیز شوې اونیزه ځاني مطالعه",
+   "hoursUnit": "ساعته په اوونۍ کې",
+   "sourceLabel": "د ETS رسمي سرچینه: د ۱–۶ نومرو او CEFR سمون",
+   "fallback": "تعاملي محاسبه جاواسکرېپټ ته اړتیا لري. د نومرو او مطالعې جدول لاندې شته.",
    "advice": {
     "foundation": "۱٫۰ تر ۳٫۰ (CEFR A1–B1): تر ازموینې مخکې په عمومي انګلیسي یا EAP کې بنسټیز لغتونه او جملې پیاوړې کړئ.",
     "academic": "۳٫۵ تر ۴٫۵ (CEFR B1–B2): اکاډمیک لوستل، د لکچر یادښت او منظمه لیکنه په EAP او څلور میاشتني TOEFL چمتووالي کې تعقیب کړئ.",
     "advanced": "۵٫۰ تر ۶٫۰ (CEFR C1–C2): پر وخت‌لرونکو انطباقي پوښتنو، اکاډمیک بحث او روښانه مرکه تمرکز وکړئ."
    },
-   "tableCols": ["د ۲۰۲۶ نومره (۱–۶)", "د CEFR کچه", "اونیزه ځاني مطالعه", "په تافل هوس کې وړاندیز شوې لار"],
+   "tableCols": ["د ۲۰۲۶ نومره (۱–۶)", "د CEFR کچه", "وړاندیز شوې اونیزه ځاني مطالعه", "په تافل هوس کې وړاندیز شوې لار"],
    "tableRows": [
-    ["6.0", "C2", "10–12 hrs / wk", "پرمختللی وخت‌لرونکی TOEFL تمرین او علمي دقت"],
-    ["5.0 – 5.5", "C1", "8–10 hrs / wk", "څلور میاشتنی TOEFL iBT چمتووالی (انطباقي لوستل/اورېدل او نوې بڼه)"],
-    ["4.0 – 4.5", "B2", "6–8 hrs / wk", "د EAP لوړې کچې + څلور میاشتنی TOEFL iBT چمتووالی"],
-    ["3.0 – 3.5", "B1", "5–7 hrs / wk", "تر ازموینې مخکې په EAP 1–2 کې اکاډمیک بنسټ پیاوړی کول"],
-    ["2.0 – 2.5", "A2", "5–6 hrs / wk", "عمومي انګلیسي (Starter تر Prep) او ځانګړې خبرې"],
-    ["1.0 – 1.5", "A1", "5–6 hrs / wk", "لومړی په عمومي انګلیسي (Pre-Starter / Starter) کې بنسټ جوړول"]
+    ["6.0", "C2", "10–12", "پرمختللی وخت‌لرونکی TOEFL تمرین او علمي دقت"],
+    ["5.0 – 5.5", "C1", "8–10", "څلور میاشتنی TOEFL iBT چمتووالی (انطباقي لوستل/اورېدل او نوې بڼه)"],
+    ["4.0 – 4.5", "B2", "6–8", "د EAP لوړې کچې + څلور میاشتنی TOEFL iBT چمتووالی"],
+    ["3.0 – 3.5", "B1", "5–7", "تر ازموینې مخکې په EAP 1–2 کې اکاډمیک بنسټ پیاوړی کول"],
+    ["2.0 – 2.5", "A2", "5–6", "عمومي انګلیسي (Starter تر Prep) او ځانګړې خبرې"],
+    ["1.0 – 1.5", "A1", "5–6", "لومړی په عمومي انګلیسي (Pre-Starter / Starter) کې بنسټ جوړول"]
    ],
    "disclaimer": "دا یوازې د زده‌کړې د پلان وسیله ده؛ رسمي نومره، د ۰–۱۲۰ انتقالي پرتله او د پوهنتون د منلو معیار یوازې د ETS او اړوندو پوهنتونونو له خوا ټاکل کېږي. ستاسو ټاکنې په سرور کې نه خوندي کېږي."
   }
@@ -386,7 +395,9 @@ const V2_STUDY_DATA = {
    ],
    "recPrefix": "Suggested starting point to explore:",
    "viewCourse": "Explore curriculum",
+
    "askAdmissions": "Request free placement assessment",
+   "fallback": "Interactive suggestions need JavaScript. Admissions can help you choose a starting point.",
    "names": {
     "general-english": "General English (5 stages · AFN 500/month)",
     "special-speaking": "Special Speaking (2-month semester · AFN 2,000)",
@@ -431,7 +442,9 @@ const V2_STUDY_DATA = {
    ],
    "recPrefix": "مسیر پیشنهادی برای بررسی:",
    "viewCourse": "مشاهدهٔ جزئیات برنامه",
+
    "askAdmissions": "درخواست تعیین سطح رایگان",
+   "fallback": "پیشنهاد تعاملی به جاواسکریپت نیاز دارد. بخش پذیرش می‌تواند در انتخاب مسیر آغاز کمک کند.",
    "names": {
     "general-english": "انگلیسی عمومی (۵ سطح · ماهانه ۵۰۰ افغانی)",
     "special-speaking": "مکالمهٔ ویژه (سمستر دوماهه · ۲٬۰۰۰ افغانی)",
@@ -477,6 +490,7 @@ const V2_STUDY_DATA = {
    "recPrefix": "د کتلو لپاره وړاندیز شوی پروګرام:",
    "viewCourse": "د پروګرام نصاب وګورئ",
    "askAdmissions": "د سویې د وړیا ارزونې غوښتنه",
+   "fallback": "تعاملي وړاندیزونه جاواسکرېپټ ته اړتیا لري. د نوم‌لیکنې څانګه د پیل لارې په ټاکلو کې مرسته کوي.",
    "names": {
     "general-english": "عمومي انګلیسي (۵ کچې · میاشتنی ۵۰۰ افغانۍ)",
     "special-speaking": "ځانګړې خبرې (دوه میاشتنی سمستر · ۲٬۰۰۰ افغانۍ)",
@@ -536,24 +550,26 @@ async function v2ToeflBandPlanner(locale) {
  if (!c) return "";
  const bands = ["1.0", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "4.5", "5.0", "5.5", "6.0"];
  const fields = c.skills.map((skill, idx) =>
-  '<div class="study-tool-field"><label for="toefl-band-' + idx + '">' + v2T(skill) + '</label><select id="toefl-band-' + idx + '" data-toefl-skill dir="ltr">' +
+  '<div class="study-tool-field"><label for="toefl-band-' + idx + '">' + v2T(skill) + '</label><select id="toefl-band-' + idx + '" data-toefl-skill dir="ltr" disabled>' +
   bands.map(b => '<option value="' + b + '"' + (b === "4.5" ? " selected" : "") + '>' + b + ' / 6.0</option>').join("") +
   '</select></div>'
  ).join("");
  const presets = ["3.5", "4.0", "4.5", "5.0", "5.5"].map(b =>
-  '<button type="button" data-toefl-preset="' + b + '" aria-pressed="' + (b === "4.5" ? "true" : "false") + '"><bdi dir="ltr">' + b + '</bdi></button>'
+  '<button type="button" data-toefl-preset="' + b + '" aria-pressed="' + (b === "4.5" ? "true" : "false") + '" disabled><bdi dir="ltr">' + b + '</bdi></button>'
  ).join("");
  const tHead = c.tableCols.map(col => '<th scope="col">' + v2T(col) + '</th>').join("");
- const tRows = c.tableRows.map(([band, cefr, legacy, focus]) =>
-  '<tr><td><bdi dir="ltr"><strong>' + v2T(band) + '</strong></bdi></td><td><bdi dir="ltr">' + v2T(cefr) + '</bdi></td><td><bdi dir="ltr">' + v2T(legacy) + '</bdi></td><td>' + v2T(focus) + '</td></tr>'
+ const tRows = c.tableRows.map(([band, cefr, hours, focus]) =>
+  '<tr><td><bdi dir="ltr"><strong>' + v2T(band) + '</strong></bdi></td><td><bdi dir="ltr">' + v2T(cefr) + '</bdi></td><td><bdi dir="ltr">' + v2T(hours) + '</bdi> ' + v2T(c.hoursUnit) + '</td><td>' + v2T(focus) + '</td></tr>'
  ).join("");
- return '<section class="study-tool-card" id="toefl-band-planner" data-toefl-planner data-cefr-label="' + v2T(c.cefrLabel) + '" data-legacy-label="' + v2T(c.legacyLabel) + '" data-advice-foundation="' + v2T(c.advice.foundation, 320) + '" data-advice-academic="' + v2T(c.advice.academic, 320) + '" data-advice-advanced="' + v2T(c.advice.advanced, 320) + '" aria-labelledby="toefl-planner-title">' +
+ return '<section class="study-tool-card" id="toefl-band-planner" data-toefl-planner data-cefr-label="' + v2T(c.cefrLabel) + '" data-study-label="' + v2T(c.studyLabel) + '" data-hours-unit="' + v2T(c.hoursUnit) + '" data-advice-foundation="' + v2T(c.advice.foundation, 320) + '" data-advice-academic="' + v2T(c.advice.academic, 320) + '" data-advice-advanced="' + v2T(c.advice.advanced, 320) + '" aria-labelledby="toefl-planner-title">' +
   '<p class="eyebrow">' + v2T(c.eyebrow) + '</p><h3 id="toefl-planner-title">' + v2T(c.title) + '</h3><p class="study-tool-lead">' + v2T(c.lead, 520) + '</p>' +
+  '<p class="study-tool-fallback" data-toefl-fallback>' + v2T(c.fallback) + '</p>' +
   '<div class="study-tool-presets" role="group" aria-label="' + v2T(c.presetLabel) + '"><span>' + v2T(c.presetLabel) + '</span>' + presets + '</div>' +
   '<div class="study-tool-grid">' + fields + '</div>' +
-  '<div class="study-tool-output" role="status" aria-live="polite"><strong>' + v2T(c.resultTitle) + ' <bdi dir="ltr" data-toefl-overall>4.5 / 6.0</bdi></strong><p data-toefl-meta>' + v2T(c.cefrLabel) + ': <bdi dir="ltr">B2</bdi> · ' + v2T(c.legacyLabel) + ': <bdi dir="ltr">6–8 hrs / wk</bdi></p><p data-toefl-advice>' + v2T(c.advice.academic, 320) + '</p></div>' +
+  '<div class="study-tool-output" data-toefl-result hidden role="status" aria-live="polite"><strong>' + v2T(c.resultTitle) + ' <bdi dir="ltr" data-toefl-overall>4.5 / 6.0</bdi></strong><p data-toefl-meta>' + v2T(c.cefrLabel) + ': <bdi dir="ltr">B2</bdi> · ' + v2T(c.studyLabel) + ': <bdi dir="ltr">6–8</bdi> ' + v2T(c.hoursUnit) + '</p><p data-toefl-advice>' + v2T(c.advice.academic, 320) + '</p></div>' +
   '<div class="program-compare-wrap band-scale-wrap" tabindex="0" role="region" aria-label="' + v2T(c.title) + '"><table class="band-scale-table"><thead><tr>' + tHead + '</tr></thead><tbody>' + tRows + '</tbody></table></div>' +
-  '<p class="study-tool-disclaimer">' + v2T(c.disclaimer, 440) + '</p></section>';
+  '<p class="study-tool-disclaimer">' + v2T(c.disclaimer, 440) + '</p>' +
+  '<p class="study-tool-source"><a class="text-link" href="https://www.ets.org/toefl/institutions/ibt/score-scale-update.html" rel="noopener noreferrer">' + v2T(c.sourceLabel) + ' <span aria-hidden="true">↗</span></a></p></section>';
 }
 
 async function v2PathwayAdvisor(locale) {
@@ -565,11 +581,12 @@ async function v2PathwayAdvisor(locale) {
  const formatOpts = c.formats.map(([v, l], i) => '<option value="' + v + '"' + (i === 0 ? ' selected' : '') + '>' + v2T(l) + '</option>').join("");
  return '<section class="study-tool-card" id="pathway-advisor" data-pathway-advisor data-prefix="' + p + '" data-online-name="' + v2T(c.names["online-individual-zoom"]) + '" data-general-name="' + v2T(c.names["general-english"]) + '" data-academic-name="' + v2T(c.names["academic-english"]) + '" data-reason-foundation="' + v2T(c.reasons.foundationFirst, 340) + '" data-reason-bridge="' + v2T(c.reasons.academicBridge, 340) + '" data-reason-online="' + v2T(c.reasons.onlineMatch, 340) + '" data-reason-direct="' + v2T(c.reasons.directMatch, 340) + '" aria-labelledby="pathway-advisor-title">' +
   '<p class="eyebrow">' + v2T(c.eyebrow) + '</p><h2 id="pathway-advisor-title">' + v2T(c.title) + '</h2><p class="study-tool-lead">' + v2T(c.lead) + '</p>' +
+  '<p class="study-tool-fallback" data-advisor-fallback>' + v2T(c.fallback) + ' <a class="text-link" href="' + p + 'admissions/">' + v2T(c.askAdmissions) + '</a></p>' +
   '<div class="study-tool-grid">' +
-  '<div class="study-tool-field"><label for="advisor-comfort">' + v2T(c.comfortLabel) + '</label><select id="advisor-comfort" data-advisor-comfort>' + comfortOpts + '</select></div>' +
-  '<div class="study-tool-field"><label for="advisor-goal">' + v2T(c.goalLabel) + '</label><select id="advisor-goal" data-advisor-goal>' + goalOpts + '</select></div>' +
-  '<div class="study-tool-field"><label for="advisor-format">' + v2T(c.formatLabel) + '</label><select id="advisor-format" data-advisor-format>' + formatOpts + '</select></div>' +
+  '<div class="study-tool-field"><label for="advisor-comfort">' + v2T(c.comfortLabel) + '</label><select id="advisor-comfort" data-advisor-comfort disabled>' + comfortOpts + '</select></div>' +
+  '<div class="study-tool-field"><label for="advisor-goal">' + v2T(c.goalLabel) + '</label><select id="advisor-goal" data-advisor-goal disabled>' + goalOpts + '</select></div>' +
+  '<div class="study-tool-field"><label for="advisor-format">' + v2T(c.formatLabel) + '</label><select id="advisor-format" data-advisor-format disabled>' + formatOpts + '</select></div>' +
   '</div>' +
-  '<div class="study-tool-output" role="status" aria-live="polite"><strong>' + v2T(c.recPrefix) + ' <span data-advisor-title>' + v2T(c.names["general-english"]) + '</span></strong><p data-advisor-reason>' + v2T(c.reasons.directMatch, 320) + '</p><div class="study-tool-actions"><a class="button button-quiet" data-advisor-course href="' + p + 'courses/general-english/">' + v2T(c.viewCourse) + '</a><a class="button button-primary" data-advisor-apply href="' + p + 'admissions/?program=general-english">' + v2T(c.askAdmissions) + ' <span aria-hidden="true">↗</span></a></div></div>' +
+  '<div class="study-tool-output" data-advisor-result hidden role="status" aria-live="polite"><strong>' + v2T(c.recPrefix) + ' <span data-advisor-title>' + v2T(c.names["general-english"]) + '</span></strong><p data-advisor-reason>' + v2T(c.reasons.directMatch, 320) + '</p><div class="study-tool-actions"><a class="button button-quiet" data-advisor-course href="' + p + 'courses/general-english/">' + v2T(c.viewCourse) + '</a><a class="button button-primary" data-advisor-apply href="' + p + 'admissions/?program=general-english">' + v2T(c.askAdmissions) + ' <span aria-hidden="true">↗</span></a></div></div>' +
   '<p class="study-tool-disclaimer">' + v2T(c.disclaimer, 420) + '</p></section>';
 }

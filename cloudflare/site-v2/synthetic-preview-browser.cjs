@@ -78,6 +78,9 @@
     await page.goto(base+path,{waitUntil:'load'});
     const skills=page.locator('[data-toefl-skill]');
     assert.equal(await skills.count(),4,path);
+    assert.equal(await page.locator('[data-toefl-fallback]').isVisible(),false);
+    assert.equal(await page.locator('[data-toefl-result]').isVisible(),true);
+    assert.equal(await skills.nth(0).isEnabled(),true);
     await page.locator('[data-toefl-preset="5.5"]').click();
     assert.equal(await page.locator('[data-toefl-overall]').textContent(),'5.5 / 6.0');
     assert.match(await page.locator('[data-toefl-meta]').textContent(),/C1/);
@@ -88,9 +91,24 @@
     assert.equal(await page.locator('[data-toefl-preset="5.5"]').getAttribute('aria-pressed'),'false');
     await skills.nth(2).selectOption('5.0');
     assert.equal(await page.locator('[data-toefl-overall]').textContent(),'5.0 / 6.0');
+    const unit=prefix==='/fa/'?'ساعت در هفته':prefix==='/ps/'?'ساعته په اوونۍ کې':'hrs / wk';
+    const cases=[['1.0','A1','5–6'],['1.5','A1','5–6'],['2.0','A2','5–6'],['2.5','A2','5–6'],['3.0','B1','5–7'],['3.5','B1','5–7'],['4.0','B2','6–8'],['4.5','B2','6–8'],['5.0','C1','8–10'],['5.5','C1','8–10'],['6.0','C2','10–12']];
+    for(const [band,level,hours] of cases){
+     for(let i=0;i<4;i++)await skills.nth(i).selectOption(band);
+     assert.equal(await page.locator('[data-toefl-overall]').textContent(),band+' / 6.0');
+     const meta=page.locator('[data-toefl-meta]');
+     assert.ok((await meta.textContent()).includes(hours+' '+unit),path+' localized hours '+band);
+     assert.deepEqual(await meta.locator('bdi[dir="ltr"]').allTextContents(),[level,hours]);
+    }
+    const table=page.locator('.band-scale-table');
+    assert.equal(await table.locator('tbody tr').count(),6);
+    assert.equal(await table.locator('tbody tr').first().locator('td').nth(2).textContent(),'10–12 '+unit);
     plannerFlows++;
    }
    await page.goto(base+prefix+'guides/',{waitUntil:'load'});
+   assert.equal(await page.locator('[data-advisor-fallback]').isVisible(),false);
+   assert.equal(await page.locator('[data-advisor-result]').isVisible(),true);
+   assert.equal(await page.locator('[data-advisor-comfort]').isEnabled(),true);
    await page.locator('[data-advisor-comfort]').selectOption('beginner');
    await page.locator('[data-advisor-goal]').selectOption('toefl-preparation');
    assert.equal(await page.locator('[data-advisor-apply]').getAttribute('href'),prefix+'admissions/?program=general-english');
@@ -174,13 +192,49 @@
    assert.equal(await fallback.locator('#assessment-fields').isVisible(),false);
    assert.equal(await fallback.locator('#assessment-contact a').isVisible(),true);
    assert.equal(await fallback.locator('#assessment-contact a').getAttribute('href'),'https://wa.me/93794357509');
+   for(const advisorRoute of [prefix+'admissions/',prefix+'guides/']){
+    await fallback.goto(base+advisorRoute,{waitUntil:'load'});
+    assert.equal(await fallback.locator('[data-advisor-fallback]').isVisible(),true);
+    assert.equal(await fallback.locator('[data-advisor-result]').isVisible(),false);
+    assert.equal(await fallback.locator('[data-advisor-comfort]:disabled, [data-advisor-goal]:disabled, [data-advisor-format]:disabled').count(),3);
+    assert.equal(await fallback.locator('[data-advisor-fallback] a').getAttribute('href'),prefix+'admissions/');
+   }
    await fallback.goto(base+prefix+'courses/general-english/',{waitUntil:'load'});
    const panel=fallback.locator('[data-ge-practice]');
    assert.equal(await panel.locator('[data-ge-fallback]:visible').count(),3);
    await panel.locator('[data-ge-answer] summary').first().click();
    assert.equal(await panel.locator('[data-ge-answer]').first().evaluate(el=>el.open),true);
+   await fallback.goto(base+prefix+'courses/toefl-preparation/',{waitUntil:'load'});
+   const unit=prefix==='/fa/'?'ساعت در هفته':prefix==='/ps/'?'ساعته په اوونۍ کې':'hrs / wk';
+   assert.equal(await fallback.locator('[data-toefl-fallback]').isVisible(),true);
+   assert.equal(await fallback.locator('[data-toefl-result]').isVisible(),false);
+   assert.equal(await fallback.locator('[data-toefl-skill]:disabled').count(),4);
+   assert.equal(await fallback.locator('[data-toefl-preset]:disabled').count(),5);
+   assert.equal(await fallback.locator('.band-scale-table').isVisible(),true);
+   assert.ok((await fallback.locator('[data-toefl-meta]').textContent()).includes('6–8 '+unit));
+   assert.deepEqual(await fallback.locator('[data-toefl-meta] bdi[dir="ltr"]').allTextContents(),['B2','6–8']);
   }
   await noJs.close();
+  // A failed script load must behave like the no-JavaScript fallback too.
+  const failedScript=await browser.newContext({serviceWorkers:'block'});
+  await failedScript.route('**/*',route=>{
+   const req=route.request(),url=new URL(req.url());
+   if(url.origin===origin&&url.pathname==='/__th/v2/study-tools.js')return route.abort();
+   if(url.origin===origin&&['GET','HEAD','OPTIONS'].includes(req.method()))return route.continue();
+   attempts.push(req.method()+' '+url.origin);return route.abort();
+  });
+  const failedPage=await failedScript.newPage();
+  await failedPage.goto(base+'/fa/courses/toefl-preparation/',{waitUntil:'load'});
+  assert.equal(await failedPage.locator('[data-toefl-fallback]').isVisible(),true);
+  assert.equal(await failedPage.locator('[data-toefl-result]').isVisible(),false);
+  assert.equal(await failedPage.locator('[data-toefl-skill]:disabled').count(),4);
+  assert.equal(await failedPage.locator('.band-scale-table').isVisible(),true);
+  await failedPage.goto(base+'/fa/guides/',{waitUntil:'load'});
+  assert.equal(await failedPage.locator('[data-advisor-fallback]').isVisible(),true);
+  assert.equal(await failedPage.locator('[data-advisor-result]').isVisible(),false);
+  assert.equal(await failedPage.locator('[data-advisor-comfort]:disabled, [data-advisor-goal]:disabled, [data-advisor-format]:disabled').count(),3);
+  assert.equal(await failedPage.locator('[data-advisor-fallback] a').getAttribute('href'),'/fa/admissions/');
+  await failedScript.close();
   assert.deepEqual(attempts,[], 'external or write requests attempted during synthetic QA');
   console.log(JSON.stringify({status:'PASS',kind:'synthetic-only',routes:routes.length,viewports:[320,768,1280],views,axeScans:scans,plannerFlows,advisorFlows,practiceFlows,externalOrWriteAttempts:attempts.length}));
  }finally{await browser.close();}

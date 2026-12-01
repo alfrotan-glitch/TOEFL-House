@@ -147,13 +147,14 @@
       await page.locator('[data-toefl-preset="5.5"]').click();
       assert.equal(await page.locator('[data-toefl-preset="5.5"]').getAttribute("aria-pressed"), "true");
       assert.equal((await page.locator("[data-toefl-overall]").textContent()).trim(), "5.5 / 6.0");
-      assert.match(await page.locator("[data-toefl-meta]").textContent(), /C1.*8–10 hrs \/ wk/);
+      const unit = route.startsWith("/fa/") ? "ساعت در هفته" : route.startsWith("/ps/") ? "ساعته په اوونۍ کې" : "hrs / wk";
+      assert.ok((await page.locator("[data-toefl-meta]").textContent()).includes("C1") && (await page.locator("[data-toefl-meta]").textContent()).includes("8–10 " + unit));
 
       // Change first skill to 3.5 -> average of (3.5 + 5.5 + 5.5 + 5.5)/4 = 5.0 -> aria-pressed resets to false
       await page.locator("#toefl-band-0").selectOption("3.5");
       assert.equal(await page.locator('[data-toefl-preset="5.5"]').getAttribute("aria-pressed"), "false");
       assert.equal((await page.locator("[data-toefl-overall]").textContent()).trim(), "5.0 / 6.0");
-      assert.match(await page.locator("[data-toefl-meta]").textContent(), /C1.*8–10 hrs \/ wk/);
+      assert.ok((await page.locator("[data-toefl-meta]").textContent()).includes("C1") && (await page.locator("[data-toefl-meta]").textContent()).includes("8–10 " + unit));
 
       await page.addScriptTag({ content: axe.source });
       const audit = await page.evaluate(() =>

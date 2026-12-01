@@ -18,7 +18,8 @@ function scenario({visible=true}={}){
  const comfort=selector('academic'),goal=selector('academic-english'),choice=selector('campus');
  goal.selectedOptions=[{getAttribute(){return 'Academic English';}}];
  const link={dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){callbacks[k]=fn;}};
- const fields={'[data-advisor-comfort]':comfort,'[data-advisor-goal]':goal,'[data-advisor-format]':choice,'[data-advisor-apply]':link};
+ const fields={'[data-advisor-comfort]':comfort,'[data-advisor-goal]':goal,'[data-advisor-format]':choice,'[data-advisor-apply]':link,
+  '[data-advisor-title]':{},'[data-advisor-reason]':{},'[data-advisor-course]':{setAttribute(){}},'[data-advisor-result]':{hidden:true},'[data-advisor-fallback]':{hidden:false}};
  const advisor={dataset:{prefix:'/fa/',generalName:'General English',academicName:'Academic English',onlineName:'Online',reasonDirect:'direct'},querySelector(s){return fields[s]||null;}};
  const form={querySelector(s){return {'#v2-program':program,'#v2-format':format}[s]||null;},getClientRects(){return visible?[{}]:[];}};
  let focused=false;program.focus=()=>{focused=true;};
