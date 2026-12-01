@@ -2,7 +2,7 @@ const assert=require("node:assert/strict");
 const {createHash}=require("node:crypto");
 const fs=require("node:fs");
 const {chromium}=require("/tmp/toefl-dari-browser/node_modules/playwright-core");
-const base=(process.env.TH_DARI_BASE||"https://76c73b0a.the-toefl-house.pages.dev").replace(/\/$/,"");
+const base=(process.env.TH_DARI_BASE||"https://toeflhouse.com").replace(/\/$/,"");
 const fontPath="/__th/v2/font/vazirmatn-33.003.woff2";
 const expected="4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92";
 async function checkFont(){
@@ -16,7 +16,8 @@ async function checkFont(){
  const head=await fetch(base+fontPath,{method:"HEAD",signal:AbortSignal.timeout(15000)});
  assert.equal(head.status,200);
  const blocked=await fetch(base+fontPath,{method:"POST",signal:AbortSignal.timeout(15000)});
- assert.equal(blocked.status,405);
+ const expectedBlocked=["toeflhouse.com","toeflhouse.pages.dev"].includes(new URL(base).hostname)?405:403;
+ assert.equal(blocked.status,expectedBlocked);
 }
 (async()=>{
  await checkFont();
@@ -49,9 +50,11 @@ async function checkFont(){
     assert.ok(view.font.startsWith("THDari"),"Dari font must be selected: "+view.font);
     assert.equal(view.pehCp,0x067e);
     assert.equal(view.wordPeh,true,"FAQ heading must use genuine Unicode Peh");
-    const count=await page.evaluate(()=>document.fonts.load("400 16px THDari").then(x=>x.length));
-    assert.ok(count>=1,"FontFace failed to load");
-   }else assert.ok(view.font.startsWith("THArabic"),"Pashto font must remain original: "+view.font);
+   }else{
+    assert.ok(view.font.startsWith("THDari"),"Pashto must use verified variable Arabic-script font (91002c5): "+view.font);
+   }
+   const loadedCount=await page.evaluate(()=>document.fonts.load("400 16px THDari").then(x=>x.length));
+   assert.ok(loadedCount>=1,"THDari FontFace failed to load");
    await page.screenshot({path:"/tmp/toefl-dari-evidence/"+locale+"-faq-"+width+".png",fullPage:false});
    assert.deepEqual(errors,[],root+" "+width+" browser errors");
    summary.push({locale,width,...view});

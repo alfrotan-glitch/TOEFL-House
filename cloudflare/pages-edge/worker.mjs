@@ -13,17 +13,25 @@ const CSS_PATH="/__th/engagement-v1.css";
 const DARI_FONT_PATH="/__th/v2/font/vazirmatn-33.003.woff2";
 const DARI_FONT_SOURCE="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2";
 const DARI_FONT_SHA256="4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92";
+const DARI_FONT_ETAG='"4e3fa217d38fdafc"';
+let cachedDariFont=null,cachedFontFetcher=null;
 async function serveDariFont(request){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
+ const fontHeaders={"Content-Type":"font/woff2","Cache-Control":"public,max-age=31536000,immutable","ETag":DARI_FONT_ETAG,"Cross-Origin-Resource-Policy":"same-origin","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"};
+ if(cachedDariFont&&cachedFontFetcher===globalThis.fetch){
+  if(request.headers.get("if-none-match")===DARI_FONT_ETAG)return new Response(null,{status:304,headers:fontHeaders});
+  return new Response(request.method==="HEAD"?null:cachedDariFont,{status:200,headers:fontHeaders});
+ }
  try{
-  const file=await fetch(DARI_FONT_SOURCE,{cf:{cacheEverything:true,cacheTtl:86400}});
+  const file=await fetch(DARI_FONT_SOURCE,{cf:{cacheEverything:true,cacheTtl:31536000}});
   if(!file.ok)return new Response("Font temporarily unavailable",{status:503});
   const bytes=await file.arrayBuffer();
   if(bytes.byteLength<80000||bytes.byteLength>160000)return new Response("Font size check failed",{status:502});
   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
   const sha=Array.from(digest,b=>b.toString(16).padStart(2,"0")).join("");
   if(sha!==DARI_FONT_SHA256)return new Response("Font integrity check failed",{status:502});
-  return new Response(request.method==="HEAD"?null:bytes,{status:200,headers:{"Content-Type":"font/woff2","Cache-Control":"public,max-age=604800,immutable","Cross-Origin-Resource-Policy":"same-origin","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"}});
+  cachedDariFont=bytes;cachedFontFetcher=globalThis.fetch;
+  return new Response(request.method==="HEAD"?null:bytes,{status:200,headers:fontHeaders});
  }catch(error){console.error("Pinned Dari font unavailable",String(error));return new Response("Font temporarily unavailable",{status:503,headers:{"Cache-Control":"no-store"}});}
 }
 
@@ -46,7 +54,7 @@ function publicMigrationRedirect(request,url){
   const normalized=path.endsWith("/")?path:path+"/";
   const publicRoutes=["/","/admissions/","/guides/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
   const isPublic=["","/fa","/ps"].some(prefix=>publicRoutes.some(route=>normalized===prefix+route));
-  const isDiscovery=["/sitemap.xml","/sitemap.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
+  const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
   if(!isPublic&&!isDiscovery)return null;
   // Concatenate only fixed trusted origin with an allowlisted path and its query.
   return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+path+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
@@ -71,6 +79,7 @@ async function campusPublicAsset(request,env){
    return new Response(request.method==="HEAD"?null:r.body,{status:200,headers});
   }catch(error){console.error("Campus image unavailable",String(error));}
  }
+ if(typeof v2InvalidateCampusCache==="function")v2InvalidateCampusCache(env);
  return new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
 }
 function v2PublicSitemap(request,format="xml"){
@@ -167,7 +176,7 @@ export default {
       const legacyResponse=await env.LEGACY_CMS.fetch(request);
       const headers=new Headers(legacyResponse.headers);
       if(legacyCmsPath){headers.set("Cache-Control","private, no-store");headers.set("X-Robots-Tag","noindex, nofollow, noarchive");}
-      if(legacyAssetPath){headers.set("Cache-Control","public, max-age=31536000, immutable");headers.delete("X-Robots-Tag");}
+      if(legacyAssetPath){if(legacyResponse.ok){headers.set("Cache-Control","public, max-age=31536000, immutable");headers.delete("X-Robots-Tag");}else headers.set("Cache-Control","no-store");}
       headers.set("X-Content-Type-Options","nosniff");
       return new Response(legacyResponse.body,{status:legacyResponse.status,statusText:legacyResponse.statusText,headers});
     }

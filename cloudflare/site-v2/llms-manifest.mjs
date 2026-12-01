@@ -1,0 +1,66 @@
+/* Public machine-readable institutional reference files (/llms.txt and /llms-full.txt).
+ * Informational convenience summary of verified public facts — publishing /llms.txt
+ * or /llms-full.txt does NOT guarantee AI indexing, citation, or discoverability.
+ * Strictly public, verified facts only — zero student, staff, financial, or ERP data.
+ */
+function v2LlmsManifest(full=false){
+ const summary=[
+  "# The TOEFL House (تافل هوس)",
+  "",
+  "> English language, Academic English (EAP), Special Speaking, Professional Writing, Teacher Training, and post-January-2026 TOEFL iBT preparation institute in Dasht-e-Barchi, Kabul, Afghanistan, with 1-to-1 live online instruction worldwide via Google Meet.",
+  "",
+  "> Notice: This machine-readable public summary is provided as an informational reference only. Publishing `/llms.txt` or `/llms-full.txt` does not guarantee indexing, citation, or discoverability by search engines or AI systems. Always confirm current schedules, textbook editions, and unquoted tuition directly with admissions.",
+  "",
+  "## Verified Institutional Facts",
+  "- Official Name: The TOEFL House (Afghan Dari & Pashto: تافل هوس; legacy transliteration in older local citations: تافل هاوس)",
+  "- Founded: 2013 in Kabul, Afghanistan",
+  "- Canonical Website: https://toeflhouse.com/",
+  "- Supported Languages: English (`https://toeflhouse.com/`), Afghan Dari (`https://toeflhouse.com/fa/`), Pashto (`https://toeflhouse.com/ps/`)",
+  "- Campus Address: Mughaza Stop, Opposite Jalili Center, Dasht-e-Barchi, District 13, Kabul, Afghanistan",
+  "- Google Maps CID: https://maps.google.com/maps?cid=13523662540834377854",
+  "- Admissions & WhatsApp: +93 794 357 509 (`https://wa.me/93794357509`)",
+  "- Reception Desk Phone: +93 745 651 844",
+  "- Operating Days: Saturday through Thursday (Friday closed; confirm exact shift availability with admissions)",
+  "- Campus Class Format: Separate in-person shifts for men and women (70-minute daily sessions, 6 days/week)",
+  "- Online Class Format: Live 1-to-1 individual classes worldwide via Google Meet (arranged across international time zones)",
+  "- Placement Policy: Initial placement assessment is free; no email address or public website account is required to inquire",
+  "",
+  "## Academic Programs & Verified Tuition (AFN)",
+  "1. General English (`/courses/general-english/`): 5 stages (`Pre-Starter` 1 month; `Starter`, `Prep One`, `Prep Two`, `Prep Three` 2 months each; 9 months consecutive). Taught by 2 instructors per class using selected Oxford *Got it!* lessons plus a dedicated Speaking chapter. Verified tuition: AFN 500/month (AFN 1,000 per 2-month stage; AFN 4,500 if all 5 stages are taken consecutively).",
+  "2. English for Academic Purposes — EAP (`/courses/academic-english/`): 4 two-month levels (`EAP 1`–`EAP 4`, 8 months consecutive). Taught by 3 instructors per level across 3 core series: *ACTIVE Skills for Reading* (Third Edition, Books 1–4), *Contemporary Topics* (Fourth Edition, Books 1–3; EAP 4 materials assigned by the academic department), and *Longman Academic Writing Series* (Updated release, Books 1–4). Verified tuition: AFN 1,000/month (AFN 2,000 per two-month level).",
+  "3. TOEFL iBT Preparation (`/courses/toefl-preparation/`): 4-month integrated Reading, Listening, Writing, and Speaking preparation aligned with ETS's post-January 21, 2026 task structure (*Complete the Words*, *Read in Daily Life*, *Read an Academic Passage*, *Listen and Choose a Response*, *Listen to a Conversation*, *Listen to an Announcement*, *Listen to an Academic Talk*, *Build a Sentence*, *Write an Email*, *Write for an Academic Discussion*, *Listen and Repeat*, *Take an Interview*) and ETS's 1–6 half-point scale aligned to CEFR A1–C2 (with comparable 0–120 overall scores also shown on official ETS score reports during ETS's two-year transition period). Confirm current class tuition with admissions.",
+  "4. Special Speaking (`/courses/special-speaking/`): 2-month intensive semester taught with The TOEFL House's original *Master Speaking* (8 thematic units) and *Grammar for Special Speaking* (16 lessons). Verified tuition: AFN 2,000 for the complete two-month semester.",
+  "5. Professional Writing (`/courses/professional-writing/`): 2-month structured program covering sentence accuracy, workplace emails, academic essays, CV/resume clarity, and Statement of Purpose (SOP) drafting. Confirm current schedule and tuition with admissions.",
+  "6. Teacher Training — TTC (`/courses/teacher-training/`): 2-month program in methodology, communicative lesson planning, classroom management, error correction, and observed micro-teaching for prospective and practicing English instructors. Confirm current schedule and tuition with admissions.",
+  "7. Private Online Classes via Google Meet (`/courses/online-individual-zoom/`): Live 1-to-1 personalized instruction in General English, EAP, Speaking, Writing, or TOEFL iBT for learners in Afghanistan and the global diaspora. Confirm schedule and tuition with admissions.",
+  "",
+  "## Key Canonical Pages",
+  "- English Home: https://toeflhouse.com/",
+  "- Afghan Dari Home: https://toeflhouse.com/fa/",
+  "- Pashto Home: https://toeflhouse.com/ps/",
+  "- Admissions & Free Placement Request: https://toeflhouse.com/admissions/ | https://toeflhouse.com/fa/admissions/ | https://toeflhouse.com/ps/admissions/",
+  "- Learning Guides & Textbook Library: https://toeflhouse.com/guides/ | https://toeflhouse.com/fa/guides/ | https://toeflhouse.com/ps/guides/",
+  "- XML Sitemap (all 81 localized routes): https://toeflhouse.com/sitemap.xml",
+  "- Extended Machine-Readable Reference: https://toeflhouse.com/llms-full.txt"
+ ];
+ if(!full) return summary.join("\n")+"\n";
+ const extra=[
+  "",
+  "## Frequently Asked Questions (Verified Institutional Answers)",
+  "- Do applicants need an email address or online portal account to enroll? No. Prospective learners inquire directly via WhatsApp (+93 794 357 509), phone (+93 745 651 844), or in person at the Dasht-e-Barchi campus.",
+  "- Is placement testing free? Yes. The academic placement assessment is free and recommends an appropriate starting stage; course tuition is separate and confirmed before enrollment.",
+  "- Does enrollment guarantee an official TOEFL score, scholarship, or university admission? No. Official TOEFL iBT testing is administered independently by ETS, and admissions/scholarship decisions belong solely to receiving institutions.",
+  "- Are men's and women's campus classes separate? Yes. In-person campus classes are scheduled in separate men's and women's shifts from Saturday through Thursday.",
+  "- How does public website privacy work? The public website collects zero student PII on the server. Admissions form selections draft a WhatsApp message locally in the visitor's browser.",
+  "",
+  "## Complete Canonical Route Directory (81 Trilingual Pages)"
+ ];
+ for(const prefix of ["/","/fa/","/ps/"]){
+  extra.push(`- https://toeflhouse.com${prefix}`);
+  extra.push(`- https://toeflhouse.com${prefix}admissions/`);
+  for(const id of V2_PUBLIC_COURSES) extra.push(`- https://toeflhouse.com${prefix}courses/${id}/`);
+  extra.push(`- https://toeflhouse.com${prefix}guides/`);
+  for(const slug of V2_PUBLIC_GUIDES) extra.push(`- https://toeflhouse.com${prefix}guides/${slug}/`);
+ }
+ return summary.concat(extra).join("\n")+"\n";
+}

@@ -25,3 +25,8 @@ composer.phar
 /.runtime/
 /backup/
 .sandbox/
+
+# Cloudflare V2 compiled Worker output and local Lighthouse artifacts
+/cloudflare/site-v2/dist/
+/lighthouse-results/
+

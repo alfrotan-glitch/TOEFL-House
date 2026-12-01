@@ -9,9 +9,11 @@ async function v2SpecialProgramPage(locale,cms,id){
  const safe=v2T;
  const schema=[
  {"@context":"https://schema.org","@type":"Course","name":isSpeaking?"Special Speaking":"TOEFL iBT Preparation","description":page.description,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route,"timeRequired":isSpeaking?"P2M":"P4M","inLanguage":[site.lang,"en"],"offers":isSpeaking?{"@type":"Offer","price":"2000","priceCurrency":"AFN","description":"Full two-month semester; tuition only"}:undefined},
- {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":page.title,"item":V2_ORIGIN+route}]}
+ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":page.title,"item":V2_ORIGIN+route}]},
+ v2FaqSchema(page.faq)
  ];
  const heading=v2SubpageHead(locale,route,page.meta,page.description,schema);
+ const plannerHtml=!isSpeaking?await v2ToeflBandPlanner(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':"";
  const facts=page.facts.map(([number,description])=>'<div class="eap-fact"><strong>'+safe(number)+'</strong><span>'+safe(description)+'</span></div>').join("");
  const goals=page.outcomes.map(([title,description],i)=>'<article class="eap-goal"><span class="eap-index">'+String(i+1).padStart(2,"0")+'</span><h3>'+safe(title)+'</h3><p>'+safe(description)+'</p></article>').join("");
  const syllabus=page.path.map((item,i)=>'<li class="eap-level"><span class="eap-level-number">'+String(i+1).padStart(2,"0")+'</span><div><div class="eap-level-top"><h3>'+safe(item.title)+'</h3></div><p>'+safe(item.desc)+'</p><ul>'+item.items.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul></div></li>').join("");
@@ -27,7 +29,7 @@ async function v2SpecialProgramPage(locale,cms,id){
  '<div class="eap-facts">'+facts+'</div></div></section>'+
  '<section class="eap-mission section"><div class="shell eap-mission-grid"><div><span class="eyebrow">'+safe(u.overview)+'</span><h2>'+safe(page.whoTitle)+'</h2></div><p>'+safe(page.whoText)+'</p></div></section>'+
  '<section class="eap-goals section"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+safe(u.outcomes)+'</p><h2>'+safe(page.outcomesTitle)+'</h2><p>'+safe(page.outcomesIntro)+'</p></div><div class="eap-goals-grid">'+goals+'</div></div></section>'+
- '<section class="eap-path section" id="program-detail"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+safe(u.curriculum)+'</p><h2>'+safe(page.pathTitle)+'</h2><p>'+safe(page.pathIntro)+'</p></div><ol class="eap-levels">'+syllabus+'</ol></div></section>'+
+ '<section class="eap-path section" id="program-detail"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+safe(u.curriculum)+'</p><h2>'+safe(page.pathTitle)+'</h2><p>'+safe(page.pathIntro)+'</p></div><ol class="eap-levels">'+syllabus+'</ol>'+plannerHtml+'</div></section>'+
  '<section class="eap-books-section section" id="program-books"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+safe(u.resources)+'</p><h2>'+safe(page.resourcesTitle)+'</h2><p>'+safe(page.resourcesIntro)+'</p></div><div class="eap-books-grid sp-resources">'+books+'</div>'+
  (!isSpeaking?'<p class="sp-external"><a href="'+sourceLink+'" target="_blank" rel="noopener noreferrer">'+safe(u.source)+' <span aria-hidden="true">↗</span></a></p>':"")+'</div></section>'+
  '<section class="eap-goals section sp-method"><div class="shell"><div class="eap-heading"><p class="eyebrow">'+safe(u.method)+'</p><h2>'+safe(page.methodTitle)+'</h2><p>'+safe(page.methodIntro)+'</p></div><div class="eap-goals-grid">'+steps+'</div></div></section>'+

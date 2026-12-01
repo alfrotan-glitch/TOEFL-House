@@ -403,8 +403,8 @@ function v2GePractice(locale){
  const items=V2_GE_PRACTICE_QUESTIONS.map((q,i)=>'<article class="ge-panel" data-ge-question data-correct="'+q.correct+'"><h4>'+e(c.question)+' '+(i+1)+'</h4><p lang="en" dir="ltr"><strong>'+e(q.prompt)+'</strong></p><ol data-ge-fallback lang="en" dir="ltr">'+q.choices.map(x=>'<li>'+e(x)+'</li>').join("")+'</ol><div data-ge-controls hidden><fieldset><legend>'+e(c.choice)+'</legend>'+q.choices.map((x,j)=>'<p><label dir="ltr"><input type="radio" name="ge-practice-'+i+'" value="'+j+'"> <span lang="en" dir="ltr">'+e(x)+'</span></label></p>').join("")+'</fieldset><button type="button" class="button button-primary" data-ge-check disabled>'+e(c.check)+'</button><p data-ge-feedback role="status" aria-live="polite"></p></div><details data-ge-answer><summary>'+e(c.reveal)+'</summary><p><strong lang="en" dir="ltr">'+e(q.choices[q.correct])+'</strong> — '+explanation(c.explanations[i])+'</p></details></article>').join("");
  return '<section id="ge-mini-practice" class="ge-stages-block" aria-labelledby="ge-practice-title" data-ge-practice data-correct-label="'+e(c.correct)+'" data-incorrect-label="'+e(c.incorrect)+'" data-progress-label="'+e(c.progress)+'" data-score-label="'+e(c.score)+'"><div class="ge-section-intro"><h3 id="ge-practice-title">'+e(c.title)+'</h3><p>'+e(c.intro)+'</p></div><div class="growth-card-grid">'+items+'</div><div data-ge-result hidden><p role="status" aria-live="polite" data-ge-progress></p><button class="button button-quiet" type="button" data-ge-reset>'+e(c.reset)+'</button></div></section>';
 }
-function v2GeneralEnglish(locale){
- const c=V2_GENERAL_ENGLISH[locale]||V2_GENERAL_ENGLISH.en;
+function v2GeneralEnglish(locale,geData){
+ const c=geData?.[locale]||geData?.en;
  const esc=v2T;
  const prefix=v2Prefix(locale);
  const money=locale==="en"?["500 AFN","1,000 AFN","1,000 AFN","1,000 AFN","1,000 AFN"]:
