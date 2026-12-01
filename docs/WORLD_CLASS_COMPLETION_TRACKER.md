@@ -2,12 +2,48 @@
 
 **System:** Project A — The TOEFL House Public Website (`https://toeflhouse.com/`)  
 **Repository:** `alfrotan-glitch/TOEFL-House` (`cloudflare/pages-edge/`, `cloudflare/site-v2/`, `cloudflare/analytics/`)  
-**Active Replacement PR:** **PR #98** (`https://github.com/alfrotan-glitch/TOEFL-House/pull/98`, `arena/cf0e9d43-toefl-house` -> `main`, resumed directly from verified commit `d63919bee264c63c285f59f2b88e317020d5180f` after superseded PR #97 was closed)  
+**Active draft PR:** [#99](https://github.com/alfrotan-glitch/TOEFL-House/pull/99), branch `arena/8cfe9d62-toefl-house`, based on main `296a522cdc29e4eadb6db707334f3554cdf3f951`. PR #98 was merged; #96 and #97 were closed unmerged.
 **ERP Boundary:** Project B is a separate, independent **Frappe Framework / ERPNext** system (`livePrivateExchangeEnabled: false`). Zero historical Laravel/PHP/React/PostgreSQL files (`570` files) or `.patch` artifacts in this repository are modified or deleted.
 
 ---
 
 > **Current release status: BLOCKED.** This document's earlier performance and quality results are historical, not acceptance evidence for the current candidate. The old uploader did not verify downloaded bytes against the historical provider IDs; local preview is synthetic and does not establish production CMS privacy, preview isolation or live accessibility. See `docs/RELEASE_HOLD_AND_PREVIEW.md`. The uploader now fails closed and the legacy browser/Lighthouse release gate deliberately fails until independent isolation is in place.
+
+## Current acceptance and package record (supersedes historical assertions below)
+
+The following classifications describe the candidate, not production. Historical sections 1–5 retain their original measurements and checklist for traceability; their “verified”, “pass”, “qualified”, fee and curriculum assertions are **not current production acceptance or independent evidence of owner approval**. The latest observed PR CI at `035b58a815a67d4312dfe0d904e16665b05e0b74` passed compile/test, validate and verify-live; the isolation gate intentionally failed, with deployment, WCAG and archive jobs skipped. Results for later commits must be checked separately.
+
+| Area | Current classification | Evidence / remaining limitation |
+| --- | --- | --- |
+| Attribution privacy remediation | IMPLEMENTED — VERIFICATION PENDING | Synthetic tests below pass; independent privacy/operational review, isolated deployed verification, coordinated website and separate conversion Worker release remain outstanding. |
+| Public CMS privacy | BLOCKED BY EXTERNAL DEPENDENCY | The endpoint's denylist is not a privacy boundary; unknown fields and media require authorized field/value classification, consumer compatibility and isolated binding review. Offline shape counts are not a privacy classifier. No production records were exported or modified. |
+| Asset provenance and publication | BLOCKED BY EXTERNAL DEPENDENCY | Historical provider IDs, missing original index bytes, migration/rollback evidence and independent preview isolation are unresolved. Direct upload intentionally fails closed. |
+| Routes and functionality | PARTIALLY COMPLETE | Synthetic suite checks 81 public routes and 324 alias GET/HEAD redirects; browser smoke covers 243 route/viewport views and representative trilingual flows, not actual production or all possible interaction paths. |
+| Accessibility, multilingual/RTL | PARTIALLY COMPLETE | Nine synthetic axe scans and sample flows are not a full WCAG 2.2 AA audit, assistive-technology review or production sign-off. |
+| Performance and discoverability | IMPLEMENTED — VERIFICATION PENDING | Historical Lighthouse measurements below are laboratory observations for earlier revisions, not current comparable medians or field LCP/INP/CLS. Current isolated Lighthouse, real-user evidence and SEO/GEO/AEO review remain outstanding; manifests cannot guarantee indexing or citation. |
+| Academic and institutional claims | PARTIALLY COMPLETE | ETS 2026 score-scale guidance was checked against ETS. Other curriculum, fee, date, statistics and outcome claims need authoritative, current verification; observed public content does not establish their truth or approval. Do not change fees or policies without authorization. |
+| ERP integration | NOT APPLICABLE — JUSTIFIED | Separate Frappe/ERPNext ERP; no private integration is authorized. No historical Laravel/React/PostgreSQL system work is included. |
+| Production release | BLOCKED BY EXTERNAL DEPENDENCY | Candidate diff review, current main and CI, reproducible full artifact and digest, independently isolated Cloudflare preview, complete acceptance, known-good rollback, authorized deployment and independent post-release checks are all required. Neither local preview nor old CI proves deployment. |
+
+### P1 — unclassified attribution values in click storage and propagation
+
+- **Verified defect:** At parent `035b58a815a67d4312dfe0d904e16665b05e0b74`, syntax-only validation allowed arbitrary name-like and phone-like synthetic labels in `source`, `campaign` and `course`; a mock D1 `/e` invocation stored them. Client code also carried similar inputs into session storage, language links and WhatsApp drafts. This demonstrates a possible privacy exposure, **not** that sensitive records exist in production. A regex cannot determine whether a string is personal data.
+- **Objective and scope:** Reduce arbitrary-value propagation without disabling clicks, admissions destinations, course attribution or the existing public Qaws campaign. Files: `cloudflare/analytics/{attribution-policy.mjs,worker.mjs,README.md,tests/worker.test.mjs}`, `cloudflare/pages-edge/{worker.mjs,tests/course-attribution.test.mjs}`, `cloudflare/site-v2/{build.mjs,site.js,tests/online-admissions-format.test.mjs}`. Browser harness navigation synchronization is in `cloudflare/site-v2/synthetic-preview-browser.cjs`.
+- **Implementation:** A shared fixed set of source, campaign and seven course categories is embedded in website scripts and independently enforced in the conversion Worker. Unknown nonempty analytics values group as `other`; missing values get defaults; unknown URL attribution is excluded from site state/links/drafts, and existing session state is sanitized on access. No arbitrary values are copied to storage by these paths. Error logs no longer include conversion exceptions. Fixed categories are a conservative proposal, not a claim of owner approval. Legitimate unlisted campaigns lose individual attribution while redirects and aggregate clicks remain; review the policy and reporting impact before release.
+- **Acceptance / evidence:** At code revision `8c19de9ed807cb229cc704ed3cbff7b7dab2e6f5`, offline site, edge and analytics suite excluding the live-recovery test passed **172/172**, including synthetic identifiers across all four conversion endpoints, known campaigns/courses, old session values and draft/link filtering; the suite exercises 81 routes and 324 aliases. At browser-harness revision `1d4fa8e9e8c2b5c6a66f6e5d271a6cdcbda3978b`, Chromium synthetic preview passed **81 routes × 3 widths, 9 axe scans, 6 planner, 3 advisor and 3 practice flows, zero observed external/write attempts**. A prior smoke run failed when it read the newly navigated page before deferred scripts finished; the harness now waits for `load` before the same assertions, and the rerun passed. This does not prove absence of races in production.
+- **Artifact / deployment:** Local compiled `_worker.js` SHA-256 `ff8132bba5933053d2a77f8bff5dd09f0057222328ee28715040755fe8bf1428`; build date is embedded, so this single digest does not prove reproducibility or qualify the full deployable package. Website and conversion Worker are separate deployment units; neither was deployed here. Past D1 rows, original URLs, browser history and provider/access logs are unchanged and may need an authorized retention/privacy review. A fixed set does not prove anonymity or eliminate indirect identification. User must still choose whether to send a WhatsApp draft.
+- **Rollback:** Candidate source can be reverted as a cohesive package, but reverting privacy controls would reintroduce the defect; any deployed rollback requires a separately approved safe plan and independently verified artifacts.
+
+### Other candidate packages previously checked
+
+- **IMPLEMENTED — VERIFICATION PENDING:** synthetic-only preview guards and fail-closed direct uploader at `b980f4a`; the preview remains unauthenticated and is not an isolation boundary. No release hold was removed.
+- **IMPLEMENTED — VERIFICATION PENDING:** online-to-campus advisor synchronization at `07dda87`; targeted unit and trilingual synthetic-browser flows pass.
+- **IMPLEMENTED — VERIFICATION PENDING:** localized planner units, bidirectional number isolation, ETS score reference and JavaScript-failure fallback at `85dc3ee`; representative offline and browser tests pass, not complete accessibility acceptance.
+- **PARTIALLY COMPLETE:** offline CMS structural comparison and error-log reduction at `035b58a`; shape comparison returns counts only and neither validates values nor authorizes publication.
+
+---
+
+## Historical record — earlier candidate measurements and claims
 
 ## 1. Website Objectives & Qualification Matrix
 
