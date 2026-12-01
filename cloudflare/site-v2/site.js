@@ -1,20 +1,27 @@
-/* TOEFL House V2: tiny progressive enhancement; no cookies and no PII. */
+/* TOEFL House V2: progressive enhancement and fixed attribution categories. */
 (function(){
 "use strict";
-// Preserve anonymous campaign attribution across same-tab course navigation,
-// including previews where production analytics are intentionally disabled.
 var safeSource="",safeCampaign="";
+var attributionPolicy=typeof TH_ATTRIBUTION_POLICY==="object"?TH_ATTRIBUTION_POLICY:{sources:[],campaigns:[]};
+function safeUtm(x,allowed){return Array.isArray(allowed)&&allowed.includes(x)?x:"";}
 try{
  var utm=new URLSearchParams(location.search);
  var utmSource=utm.get("utm_source")||utm.get("s");
  var utmCampaign=utm.get("utm_campaign")||utm.get("c");
- function safeUtm(x,max){return typeof x==="string"&&x.length<=max&&/^[a-z0-9][a-z0-9_-]*$/.test(x)?x:"";}
- safeSource=safeUtm(utmSource,32);
- safeCampaign=safeUtm(utmCampaign,48);
+ safeSource=safeUtm(utmSource,attributionPolicy.sources);
+ safeCampaign=safeUtm(utmCampaign,attributionPolicy.campaigns);
  if(safeSource||safeCampaign){
   sessionStorage.setItem("th_campaign",JSON.stringify({source:safeSource||"website",campaign:safeCampaign||"site_cta"}));
- }
-}catch(_){}
+ }else if(!(utm.has("utm_source")||utm.has("s")||utm.has("utm_campaign")||utm.has("c"))){
+  var previous=JSON.parse(sessionStorage.getItem("th_campaign")||"null");
+  if(previous){
+   var oldSource=safeUtm(previous.source,attributionPolicy.sources);
+   var oldCampaign=safeUtm(previous.campaign,attributionPolicy.campaigns);
+   if(oldSource||oldCampaign)sessionStorage.setItem("th_campaign",JSON.stringify({source:oldSource||"website",campaign:oldCampaign||"site_cta"}));
+   else sessionStorage.removeItem("th_campaign");
+  }
+ }else sessionStorage.removeItem("th_campaign");
+}catch(_){try{sessionStorage.removeItem("th_campaign");}catch(__){}}
 // Only migrate documented retired homepage anchors. Unknown fragments may
 // belong to campaigns, third-party links or future content: do not hijack them.
 var known="";
@@ -131,19 +138,14 @@ if(enquiry){
   };
   var l=labels[current]||labels.en;
   var message=(template[current]||template.en)+values[0]+l[0]+values[1]+l[1]+values[2]+l[2];
-  // Carry only approved, anonymous campaign labels into the student's own WhatsApp
-  // draft. This lets reception reconcile real conversations without a shadow CRM.
-  function cleanRef(v,max){
-   return typeof v==="string" && v.length<=max && /^[a-z0-9][a-z0-9_-]*$/.test(v)?v:"";
-  }
   var query=new URLSearchParams(location.search);
-  var refSource=cleanRef(query.get("utm_source")||query.get("s"),32);
-  var refCampaign=cleanRef(query.get("utm_campaign")||query.get("c"),48);
+  var refSource=safeUtm(query.get("utm_source")||query.get("s"),attributionPolicy.sources);
+  var refCampaign=safeUtm(query.get("utm_campaign")||query.get("c"),attributionPolicy.campaigns);
   try{
    if(!refSource&&!refCampaign){
     var remembered=JSON.parse(sessionStorage.getItem("th_campaign")||"null");
-    refSource=cleanRef(remembered?.source,32);
-    refCampaign=cleanRef(remembered?.campaign,48);
+    refSource=safeUtm(remembered?.source,attributionPolicy.sources);
+    refCampaign=safeUtm(remembered?.campaign,attributionPolicy.campaigns);
    }
   }catch(_){}
   var refParts=[];

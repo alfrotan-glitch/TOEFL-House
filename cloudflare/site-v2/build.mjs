@@ -1,3 +1,4 @@
+import {ATTRIBUTION_POLICY} from "../analytics/attribution-policy.mjs";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {dirname,join} from "node:path";
@@ -5,6 +6,10 @@ import {gzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
+// Inline the shared policy so the release Worker remains a single module.
+const policyImport='import {ATTRIBUTION_POLICY} from "../analytics/attribution-policy.mjs";';
+if(!main.startsWith(policyImport))throw Error("Edge attribution policy import changed");
+main=main.replace(policyImport,"const ATTRIBUTION_POLICY="+JSON.stringify(ATTRIBUTION_POLICY)+";");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
 function compactStatic(source,name){
  const pattern=name==="V2_COPY"?/const V2_COPY=(\{[\s\S]*?\n\});/:
@@ -62,7 +67,7 @@ const editionCssMin=minifyCss(editorialCss);
 const css=minifyCss(await readFile(join(here,"site.css"),"utf8"))+editionCssMin;
 const cssGz=gzipSync(Buffer.from(css),{level:9}).toString("base64");
 const editionCssGz=gzipSync(Buffer.from(editionCssMin),{level:9}).toString("base64");
-const js=await readFile(join(here,"site.js"),"utf8");
+const js="const TH_ATTRIBUTION_POLICY="+JSON.stringify({sources:ATTRIBUTION_POLICY.sources,campaigns:ATTRIBUTION_POLICY.campaigns})+";\n"+await readFile(join(here,"site.js"),"utf8");
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
 const buildDate=new Date().toISOString().slice(0,10);
 const entry="export default {\n  async fetch(request,env,ctx){";

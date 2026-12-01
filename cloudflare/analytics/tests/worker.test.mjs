@@ -41,7 +41,7 @@ test("admissions link redirects and records date, campaign, source and course", 
   assert.equal(x.written.length, 1);
   assert.equal(x.written[0][1], "admissions");
   assert.equal(x.written[0][2], "facebook");
-  assert.equal(x.written[0][3], "launch2026");
+  assert.equal(x.written[0][3], "other");
   assert.equal(x.written[0][4], "toefl-preparation");
 });
 
@@ -62,12 +62,13 @@ test("telephone link retains official destination", async () => {
   assert.equal(x.written[0][1], "phone");
 });
 
-test("invalid campaign labels fail closed to defaults", async () => {
+test("unknown campaign labels are grouped without preserving their contents", async () => {
   const x = testContext();
   await worker.fetch(new Request(base + "/wa?s=x%20y&c=bad%3Bdrop&p=ok"), x.env, x.ctx);
   await Promise.all(x.pending);
-  assert.equal(x.written[0][2], "website");
-  assert.equal(x.written[0][3], "site_cta");
+  assert.equal(x.written[0][2], "other");
+  assert.equal(x.written[0][3], "other");
+  assert.equal(x.written[0][4], "other");
 });
 
 test("in-page event endpoint blocks other origins", async () => {
@@ -136,4 +137,28 @@ test("admissions HEAD goes directly to official domain without recording a click
   assert.equal(r.headers.get("Location"), "https://toeflhouse.com/admissions/");
   assert.equal(x.pending.length, 0);
   assert.deepEqual(x.written, []);
+});
+
+
+test("all conversion endpoints aggregate only fixed categories, not arbitrary identifiers", async () => {
+  const values=["0700123456","synthetic-person-name","x@example.invalid","", "qaws_1405_semester"];
+  for(const value of values) {
+    for(const path of ["/wa","/call","/apply","/e"]) {
+      const x=testContext();
+      const query=new URLSearchParams({s:value,c:value,p:value});
+      const request=path==="/e"?new Request(base+path,{method:"POST",headers:{Origin:"https://toeflhouse.com","Content-Type":"application/json"},body:JSON.stringify({action:"whatsapp",source:value,campaign:value,course:value})}):new Request(base+path+"?"+query);
+      const response=await worker.fetch(request,x.env,x.ctx);await Promise.all(x.pending);
+      assert.equal(response.status,path==="/e"?204:302);
+      assert.equal(x.written.length,1);
+      const expected=value===""?["website","site_cta","all"]:value==="qaws_1405_semester"?["other",value,"other"]:["other","other","other"];
+      assert.deepEqual(x.written[0].slice(2,5),expected);
+    }
+  }
+});
+
+test("recognised categories and all seven courses remain distinct",async()=>{
+ for(const course of ["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"]){
+  const x=testContext();await worker.fetch(new Request(base+"/apply?s=facebook&c=qaws_1405_semester&p="+course),x.env,x.ctx);await Promise.all(x.pending);
+  assert.deepEqual(x.written[0].slice(2,5),["facebook","qaws_1405_semester",course]);
+ }
 });

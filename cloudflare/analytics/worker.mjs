@@ -1,3 +1,4 @@
+import {ATTRIBUTION_POLICY, attributionCategory} from "./attribution-policy.mjs";
 const ORIGIN = "https://toeflhouse.com";
 // Keep exact legacy-origin compatibility for existing open tabs; all new admission links use the official domain.
 const ALLOWED_EVENT_ORIGINS = new Set([ORIGIN, "https://toeflhouse.pages.dev"]);
@@ -12,10 +13,6 @@ const baseHeaders = {
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff"
 };
-function safeLabel(value, fallback, max=48) {
-  return typeof value === "string" && value.length <= max && /^[a-z0-9][a-z0-9_-]*$/.test(value)
-    ? value : fallback;
-}
 function pageResponse(message, status=200) {
   return new Response(message, {status,headers:{...baseHeaders,"Content-Type":"text/plain; charset=utf-8"}});
 }
@@ -40,11 +37,11 @@ export default {
     if (route && (request.method === "GET" || request.method === "HEAD")) {
       if (request.method === "GET" &&
           !/prefetch/i.test((request.headers.get("Purpose")||"")+" "+(request.headers.get("Sec-Purpose")||""))) {
-        const source = safeLabel(url.searchParams.get("s"),"website",32);
-        const campaign = safeLabel(url.searchParams.get("c"),"site_cta",48);
-        const course = safeLabel(url.searchParams.get("p"),"all",48);
+        const source = attributionCategory(url.searchParams.get("s"),ATTRIBUTION_POLICY.sources,"website");
+        const campaign = attributionCategory(url.searchParams.get("c"),ATTRIBUTION_POLICY.campaigns,"site_cta");
+        const course = attributionCategory(url.searchParams.get("p"),ATTRIBUTION_POLICY.courses,"all");
         ctx.waitUntil(record(env,route.event,source,campaign,course)
-          .catch(error=>console.error("Conversion storage failed:",String(error))));
+          .catch(()=>console.error("Conversion storage failed")));
       }
       return new Response(null,{status:302,headers:{...baseHeaders,"Location":route.destination}});
     }
@@ -73,11 +70,11 @@ export default {
       if (!data || !["whatsapp","phone","admissions"].includes(data.action)) return pageResponse("Bad action",400);
       try {
         await record(env,data.action,
-          safeLabel(data.source,"website",32),
-          safeLabel(data.campaign,"site_cta",48),
-          safeLabel(data.course,"all",48));
-      } catch (error) {
-        console.error("Conversion storage failed:",String(error));
+          attributionCategory(data.source,ATTRIBUTION_POLICY.sources,"website"),
+          attributionCategory(data.campaign,ATTRIBUTION_POLICY.campaigns,"site_cta"),
+          attributionCategory(data.course,ATTRIBUTION_POLICY.courses,"all"));
+      } catch (_) {
+        console.error("Conversion storage failed");
         return pageResponse("Unavailable",503);
       }
       return new Response(null,{status:204,headers:{...baseHeaders,"Access-Control-Allow-Origin":origin,"Vary":"Origin"}});
