@@ -175,13 +175,19 @@ jobs:
           DEPLOY_TARGET: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'production' || 'preview' }}
         run: |
           node cloudflare/site-v2/build.mjs
-          node cloudflare/site-v2/deploy-pages-direct.mjs
+          if ! node cloudflare/site-v2/deploy-pages-direct.mjs > /tmp/direct-upload.out 2>&1; then
+            cat /tmp/direct-upload.out >&2
+            err=$(tail -n 15 /tmp/direct-upload.out | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=Direct Upload Staging Failed::${err}"
+            exit 1
+          fi
+          cat /tmp/direct-upload.out
       - uses: actions/upload-artifact@v4
         with:
           name: toefl-v2-direct-upload-bundle
           path: |
-            /tmp/toefl-pages-direct-upload-report.json
-            /tmp/toefl-pages-direct-upload/
+            cloudflare/site-v2/dist/pages-direct-upload-report.json
+            cloudflare/site-v2/dist/pages-direct-upload/
           retention-days: 14
           if-no-files-found: error
 

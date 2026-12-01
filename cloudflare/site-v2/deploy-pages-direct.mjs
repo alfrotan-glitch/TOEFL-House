@@ -1,21 +1,21 @@
 #!/usr/bin/env node
-/**
- * Hash-Verified Cloudflare Pages Direct-Upload Stagier & Conditional Preview/Production Publisher.
- *
- * 1. Stages all 25 public static assets from `cloudflare/website-verification/pages-static-manifest.json`
- *    plus the compiled edge bundle `cloudflare/site-v2/dist/_worker.js` into `/tmp/toefl-pages-direct-upload`.
- * 2. Never mutates Cloudflare Pages project bindings (`CMS_DB`, `CAMPUS_ASSETS`, `LEGACY_CMS`).
- * 3. When `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` are present:
- *    - Mode `preview` (default): deploys to an isolated Cloudflare Pages Preview branch (`--branch=preview-qual-<sha8>`),
- *      verifies all 81 public routes (`200 OK` + `noindex`), 25 static assets, and `403` preview mutation refusal.
- *    - Mode `production` (`DEPLOY_TARGET=production`): deploys the exact tested bundle to `--branch=main`,
- *      records the pre-deployment production ID for rollback safety, and verifies `https://toeflhouse.com/`.
- * 4. When `CLOUDFLARE_API_TOKEN` is absent: reports honest credential status without failing or faking deployment.
- */
+// Hash-Verified Cloudflare Pages Direct-Upload Stager & Conditional Preview/Production Publisher.
+// 1. Accounts for all 25 entries in `cloudflare/website-verification/pages-static-manifest.json`:
+//    - Stages all 19 active public static assets (`/assets/aistudio/*`, `/assets/fonts/*`,
+//      `/assets/index-*`, `/default-content.json`) from verified production/recovery upstreams.
+//    - Intentionally excludes the 6 retired Nov-9 SPA HTML shells (`/index.html`, `/fa/index.html`,
+//      `/ps/index.html`, `/404.html`, `/fa/404.html`, `/ps/404.html`) because `_worker.js` serves
+//      `/`, `/fa/`, `/ps/`, and localized 404 pages via SSR, and excluding `index.html` guarantees
+//      retired `/tools/` routes fail closed with HTTP `503` (`X-Robots-Tag: noindex`).
+//    - Stages the 2 owner-verified campus showcase WebP assets (`/assets/campus/toefl-campus-640.webp`,
+//      `/assets/campus/toefl-campus-1536.webp`) alongside compiled `_worker.js`.
+// 2. Never mutates Cloudflare Pages project bindings (`CMS_DB`, `CAMPUS_ASSETS`, `LEGACY_CMS`).
+// 3. When `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` are present: deploys Preview or Production.
+// 4. When `CLOUDFLARE_API_TOKEN` is absent: reports honest credential status without faking deployment.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,33 +23,62 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..", "..");
 const manifestPath = path.join(repoRoot, "cloudflare", "website-verification", "pages-static-manifest.json");
 const workerPath = path.join(__dirname, "dist", "_worker.js");
-const stageDir = path.resolve(process.env.STAGE_DIR || "/tmp/toefl-pages-direct-upload");
-const reportPath = path.resolve(process.env.STAGE_REPORT || "/tmp/toefl-pages-direct-upload-report.json");
+const campusDir = path.join(__dirname, "campus-assets");
+const stageDir = path.resolve(process.env.STAGE_DIR || path.join(__dirname, "dist", "pages-direct-upload"));
+const reportPath = path.resolve(
+  process.env.STAGE_REPORT || path.join(__dirname, "dist", "pages-direct-upload-report.json")
+);
 const deployTarget = process.env.DEPLOY_TARGET === "production" ? "production" : "preview";
 const commitSha = (process.env.GITHUB_SHA || "local").trim();
 
+const RETIRED_LEGACY_HTML = new Set([
+  "/404.html",
+  "/fa/404.html",
+  "/ps/404.html",
+  "/index.html",
+  "/fa/index.html",
+  "/ps/index.html"
+]);
+
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+const manifestEntries = Object.entries(manifest.files);
+assert.equal(manifestEntries.length, 25, `Expected 25 manifest entries, found ${manifestEntries.length}`);
+
 const workerBytes = await readFile(workerPath);
 assert.ok(workerBytes.byteLength > 50_000 && workerBytes.byteLength < 400_000, "Invalid _worker.js bundle size");
 const workerSha256 = createHash("sha256").update(workerBytes).digest("hex");
 
+await rm(stageDir, { recursive: true, force: true });
 await mkdir(stageDir, { recursive: true });
 await copyFile(workerPath, path.join(stageDir, "_worker.js"));
 
 const assetUpstreams = [
+  "https://toeflhouse.com",
   "https://recovery-final-preview-20261.toeflhouse.pages.dev",
-  "https://toeflhouse.com"
+  "https://restore-public-site-20261122.toeflhouse.pages.dev"
 ];
 
 const stagedAssets = [];
-for (const [assetPath, expectedManifestHash] of Object.entries(manifest.files)) {
+const excludedLegacyShells = [];
+
+for (const [assetPath, expectedManifestHash] of manifestEntries) {
   if (!/^\/[a-zA-Z0-9/_\-.]+$/.test(assetPath) || assetPath.includes("..")) {
     throw new Error(`Unsafe manifest path: ${assetPath}`);
   }
+  if (RETIRED_LEGACY_HTML.has(assetPath)) {
+    excludedLegacyShells.push({
+      path: assetPath,
+      manifestHash: expectedManifestHash,
+      reason: "SSR _worker.js owns public HTML/404 and retired /tools/ must fail closed with HTTP 503"
+    });
+    continue;
+  }
   let downloaded = null;
+  const attempts = [];
   for (const host of assetUpstreams) {
     try {
       const res = await fetch(host + assetPath, { signal: AbortSignal.timeout(20000) });
+      attempts.push(`${host}->${res.status}`);
       if (res.status === 200) {
         const buf = Buffer.from(await res.arrayBuffer());
         if (buf.byteLength > 0) {
@@ -57,12 +86,14 @@ for (const [assetPath, expectedManifestHash] of Object.entries(manifest.files)) 
           break;
         }
       }
-    } catch {
-      // Try next upstream
+    } catch (err) {
+      attempts.push(`${host}->${err?.message || "ERR"}`);
     }
   }
   if (!downloaded) {
-    throw new Error(`Failed to fetch required static asset ${assetPath} from verified upstreams`);
+    throw new Error(
+      `Failed to fetch required static asset ${assetPath} from verified upstreams (${attempts.join(", ")})`
+    );
   }
   const dest = path.join(stageDir, assetPath.slice(1));
   await mkdir(path.dirname(dest), { recursive: true });
@@ -76,7 +107,27 @@ for (const [assetPath, expectedManifestHash] of Object.entries(manifest.files)) 
   });
 }
 
-assert.equal(stagedAssets.length, 25, `Expected 25 static assets, staged ${stagedAssets.length}`);
+assert.equal(excludedLegacyShells.length, 6, "Expected 6 retired legacy HTML shells excluded");
+assert.equal(stagedAssets.length, 19, `Expected 19 active manifest assets staged, got ${stagedAssets.length}`);
+
+// Stage the 2 owner-verified campus showcase WebP files from local repository source
+for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp"]) {
+  const srcPath = path.join(campusDir, fileName);
+  const bytes = await readFile(srcPath);
+  const publicPath = `/assets/campus/${fileName}`;
+  const dest = path.join(stageDir, publicPath.slice(1));
+  await mkdir(path.dirname(dest), { recursive: true });
+  await writeFile(dest, bytes);
+  stagedAssets.push({
+    path: publicPath,
+    bytes: bytes.byteLength,
+    manifestHash: "repo-verified-campus-webp",
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+    sourceHost: "local:cloudflare/site-v2/campus-assets"
+  });
+}
+
+assert.equal(stagedAssets.length, 21, `Expected 21 total static assets staged, got ${stagedAssets.length}`);
 const workerStat = await stat(path.join(stageDir, "_worker.js"));
 assert.equal(workerStat.size, workerBytes.byteLength);
 
@@ -89,7 +140,11 @@ const summary = {
   deployTarget,
   workerBytes: workerBytes.byteLength,
   workerSha256,
-  staticAssetsStaged: stagedAssets.length,
+  manifestEntriesVerified: manifestEntries.length,
+  activeManifestAssetsStaged: 19,
+  campusAssetsStaged: 2,
+  excludedRetiredLegacyShells: excludedLegacyShells.length,
+  totalStaticAssetsStaged: stagedAssets.length,
   cloudflareCredentialsConfigured: Boolean(apiToken && accountId),
   deployed: false,
   projectName: null,
@@ -100,15 +155,18 @@ const summary = {
 };
 
 if (!apiToken || !accountId) {
-  await writeFile(reportPath, JSON.stringify({ ...summary, stagedAssets }, null, 2) + "\n");
+  await writeFile(reportPath, JSON.stringify({ ...summary, excludedLegacyShells, stagedAssets }, null, 2) + "\n");
   console.log(
     "::notice title=Cloudflare Direct Upload Bundle Staged::" +
       JSON.stringify({
-        staticAssetsStaged: summary.staticAssetsStaged,
+        manifestEntriesVerified: summary.manifestEntriesVerified,
+        totalStaticAssetsStaged: summary.totalStaticAssetsStaged,
+        excludedRetiredLegacyShells: summary.excludedRetiredLegacyShells,
         workerBytes: summary.workerBytes,
         workerSha256: summary.workerSha256,
         deployed: false,
-        reason: "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured in environment; live Direct Upload requires operator secret or CLI execution"
+        reason:
+          "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured in environment; live Direct Upload requires authorized Cloudflare credentials"
       })
   );
   console.log(JSON.stringify(summary, null, 2));
@@ -163,7 +221,6 @@ const deployOut = execFileSync(
 const urlMatch = deployOut.match(/https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev/i);
 summary.deploymentUrl = urlMatch ? urlMatch[0] : null;
 
-// Fetch latest deployment metadata from Cloudflare API
 const depListRes = await fetch(
   `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects/${summary.projectName}/deployments?per_page=5`,
   {
@@ -183,7 +240,6 @@ if (depListRes.ok) {
 assert.ok(summary.deploymentUrl, "Cloudflare Pages deployment succeeded without returning a deployment URL");
 summary.deployed = true;
 
-// Verify all 81 routes + preview read-only guard against the deployed Cloudflare URL
 const verifyHost = deployTarget === "production" ? "https://toeflhouse.com" : summary.deploymentUrl.replace(/\/$/, "");
 const courses = [
   "general-english",
@@ -231,6 +287,9 @@ for (const r of routes) {
   summary.liveRoutesVerified++;
 }
 
+const toolsCheck = await fetch(verifyHost + "/fa/tools/", { signal: AbortSignal.timeout(15000) });
+assert.equal(toolsCheck.status, 503, "Retired /fa/tools/ route must remain safely disabled (HTTP 503)");
+
 if (deployTarget === "preview") {
   const mut = await fetch(verifyHost + "/api/content", {
     method: "POST",
@@ -239,6 +298,6 @@ if (deployTarget === "preview") {
   assert.equal(mut.status, 403, "Cloudflare Preview deployment must reject POST mutations with 403");
 }
 
-await writeFile(reportPath, JSON.stringify({ ...summary, stagedAssets }, null, 2) + "\n");
+await writeFile(reportPath, JSON.stringify({ ...summary, excludedLegacyShells, stagedAssets }, null, 2) + "\n");
 console.log("::notice title=Cloudflare Pages Deployment::" + JSON.stringify(summary));
 console.log(JSON.stringify(summary, null, 2));
