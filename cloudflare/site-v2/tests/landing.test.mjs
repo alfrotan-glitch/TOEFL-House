@@ -534,7 +534,7 @@ test("EAP four levels retain three series while distinguishing publisher edition
  }
 });
 
-test("Published read-only API restores the exact public CMS contract in all languages",async()=>{
+test("Legacy API returns the expected top-level shape for synthetic trilingual fixtures",async()=>{
  const response=await worker.fetch(new Request("https://toeflhouse.com/api/content"),env());
  assert.equal(response.status,200);
  assert.match(response.headers.get("Content-Type"),/application\/json/);
@@ -550,7 +550,7 @@ test("Published read-only API restores the exact public CMS contract in all lang
  assert.equal(head.status,200);
  assert.equal(await head.text(),"");
 });
-test("Public CMS endpoint rejects protected fields and never leaks drafts",async()=>{
+test("Legacy CMS denylist omits a specifically named synthetic key (not privacy classification)",async()=>{
  const unsafe={...main,locales:{...main.locales,en:{...main.locales.en, password_hash:"secret-do-not-publish"}}};
  const bad=await worker.fetch(new Request("https://toeflhouse.com/api/content"),env(unsafe,ps));
  assert.equal(bad.status,200);

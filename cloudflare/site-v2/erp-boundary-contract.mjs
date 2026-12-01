@@ -25,7 +25,7 @@ export const ERP_INTEGRATION_STATUS = Object.freeze({
   persistenceInPublicWebsite: "forbidden",
   livePrivateExchangeEnabled: false,
   approvedFrappeEndpointPath: "/api/method/toefl_house.public_api.v1.create_admission_inquiry",
-  publicCatalogSource: "Cloudflare D1 read-only published CMS (`CMS_DB`)",
+  publicCatalogSource: "Unapproved; synthetic fixture projection only — private CMS is not a classified public source",
   admissionsTransport: "Client-side WhatsApp deep-link (`https://wa.me/93794357509`) — zero server-side PII storage"
 });
 
@@ -132,9 +132,12 @@ function cleanText(value, maxLen) {
 }
 
 /**
- * Projects raw CMS or future approved Frappe / ERPNext public catalog records into a
- * strictly public, read-only DTO. Strips all unknown fields and throws if any forbidden
- * private ERP / Frappe / student / financial field is present.
+ * Synthetic-fixture transformation for the draft catalog shape only. Filtering
+ * names or truncating strings cannot establish whether a value is public, and
+ * the denylist traversal is not a privacy boundary. Do not apply this helper to
+ * private CMS or ERP records, or connect it to a public service. Independent
+ * value classification, consumer review and a separate publication mechanism
+ * are required before any real integration.
  */
 export function projectCatalogForPublicWeb(rawPrograms) {
   if (!Array.isArray(rawPrograms)) {

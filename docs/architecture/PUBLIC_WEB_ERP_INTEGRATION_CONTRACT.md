@@ -1,5 +1,7 @@
 # Public Website ↔ Independent Frappe / ERPNext Boundary Contract (`v1-frappe-draft`)
 
+**Safety hold:** This is a draft, not an approved privacy boundary or live integration. The fixture-only projection cannot determine whether values are public; the existing `CMS_DB` public endpoint uses a denylist and is not privacy-qualified. Do not feed private records into this helper, publish its outputs, or enable a live exchange without the independent classification, compatibility and isolation work in `docs/RELEASE_HOLD_AND_PREVIEW.md`.
+
 ## 1. Authoritative Two-Project Separation
 
 The TOEFL House operates two strictly independent software systems:
@@ -23,11 +25,11 @@ The TOEFL House operates two strictly independent software systems:
 
 Future integration between **Project A (Cloudflare Public Website)** and **Project B (Frappe Framework / ERPNext)** is restricted to explicitly versioned, allowlisted JSON DTOs enforced by `cloudflare/site-v2/erp-boundary-contract.mjs`:
 
-### 2.1 Direction A — Approved Public Course Catalog Projection (Read-Only)
+### 2.1 Direction A — Synthetic Course Catalog Projection (Draft Only)
 - **Function:** `projectCatalogForPublicWeb(rawPrograms)`
 - **Allowed Course IDs (`7`):** `general-english`, `academic-english`, `toefl-preparation`, `special-speaking`, `professional-writing`, `teacher-training`, `online-individual-zoom`
 - **Allowed Public Fields Only:** `id`, `title`, `summary`, `duration`, `levels`, `schedule`, `recommendedFor`, `highlights` (max 6 items).
-- **Fail-Closed Enforcement:** Any payload containing Frappe internal metadata (`doctype`, `docstatus`, `amended_from`, `naming_series`, `owner`), credentials (`api_key`, `api_secret`, `sid`, `token`, `password`), student PII (`student_id`, `student_applicant`, `tazkira`, `passport`, `guardian`, `mobile_no`, `email_id`), ERPNext accounting DocTypes (`payment_entry`, `sales_invoice`, `gl_entry`, `journal_entry`, `fee_schedule`, `salary_slip`), or academic records (`assessment_result`, `transcript`, `student_attendance`) throws immediately.
+- **Not privacy enforcement:** A limited name denylist and field projection cannot recognize private values in apparently allowed fields or unknown names; the existing traversal also has a depth limit. These checks do not establish public classification or authorization. The helper must only be used with synthetic fixtures, not production CMS/ERP records.
 
 ### 2.2 Direction B — Future Admissions Inquiry Intake (`v1-frappe-draft`, Currently Disabled)
 - **Current Production Flow:** Client-side WhatsApp deep-link (`https://wa.me/93794357509`) with zero server-side PII storage.

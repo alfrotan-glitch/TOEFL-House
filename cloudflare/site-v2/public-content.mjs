@@ -1,8 +1,9 @@
-/* Public, read-only CMS endpoint.
- * The historical pinned upstream's /api/content is returning HTTP 503.
- * Reconstruct only the documented published public payload from the EXISTING
- * Pages D1 binding. This route never reads drafts, sessions, staff or secrets.
- * All authenticated editor endpoints remain routed to their original service.
+/* Legacy public, read-only CMS endpoint.
+ * It selects published rows from the existing D1 binding, but a field-name
+ * denylist cannot establish whether unknown fields or values are public.
+ * This route is not a privacy-safe projection. Preserve compatibility until
+ * independently reviewed classification and migration are ready; see
+ * docs/RELEASE_HOLD_AND_PREVIEW.md. Authenticated editor routes are separate.
  */
 async function v2PublicContent(request,env){
  if(!["GET","HEAD"].includes(request.method))return null;
