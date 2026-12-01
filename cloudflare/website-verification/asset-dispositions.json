@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "historical-asset-disposition-v1",
+  "historicalManifest": "cloudflare/website-verification/pages-static-manifest.json",
+  "note": "Proposals are not proof of obsolescence, ownership, independent byte provenance or approval. Historical provider IDs stay in the immutable source manifest.",
+  "entries": [
+    {
+      "path": "/404.html",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "candidate-retire",
+      "reason": "SSR handles ordinary not-found pages; direct path, external consumers and rollback still require review."
+    },
+    {
+      "path": "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "recover-or-authorized-replacement",
+      "reason": "Current candidate references this campus photo; use verified public bytes or independently approved authentic replacement."
+    },
+    {
+      "path": "/assets/aistudio/assessment-640_6ef0f15b.webp",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/assessment_ad8aebce.webp",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/campus-640_c222a08a.webp",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/campus-960_85648e8f.webp",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/campus_dfe458a8.webp",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/favicon_afa00a26.png",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/logo_2b39e99e.png",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/social-preview_cee43595.jpg",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "A public asset is recorded historically; verify consumers and bytes or approve a compatible replacement."
+    },
+    {
+      "path": "/assets/aistudio/teacher-training-poster.webp",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "recover-or-authorized-replacement",
+      "reason": "Acceptance checks reference this poster; independently verify bytes or approve compatible replacement."
+    },
+    {
+      "path": "/assets/fonts/LICENSE-NOTO.txt",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "V2 uses a separately pinned font; legacy consumers and license/rollback still require review."
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-400.woff2",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "V2 uses a separately pinned font; legacy consumers and license/rollback still require review."
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-500.woff2",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "V2 uses a separately pinned font; legacy consumers and license/rollback still require review."
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-600.woff2",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "V2 uses a separately pinned font; legacy consumers and license/rollback still require review."
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-700.woff2",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "V2 uses a separately pinned font; legacy consumers and license/rollback still require review."
+    },
+    {
+      "path": "/assets/fonts/NotoSansArabic-800.woff2",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "V2 uses a separately pinned font; legacy consumers and license/rollback still require review."
+    },
+    {
+      "path": "/assets/index-Ch3KjNPK.js",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "Potential legacy tools or CMS dependency; inspect without disabling live functionality."
+    },
+    {
+      "path": "/assets/index-DlhlLzPC.css",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-legacy-dependency",
+      "reason": "Potential legacy tools or CMS dependency; inspect without disabling live functionality."
+    },
+    {
+      "path": "/default-content.json",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "audit-publication-and-consumers",
+      "reason": "Confirm consumers and value classification before copying or replacing this JSON."
+    },
+    {
+      "path": "/fa/404.html",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "candidate-retire",
+      "reason": "SSR handles ordinary not-found pages; direct path, external consumers and rollback still require review."
+    },
+    {
+      "path": "/fa/index.html",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "retain-or-replace-tools",
+      "reason": "Legacy tools loads this locale shell; require verified bytes or an authorized compatible replacement and rollback."
+    },
+    {
+      "path": "/index.html",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "retain-or-replace-tools",
+      "reason": "Legacy tools loads this locale shell; require verified bytes or an authorized compatible replacement and rollback."
+    },
+    {
+      "path": "/ps/404.html",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "candidate-retire",
+      "reason": "SSR handles ordinary not-found pages; direct path, external consumers and rollback still require review."
+    },
+    {
+      "path": "/ps/index.html",
+      "classification": "unresolved-historical-asset",
+      "proposedDisposition": "retain-or-replace-tools",
+      "reason": "Legacy tools loads this locale shell; require verified bytes or an authorized compatible replacement and rollback."
+    }
+  ]
+}

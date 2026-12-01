@@ -6,7 +6,7 @@
  */
 import {createHash} from 'node:crypto';
 
-export const DRAFT_SCHEMA_VERSION='toefl-public-content-draft-1';
+export const DRAFT_SCHEMA_VERSION='toefl-public-content-draft-2';
 const IDS=Object.freeze(['general-english','academic-english','toefl-preparation','special-speaking','professional-writing','teacher-training','online-individual-zoom']);
 const MAX_BYTES=500_000;
 const INVALID=Object.freeze({status:'not-published'});
@@ -34,17 +34,30 @@ function stats(value,locale){
  const keys=['graduates','graduatesLabel','toeflTakers','toeflLabel','universityAdmissions','universityLabel'];
  return exactObject(value,keys)&&keys.every(key=>text(value[key],200));
 }
+function contact(value){
+ const keys=['title','address','operatingHours','hours'];
+ return exactObject(value,[],keys)&&Object.keys(value).length>0&&keys.every(key=>!Object.hasOwn(value,key)||text(value[key],key==='address'?350:key==='title'?180:250));
+}
+function timetable(value){
+ return Array.isArray(value)&&value.length<=30&&value.every(item=>
+  exactObject(item,[],['timeEn','timeFa','open','popular'])&&
+  (Object.hasOwn(item,'timeEn')||Object.hasOwn(item,'timeFa'))&&
+  ['timeEn','timeFa'].every(key=>!Object.hasOwn(item,key)||text(item[key],200))&&
+  ['open','popular'].every(key=>!Object.hasOwn(item,key)||typeof item[key]==='boolean'));
+}
 function locale(value,language){
  const statName=language==='ps'?'statistics':'stats';
- if(!exactObject(value,['programs'],['faq',statName])||!Array.isArray(value.programs)||value.programs.length!==IDS.length||!value.programs.every(program))return false;
+ if(!exactObject(value,['programs'],['faq',statName,'contact'])||!Array.isArray(value.programs)||value.programs.length!==IDS.length||!value.programs.every(program))return false;
  const ids=new Set(value.programs.map(item=>item.id));
  return ids.size===IDS.length&&IDS.every(id=>ids.has(id))&&
   (!Object.hasOwn(value,'faq')||faq(value.faq))&&
-  (!Object.hasOwn(value,statName)||stats(value[statName],language));
+  (!Object.hasOwn(value,statName)||stats(value[statName],language))&&
+  (!Object.hasOwn(value,'contact')||contact(value.contact));
 }
 function valid(value){
- if(!exactObject(value,['schemaVersion','locales','revision','psRevision','updatedAt'])||value.schemaVersion!==DRAFT_SCHEMA_VERSION)return false;
+ if(!exactObject(value,['schemaVersion','locales','revision','psRevision','updatedAt'],['timetable'])||value.schemaVersion!==DRAFT_SCHEMA_VERSION)return false;
  if(!exactObject(value.locales,['en','fa','ps'])||!['en','fa','ps'].every(key=>locale(value.locales[key],key)))return false;
+ if(Object.hasOwn(value,'timetable')&&!timetable(value.timetable))return false;
  if(!Number.isSafeInteger(value.revision)||value.revision<0||!Number.isSafeInteger(value.psRevision)||value.psRevision<0)return false;
  if(typeof value.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value.updatedAt))return false;
  const date=new Date(value.updatedAt);

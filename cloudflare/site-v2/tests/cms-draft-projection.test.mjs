@@ -33,7 +33,8 @@ test('unknown or private keys at any depth are rejected, never projected or echo
   x=>x.private_canary='PRIVATE_VALUE',x=>x.locales.secret='PRIVATE_VALUE',
   x=>x.locales.en.private_canary='PRIVATE_VALUE',x=>x.locales.fa.programs[2].private_canary='PRIVATE_VALUE',
   x=>x.locales.ps.faq.items[0].private_canary='PRIVATE_VALUE',x=>x.locales.en.faq.private_canary='PRIVATE_VALUE',
-  x=>x.media={private_canary:'PRIVATE_VALUE'},x=>x.timetable={private_canary:'PRIVATE_VALUE'}
+  x=>x.media={private_canary:'PRIVATE_VALUE'},x=>x.timetable=[{timeEn:'synthetic',private_canary:'PRIVATE_VALUE'}],
+  x=>x.locales.fa.contact={title:'synthetic',private_canary:'PRIVATE_VALUE'}
  ]){
   const x=fixture();mutate(x);let called=false;
   const result=await draftProjectCuratedContent(encode(x),async()=>{called=true;return true});
@@ -49,6 +50,8 @@ test('strict nested schema rejects invalid values, missing locales, mixed arrays
   x=>x.locales.en.programs[1].id=x.locales.en.programs[0].id,
   x=>x.locales.en.programs[0].highlights=['ok',3],x=>x.locales.en.faq.items=[{q:'ok',a:2}],
   x=>x.locales.fa.stats={graduates:'ok'},x=>x.locales.ps.statistics=[{value:'ok',label:'ok',secret:'no'}],
+  x=>x.timetable=[{timeEn:'synthetic',open:'true'}],x=>x.timetable=[{open:true}],
+  x=>x.locales.en.contact={address:3},x=>x.locales.ps.contact={},
   x=>x.revision=-1,x=>x.psRevision=1.5,x=>x.updatedAt='2026-02-30T00:00:00.000Z',x=>x.schemaVersion='v999'
  ]){
   const x=fixture();mutate(x);assert.deepEqual(await draftProjectCuratedContent(encode(x),ok),{status:'not-published'});
@@ -78,9 +81,11 @@ test('draft fields preserve representative SSR and legacy API behavior for synth
  const stats={graduates:'11+',graduatesLabel:'Synthetic graduates',toeflTakers:'22+',toeflLabel:'Synthetic candidates',universityAdmissions:'33+',universityLabel:'Synthetic admissions'};
  x.locales.en.stats={...stats};x.locales.fa.stats={...stats};
  x.locales.ps.statistics=[{value:'11+',label:'Synthetic one'},{value:'22+',label:'Synthetic two'},{value:'33+',label:'Synthetic three'}];
+ x.timetable=[{timeEn:'Men 8 AM · Women 9 AM',timeFa:'Synthetic Dari schedule',open:true,popular:false}];
+ for(const locale of Object.values(x.locales))locale.contact={title:'Synthetic location',address:'Synthetic address',operatingHours:'Synthetic hours'};
  const result=await draftProjectCuratedContent(encode(x),ok);assert.equal(result.status,'approved-by-verifier');
  function binding(snapshot){
-  const main={locales:{en:snapshot.locales.en,fa:snapshot.locales.fa}};
+  const main={locales:{en:snapshot.locales.en,fa:snapshot.locales.fa},timetable:snapshot.timetable};
   return {CMS_DB:{prepare(sql){return {async first(){return {body:encode(sql.includes('pashto_content')?snapshot.locales.ps:main),revision:sql.includes('pashto_content')?snapshot.psRevision:snapshot.revision,updated_at:snapshot.updatedAt}}}}}};
  }
  const reference=binding(x),candidate=binding(result.payload);
