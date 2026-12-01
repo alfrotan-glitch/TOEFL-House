@@ -162,3 +162,17 @@ test("recognised categories and all seven courses remain distinct",async()=>{
   assert.deepEqual(x.written[0].slice(2,5),["facebook","qaws_1405_semester",course]);
  }
 });
+
+test("storage exceptions do not leak synthetic sensitive details into application logs",async()=>{
+  const original=console.error,logs=[];
+  console.error=(...args)=>logs.push(args.join(' '));
+  try{
+    const env={EVENTS:{prepare(){throw Error('PRIVATE_SYNTHETIC_IDENTIFIER_0700123456')}}};
+    const pending=[],ctx={waitUntil(p){pending.push(p)}};
+    const post=await worker.fetch(new Request(base+'/e',{method:'POST',headers:{Origin:'https://toeflhouse.com','Content-Type':'application/json'},body:JSON.stringify({action:'whatsapp',source:'0700123456',campaign:'synthetic-person-name'})}),env,ctx);
+    assert.equal(post.status,503);
+    const redirect=await worker.fetch(new Request(base+'/apply?s=0700123456&c=synthetic-person-name'),env,ctx);
+    assert.equal(redirect.status,302);await Promise.all(pending);
+    assert.deepEqual(logs,['Conversion storage failed','Conversion storage failed']);
+  }finally{console.error=original;}
+});

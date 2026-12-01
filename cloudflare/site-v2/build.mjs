@@ -69,7 +69,11 @@ const cssGz=gzipSync(Buffer.from(css),{level:9}).toString("base64");
 const editionCssGz=gzipSync(Buffer.from(editionCssMin),{level:9}).toString("base64");
 const js="const TH_ATTRIBUTION_POLICY="+JSON.stringify({sources:ATTRIBUTION_POLICY.sources,campaigns:ATTRIBUTION_POLICY.campaigns})+";\n"+await readFile(join(here,"site.js"),"utf8");
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
-const buildDate=new Date().toISOString().slice(0,10);
+// An explicit UTC epoch makes the generated date reproducible across machines.
+// Existing builds without SOURCE_DATE_EPOCH retain their previous behavior.
+const sourceEpoch=process.env.SOURCE_DATE_EPOCH;
+if(sourceEpoch!==undefined&&(!/^(0|[1-9][0-9]{0,11})$/.test(sourceEpoch)||Number(sourceEpoch)>253402300799))throw Error("Invalid SOURCE_DATE_EPOCH");
+const buildDate=new Date(sourceEpoch===undefined?Date.now():Number(sourceEpoch)*1000).toISOString().slice(0,10);
 const entry="export default {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
 const render=[
