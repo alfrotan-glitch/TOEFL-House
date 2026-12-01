@@ -1119,7 +1119,7 @@ test("Signature hero keeps compact mobile spacing and fluid trilingual typograph
 test("Dari and Pashto homepages discover their pinned font early without preloading it in English",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
-  const marker='<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">';
+  const marker='<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>';
   if(root!=="/"){
    assert.ok(html.includes(marker));
    assert.ok(html.indexOf('rel="stylesheet"')<html.indexOf(marker));

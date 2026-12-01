@@ -38,7 +38,7 @@ function extractSnippet(obj) {
   return null;
 }
 
-async function measureUrl(label, url) {
+async function measureOnce(label, url) {
   const chrome = await launchChrome({
     chromePath: "/usr/bin/google-chrome",
     chromeFlags: ["--headless", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
@@ -59,7 +59,9 @@ async function measureUrl(label, url) {
     const scores = Object.fromEntries(
       Object.entries(cat).map(([k, v]) => [k, Math.round((v.score || 0) * 100)])
     );
-    const lcpElement = extractSnippet(a["largest-contentful-paint-element"]?.details);
+    const lcpElement =
+      extractSnippet(a["lcp-breakdown-insight"]?.details) ||
+      extractSnippet(a["largest-contentful-paint-element"]?.details);
     const metrics = {
       fcpMs: Math.round(a["first-contentful-paint"]?.numericValue || 0),
       lcpMs: Math.round(a["largest-contentful-paint"]?.numericValue || 0),
@@ -72,6 +74,15 @@ async function measureUrl(label, url) {
   } finally {
     await chrome.kill();
   }
+}
+
+async function measureUrl(label, url) {
+  let last = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    last = await measureOnce(label, url);
+    if (last.metrics.fcpMs > 0 && last.metrics.lcpMs > 0) return last;
+  }
+  return last;
 }
 
 await mkdir("lighthouse-results", { recursive: true });
