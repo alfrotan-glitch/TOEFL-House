@@ -118,6 +118,9 @@
    await page.locator('[data-advisor-format]').selectOption('online');
    assert.equal(await page.locator('[data-advisor-apply]').getAttribute('href'),prefix+'admissions/?program=online-individual-zoom&format=online');
    await page.locator('[data-advisor-apply]').click();
+   // Deferred enhancement runs before the load event; do not inspect a new
+   // document between navigation commit and its deferred-script execution.
+   await page.waitForLoadState('load');
    assert.equal(new URL(page.url()).pathname,prefix+'admissions/');
    assert.equal(await page.locator('#v2-program').inputValue(),'online-individual-zoom');
    assert.equal(await page.locator('#v2-format').inputValue(),'online');
