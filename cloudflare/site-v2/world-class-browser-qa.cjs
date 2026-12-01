@@ -73,7 +73,7 @@
           stylesheets: document.querySelectorAll('link[rel="stylesheet"]').length,
           overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
           hasHeader: !!document.querySelector("header.site-header"),
-          hasFooter: !!document.querySelector("footer.site-footer"),
+          hasFooter: !!document.querySelector("footer.footer"),
           langLinksCount: document.querySelectorAll(".language-links a").length,
           hasCompare: !!document.querySelector("details.program-compare-details"),
           campusShowcase: !!document.querySelector("#campus-design-title"),
@@ -292,7 +292,7 @@
       assert.equal(res.status(), expectedStatus, pagePath);
       const check = await page.evaluate(() => ({
         hasHeader: !!document.querySelector("header.site-header"),
-        hasFooter: !!document.querySelector("footer.site-footer"),
+        hasFooter: !!document.querySelector("footer.footer"),
         h1Count: document.querySelectorAll("h1").length,
         overflow: document.documentElement.scrollWidth > window.innerWidth + 2
       }));
