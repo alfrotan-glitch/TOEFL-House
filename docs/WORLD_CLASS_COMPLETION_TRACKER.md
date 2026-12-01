@@ -13,6 +13,8 @@
 
 The following classifications describe the candidate, not production. Historical sections 1–5 retain their original measurements and checklist for traceability; their “verified”, “pass”, “qualified”, fee and curriculum assertions are **not current production acceptance or independent evidence of owner approval**. The latest observed PR CI at `035b58a815a67d4312dfe0d904e16665b05e0b74` passed compile/test, validate and verify-live; the isolation gate intentionally failed, with deployment, WCAG and archive jobs skipped. Results for later commits must be checked separately.
 
+**Subsequent CI observation at `a000b86550394f99a6c2ffaaad0eda620b0de7a4`:** compile/test, edge-safety, conversion Worker, validate and verify-live passed. Run `46718473364` reports synthetic browser smoke, 81-route acceptance, trilingual navigation and General English acceptance as passing in check-run annotations, then the explicit `Release blocked` fail-closed step failed; WCAG release, deploy, archive and post-release jobs were skipped. GitHub log download returned EOF, so this observation relies on job/check annotations rather than the full log. These CI checks do not qualify production. Later documentation-only commits require their own CI status.
+
 | Area | Current classification | Evidence / remaining limitation |
 | --- | --- | --- |
 | Attribution privacy remediation | IMPLEMENTED — VERIFICATION PENDING | Synthetic tests below pass; independent privacy/operational review, isolated deployed verification, coordinated website and separate conversion Worker release remain outstanding. |
