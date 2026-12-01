@@ -11,11 +11,11 @@ const V2_STUDY_DATA = {
    "caption": "Verified program structure at The TOEFL House. Initial placement assessment is free; confirm current intake schedules and book arrangements with admissions.",
    "cols": ["Program", "Levels & Structure", "Duration", "Tuition", "Format"],
    "rows": [
-    ["general-english", "General English", "5 stages (Pre-Starter to Prep Three) · 2 instructors", "1–2 months / stage", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul)"],
-    ["academic-english", "Academic English (EAP)", "4 levels (EAP 1–EAP 4) · 3 instructors & 3 book series", "2 months / level", "AFN 1,000 / month (AFN 2,000 / level)", "In person (Kabul)"],
-    ["toefl-preparation", "TOEFL iBT Preparation", "4 skills · updated post-Jan-2026 tasks & 1–6 scale", "4 months", "Confirm with admissions", "In person or 1:1 Google Meet"],
-    ["special-speaking", "Special Speaking", "Master Speaking (8 units) + 16-lesson Grammar book", "2 months (1 semester)", "AFN 2,000 full semester", "In person (Kabul)"],
-    ["professional-writing", "Professional Writing", "Sentences, emails, essays, CV & Statement of Purpose", "2 months", "Confirm with admissions", "In person or 1:1 Google Meet"],
+    ["general-english", "General English", "5 stages (Pre-Starter to Prep Three) · 2 instructors", "Pre-Starter: 1 mo · Other levels: 2 mo", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul); 1:1 online by arrangement"],
+    ["academic-english", "Academic English (EAP)", "4 levels (EAP 1–EAP 4) · 3 instructors & 3 book series", "2 months / level", "AFN 1,000 / month (AFN 2,000 / level)", "In person (Kabul); 1:1 online by arrangement"],
+    ["toefl-preparation", "TOEFL iBT Preparation", "4 skills · updated post-Jan-2026 tasks & 1–6 scale", "4 months", "Confirm with admissions", "In person (Kabul); 1:1 online by arrangement"],
+    ["special-speaking", "Special Speaking", "Master Speaking (8 units) + 16-lesson Grammar book", "2 months (1 semester)", "AFN 2,000 full semester", "In person (Kabul); 1:1 online by arrangement"],
+    ["professional-writing", "Professional Writing", "Sentences, emails, essays, CV & Statement of Purpose", "2 months", "Confirm with admissions", "In person (Kabul); 1:1 online by arrangement"],
     ["teacher-training", "Teacher Training (TTC)", "Methodology, lesson planning & micro-teaching", "2 months", "Confirm with admissions", "In person (Kabul)"],
     ["online-individual-zoom", "Private Online Classes", "1-to-1 custom study plan for learners worldwide", "Flexible by arrangement", "Confirm with admissions", "Live 1:1 Google Meet"]
    ],
@@ -28,13 +28,13 @@ const V2_STUDY_DATA = {
    "caption": "ساختار تأییدشدهٔ برنامه‌های تافل هوس. تعیین سطح اولیه رایگان است؛ تقسیم اوقات و جزئیات کتاب‌ها را پیش از ثبت‌نام با پذیرش تأیید کنید.",
    "cols": ["برنامهٔ آموزشی", "سطح‌ها و ساختار", "مدت دوره", "فیس آموزشی", "شیوهٔ برگزاری"],
    "rows": [
-    ["general-english", "انگلیسی عمومی", "۵ سطح (Pre-Starter تا Prep Three) · ۲ استاد", "۱ تا ۲ ماه در هر سطح", "۵۰۰ افغانی در ماه (۱٬۰۰۰ افغانی هر سمستر دوماهه)", "حضوری (کابل)"],
-    ["academic-english", "انگلیسی اکادمیک (EAP)", "۴ سطح (EAP 1 تا EAP 4) · ۳ استاد و ۳ مجموعهٔ درسی", "۲ ماه در هر سطح", "۱٬۰۰۰ افغانی در ماه (۲٬۰۰۰ افغانی هر سطح)", "حضوری (کابل)"],
-    ["toefl-preparation", "آمادگی TOEFL iBT", "۴ مهارت · ساختار جدید ۲۰۲۶ و مقیاس ۱ تا ۶", "۴ ماه", "از پذیرش بپرسید", "حضوری یا انفرادی Google Meet"],
-    ["special-speaking", "مکالمهٔ ویژه", "کتاب Master Speaking (۸ واحد) + کتاب ۱۶ درس گرامر", "۲ ماه (یک سمستر کامل)", "۲٬۰۰۰ افغانی تمام سمستر", "حضوری (کابل)"],
-    ["professional-writing", "نگارش حرفه‌ای و اکادمیک", "جمله‌سازی، ایمیل رسمی، مقاله، CV و انگیزه‌نامه", "۲ ماه", "از پذیرش بپرسید", "حضوری یا انفرادی Google Meet"],
-    ["teacher-training", "تربیت معلم (TTC)", "روش تدریس، طرح درس، مدیریت صنف و تدریس عملی", "۲ ماه", "از پذیرش بپرسید", "حضوری (کابل)"],
-    ["online-individual-zoom", "صنف‌های آنلاین انفرادی", "برنامهٔ اختصاصی یک‌به‌یک برای زبان‌آموزان در سراسر جهان", "منعطف با هماهنگی", "از پذیرش بپرسید", "آنلاین زنده در Google Meet"]
+    ["general-english", "انگلیسی عمومی", "۵ سطح (Pre-Starter تا Prep Three) · ۲ استاد", "Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه", "۵۰۰ افغانی در ماه (۱٬۰۰۰ افغانی هر سمستر دوماهه)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["academic-english", "انگلیسی اکادمیک (EAP)", "۴ سطح (EAP 1 تا EAP 4) · ۳ استاد و ۳ مجموعهٔ درسی", "۲ ماه در هر سطح", "۱٬۰۰۰ افغانی در ماه (۲٬۰۰۰ افغانی هر سطح)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["toefl-preparation", "آمادگی TOEFL iBT", "۴ مهارت · ساختار جدید ۲۰۲۶ و مقیاس ۱ تا ۶", "۴ ماه", "از پذیرش بپرسید", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["special-speaking", "مکالمهٔ ویژه", "کتاب Master Speaking (۸ واحد) + کتاب ۱۶ درس گرامر", "۲ ماه (یک سمستر کامل)", "۲٬۰۰۰ افغانی تمام سمستر", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["professional-writing", "نگارش حرفه‌ای و اکادمیک", "جمله‌سازی، ایمیل رسمی، مقاله، CV و انگیزه‌نامه", "۲ ماه", "از پذیرش بپرسید", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["teacher-training", "تربیت معلم (TTC)", "روش تدریس، طرح درس، مدیریت صنف و تدریس عملی", "۲ ماه", "از پذیرش بپرسید", "حضوری در کابل"],
+    ["online-individual-zoom", "صنف‌های آنلاین انفرادی", "برنامهٔ اختصاصی یک‌به‌یک برای زبان‌آموزان در سراسر جهان", "منعطف با هماهنگی", "از پذیرش بپرسید", "آنلاین زنده ۱‌به‌۱ در Google Meet"]
    ],
    "note": "در انتخاب مسیر مردد هستید؟ از رهنمای انتخاب مسیر در بخش رهنمودهای آموزشی استفاده کنید یا در واتساپ از پذیرش بپرسید.",
    "advisorLink": "رهنمای انتخاب مسیر آغاز"
@@ -45,13 +45,13 @@ const V2_STUDY_DATA = {
    "caption": "په تافل هوس کې د پروګرامونو تایید شوی جوړښت. لومړنۍ سویه ارزونه وړیا ده؛ د ټولګیو مهالوېش او کتابونه له نوم‌لیکنې مخکې له ادارې سره تایید کړئ.",
    "cols": ["ښوونیز پروګرام", "کچې او جوړښت", "موده", "درسي فیس", "بڼه"],
    "rows": [
-    ["general-english", "عمومي انګلیسي", "۵ کچې (Pre-Starter تر Prep Three) · ۲ ښوونکي", "په هره کچه ۱ تر ۲ میاشتې", "میاشتنی ۵۰۰ افغانۍ (دوه میاشتنی ۱٬۰۰۰ افغانۍ)", "حضوري (کابل)"],
-    ["academic-english", "اکاډمیکه انګلیسي (EAP)", "۴ کچې (EAP 1 تر EAP 4) · ۳ ښوونکي او ۳ درسي لړۍ", "په هره کچه ۲ میاشتې", "میاشتنی ۱٬۰۰۰ افغانۍ (هره کچه ۲٬۰۰۰ افغانۍ)", "حضوري (کابل)"],
-    ["toefl-preparation", "د TOEFL iBT چمتووالی", "۴ مهارتونه · د ۲۰۲۶ نوې بڼه او د ۱ تر ۶ نومرو سیستم", "۴ میاشتې", "له ادارې وپوښتئ", "حضوري یا انفرادي Google Meet"],
-    ["special-speaking", "ځانګړې خبرې", "Master Speaking (۸ واحدونه) + د ۱۶ درسونو ګرامر کتاب", "۲ میاشتې (بشپړ سمستر)", "۲٬۰۰۰ افغانۍ بشپړ سمستر", "حضوري (کابل)"],
-    ["professional-writing", "مسلکي او اکاډمیکه لیکنه", "جملې، رسمي ایمیلونه، مقالې، CV او SOP لیکنه", "۲ میاشتې", "له ادارې وپوښتئ", "حضوري یا انفرادي Google Meet"],
-    ["teacher-training", "د ښوونکو روزنه (TTC)", "د تدریس تګلارې، درسي پلان، د ټولګي مدیریت او عملي درس", "۲ میاشتې", "له ادارې وپوښتئ", "حضوري (کابل)"],
-    ["online-individual-zoom", "انفرادي آنلاین ټولګي", "له ټولې نړۍ زده‌کوونکو ته یو په یو ځانګړی پلان", "د همغږۍ له مخې انعطاف‌منونکی", "له ادارې وپوښتئ", "ژوندۍ اړیکه په Google Meet کې"]
+    ["general-english", "عمومي انګلیسي", "۵ کچې (Pre-Starter تر Prep Three) · ۲ ښوونکي", "Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې", "میاشتنی ۵۰۰ افغانۍ (دوه میاشتنی ۱٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["academic-english", "اکاډمیکه انګلیسي (EAP)", "۴ کچې (EAP 1 تر EAP 4) · ۳ ښوونکي او ۳ درسي لړۍ", "په هره کچه ۲ میاشتې", "میاشتنی ۱٬۰۰۰ افغانۍ (هره کچه ۲٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["toefl-preparation", "د TOEFL iBT چمتووالی", "۴ مهارتونه · د ۲۰۲۶ نوې بڼه او د ۱ تر ۶ نومرو سیستم", "۴ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["special-speaking", "ځانګړې خبرې", "Master Speaking (۸ واحدونه) + د ۱۶ درسونو ګرامر کتاب", "۲ میاشتې (بشپړ سمستر)", "۲٬۰۰۰ افغانۍ بشپړ سمستر", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["professional-writing", "مسلکي او اکاډمیکه لیکنه", "جملې، رسمي ایمیلونه، مقالې، CV او SOP لیکنه", "۲ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["teacher-training", "د ښوونکو روزنه (TTC)", "د تدریس تګلارې، درسي پلان، د ټولګي مدیریت او عملي درس", "۲ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري"],
+    ["online-individual-zoom", "انفرادي آنلاین ټولګي", "له ټولې نړۍ زده‌کوونکو ته یو په یو ځانګړی پلان", "د همغږۍ له مخې انعطاف‌منونکی", "له ادارې وپوښتئ", "ژوندۍ ۱‌په۱ آنلاین په Google Meet کې"]
    ],
    "note": "د مناسب پروګرام په ټاکلو کې مرسته غواړئ؟ د زده‌کړې په لارښودونو کې د پیل لارښود وکاروئ یا په واټس‌اپ کې له ادارې وپوښتئ.",
    "advisorLink": "د پیل لارې لارښود وګورئ"
@@ -283,73 +283,79 @@ const V2_STUDY_DATA = {
  },
  "planner": {
   "en": {
-   "eyebrow": "INTERACTIVE 2026 SCORE PLANNER",
-   "title": "Plan your TOEFL iBT 1–6 target band",
-   "lead": "From January 21, 2026, ETS reports TOEFL iBT section and overall scores on a 1–6 half-band scale aligned with CEFR levels. Select target bands for each skill to see your rounded overall band and transitional 0–120 reference range.",
+   "eyebrow": "INTERACTIVE 2026 SCORE & STUDY PLANNER",
+   "title": "Plan your TOEFL iBT 1–6 target band & weekly study",
+   "lead": "From January 21, 2026, ETS reports TOEFL iBT section and overall scores on a 1–6 half-point scale directly aligned to the six CEFR levels (A1–C2), alongside a comparable 0–120 overall score on official score reports during ETS's two-year transition period. Select target bands for each skill to see your rounded overall band, CEFR level and recommended weekly self-study alongside 70-minute Saturday–Thursday classes.",
    "presetLabel": "Quick target:",
    "skills": ["Reading", "Listening", "Writing", "Speaking"],
    "resultTitle": "Planned overall TOEFL iBT band:",
-   "cefrLabel": "CEFR alignment",
-   "legacyLabel": "Comparable 0–120 transition range",
+   "cefrLabel": "ETS CEFR level",
+   "legacyLabel": "Suggested self-study",
    "advice": {
-    "foundation": "Bands 1.0–3.0 (A1–B1): Build core comprehension, vocabulary and sentence control in General English or EAP 1–2 before intensive exam timing.",
-    "academic": "Bands 3.5–4.5 (B1+–B2): Strengthen academic reading, lecture note-taking and structured writing in EAP and targeted four-month TOEFL iBT Preparation.",
-    "advanced": "Bands 5.0–6.0 (C1–C2): Focus on timed adaptive Reading/Listening accuracy, concise academic discussion writing and spontaneous interview delivery."
+    "foundation": "Bands 1.0–3.0 (CEFR A1–B1): Build core comprehension, vocabulary and sentence control in General English or EAP 1–2 before intensive exam timing.",
+    "academic": "Bands 3.5–4.5 (CEFR B1–B2): Strengthen academic reading, lecture note-taking and structured writing in EAP and targeted four-month TOEFL iBT Preparation.",
+    "advanced": "Bands 5.0–6.0 (CEFR C1–C2): Focus on timed adaptive Reading/Listening accuracy, concise academic discussion writing and spontaneous interview delivery."
    },
-   "tableCols": ["1–6 Band", "CEFR Level", "Comparable 0–120 Range", "Typical Readiness Focus"],
+   "tableCols": ["2026 Band (1–6)", "ETS CEFR Level", "Weekly Self-Study", "Recommended Track at The TOEFL House"],
    "tableRows": [
-    ["5.5 – 6.0", "C1 – C2", "107 – 120", "High-precision academic synthesis & timed fluency"],
-    ["4.5 – 5.0", "B2 – C1", "83 – 106", "University-ready TOEFL iBT Preparation (4 months)"],
-    ["3.5 – 4.0", "B1+ – B2", "54 – 82", "EAP levels + foundational TOEFL task strategies"],
-    ["1.0 – 3.0", "A1 – B1", "0 – 53", "General English & Special Speaking foundation first"]
+    ["6.0", "C2", "10–12 hrs / wk", "Timed TOEFL iBT mastery, academic synthesis & interview precision"],
+    ["5.0 – 5.5", "C1", "8–10 hrs / wk", "Four-month TOEFL iBT Preparation (adaptive Reading/Listening & tasks)"],
+    ["4.0 – 4.5", "B2", "6–8 hrs / wk", "EAP upper levels + four-month TOEFL iBT Preparation"],
+    ["3.0 – 3.5", "B1", "5–7 hrs / wk", "Academic English (EAP 1–2) foundation before full exam pacing"],
+    ["2.0 – 2.5", "A2", "5–6 hrs / wk", "General English (Starter–Prep stages) + Special Speaking"],
+    ["1.0 – 1.5", "A1", "5–6 hrs / wk", "General English (Pre-Starter / Starter) core foundation first"]
    ],
-   "disclaimer": "Educational planning aid only: overall 1–6 band is the arithmetic mean of four skills rounded to the nearest 0.5 band. Official scoring, adaptive item scaling and institutional admission cutoffs are determined solely by ETS and receiving universities. Selections stay in this page only."
+   "disclaimer": "Educational planning aid only: overall 1–6 band is the mean of four section bands rounded to the nearest 0.5 band. Official scoring, adaptive scaling, comparable 0–120 transition reporting and admission cutoffs are set solely by ETS (ets.org/toefl) and receiving universities. Selections stay in this page only."
   },
   "fa": {
-   "eyebrow": "برنامه‌ریز تعاملی نمرهٔ ۲۰۲۶",
+   "eyebrow": "برنامه‌ریز تعاملی نمره و مطالعهٔ ۲۰۲۶",
    "title": "هدف نمرهٔ TOEFL iBT خود را در مقیاس ۱ تا ۶ تنظیم کنید",
-   "lead": "از ۲۱ جنوری ۲۰۲۶، ETS نمرهٔ هر مهارت و نمرهٔ کلی TOEFL iBT را در مقیاس نیم‌نمره‌ای ۱ تا ۶ هم‌تراز با سطح‌های CEFR گزارش می‌دهد. هدف هر مهارت را انتخاب کنید تا میانگین گردشده و بازهٔ معادل ۰ تا ۱۲۰ را ببینید.",
+   "lead": "از ۲۱ جنوری ۲۰۲۶، ETS نمرهٔ هر مهارت و نمرهٔ کلی TOEFL iBT را در مقیاس نیم‌نمره‌ای ۱ تا ۶ هم‌تراز با شش سطح CEFR (از A1 تا C2) گزارش می‌دهد و در دورهٔ انتقالی دوساله، نمرهٔ کلی مقایسه‌ای ۰ تا ۱۲۰ را نیز در کارنامهٔ رسمی درج می‌کند. هدف هر مهارت را انتخاب کنید تا میانگین گردشده، سطح CEFR و ساعت مطالعهٔ مستقل هفتگی پیشنهادی (در کنار صنف‌های ۷۰ دقیقه‌ای شنبه تا پنج‌شنبه) را ببینید.",
    "presetLabel": "انتخاب سریع هدف:",
    "skills": ["خواندن (Reading)", "شنیدن (Listening)", "نوشتن (Writing)", "صحبت‌کردن (Speaking)"],
    "resultTitle": "نمرهٔ کلی هدف در TOEFL iBT:",
-   "cefrLabel": "سطح معادل CEFR",
-   "legacyLabel": "بازهٔ مقایسه‌ای ۰ تا ۱۲۰ در دورهٔ انتقالی",
+   "cefrLabel": "سطح رسمی CEFR",
+   "legacyLabel": "مطالعهٔ مستقل هفتگی",
    "advice": {
-    "foundation": "بند ۱٫۰ تا ۳٫۰ (A1–B1): پیش از تمرین زمان‌دار امتحان، پایهٔ واژگان، درک مطلب و جمله‌سازی را در انگلیسی عمومی یا سطوح آغازین EAP تقویت کنید.",
-    "academic": "بند ۳٫۵ تا ۴٫۵ (B1+–B2): خواندن متون علمی، نوت‌برداری لکچر و نگارش منظم را در EAP و برنامهٔ چهارماههٔ آمادگی TOEFL iBT دنبال کنید.",
-    "advanced": "بند ۵٫۰ تا ۶٫۰ (C1–C2): بر دقت بالا در بخش‌های انطباقی Reading و Listening، بحث اکادمیک نوشتاری و پاسخ مصاحبه‌ای تمرکز نمایید."
+    "foundation": "بند ۱٫۰ تا ۳٫۰ (CEFR A1–B1): پیش از تمرین زمان‌دار امتحان، پایهٔ واژگان، درک مطلب و جمله‌سازی را در انگلیسی عمومی یا سطوح آغازین EAP تقویت کنید.",
+    "academic": "بند ۳٫۵ تا ۴٫۵ (CEFR B1–B2): خواندن متون علمی، نوت‌برداری لکچر و نگارش منظم را در EAP و برنامهٔ چهارماههٔ آمادگی TOEFL iBT دنبال کنید.",
+    "advanced": "بند ۵٫۰ تا ۶٫۰ (CEFR C1–C2): بر دقت بالا در بخش‌های انطباقی Reading و Listening، بحث اکادمیک نوشتاری و پاسخ مصاحبه‌ای تمرکز نمایید."
    },
-   "tableCols": ["بند ۱ تا ۶", "سطح CEFR", "معادل تقریبی ۰ تا ۱۲۰", "مسیر پیشنهادی آمادگی"],
+   "tableCols": ["بند ۲۰۲۶ (۱ تا ۶)", "سطح رسمی CEFR", "مطالعهٔ مستقل هفتگی", "مسیر پیشنهادی در تافل هوس"],
    "tableRows": [
-    ["5.5 – 6.0", "C1 – C2", "107 – 120", "تمرین فشردهٔ زمان‌دار و دقت پیشرفتهٔ اکادمیک"],
-    ["4.5 – 5.0", "B2 – C1", "83 – 106", "برنامهٔ چهارماههٔ آمادگی TOEFL iBT"],
-    ["3.5 – 4.0", "B1+ – B2", "54 – 82", "تقویت مهارت‌ها در EAP و آشنایی با سوالات جدید"],
-    ["1.0 – 3.0", "A1 – B1", "0 – 53", "ساختن پایهٔ زبانی در انگلیسی عمومی و مکالمهٔ ویژه"]
+    ["6.0", "C2", "10–12 hrs / wk", "تسلط زمان‌دار TOEFL iBT، تحلیل اکادمیک و دقت مصاحبه‌ای"],
+    ["5.0 – 5.5", "C1", "8–10 hrs / wk", "برنامهٔ چهارماههٔ آمادگی TOEFL iBT (مهارت‌های انطباقی و تسک‌های جدید)"],
+    ["4.0 – 4.5", "B2", "6–8 hrs / wk", "سطوح بالای EAP + برنامهٔ چهارماههٔ آمادگی TOEFL iBT"],
+    ["3.0 – 3.5", "B1", "5–7 hrs / wk", "تقویت پایهٔ اکادمیک در EAP 1–2 پیش از تمرین فشردهٔ امتحان"],
+    ["2.0 – 2.5", "A2", "5–6 hrs / wk", "انگلیسی عمومی (Starter تا Prep) و مکالمهٔ ویژه"],
+    ["1.0 – 1.5", "A1", "5–6 hrs / wk", "ساختن پایهٔ آغازین در انگلیسی عمومی (Pre-Starter / Starter)"]
    ],
-   "disclaimer": "ابزار راهنمای برنامه‌ریزی آموزشی: نمرهٔ کلی میانگین چهار مهارت است که به نزدیک‌ترین ۰٫۵ گرد می‌شود. نمرهٔ رسمی امتحان و حدنصاب پذیرش منحصراً توسط ETS و دانشگاه‌ها تعیین می‌گردد. انتخاب‌های شما فقط در همین صفحه می‌ماند و ذخیره نمی‌شود."
+   "disclaimer": "ابزار راهنمای برنامه‌ریزی آموزشی: نمرهٔ کلی میانگین چهار مهارت است که به نزدیک‌ترین ۰٫۵ گرد می‌شود. نمره‌دهی رسمی، جدول معادل ۰ تا ۱۲۰ دورهٔ انتقالی و حدنصاب پذیرش منحصراً توسط ETS و دانشگاه‌ها تعیین می‌گردد. انتخاب‌های شما فقط در همین صفحه می‌ماند."
   },
   "ps": {
-   "eyebrow": "د ۲۰۲۶ نومرو تعاملي پلانر",
+   "eyebrow": "د ۲۰۲۶ نومرو او مطالعې تعاملي پلانر",
    "title": "د TOEFL iBT د ۱ تر ۶ نومرو هدف وټاکئ",
-   "lead": "د ۲۰۲۶ کال د جنورۍ له ۲۱مې وروسته، ETS د هر مهارت او ټولیزې پایلې لپاره د ۱ تر ۶ نیم‌نمره‌يي سیستم کاروي. د څلورو مهارتونو هدف وټاکئ څو ټولیزه ګرده نومره او د ۰ تر ۱۲۰ پرتله‌ییزه کچه وګورئ.",
+   "lead": "د ۲۰۲۶ کال د جنورۍ له ۲۱مې وروسته، ETS د هر مهارت او ټولیزې پایلې لپاره د ۱ تر ۶ نیم‌نمره‌يي سیستم کاروي چې نېغ په نېغه له شپږو CEFR کچو (A1–C2) سره سمون لري، او د دوه‌کلن انتقالي پړاو په رسمي پایلو کې د ۰ تر ۱۲۰ پرتله‌ییزه نومره هم ښيي. د څلورو مهارتونو هدف وټاکئ څو ټولیزه نومره، CEFR کچه او د اونیزې ځاني مطالعې وړاندیز وګورئ.",
    "presetLabel": "چټک هدف:",
    "skills": ["لوستل (Reading)", "اورېدل (Listening)", "لیکل (Writing)", "خبرې (Speaking)"],
    "resultTitle": "د TOEFL iBT پلان شوې ټولیزه نومره:",
-   "cefrLabel": "د CEFR اړونده کچه",
-   "legacyLabel": "د انتقال پړاو د ۰ تر ۱۲۰ پرتله‌ییزه کچه",
+   "cefrLabel": "د ETS د CEFR کچه",
+   "legacyLabel": "اونیزه ځاني مطالعه",
    "advice": {
-    "foundation": "۱٫۰ تر ۳٫۰ (A1–B1): تر ازموینې مخکې په عمومي انګلیسي یا EAP کې بنسټیز لغتونه او جملې پیاوړې کړئ.",
-    "academic": "۳٫۵ تر ۴٫۵ (B1+–B2): اکاډمیک لوستل، د لکچر یادښت او منظمه لیکنه په EAP او څلور میاشتني TOEFL چمتووالي کې تعقیب کړئ.",
-    "advanced": "۵٫۰ تر ۶٫۰ (C1–C2): پر وخت‌لرونکو انطباقي پوښتنو، اکاډمیک بحث او روښانه مرکه تمرکز وکړئ."
+    "foundation": "۱٫۰ تر ۳٫۰ (CEFR A1–B1): تر ازموینې مخکې په عمومي انګلیسي یا EAP کې بنسټیز لغتونه او جملې پیاوړې کړئ.",
+    "academic": "۳٫۵ تر ۴٫۵ (CEFR B1–B2): اکاډمیک لوستل، د لکچر یادښت او منظمه لیکنه په EAP او څلور میاشتني TOEFL چمتووالي کې تعقیب کړئ.",
+    "advanced": "۵٫۰ تر ۶٫۰ (CEFR C1–C2): پر وخت‌لرونکو انطباقي پوښتنو، اکاډمیک بحث او روښانه مرکه تمرکز وکړئ."
    },
-   "tableCols": ["۱ تر ۶ نومره", "CEFR کچه", "د ۰ تر ۱۲۰ انډول", "وړاندیز شوی تمرکز"],
+   "tableCols": ["د ۲۰۲۶ نومره (۱–۶)", "د CEFR کچه", "اونیزه ځاني مطالعه", "په تافل هوس کې وړاندیز شوې لار"],
    "tableRows": [
-    ["5.5 – 6.0", "C1 – C2", "107 – 120", "پرمختللی علمي دقت او د وخت مدیریت"],
-    ["4.5 – 5.0", "B2 – C1", "83 – 106", "څلور میاشتنی TOEFL iBT چمتووالی"],
-    ["3.5 – 4.0", "B1+ – B2", "54 – 82", "د EAP کچې او د نوو پوښتنو تمرین"],
-    ["1.0 – 3.0", "A1 – B1", "0 – 53", "لومړی عمومي انګلیسي او ځانګړې خبرې"]
+    ["6.0", "C2", "10–12 hrs / wk", "پرمختللی وخت‌لرونکی TOEFL تمرین او علمي دقت"],
+    ["5.0 – 5.5", "C1", "8–10 hrs / wk", "څلور میاشتنی TOEFL iBT چمتووالی (انطباقي لوستل/اورېدل او نوې بڼه)"],
+    ["4.0 – 4.5", "B2", "6–8 hrs / wk", "د EAP لوړې کچې + څلور میاشتنی TOEFL iBT چمتووالی"],
+    ["3.0 – 3.5", "B1", "5–7 hrs / wk", "تر ازموینې مخکې په EAP 1–2 کې اکاډمیک بنسټ پیاوړی کول"],
+    ["2.0 – 2.5", "A2", "5–6 hrs / wk", "عمومي انګلیسي (Starter تر Prep) او ځانګړې خبرې"],
+    ["1.0 – 1.5", "A1", "5–6 hrs / wk", "لومړی په عمومي انګلیسي (Pre-Starter / Starter) کې بنسټ جوړول"]
    ],
-   "disclaimer": "دا یوازې د زده‌کړې د پلان وسیله ده؛ رسمي نومره او د پوهنتون د منلو معیار یوازې د ETS او اړوندو پوهنتونونو له خوا ټاکل کېږي. ستاسو ټاکنې په سرور کې نه خوندي کېږي."
+   "disclaimer": "دا یوازې د زده‌کړې د پلان وسیله ده؛ رسمي نومره، د ۰–۱۲۰ انتقالي پرتله او د پوهنتون د منلو معیار یوازې د ETS او اړوندو پوهنتونونو له خوا ټاکل کېږي. ستاسو ټاکنې په سرور کې نه خوندي کېږي."
   }
  },
  "advisor": {
@@ -392,6 +398,7 @@ const V2_STUDY_DATA = {
    },
    "reasons": {
     "foundationFirst": "When starting with basic words or phrases, building a solid foundation in General English first prepares you for specialized speaking, academic or exam tracks later.",
+    "academicBridge": "TOEFL iBT Preparation and Teacher Training (TTC) require confident upper-intermediate English; strengthening academic reading, speaking and writing in EAP first builds the needed readiness.",
     "onlineMatch": "Because you selected live online study, Private 1-to-1 Google Meet classes can tailor your chosen goal directly to your schedule and time zone.",
     "directMatch": "This program aligns directly with your selected goal and current comfort level; our academic team will confirm the exact stage during placement."
    },
@@ -436,6 +443,7 @@ const V2_STUDY_DATA = {
    },
    "reasons": {
     "foundationFirst": "وقتی در ابتدای مسیر هستید، ساختن پایهٔ درست در «انگلیسی عمومی» بهترین آمادگی برای ورود بعدی به مکالمهٔ ویژه، EAP یا تافل است.",
+    "academicBridge": "آمادگی TOEFL iBT و تربیت معلم (TTC) نیازمند تسلط متوسط به بالا هستند؛ گذراندن سطوح انگلیسی اکادمیک (EAP) آمادگی علمی لازم را پیش از ورود به این دوره‌ها می‌سازد.",
     "onlineMatch": "از آنجا که مطالعهٔ آنلاین را انتخاب کردید، صنف‌های یک‌به‌یک Google Meet هدف آموزشی شما را متناسب با زمان شما پوشش می‌دهند.",
     "directMatch": "این برنامه مستقیماً با هدف و سطح گزارش‌شدهٔ شما هم‌خوانی دارد؛ سطح دقیق صنف در تعیین سطح رایگان مشخص می‌شود."
    },
@@ -480,6 +488,7 @@ const V2_STUDY_DATA = {
    },
    "reasons": {
     "foundationFirst": "په لومړني پړاو کې د عمومي انګلیسي له لارې د پیاوړي بنسټ جوړول تاسو راتلونکو تخصصي او اکاډمیکو پروګرامونو ته چمتو کوي.",
+    "academicBridge": "د TOEFL iBT چمتووالی او د ښوونکو روزنه (TTC) لوړې منځنۍ انګلیسي ته اړتیا لري؛ لومړی په اکاډمیکه انګلیسي (EAP) کې لوستل، خبرې او لیکنه پیاوړې کول اړین چمتووالی برابروي.",
     "onlineMatch": "څرنګه چې تاسو آنلاین زده‌کړه وټاکله، د Google Meet یو په یو ټولګي ستاسو موخه ستاسو له وخت سره سم پر مخ بیایي.",
     "directMatch": "دا پروګرام ستاسو له ټاکلې موخې سره سمون لري؛ ستاسو دقیقه کچه د سویې په وړیا ارزونه کې ټاکل کېږي."
    },
@@ -532,19 +541,19 @@ async function v2ToeflBandPlanner(locale) {
   '</select></div>'
  ).join("");
  const presets = ["3.5", "4.0", "4.5", "5.0", "5.5"].map(b =>
-  '<button type="button" data-toefl-preset="' + b + '"><bdi dir="ltr">' + b + '</bdi></button>'
+  '<button type="button" data-toefl-preset="' + b + '" aria-pressed="' + (b === "4.5" ? "true" : "false") + '"><bdi dir="ltr">' + b + '</bdi></button>'
  ).join("");
  const tHead = c.tableCols.map(col => '<th scope="col">' + v2T(col) + '</th>').join("");
  const tRows = c.tableRows.map(([band, cefr, legacy, focus]) =>
   '<tr><td><bdi dir="ltr"><strong>' + v2T(band) + '</strong></bdi></td><td><bdi dir="ltr">' + v2T(cefr) + '</bdi></td><td><bdi dir="ltr">' + v2T(legacy) + '</bdi></td><td>' + v2T(focus) + '</td></tr>'
  ).join("");
  return '<section class="study-tool-card" id="toefl-band-planner" data-toefl-planner data-cefr-label="' + v2T(c.cefrLabel) + '" data-legacy-label="' + v2T(c.legacyLabel) + '" data-advice-foundation="' + v2T(c.advice.foundation, 320) + '" data-advice-academic="' + v2T(c.advice.academic, 320) + '" data-advice-advanced="' + v2T(c.advice.advanced, 320) + '" aria-labelledby="toefl-planner-title">' +
-  '<p class="eyebrow">' + v2T(c.eyebrow) + '</p><h3 id="toefl-planner-title">' + v2T(c.title) + '</h3><p class="study-tool-lead">' + v2T(c.lead) + '</p>' +
+  '<p class="eyebrow">' + v2T(c.eyebrow) + '</p><h3 id="toefl-planner-title">' + v2T(c.title) + '</h3><p class="study-tool-lead">' + v2T(c.lead, 520) + '</p>' +
   '<div class="study-tool-presets" role="group" aria-label="' + v2T(c.presetLabel) + '"><span>' + v2T(c.presetLabel) + '</span>' + presets + '</div>' +
   '<div class="study-tool-grid">' + fields + '</div>' +
-  '<div class="study-tool-output" role="status" aria-live="polite"><strong>' + v2T(c.resultTitle) + ' <bdi dir="ltr" data-toefl-overall>4.5 / 6.0</bdi></strong><p data-toefl-meta>' + v2T(c.cefrLabel) + ': <bdi dir="ltr">B2</bdi> · ' + v2T(c.legacyLabel) + ': <bdi dir="ltr">83–94</bdi></p><p data-toefl-advice>' + v2T(c.advice.academic, 320) + '</p></div>' +
-  '<div class="program-compare-wrap" tabindex="0" role="region" aria-label="' + v2T(c.title) + '"><table class="band-scale-table"><thead><tr>' + tHead + '</tr></thead><tbody>' + tRows + '</tbody></table></div>' +
-  '<p class="study-tool-disclaimer">' + v2T(c.disclaimer, 400) + '</p></section>';
+  '<div class="study-tool-output" role="status" aria-live="polite"><strong>' + v2T(c.resultTitle) + ' <bdi dir="ltr" data-toefl-overall>4.5 / 6.0</bdi></strong><p data-toefl-meta>' + v2T(c.cefrLabel) + ': <bdi dir="ltr">B2</bdi> · ' + v2T(c.legacyLabel) + ': <bdi dir="ltr">6–8 hrs / wk</bdi></p><p data-toefl-advice>' + v2T(c.advice.academic, 320) + '</p></div>' +
+  '<div class="program-compare-wrap band-scale-wrap" tabindex="0" role="region" aria-label="' + v2T(c.title) + '"><table class="band-scale-table"><thead><tr>' + tHead + '</tr></thead><tbody>' + tRows + '</tbody></table></div>' +
+  '<p class="study-tool-disclaimer">' + v2T(c.disclaimer, 440) + '</p></section>';
 }
 
 async function v2PathwayAdvisor(locale) {
@@ -554,7 +563,7 @@ async function v2PathwayAdvisor(locale) {
  const comfortOpts = c.comforts.map(([v, l], i) => '<option value="' + v + '"' + (i === 1 ? ' selected' : '') + '>' + v2T(l) + '</option>').join("");
  const goalOpts = c.goals.map(([v, l], i) => '<option value="' + v + '"' + (i === 0 ? ' selected' : '') + ' data-program-name="' + v2T(c.names[v] || l) + '">' + v2T(l) + '</option>').join("");
  const formatOpts = c.formats.map(([v, l], i) => '<option value="' + v + '"' + (i === 0 ? ' selected' : '') + '>' + v2T(l) + '</option>').join("");
- return '<section class="study-tool-card" id="pathway-advisor" data-pathway-advisor data-prefix="' + p + '" data-online-name="' + v2T(c.names["online-individual-zoom"]) + '" data-general-name="' + v2T(c.names["general-english"]) + '" data-reason-foundation="' + v2T(c.reasons.foundationFirst, 320) + '" data-reason-online="' + v2T(c.reasons.onlineMatch, 320) + '" data-reason-direct="' + v2T(c.reasons.directMatch, 320) + '" aria-labelledby="pathway-advisor-title">' +
+ return '<section class="study-tool-card" id="pathway-advisor" data-pathway-advisor data-prefix="' + p + '" data-online-name="' + v2T(c.names["online-individual-zoom"]) + '" data-general-name="' + v2T(c.names["general-english"]) + '" data-academic-name="' + v2T(c.names["academic-english"]) + '" data-reason-foundation="' + v2T(c.reasons.foundationFirst, 340) + '" data-reason-bridge="' + v2T(c.reasons.academicBridge, 340) + '" data-reason-online="' + v2T(c.reasons.onlineMatch, 340) + '" data-reason-direct="' + v2T(c.reasons.directMatch, 340) + '" aria-labelledby="pathway-advisor-title">' +
   '<p class="eyebrow">' + v2T(c.eyebrow) + '</p><h2 id="pathway-advisor-title">' + v2T(c.title) + '</h2><p class="study-tool-lead">' + v2T(c.lead) + '</p>' +
   '<div class="study-tool-grid">' +
   '<div class="study-tool-field"><label for="advisor-comfort">' + v2T(c.comfortLabel) + '</label><select id="advisor-comfort" data-advisor-comfort>' + comfortOpts + '</select></div>' +

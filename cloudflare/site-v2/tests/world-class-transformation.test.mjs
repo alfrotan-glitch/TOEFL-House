@@ -163,6 +163,8 @@ test("AI / Answer Engine Optimization manifests (/llms.txt and /llms-full.txt) s
     assert.match(body, /AFN 500/);
     assert.match(body, /AFN 1,000/);
     assert.match(body, /AFN 2,000/);
+    assert.match(body, /does not guarantee indexing, citation, or discoverability/i);
+    assert.doesNotMatch(body, /خانه موفقیت/, "Must never publish retired institutional names");
     assert.doesNotMatch(body, /TOEFL Preparation:\s*AFN\s*[0-9]/i, "Must never invent unconfirmed fees");
 
     const head = await worker.fetch(new Request("https://toeflhouse.com" + path, { method: "HEAD" }), env());
@@ -278,3 +280,113 @@ test("Public Web <-> Independent Frappe / ERPNext ERP boundary contract stays is
   assert.equal(rejectedPii.ok, false);
   assert.equal(rejectedPii.error, "UNAPPROVED_FIELD:studentName");
 });
+
+test("Campus asset binding cache invalidates immediately on upstream failure and never serves stale broken campus URLs", async () => {
+  let healthy = true;
+  const mockCampusAssets = {
+    async fetch() {
+      if (!healthy) {
+        return new Response("upstream unavailable", { status: 503, headers: { "Content-Type": "text/plain" } });
+      }
+      return new Response(new Uint8Array([82, 73, 70, 70]), {
+        status: 200,
+        headers: { "Content-Type": "image/webp" }
+      });
+    }
+  };
+  const testEnv = { ...env(), CAMPUS_ASSETS: mockCampusAssets };
+
+  // 1. Healthy binding serves verified campus WebP illustration on homepage
+  const okHome = await (await worker.fetch(new Request("https://toeflhouse.com/"), testEnv)).text();
+  assert.match(okHome, /\/assets\/campus\/toefl-campus-1536\.webp/);
+
+  // 2. Simulate service failure on /assets/campus/toefl-campus-640.webp -> returns 404 AND invalidates positive cache
+  healthy = false;
+  const failedAsset = await worker.fetch(
+    new Request("https://toeflhouse.com/assets/campus/toefl-campus-640.webp"),
+    testEnv
+  );
+  assert.equal(failedAsset.status, 404);
+
+  // 3. Subsequent homepage render immediately omits the campus WebP showcase while keeping the safe hero fallback
+  const fallbackHome = await (await worker.fetch(new Request("https://toeflhouse.com/"), testEnv)).text();
+  assert.doesNotMatch(fallbackHome, /\/assets\/campus\/toefl-campus-(?:640|1536)\.webp/);
+  assert.match(fallbackHome, /\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg/);
+});
+
+test("All 81 canonical trilingual routes, all 324 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
+  const courses = [
+    "general-english",
+    "academic-english",
+    "toefl-preparation",
+    "special-speaking",
+    "professional-writing",
+    "teacher-training",
+    "online-individual-zoom"
+  ];
+  const guides = [
+    "english-courses-kabul",
+    "toefl-ibt-2026",
+    "speaking-practice",
+    "english-for-beginners",
+    "learn-english-online",
+    "daily-english-study-plan",
+    "english-grammar-practice",
+    "english-vocabulary-practice",
+    "english-pronunciation-practice",
+    "academic-reading-writing",
+    "english-listening-practice",
+    "english-job-interview",
+    "everyday-english-conversation",
+    "got-it-series",
+    "active-skills-for-reading",
+    "longman-academic-writing",
+    "contemporary-topics"
+  ];
+  const routes = [];
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    routes.push(prefix, `${prefix}admissions/`, `${prefix}guides/`);
+    for (const c of courses) routes.push(`${prefix}courses/${c}/`);
+    for (const g of guides) routes.push(`${prefix}guides/${g}/`);
+  }
+  assert.equal(routes.length, 81, "Expected 81 canonical trilingual routes");
+
+  // Verify all 81 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
+  for (const route of routes) {
+    const res = await worker.fetch(new Request("https://toeflhouse.com" + route), env());
+    assert.equal(res.status, 200, `Canonical route failed: ${route}`);
+    const html = await res.text();
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.ok(scripts.length >= 1, `Missing JSON-LD on ${route}`);
+    for (const [, rawJson] of scripts) {
+      const parsed = JSON.parse(rawJson);
+      assert.ok(parsed, `Invalid JSON-LD on ${route}`);
+      assert.doesNotMatch(rawJson, /"aggregateRating"|"reviewRating"/i, `Forbidden unverified rating on ${route}`);
+    }
+  }
+
+  // Verify all 324 exact alias redirects (2 hosts x 81 routes x 2 methods = 324)
+  let redirectCount = 0;
+  for (const host of ["toeflhouse.pages.dev", "www.toeflhouse.com"]) {
+    for (const route of routes) {
+      for (const method of ["GET", "HEAD"]) {
+        const r = await worker.fetch(new Request(`https://${host}${route}`, { method }), env());
+        assert.equal(r.status, 301, `${method} https://${host}${route}`);
+        assert.equal(r.headers.get("Location"), `https://toeflhouse.com${route}`);
+        redirectCount++;
+      }
+    }
+  }
+  assert.equal(redirectCount, 324);
+
+  // Verify preview host read-only mutation guard (403) and host-gated conversion script
+  for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+    const mut = await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/api/content", { method }), env());
+    assert.equal(mut.status, 403, `Preview must reject ${method} with 403`);
+  }
+  const engagementJs = await (
+    await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/__th/engagement-v1.js"), env())
+  ).text();
+  assert.match(engagementJs, /if\(location\.hostname!=="toeflhouse\.com"&&location\.hostname!=="toeflhouse\.pages\.dev"\)\s*return;/);
+});
+

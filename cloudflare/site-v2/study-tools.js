@@ -1,29 +1,37 @@
 (function(){"use strict";
 /* Study tools: all calculations stay strictly in page memory; zero storage or network requests. */
 var BAND_MAP={
- "1.0":["A1","0–11","foundation"],
- "1.5":["A1","12–21","foundation"],
- "2.0":["A1–A2","22–31","foundation"],
- "2.5":["A2","32–41","foundation"],
- "3.0":["B1","42–53","foundation"],
- "3.5":["B1+","54–68","academic"],
- "4.0":["B2","69–82","academic"],
- "4.5":["B2","83–94","academic"],
- "5.0":["C1","95–106","advanced"],
- "5.5":["C1+","107–113","advanced"],
- "6.0":["C2","114–120","advanced"]
+ "1.0":["A1","5–6 hrs / wk","foundation"],
+ "1.5":["A1","5–6 hrs / wk","foundation"],
+ "2.0":["A2","5–6 hrs / wk","foundation"],
+ "2.5":["A2","5–6 hrs / wk","foundation"],
+ "3.0":["B1","5–7 hrs / wk","foundation"],
+ "3.5":["B1","5–7 hrs / wk","academic"],
+ "4.0":["B2","6–8 hrs / wk","academic"],
+ "4.5":["B2","6–8 hrs / wk","academic"],
+ "5.0":["C1","8–10 hrs / wk","advanced"],
+ "5.5":["C1","8–10 hrs / wk","advanced"],
+ "6.0":["C2","10–12 hrs / wk","advanced"]
 };
 var planner=document.querySelector("[data-toefl-planner]");
 if(planner){
  var selects=[...planner.querySelectorAll("[data-toefl-skill]")];
+ var presets=[...planner.querySelectorAll("[data-toefl-preset]")];
  var overallEl=planner.querySelector("[data-toefl-overall]");
  var metaEl=planner.querySelector("[data-toefl-meta]");
  var adviceEl=planner.querySelector("[data-toefl-advice]");
  var d=planner.dataset;
  var renderPlanner=function(){
   if(!selects.length)return;
-  var sum=0;
-  for(var i=0;i<selects.length;i++){var v=parseFloat(selects[i].value);sum+=isFinite(v)?v:4.5;}
+  var sum=0,allEqual=selects[0]?selects[0].value:"";
+  for(var i=0;i<selects.length;i++){
+   var v=parseFloat(selects[i].value);
+   sum+=isFinite(v)?v:4.5;
+   if(selects[i].value!==allEqual)allEqual="";
+  }
+  presets.forEach(function(btn){
+   btn.setAttribute("aria-pressed",allEqual&&btn.getAttribute("data-toefl-preset")===allEqual?"true":"false");
+  });
   var rounded=(Math.round((sum/selects.length)*2)/2).toFixed(1);
   var info=BAND_MAP[rounded]||BAND_MAP["4.5"];
   if(overallEl)overallEl.textContent=rounded+" / 6.0";
@@ -34,7 +42,7 @@ if(planner){
   }
  };
  selects.forEach(function(s){s.addEventListener("change",renderPlanner);});
- planner.querySelectorAll("[data-toefl-preset]").forEach(function(btn){
+ presets.forEach(function(btn){
   btn.addEventListener("click",function(){
    var t=btn.getAttribute("data-toefl-preset");
    if(!BAND_MAP[t])return;
@@ -71,6 +79,10 @@ if(advisor){
    chosenId="general-english";
    chosenName=ad.generalName;
    reason=ad.reasonFoundation;
+  }else if(comfort==="everyday"&&(goal==="toefl-preparation"||goal==="teacher-training")){
+   chosenId="academic-english";
+   chosenName=ad.academicName||chosenName;
+   reason=ad.reasonBridge||reason;
   }
   var prefix=ad.prefix||"/";
   if(titleEl)titleEl.textContent=chosenName;

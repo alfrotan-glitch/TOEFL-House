@@ -529,17 +529,24 @@ const V2_CAMPUS_DESIGN={
  fa:["محیط آموزشی ما","نمای پیشنهادی ساختمان تافل هوس","تصویر طرح پیشنهادی نمای ساختمان و محوطه؛ عکس وضعیت فعلی ساختمان نیست.","نمای پیشنهادی سرخ و سفید ساختمان تافل هوس و محوطهٔ سبز"],
  ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د ودانۍ او انګړ وړاندیز شوې طرحه؛ د اوسني حالت عکس نه دی.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
 };
+const V2_CAMPUS_CACHE_TTL_MS=60000;
 const v2CampusBindingCache=new WeakMap();
+function v2InvalidateCampusCache(env){
+ for(const s of [env?.CAMPUS_ASSETS,env?.ASSETS])if(s&&typeof s==="object")v2CampusBindingCache.delete(s);
+}
 async function v2CampusDesignAvailable(request,env){
  const store=env?.CAMPUS_ASSETS||env?.ASSETS;
- if(!store)return false;
- if(v2CampusBindingCache.get(store)===true)return true;
+ if(!store||typeof store!=="object")return false;
+ const now=Date.now(),cached=v2CampusBindingCache.get(store);
+ if(cached&&cached.expiresAt>now)return cached.ok;
+ v2CampusBindingCache.delete(store);
  try{
   const files=await Promise.all([640,1536].map(width=>campusPublicAsset(new Request(new URL("/assets/campus/toefl-campus-"+width+".webp",request.url),{method:"HEAD"}),env)));
-  const ok=files.every(r=>r.ok&&/^image\/webp(?:;|$)/i.test(r.headers.get("content-type")||""));
-  if(ok)v2CampusBindingCache.set(store,true);
+  const ok=files.every(r=>r&&r.ok&&/^image\/webp(?:;|$)/i.test(r.headers.get("content-type")||""));
+  if(ok)v2CampusBindingCache.set(store,{ok:true,expiresAt:now+V2_CAMPUS_CACHE_TTL_MS});
+  else v2InvalidateCampusCache(env);
   return ok;
- }catch{return false;}
+ }catch{v2InvalidateCampusCache(env);return false;}
 }
 function v2CampusDesign(locale){
  const [label,title,caption,alt]=V2_CAMPUS_DESIGN[locale];
@@ -555,9 +562,9 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
  const language="<link rel=\"alternate\" hreflang=\"en\" href=\""+V2_ORIGIN+"/\"><link rel=\"alternate\" hreflang=\"fa-AF\" href=\""+V2_ORIGIN+"/fa/\"><link rel=\"alternate\" hreflang=\"ps-AF\" href=\""+V2_ORIGIN+"/ps/\"><link rel=\"alternate\" hreflang=\"x-default\" href=\""+V2_ORIGIN+"/\">";
  const webSiteSchema={"@context":"https://schema.org","@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"The TOEFL House","url":canonical,"inLanguage":c.lang,"publisher":{"@id":V2_ORG_ID}};
  const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),v2CourseListSchema(locale,content),webSiteSchema,v2FaqSchema(v2FaqEntries(c,content,locale))]).replace(/</g,"\\u003c");
- return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<link rel="icon" href="' + V2_LOGO + '"><link rel="preload"'+(locale==="fa"?'':' media="(min-width: 761px)"')+' href="'+V2_IMG_640+'" as="image" fetchpriority="high"><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
+ return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><link rel="preload"'+(locale!=="en"?'':' media="(min-width: 761px)"')+' href="'+V2_IMG_640+'" as="image" fetchpriority="high">'+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">':'')+'<meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+'<link rel="icon" href="' + V2_LOGO + '"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
  +v2Header(c,locale)
- +'<main id="main"><section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" '+(locale==="fa"?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>'
+ +'<main id="main"><section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" '+(locale!=="en"?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>'
  +v2HomeQuickPaths(locale)
  +v2Programs(c,content,locale,compareHtml)
  +v2Stats(c,content,locale)

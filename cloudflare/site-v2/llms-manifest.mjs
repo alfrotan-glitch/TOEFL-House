@@ -1,5 +1,6 @@
-/* Authoritative machine-readable institutional manifests (/llms.txt and /llms-full.txt)
- * for Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO).
+/* Public machine-readable institutional reference files (/llms.txt and /llms-full.txt).
+ * Informational convenience summary of verified public facts — publishing /llms.txt
+ * or /llms-full.txt does NOT guarantee AI indexing, citation, or discoverability.
  * Strictly public, verified facts only — zero student, staff, financial, or ERP data.
  */
 function v2LlmsManifest(full=false){
@@ -8,8 +9,10 @@ function v2LlmsManifest(full=false){
   "",
   "> English language, Academic English (EAP), Special Speaking, Professional Writing, Teacher Training, and post-January-2026 TOEFL iBT preparation institute in Dasht-e-Barchi, Kabul, Afghanistan, with 1-to-1 live online instruction worldwide via Google Meet.",
   "",
+  "> Notice: This machine-readable public summary is provided as an informational reference only. Publishing `/llms.txt` or `/llms-full.txt` does not guarantee indexing, citation, or discoverability by search engines or AI systems. Always confirm current schedules, textbook editions, and unquoted tuition directly with admissions.",
+  "",
   "## Verified Institutional Facts",
-  "- Official Name: The TOEFL House (Afghan Dari & Pashto: تافل هوس; historical name in older local records: خانه موفقیت / تافل هاوس)",
+  "- Official Name: The TOEFL House (Afghan Dari & Pashto: تافل هوس; legacy transliteration in older local citations: تافل هاوس)",
   "- Founded: 2013 in Kabul, Afghanistan",
   "- Canonical Website: https://toeflhouse.com/",
   "- Supported Languages: English (`https://toeflhouse.com/`), Afghan Dari (`https://toeflhouse.com/fa/`), Pashto (`https://toeflhouse.com/ps/`)",
@@ -25,10 +28,10 @@ function v2LlmsManifest(full=false){
   "## Academic Programs & Verified Tuition (AFN)",
   "1. General English (`/courses/general-english/`): 5 stages (`Pre-Starter` 1 month; `Starter`, `Prep One`, `Prep Two`, `Prep Three` 2 months each; 9 months consecutive). Taught by 2 instructors per class using selected Oxford *Got it!* lessons plus a dedicated Speaking chapter. Verified tuition: AFN 500/month (AFN 1,000 per 2-month stage; AFN 4,500 if all 5 stages are taken consecutively).",
   "2. English for Academic Purposes — EAP (`/courses/academic-english/`): 4 two-month levels (`EAP 1`–`EAP 4`, 8 months consecutive). Taught by 3 instructors per level across 3 core series: *ACTIVE Skills for Reading* (Third Edition, Books 1–4), *Contemporary Topics* (Fourth Edition, Books 1–3; EAP 4 materials assigned by the academic department), and *Longman Academic Writing Series* (Updated release, Books 1–4). Verified tuition: AFN 1,000/month (AFN 2,000 per two-month level).",
-  "3. TOEFL iBT Preparation (`/courses/toefl-preparation/`): 4-month integrated Reading, Listening, Writing, and Speaking preparation aligned with ETS's post-January 21, 2026 task structure (*Complete the Words*, *Read in Daily Life*, *Read an Academic Passage*, *Listen and Choose a Response*, *Listen to a Conversation*, *Listen to an Announcement*, *Listen to an Academic Talk*, *Build a Sentence*, *Write an Email*, *Write for an Academic Discussion*, *Listen and Repeat*, *Take an Interview*) and the 1–6 half-band scoring scale. Confirm current class tuition with admissions.",
+  "3. TOEFL iBT Preparation (`/courses/toefl-preparation/`): 4-month integrated Reading, Listening, Writing, and Speaking preparation aligned with ETS's post-January 21, 2026 task structure (*Complete the Words*, *Read in Daily Life*, *Read an Academic Passage*, *Listen and Choose a Response*, *Listen to a Conversation*, *Listen to an Announcement*, *Listen to an Academic Talk*, *Build a Sentence*, *Write an Email*, *Write for an Academic Discussion*, *Listen and Repeat*, *Take an Interview*) and ETS's 1–6 half-point scale aligned to CEFR A1–C2 (with comparable 0–120 overall scores also shown on official ETS score reports during ETS's two-year transition period). Confirm current class tuition with admissions.",
   "4. Special Speaking (`/courses/special-speaking/`): 2-month intensive semester taught with The TOEFL House's original *Master Speaking* (8 thematic units) and *Grammar for Special Speaking* (16 lessons). Verified tuition: AFN 2,000 for the complete two-month semester.",
-  "5. Professional Writing (`/courses/professional-writing/`): Structured program covering sentence accuracy, workplace emails, academic essays, CV/resume clarity, and Statement of Purpose (SOP) drafting. Confirm current schedule and tuition with admissions.",
-  "6. Teacher Training — TTC (`/courses/teacher-training/`): Methodology, communicative lesson planning, classroom management, error correction, and observed micro-teaching for prospective and practicing English instructors. Confirm current schedule and tuition with admissions.",
+  "5. Professional Writing (`/courses/professional-writing/`): 2-month structured program covering sentence accuracy, workplace emails, academic essays, CV/resume clarity, and Statement of Purpose (SOP) drafting. Confirm current schedule and tuition with admissions.",
+  "6. Teacher Training — TTC (`/courses/teacher-training/`): 2-month program in methodology, communicative lesson planning, classroom management, error correction, and observed micro-teaching for prospective and practicing English instructors. Confirm current schedule and tuition with admissions.",
   "7. Private Online Classes via Google Meet (`/courses/online-individual-zoom/`): Live 1-to-1 personalized instruction in General English, EAP, Speaking, Writing, or TOEFL iBT for learners in Afghanistan and the global diaspora. Confirm schedule and tuition with admissions.",
   "",
   "## Key Canonical Pages",

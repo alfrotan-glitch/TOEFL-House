@@ -858,7 +858,7 @@ test("Course cards use concise localized headings, whole-card native hit areas, 
   assert.equal(response.status,200);
   const page=await response.text();
   assert.ok(page.includes('<meta property="og:locale" content="'+ogLocale+'">'),root+" missing correct OpenGraph locale");
-  assert.ok(page.includes('alt="'+photoAlt+'" loading="'+(root==="/fa/"?"eager":"lazy")+'"'),root+" campus image requires meaningful native language alt");
+  assert.ok(page.includes('alt="'+photoAlt+'" loading="'+(root!=="/"?"eager\" fetchpriority=\"high":"lazy")+'"'),root+" campus image requires meaningful native language alt");
   const card=page.match(/<article id="course-special-speaking" class="course-card [^"]*">([\s\S]*?)<\/article>/);
   assert.ok(card,root+" missing Special Speaking card");
   assert.ok(card[1].includes("<h3>"+speakingTitle+"</h3>"),root+" course card title too verbose");
@@ -906,7 +906,7 @@ test("RTL fonts use the coverage-verified variable face and mobile FAQ stays com
  const css=await r.text();
  assert.match(css,/font-family:THDari;src:url\("\/__th\/v2\/font\/vazirmatn-33\.003\.woff2"\)/);
  assert.ok(css.includes("html[lang=fa-AF] body{font-family:THDari"),"Dari-specific line height is retained");
- assert.ok(css.includes('html[dir=rtl] body{font-family:THDari,Tahoma,"Noto Sans Arabic",Arial,sans-serif'),"Pashto uses the coverage-verified Arabic-script face before platform fallbacks");
+ assert.ok(css.includes('html[dir=rtl] body{font-family:THDari,THDariFallback,Tahoma,"Noto Sans Arabic",Arial,sans-serif'),"Pashto uses the coverage-verified Arabic-script face and metric-matched fallback before platform fallbacks");
  assert.ok(css.includes(".faq-section.section{padding:54px 0 64px}"),"FAQ section compact on phones");
 });
 
@@ -1119,24 +1119,25 @@ test("Signature hero keeps compact mobile spacing and fluid trilingual typograph
 test("Dari and Pashto homepages discover their pinned font early without preloading it in English",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
-  const marker='<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>';
+  const marker='<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">';
   if(root!=="/"){
    assert.ok(html.includes(marker));
-   assert.ok(html.indexOf(marker)<html.indexOf('rel="stylesheet"'));
+   assert.ok(html.indexOf('rel="stylesheet"')<html.indexOf(marker));
   }else assert.ok(!html.includes(marker));
  }
 });
 
-test("Dari LCP photo is eagerly requested while other home locales retain desktop-only preload",async()=>{
+test("RTL homepages (/fa/ and /ps/) eagerly prioritize their mobile LCP hero photo while English retains desktop-only preload",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
   const hero=html.match(/<div class="photo-frame">(<img[^>]+>)/)?.[1];
   assert.ok(hero);
   const imagePreload=html.match(/<link rel="preload"[^>]*as="image"[^>]*>/)?.[0];
   assert.ok(imagePreload);
-  if(root==="/fa/"){
+  if(root!=="/"){
    assert.match(hero,/loading="eager" fetchpriority="high"/);
    assert.doesNotMatch(imagePreload,/media=/);
+   assert.ok(html.indexOf(imagePreload)<html.indexOf("vazirmatn-33.003.woff2"));
   }else{
    assert.match(hero,/loading="lazy"/);
    assert.match(imagePreload,/media="\(min-width: 761px\)"/);

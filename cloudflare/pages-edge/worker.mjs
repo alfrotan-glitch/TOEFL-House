@@ -79,6 +79,7 @@ async function campusPublicAsset(request,env){
    return new Response(request.method==="HEAD"?null:r.body,{status:200,headers});
   }catch(error){console.error("Campus image unavailable",String(error));}
  }
+ if(typeof v2InvalidateCampusCache==="function")v2InvalidateCampusCache(env);
  return new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
 }
 function v2PublicSitemap(request,format="xml"){

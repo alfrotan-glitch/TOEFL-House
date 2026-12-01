@@ -3,8 +3,12 @@
  *
  * Runs simulated mobile Lighthouse (`390x844`) against the isolated preview server
  * (`TOEFL_QA_BASE`, default `http://127.0.0.1:8788`) across English, Afghan Dari (`fa-AF`),
- * and Pashto (`ps-AF`) Home and Admissions pages, and optionally compares against
- * `TOEFL_BASELINE_BASE` (`origin/main`) on the identical runner.
+ * and Pashto (`ps-AF`) Home and Admissions pages, enforcing:
+ * - Performance >= 95 across ALL 6 routes (including /fa/ and /ps/ RTL homepages)
+ * - LCP <= 2,500 ms (<= 2.5 s) across ALL 6 routes
+ * - Accessibility >= 98, Best Practices >= 95, CLS <= 0.05, TBT <= 200 ms
+ * - Preview `noindex` isolation (`is-crawlable` === 0)
+ * And compares directly against `TOEFL_BASELINE_BASE` (`origin/main`) under identical conditions.
  */
 import assert from "node:assert/strict";
 import lighthouse from "/tmp/toefl-lighthouse/node_modules/lighthouse/core/index.js";
@@ -13,6 +17,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const base = (process.env.TOEFL_QA_BASE || "http://127.0.0.1:8788").replace(/\/$/, "");
 const baselineBase = (process.env.TOEFL_BASELINE_BASE || "").replace(/\/$/, "");
+const minPerf = Number(process.env.MIN_PERF_SCORE || 95);
+const maxLcpMs = Number(process.env.MAX_LCP_MS || 2500);
 
 async function measureUrl(label, url) {
   const chrome = await launchChrome({
@@ -35,12 +41,17 @@ async function measureUrl(label, url) {
     const scores = Object.fromEntries(
       Object.entries(cat).map(([k, v]) => [k, Math.round((v.score || 0) * 100)])
     );
+    const lcpElement =
+      a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.snippet ||
+      a["largest-contentful-paint-element"]?.details?.items?.[0]?.node?.snippet ||
+      null;
     const metrics = {
       fcpMs: Math.round(a["first-contentful-paint"]?.numericValue || 0),
       lcpMs: Math.round(a["largest-contentful-paint"]?.numericValue || 0),
       tbtMs: Math.round(a["total-blocking-time"]?.numericValue || 0),
       cls: Number((a["cumulative-layout-shift"]?.numericValue || 0).toFixed(4)),
-      renderBlockingRequests: a["render-blocking-resources"]?.details?.items?.length ?? 0
+      renderBlockingRequests: a["render-blocking-resources"]?.details?.items?.length ?? 0,
+      lcpElement
     };
     return { label, url, scores, metrics, lhr: r.lhr };
   } finally {
@@ -54,8 +65,11 @@ const baselineOutputs = [];
 if (baselineBase) {
   for (const [label, path] of [
     ["baseline-home-en", "/"],
+    ["baseline-home-fa", "/fa/"],
+    ["baseline-home-ps", "/ps/"],
     ["baseline-admissions-en", "/admissions/"],
-    ["baseline-admissions-fa", "/fa/admissions/"]
+    ["baseline-admissions-fa", "/fa/admissions/"],
+    ["baseline-admissions-ps", "/ps/admissions/"]
   ]) {
     const m = await measureUrl(label, baselineBase + path);
     baselineOutputs.push({ label: m.label, scores: m.scores, metrics: m.metrics });
@@ -91,10 +105,18 @@ for (const [label, url] of targets) {
     }
   }
   assert.equal(a["is-crawlable"]?.score, 0, `${label} preview host must enforce noindex isolation`);
-  assert.ok(m.scores.performance >= 85, `${label} mobile performance below 85: ${m.scores.performance}`);
-  assert.ok(m.scores.accessibility >= 95, `${label} accessibility below 95: ${m.scores.accessibility}`);
+  assert.ok(
+    m.scores.performance >= minPerf,
+    `${label} mobile performance ${m.scores.performance} < ${minPerf} (LCP=${m.metrics.lcpMs}ms, element=${m.metrics.lcpElement})`
+  );
+  assert.ok(
+    m.metrics.lcpMs <= maxLcpMs,
+    `${label} LCP ${m.metrics.lcpMs}ms exceeded ${maxLcpMs}ms (element=${m.metrics.lcpElement})`
+  );
+  assert.ok(m.scores.accessibility >= 98, `${label} accessibility below 98: ${m.scores.accessibility}`);
   assert.ok(m.scores["best-practices"] >= 95, `${label} best-practices below 95: ${m.scores["best-practices"]}`);
   assert.ok(m.metrics.cls <= 0.05, `${label} CLS exceeded 0.05: ${m.metrics.cls}`);
+  assert.ok(m.metrics.tbtMs <= 200, `${label} TBT exceeded 200ms: ${m.metrics.tbtMs}`);
 
   const entry = { label, url, scores: m.scores, metrics: m.metrics, previewNoindexVerified: true };
   outputs.push(entry);
@@ -104,6 +126,16 @@ for (const [label, url] of targets) {
 
 await writeFile(
   "lighthouse-results/isolated-preview-summary.json",
-  JSON.stringify({ measuredAt: new Date().toISOString(), base, baseline: baselineOutputs, targets: outputs }, null, 2)
+  JSON.stringify(
+    {
+      measuredAt: new Date().toISOString(),
+      base,
+      thresholds: { minPerf, maxLcpMs },
+      baseline: baselineOutputs,
+      targets: outputs
+    },
+    null,
+    2
+  )
 );
 console.log("::notice title=Isolated Preview Lighthouse::" + JSON.stringify(outputs));

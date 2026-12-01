@@ -157,9 +157,36 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  cloudflare-pages-direct-upload:
+    name: Stage 25-Asset Direct Upload & Conditional Cloudflare Preview/Production Deploy
+    needs: [build-and-unit, isolated-preview-release-gate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build exact worker, verify 25 static assets, and run Direct Upload if Cloudflare secrets exist
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_TARGET: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+        run: |
+          node cloudflare/site-v2/build.mjs
+          node cloudflare/site-v2/deploy-pages-direct.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toefl-v2-direct-upload-bundle
+          path: |
+            /tmp/toefl-pages-direct-upload-report.json
+            /tmp/toefl-pages-direct-upload/
+          retention-days: 14
+          if-no-files-found: error
+
   production-site:
     name: Verify live content and security
-    needs: build-and-unit
+    needs: [build-and-unit, cloudflare-pages-direct-upload]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10

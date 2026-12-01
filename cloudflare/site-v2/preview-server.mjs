@@ -13,6 +13,7 @@
  * Zero private ERP dependencies, zero write mutations, and strict preview `noindex` isolation.
  */
 import http from "node:http";
+import zlib from "node:zlib";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -281,7 +282,32 @@ const server = http.createServer(async (req, res) => {
       res.setHeader(k, v);
     }
     const buf = Buffer.from(await cfRes.arrayBuffer());
-    res.end(buf);
+    const ctype = (cfRes.headers.get("content-type") || "").toLowerCase();
+    const acceptEnc = (req.headers["accept-encoding"] || "").toLowerCase();
+    const isCompressible =
+      buf.byteLength >= 512 &&
+      !cfRes.headers.has("content-encoding") &&
+      /^(text\/|application\/(?:javascript|json|xml|ld\+json)|image\/svg\+xml)/.test(ctype);
+    if (isCompressible && /\bbr\b/.test(acceptEnc)) {
+      const compressed = zlib.brotliCompressSync(buf, {
+        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
+      });
+      res.setHeader("Content-Encoding", "br");
+      res.setHeader("Vary", "Accept-Encoding");
+      res.setHeader("Content-Length", String(compressed.byteLength));
+      res.end(method === "HEAD" ? undefined : compressed);
+      return;
+    }
+    if (isCompressible && /\bgzip\b/.test(acceptEnc)) {
+      const compressed = zlib.gzipSync(buf, { level: 6 });
+      res.setHeader("Content-Encoding", "gzip");
+      res.setHeader("Vary", "Accept-Encoding");
+      res.setHeader("Content-Length", String(compressed.byteLength));
+      res.end(method === "HEAD" ? undefined : compressed);
+      return;
+    }
+    res.setHeader("Content-Length", String(buf.byteLength));
+    res.end(method === "HEAD" ? undefined : buf);
   } catch (err) {
     res.statusCode = 500;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");

@@ -50,3 +50,5 @@ Per the 2026-11-30 local visibility audit (`Issue #94`), external third-party li
 - **Zero Fabricated Ratings or Reviews:** Never create fake ratings/reviews, incentivize student reviews, or publish unverified testimonials on `toeflhouse.com`.
 - **Honest Academic Claims:** Never promise guaranteed official TOEFL iBT bands, university admission, visas, or scholarships. Clearly distinguish The TOEFL House's **free internal placement assessment** from the **official ETS TOEFL iBT examination**.
 - **Terminology Discipline:** In Afghan Dari copy, use `دانشگاه` (never `پوهنتون`, which belongs to Pashto copy) and `تافل هوس` (never the retired name `خانه موفقیت`), and specify `Google Meet` for 1-to-1 online classes.
+- **Machine-Readable Reference Scope (`/llms.txt` & `/llms-full.txt`):** `/llms.txt` and `/llms-full.txt` publish verified institutional facts and canonical route directories as an informational public convenience; they carry **no guarantee** of AI crawler adoption, indexing, citation, or search/AI discoverability.
+
