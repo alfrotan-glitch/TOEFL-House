@@ -1,0 +1,35 @@
+name: TOEFL House Public Static Asset Integrity
+on:
+  pull_request:
+    paths:
+      - 'cloudflare/website-verification/verify-public-assets.py'
+      - 'cloudflare/website-verification/pages-static-manifest.json'
+      - '.github/workflows/toefl-public-asset-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'blake3==1.0.8'
+      - run: python cloudflare/website-verification/verify-public-assets.py --self-test
+      - name: Compare public asset bytes with historical provider IDs
+        shell: bash
+        run: |
+          set -o pipefail
+          python cloudflare/website-verification/verify-public-assets.py | tee public-asset-integrity.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-asset-integrity
+          path: public-asset-integrity.json
+          if-no-files-found: ignore
+          retention-days: 14
