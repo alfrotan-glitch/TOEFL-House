@@ -140,9 +140,56 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  development-recovery:
+    name: Restore and verify downloaded development package offline
+    needs: development-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-development-package-NOT-FOR-DEPLOYMENT
+          path: restored-package
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-v2-release-worker
+          path: reference-worker
+      - name: Verify all restored bytes with independent implementation and test tamper rejection
+        run: |
+          set -euo pipefail
+          verify() {
+            python cloudflare/site-v2/verify-development-recovery.py restored-package reference-worker/_worker.js "$(git rev-parse HEAD)" "$(git show -s --format=%ct HEAD)"
+          }
+          verify
+          worker=restored-package/payload/compiled/_worker.js
+          printf '\n// tamper test\n' >> "$worker"
+          if verify; then echo "Tampered package incorrectly accepted"; exit 1; fi
+          cp reference-worker/_worker.js "$worker"
+          verify
+          touch restored-package/payload/unexpected.txt
+          if verify; then echo "Unexpected file incorrectly accepted"; exit 1; fi
+          rm restored-package/payload/unexpected.txt
+          verify
+      - name: Exercise restored Worker and real asset bytes with network disabled
+        run: |
+          sudo unshare --net -- sh -c '
+            set -eu
+            ip link set lo up
+            exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs env -i PATH="$3" "$4" "$5" "$6"
+          ' sh "$(id -u)" "$(id -g)" "$PATH" "$(command -v node)" "$PWD/cloudflare/site-v2/development-recovery-smoke.mjs" "$PWD/restored-package"
+
   isolated-preview-release-gate:
     name: Production release hold (not synthetic acceptance)
-    needs: [build-and-unit, synthetic-preview, development-package]
+    needs: [build-and-unit, synthetic-preview, development-package, development-recovery]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
