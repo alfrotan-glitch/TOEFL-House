@@ -136,22 +136,28 @@ test("preview robots always noindex even for JSON",async()=>{
 });
 
 
-test("Legacy tools brand correction is scoped and does not touch data entry",async()=>{
+test("Student tools migrate to the current localized learning library without legacy bindings",async()=>{
  await withMocks(async()=>{
-  const r=await worker.fetch(new Request(canonical+"/__th/tools-brand-v1.js"),{});
-  assert.equal(r.status,200);
-  const script=await r.text();
-  assert.ok(script.includes("خانه موفقیت"));
-  assert.ok(script.includes("document.createTreeWalker"));
-  assert.ok(script.includes("MutationObserver"));
-  assert.ok(script.includes("script,style,noscript,textarea,option"));
-  for(const forbidden of ["fetch(","XMLHttpRequest","sendBeacon","localStorage","sessionStorage"])assert.ok(!script.includes(forbidden));
-  const tools=await worker.fetch(new Request(canonical+"/fa/tools/"),{
-   ASSETS:{fetch:async request=>new Response('<html><head><title>Student tools</title></head><body><main>Tools app</main></body></html>',{headers:{"Content-Type":"text/html; charset=utf-8"}})}
-  });
-  assert.equal(tools.status,200);
-  assert.ok((await tools.text()).includes("tools-brand-v1.js"));
-  const home=await worker.fetch(new Request(canonical+"/fa/"),{});
-  assert.ok(!(await home.text()).includes("tools-brand-v1.js"));
+  const forbidden=()=>{throw Error("Student tools must not read historical assets or CMS");};
+  const env={ASSETS:{fetch:forbidden},LEGACY_CMS:{fetch:forbidden}};
+  for(const prefix of ["","/fa","/ps"]){
+   for(const suffix of ["","/"]){
+    for(const method of ["GET","HEAD"]){
+     for(const origin of [canonical,preview]){
+      const r=await worker.fetch(new Request(origin+prefix+"/tools"+suffix+"?untrusted=discard",{method}),env);
+      assert.equal(r.status,302);
+      assert.equal(r.headers.get("location"),prefix+"/guides/#pathway-advisor");
+      assert.match(r.headers.get("x-robots-tag"),/noindex/);
+      assert.equal(r.headers.get("cache-control"),"no-store");
+      assert.equal(await r.text(),"");
+     }
+    }
+   }
+   const write=await worker.fetch(new Request(canonical+prefix+"/tools/",{method:"POST"}),env);
+   assert.equal(write.status,405);
+   assert.equal(write.headers.get("allow"),"GET, HEAD");
+  }
+  const retired=await worker.fetch(new Request(canonical+"/__th/tools-brand-v1.js"),env);
+  assert.equal(retired.status,404);
  });
 });
