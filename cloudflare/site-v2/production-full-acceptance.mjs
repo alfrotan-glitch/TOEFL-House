@@ -57,7 +57,7 @@ const [api,admin,adminApi,tools,css,js,tracker,campus,poster,robots]=await Promi
  fetch(base+"/api/content",{signal:AbortSignal.timeout(20000)}),
  fetch(base+"/admin/",{signal:AbortSignal.timeout(20000)}),
  fetch(base+"/api/admin/content",{signal:AbortSignal.timeout(20000)}),
- fetch(base+"/fa/tools/",{signal:AbortSignal.timeout(20000)}),
+ fetch(base+"/fa/tools/",{redirect:"manual",signal:AbortSignal.timeout(20000)}),
  fetch(base+"/__th/v2/site.css",{signal:AbortSignal.timeout(20000)}),
  fetch(base+"/__th/v2/site.js",{signal:AbortSignal.timeout(20000)}),
  fetch(base+"/__th/engagement-v1.js",{signal:AbortSignal.timeout(20000)}),
@@ -69,7 +69,9 @@ const cms=await api.text(),toolsText=await tools.text(),robotsText=await robots.
 if(api.status!==200||!cms.includes('"cmsStatus":"connected"'))failures.push("CMS disconnected");
 if(admin.status!==200||!admin.headers.get("x-robots-tag")?.includes("noindex"))failures.push("CMS admin unavailable or indexable");
 if(![401,403].includes(adminApi.status))failures.push("Anonymous admin API is not protected");
-if(tools.status!==503||!tools.headers.get("x-robots-tag")?.includes("noindex")||!toolsText.includes("temporarily unavailable"))failures.push("Retired tools route is not safely disabled");
+const toolsRedirect=tools.status===302&&tools.headers.get("location")==="/fa/guides/#pathway-advisor"&&!toolsText;
+const toolsLegacyDisabled=tools.status===503&&toolsText.includes("temporarily unavailable");
+if(!tools.headers.get("x-robots-tag")?.includes("noindex")||(!toolsRedirect&&(process.env.TOEFL_QA_REQUIRE_TOOLS_FALLBACK==="1"||!toolsLegacyDisabled)))failures.push("Tools fallback is unsafe or missing");
 if(css.status!==200||js.status!==200||tracker.status!==200)failures.push("CSS, JS or engagement script missing");
 if(campus.status!==200||!(campus.headers.get("content-type")||"").includes("image/jpeg"))failures.push("Embedded campus photo missing");
 if(poster.status!==200||!(poster.headers.get("content-type")||"").includes("image/webp"))failures.push("Embedded teacher-training image missing");

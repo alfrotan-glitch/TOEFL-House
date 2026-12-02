@@ -126,12 +126,23 @@ for(const [prefix,lang] of [["/","en"],["/fa/","fa-AF"],["/ps/","ps-AF"]]){
   assert.doesNotMatch(html,/<input[^>]+type="password"/);
   assert.match(html,/<link rel="canonical"/);
  });
- test("Legacy tools route is safely disabled and noindexed in "+prefix,async()=>{
-  const route=prefix+"tools/";
-  const r=await worker.fetch(new Request("https://toeflhouse.com"+route),{});
-  assert.equal(r.status,503);
-  assert.match(await r.text(),/temporarily unavailable/i);
-  assert.match(r.headers.get("X-Robots-Tag")||"",/noindex/);
+ test("Missing legacy tools redirect to working localized learning tools in "+prefix,async()=>{
+  const route=prefix+"tools/",origin="https://toeflhouse.com";
+  for(const bindings of [{},{ASSETS:{fetch:async()=>new Response(null,{status:404})}},{ASSETS:{fetch:async()=>{throw Error("asset unavailable")}}}]){
+   const privateBinding={...bindings,CMS_DB:{prepare(){throw Error("Private CMS must not be read")}},LEGACY_CMS:{fetch(){throw Error("Legacy CMS must not be called")}}};
+   for(const method of ["GET","HEAD"]){
+    const r=await worker.fetch(new Request(origin+route+"?private=discard",{method}),privateBinding);
+    assert.equal(r.status,302);
+    assert.equal(r.headers.get("Location"),prefix+"guides/#pathway-advisor");
+    assert.match(r.headers.get("X-Robots-Tag")||"",/noindex/);
+    assert.equal(r.headers.get("Cache-Control"),"no-store");assert.equal(await r.text(),"");
+   }
+  }
+  const destination=await worker.fetch(new Request(origin+prefix+"guides/"),{});
+  assert.equal(destination.status,200);assert.match(await destination.text(),/id="pathway-advisor"/);
+  const planner=await worker.fetch(new Request(origin+prefix+"guides/toefl-ibt-2026/"),{});
+  assert.equal(planner.status,200);assert.match(await planner.text(),/id="toefl-band-planner"/);
+  assert.equal((await worker.fetch(new Request(origin+route,{method:"POST"}),{})).status,405);
  });
 }
 

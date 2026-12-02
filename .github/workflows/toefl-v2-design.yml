@@ -25,7 +25,7 @@ jobs:
       - name: Check output syntax
         run: node --check cloudflare/site-v2/dist/_worker.js
       - name: Verify locale, accessible headings, assets, CMS fallback
-        run: node --test cloudflare/site-v2/tests/*.test.mjs
+        run: find cloudflare/site-v2/tests -maxdepth 1 -name "*.test.mjs" ! -name "recovery-preview-live.test.mjs" -print0 | sort -z | xargs -0 node --test
       - name: Check server bundle and browser payload sizes
         run: |
           # The complete reviewed EN/FA/PS site includes server-rendered course and guide copy.

@@ -28,9 +28,11 @@ assert.equal(count,expectedCount);
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(urls).size,count);
 assert.ok(urls.every(url=>new URL(url).origin===expectedOrigin),"Wrong sitemap origin");
-const [cms,legacy,admin,adminPage]=await Promise.all([fetch(base+"/api/content"),fetch(base+"/fa/tools/"),fetch(base+"/api/admin/revisions"),fetch(base+"/admin/")]);
+const [cms,legacy,admin,adminPage]=await Promise.all([fetch(base+"/api/content"),fetch(base+"/fa/tools/",{redirect:"manual"}),fetch(base+"/api/admin/revisions"),fetch(base+"/admin/")]);
 assert.equal(cms.status,200);assert.ok((await cms.text()).includes('"cmsStatus":"connected"'));
-assert.equal(legacy.status,503);assert.match(legacy.headers.get("X-Robots-Tag")||"",/noindex/);assert.match(await legacy.text(),/temporarily unavailable/i);
+assert.match(legacy.headers.get("X-Robots-Tag")||"",/noindex/);
+if(legacy.status===302){assert.equal(legacy.headers.get("location"),"/fa/guides/#pathway-advisor");assert.equal(await legacy.text(),"");}
+else{assert.notEqual(process.env.TOEFL_QA_REQUIRE_TOOLS_FALLBACK,"1");assert.equal(legacy.status,503);assert.match(await legacy.text(),/temporarily unavailable/i);}
 assert.ok([401,403].includes(admin.status),"Anonymous admin API must be protected");
 assert.ok(!(await admin.text()).includes('"revisions":['),"Protected admin revision list unexpectedly public");
 assert.equal(adminPage.status,200);assert.match(adminPage.headers.get("X-Robots-Tag")||"",/noindex/);

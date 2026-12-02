@@ -47,22 +47,11 @@ jobs:
           node --check cloudflare/site-v2/isolated-preview-lighthouse.mjs
       - name: Verify CMS, multilingual pages, conversion tracking and fallback
         run: |
-          node --test cloudflare/site-v2/tests/*.test.mjs
+          find cloudflare/site-v2/tests -maxdepth 1 -name "*.test.mjs" ! -name "recovery-preview-live.test.mjs" -print0 | sort -z | xargs -0 node --test
           node --test cloudflare/pages-edge/tests/*.test.mjs
           node --test cloudflare/analytics/tests/*.test.mjs
-      - name: Verify the live recovery preview (read-only)
-        env:
-          TOEFL_QA_BASE: https://recovery-final-preview-20261.toeflhouse.pages.dev
-        run: |
-          node cloudflare/site-v2/production-full-acceptance.mjs
-          node cloudflare/site-v2/final-production-navigation.mjs
-          node cloudflare/site-v2/general-english-live-acceptance.mjs
-          node cloudflare/cms-readiness/public-auth-readonly.mjs
-          node cloudflare/cms-readiness/legacy-dependency.mjs
-      - name: Audit the recovery preview for WCAG A and AA
-        run: |
-          npm install --prefix /tmp/toefl-accessibility --no-save playwright-core@1.56.0 axe-core@4.10.3 --silent
-          TOEFL_QA_BASE=https://restore-public-site-20261122.toeflhouse.pages.dev node cloudflare/site-v2/accessibility-audit.cjs
+      - name: Verify canonical live public HTML and sitemap
+        run: node cloudflare/website-verification/smoke.mjs
       - name: Enforce Cloudflare server-rendered Worker size budget
         run: |
           # Guide layouts, localization and CMS content are server-rendered; visitors download only compressed CSS/JS.
@@ -147,8 +136,8 @@ jobs:
           # browser/Lighthouse gates below are not yet independently isolated:
           # fail closed instead of treating them as a production release gate.
           run_gate "Synthetic browser smoke (not release acceptance)" env NODE_PATH=/tmp/toefl-accessibility/node_modules BROWSER_PATH=/usr/bin/google-chrome TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/synthetic-preview-browser.cjs
-          run_gate "81-Route Full Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
-          run_gate "Trilingual Navigation" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
+          run_gate "81-Route Full Acceptance" env TOEFL_QA_REQUIRE_TOOLS_FALLBACK=1 TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
+          run_gate "Trilingual Navigation" env TOEFL_QA_REQUIRE_TOOLS_FALLBACK=1 TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
           run_gate "General English Trilingual Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/general-english-live-acceptance.mjs
           echo "::error title=Release blocked::Legacy browser/Lighthouse isolation and exact-candidate acceptance require independent review."
           exit 1

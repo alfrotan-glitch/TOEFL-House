@@ -108,14 +108,20 @@ function v2PublicRobots(request){
   const rules=preview?"User-agent: *\nDisallow: /\n":"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /cms/\nDisallow: /login\nDisallow: /logout\nDisallow: /dashboard/\nDisallow: /api/\nDisallow: /tools/\nDisallow: /fa/tools/\nDisallow: /ps/tools/\nSitemap: "+CANONICAL_ORIGIN+"/sitemap.xml\n";
   return new Response(request.method==="HEAD"?null:rules,{status:200,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"}});
 }
+function toolsUnavailable(request){
+  const pathname=new URL(request.url).pathname;
+  const prefix=pathname.startsWith("/fa/")?"/fa/":pathname.startsWith("/ps/")?"/ps/":"/";
+  if(typeof v2PathwayAdvisor==="function")return new Response(null,{status:302,headers:{"Location":prefix+"guides/#pathway-advisor","Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive","X-Content-Type-Options":"nosniff"}});
+  return new Response("Student tools are temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"}});
+}
 async function v2ServeLegacyTools(request,env){
   if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
-  if(!env?.ASSETS)return new Response("Student tools are temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"}});
+  if(!env?.ASSETS)return toolsUnavailable(request);
   const url=new URL(request.url);
   const assetPath=url.pathname.startsWith("/fa/")?"/fa/index.html":url.pathname.startsWith("/ps/")?"/ps/index.html":"/index.html";
   try{
     const asset=await env.ASSETS.fetch(new Request(new URL(assetPath,url.origin),request));
-    if(!asset.ok)return new Response("Student tools are temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"}});
+    if(!asset.ok)return toolsUnavailable(request);
     const headers=new Headers(asset.headers);
     headers.set("X-Robots-Tag","noindex, nofollow, noarchive");
     headers.set("Cache-Control","no-store");
@@ -126,8 +132,8 @@ async function v2ServeLegacyTools(request,env){
       .on("body",{element(element){element.append('<script defer src="'+JS_PATH+'"></script><script defer src="'+TOOLS_BRAND_PATH+'"></script>',{html:true});}})
       .transform(shell);
   }catch(error){
-    console.error("Local student tools asset unavailable",String(error));
-    return new Response("Student tools are temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"}});
+    console.error("Local student tools asset unavailable");
+    return toolsUnavailable(request);
   }
 }
 const CANONICAL_ORIGIN="https://"+CANONICAL;
