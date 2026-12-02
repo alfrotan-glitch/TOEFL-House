@@ -45,9 +45,13 @@ try{
   server.once('exit',code=>{clearTimeout(timer);reject(Error('Synthetic server exited: '+code));});
  });
  console.log(JSON.stringify({kind:'synthetic-network-namespace',interfaces,externalTcp:'ENETUNREACH',preview:'fixture-only'}));
- const browser=spawn(process.execPath,[join(here,'synthetic-preview-browser.cjs')],{env:{...env,TOEFL_QA_BASE:'http://127.0.0.1:'+port},stdio:'inherit'});
- const [code]=await once(browser,'exit');
- if(code!==0)throw Error('Synthetic browser smoke failed');
+ const qaEnv={...env,TOEFL_QA_BASE:'http://127.0.0.1:'+port,TOEFL_QA_CANONICAL:'https://toeflhouse.com',TOEFL_QA_REQUIRE_TOOLS_FALLBACK:'1',TOEFL_QA_REQUIRE_PRACTICAL_GUIDES:'1'};
+ for(const script of ['synthetic-preview-browser.cjs','production-full-acceptance.mjs','final-production-navigation.mjs','general-english-live-acceptance.mjs']){
+  console.log('Running fixture-only check: '+script);
+  const child=spawn(process.execPath,[join(here,script)],{env:qaEnv,stdio:'inherit'});
+  const [code]=await once(child,'exit');
+  if(code!==0)throw Error('Synthetic check failed: '+script);
+ }
 }finally{
  server.kill('SIGTERM');
  if(server.exitCode===null)await once(server,'exit');

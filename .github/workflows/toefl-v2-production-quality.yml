@@ -70,89 +70,48 @@ jobs:
           path: cloudflare/site-v2/dist/_worker.js
           retention-days: 14
 
-  isolated-preview-release-gate:
-    name: Isolated Preview — 81 Routes, Trilingual Browser, WCAG AA & Lighthouse
+  synthetic-preview:
+    name: Network-isolated synthetic browser and 81-route checks
     needs: build-and-unit
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Playwright, Axe-core and Lighthouse 13.6.0
-        run: |
-          npm install --prefix /tmp/toefl-accessibility --no-save playwright-core@1.56.0 axe-core@4.10.3 --silent
-          ln -sfn /tmp/toefl-accessibility /tmp/toefl-dari-browser
-          npm install --prefix /tmp/toefl-lighthouse --no-save lighthouse@13.6.0 chrome-launcher@1.2.0 --silent
-      - name: Compile candidate and baseline preview servers, verify 81 routes, browser UX, WCAG AA & Lighthouse
-        run: |
-          run_gate() {
-            local label="$1"
-            shift
-            if "$@" > /tmp/gate.out 2>&1; then
-              cat /tmp/gate.out
-              echo "::notice title=PASS - ${label}::Verified cleanly"
-            else
-              grep '^::' /tmp/gate.out || true
-              cat /tmp/gate.out >&2
-              local msg
-              msg=$(grep -v '^::' /tmp/gate.out | tail -n 15 | tr '\n' ' ' | cut -c1-900)
-              echo "::error title=FAIL - ${label}::${msg}"
-              exit 1
-            fi
-          }
-
-          node cloudflare/site-v2/build.mjs
-          PORT=8788 node cloudflare/site-v2/preview-server.mjs > /tmp/cand-server.log 2>&1 &
-          CAND_PID=$!
-
-          git fetch origin main:refs/remotes/origin/main --depth=1
-          git worktree add --detach /tmp/baseline-main refs/remotes/origin/main
-          cp cloudflare/site-v2/preview-server.mjs /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs
-          (cd /tmp/baseline-main && node cloudflare/site-v2/build.mjs)
-          PORT=8789 node /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs > /tmp/base-server.log 2>&1 &
-          BASE_PID=$!
-
-          trap "kill $CAND_PID $BASE_PID 2>/dev/null || true" EXIT
-
-          for port in 8788 8789; do
-            ready=0
-            for i in $(seq 1 40); do
-              if curl -fsS "http://127.0.0.1:${port}/__th/health" >/dev/null 2>&1; then
-                ready=1
-                break
-              fi
-              sleep 0.5
-            done
-            if [ "$ready" -ne 1 ]; then
-              echo "::error title=Preview Startup Failed::Port ${port} did not become ready"
-              cat /tmp/cand-server.log /tmp/base-server.log >&2 || true
-              exit 1
-            fi
-          done
-
-          # The synthetic smoke test blocks browser egress and writes. Existing
-          # browser/Lighthouse gates below are not yet independently isolated:
-          # fail closed instead of treating them as a production release gate.
-          run_gate "Synthetic browser smoke (not release acceptance)" env NODE_PATH=/tmp/toefl-accessibility/node_modules BROWSER_PATH=/usr/bin/google-chrome TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/synthetic-preview-browser.cjs
-          run_gate "81-Route Full Acceptance" env TOEFL_QA_REQUIRE_TOOLS_FALLBACK=1 TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
-          run_gate "Trilingual Navigation" env TOEFL_QA_REQUIRE_TOOLS_FALLBACK=1 TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
-          run_gate "General English Trilingual Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/general-english-live-acceptance.mjs
-          echo "::error title=Release blocked::Legacy browser/Lighthouse isolation and exact-candidate acceptance require independent review."
-          exit 1
-
-          run_gate "WCAG 2.1 A/AA Axe Audit" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/accessibility-audit.cjs
-          run_gate "Dari & Pashto Typography Browser QA" env TH_DARI_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/dari-typography-browser.cjs
-          run_gate "World-Class Browser & Interactive Study Tools E2E" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/world-class-browser-qa.cjs
-          run_gate "Lighthouse 13.6.0 Mobile Baseline vs Candidate" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_BASELINE_BASE=http://127.0.0.1:8789 node cloudflare/site-v2/isolated-preview-lighthouse.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
-          name: toefl-v2-isolated-preview-lighthouse
-          path: lighthouse-results/*.json
-          retention-days: 14
-          if-no-files-found: ignore
+          name: toefl-v2-release-worker
+          path: cloudflare/site-v2/dist
+      - name: Install pinned synthetic browser dependencies
+        run: npm install --prefix /tmp/toefl-accessibility --no-save playwright-core@1.56.0 axe-core@4.10.3 --silent
+      - name: Run fixture-only acceptance with no external network
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          # Use the hosted runner's privileged namespace setup only; Node and
+          # Chromium run as the ordinary runner UID with an empty environment.
+          sudo unshare --net -- sh -c '
+            set -eu
+            ip link set lo up
+            exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+              env -i PATH="$3" HOME="$4" TMPDIR="$4" LANG=C.UTF-8 \
+              NODE_PATH=/tmp/toefl-accessibility/node_modules BROWSER_PATH=/usr/bin/google-chrome \
+              "$5" "$6"
+          ' sh "$(id -u)" "$(id -g)" "$PATH" "$tmp" "$(command -v node)" "$PWD/cloudflare/site-v2/network-isolated-smoke.mjs"
+
+  isolated-preview-release-gate:
+    name: Production release hold (not synthetic acceptance)
+    needs: [build-and-unit, synthetic-preview]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Enforce outstanding production qualifications
+        run: |
+          echo "::error title=Release blocked::Approved public CMS projection, complete package and rollback, real preview isolation and exact-candidate acceptance remain required."
+          exit 1
 
   cloudflare-pages-direct-upload:
     name: Stage 25-Asset Direct Upload & Conditional Cloudflare Preview/Production Deploy
