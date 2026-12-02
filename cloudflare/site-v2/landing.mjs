@@ -177,7 +177,13 @@ async function v2FallbackCms(){
  const programs=locale=>ids.map((id,i)=>({id,title:V2_COPY[locale].courseNames[i]||V2_COPY[locale].onlineLabel,summary:V2_ADMISSIONS_FACTS[locale][id],duration:duration[locale][i]||({en:"By arrangement",fa:"با هماهنگی قبلی",ps:"له همغږۍ سره"}[locale])}));
  return {main:{locales:{en:{programs:programs("en")},fa:{programs:programs("fa")}},media:{},timetable:{}},pashto:{programs:programs("ps")},revision:0,psRevision:0,cmsStatus:"fallback"};
 }
+function v2SignedCms(){
+ const snapshot=structuredClone(V2_SIGNED_PUBLIC_SNAPSHOT);
+ for(const locale of Object.values(snapshot.locales))v2OnlineProgramCopy(locale);
+ return {main:{locales:{en:snapshot.locales.en,fa:snapshot.locales.fa},media:{},timetable:snapshot.timetable||{}},pashto:snapshot.locales.ps,revision:snapshot.revision,psRevision:snapshot.psRevision,updatedAt:snapshot.updatedAt,cmsStatus:"connected"};
+}
 async function v2Cms(env){
+ if(V2_SIGNED_PUBLIC_SNAPSHOT!==null)return v2SignedCms();
  if(!env?.CMS_DB)return v2FallbackCms();
  try{
   const [main,ps]=await Promise.all([

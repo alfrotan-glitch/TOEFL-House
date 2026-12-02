@@ -8,6 +8,12 @@
 async function v2PublicContent(request,env){
  if(!["GET","HEAD"].includes(request.method))return null;
  const headers=new Headers({"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow, noarchive"});
+ if(V2_SIGNED_PUBLIC_SNAPSHOT!==null){
+  const approved=v2SignedCms();
+  const body=JSON.stringify({locales:{...approved.main.locales,ps:approved.pashto},media:approved.main.media,timetable:approved.main.timetable,revision:approved.revision,psRevision:approved.psRevision,updatedAt:approved.updatedAt,cmsStatus:"connected"});
+  headers.set("Content-Language","en");
+  return new Response(request.method==="HEAD"?null:body,{status:200,headers});
+ }
  if(!env?.CMS_DB)return new Response(JSON.stringify({error:"Public content temporarily unavailable"}),{status:503,headers});
  try{
   const [main,ps]=await Promise.all([

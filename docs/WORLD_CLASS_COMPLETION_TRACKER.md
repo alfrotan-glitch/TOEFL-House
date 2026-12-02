@@ -7,6 +7,8 @@
 **Candidate evidence:** 192 offline tests reported at `3783a5b`; exact latest CI still required. Cloudflare deployment metadata matches all 25 historical asset provider IDs, not independently verified bytes.  
 **Google:** owner supplied Search Console evidence of successful sitemap with 81 discovered URLs and available homepage; indexing not yet confirmed.
 
+Candidate engineering: the signed-snapshot build option now supplies public SSR and API without accessing private CMS_DB when a trusted signature is present. No production trust keys or approved content are configured. Legacy build remains unqualified, and draft media compatibility is unresolved. Exact CI pending.
+
 Release gates: approved public CMS values and consumer parity; coordinated conversion privacy; complete asset/rollback integrity; isolated real preview and exact-candidate acceptance. See [release hold](RELEASE_HOLD_AND_PREVIEW.md). Previous reports and scores remain in Git history, not current acceptance claims.
 
 ### Operational blocker work — code revision `3783a5b2ecc5aab161e53c17e564b602f0a98113`
