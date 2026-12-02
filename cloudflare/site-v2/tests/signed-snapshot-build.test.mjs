@@ -26,7 +26,12 @@ test('signed build isolates public SSR and API from private CMS; untrusted or ch
   await writeFile(snapshot,json);await writeFile(signature,sig);
   const env={...process.env,SOURCE_DATE_EPOCH:'1796083200',TOEFL_PUBLIC_SNAPSHOT_FILE:snapshot,TOEFL_PUBLIC_SNAPSHOT_SIGNATURE_FILE:signature};
   const build=(extra={})=>spawnSync(process.execPath,['cloudflare/site-v2/build.mjs'],{cwd:dir,encoding:'utf8',env:{...env,...extra}});
-  let result=build();assert.notEqual(result.status,0);assert.match(result.stderr,/Public snapshot approval rejected/);
+  let result=build({TOEFL_BUILD_PURPOSE:'release-candidate',TOEFL_PUBLIC_SNAPSHOT_FILE:''});
+  assert.notEqual(result.status,0);assert.match(result.stderr,/Release candidate requires signed public snapshot/);
+  result=build({TOEFL_BUILD_PURPOSE:'release-candidate',SOURCE_DATE_EPOCH:''});
+  assert.notEqual(result.status,0);assert.match(result.stderr,/Release candidate requires signed public snapshot/);
+  result=build({TOEFL_BUILD_PURPOSE:'unexpected'});assert.notEqual(result.status,0);assert.match(result.stderr,/Invalid TOEFL_BUILD_PURPOSE/);
+  result=build();assert.notEqual(result.status,0);assert.match(result.stderr,/Public snapshot approval rejected/);
   await assert.rejects(readFile(output),{code:'ENOENT'});
   result=build({TOEFL_PUBLIC_SNAPSHOT_SIGNATURE_FILE:''});assert.notEqual(result.status,0);assert.match(result.stderr,/Both public snapshot/);
   // Trust is injected only into a disposable test copy, never via a request or snapshot.
@@ -37,8 +42,8 @@ test('signed build isolates public SSR and API from private CMS; untrusted or ch
   await writeFile(snapshot,json.replace('Synthetic approved summary','Changed after signature'));
   result=build();assert.notEqual(result.status,0);assert.match(result.stderr,/Public snapshot approval rejected/);
   await assert.rejects(readFile(output),{code:'ENOENT'});
-  await writeFile(snapshot,json);result=build();assert.equal(result.status,0,result.stderr);
-  assert.equal(JSON.parse(result.stdout).publicContentMode,'signed-snapshot');
+  await writeFile(snapshot,json);result=build({TOEFL_BUILD_PURPOSE:'release-candidate'});assert.equal(result.status,0,result.stderr);
+  assert.equal(JSON.parse(result.stdout).publicContentMode,'signed-snapshot');assert.equal(JSON.parse(result.stdout).buildPurpose,'release-candidate');
   const {default:worker}=await import(pathToFileURL(output).href);
   let reads=0;const bindings={CMS_DB:{prepare(){reads++;throw Error('PRIVATE_DB_MUST_NOT_BE_READ');}}};
   const origin='https://toeflhouse.com';
@@ -49,6 +54,15 @@ test('signed build isolates public SSR and API from private CMS; untrusted or ch
   const api=await worker.fetch(new Request(origin+'/api/content'),bindings);assert.equal(api.status,200);
   const body=await api.json();assert.equal(body.revision,42);assert.equal(body.psRevision,43);assert.equal(body.locales.en.programs[0].summary,'Synthetic approved summary');assert.deepEqual(body.media,{});
   const head=await worker.fetch(new Request(origin+'/api/content',{method:'HEAD'}),bindings);assert.equal(head.status,200);assert.equal(await head.text(),'');
+  let assetReads=0;
+  const oldAssets={ASSETS:{fetch(){assetReads++;return new Response('historical private fixture');}},LEGACY_CMS:{fetch(){assetReads++;throw Error('Legacy service must not be called');}}};
+  for(const host of [origin,'https://preview.invalid','https://toeflhouse.pages.dev']){
+   for(const method of ['GET','HEAD']){
+    const res=await worker.fetch(new Request(host+'/default-content.json?old=1',{method}),oldAssets);
+    assert.equal(res.status,410);assert.equal(res.headers.get('cache-control'),'no-store');assert.equal(await res.text(),'');
+   }
+  }
+  assert.equal(assetReads,0);
   assert.equal(reads,0);
  }finally{await rm(dir,{recursive:true,force:true});}
 });

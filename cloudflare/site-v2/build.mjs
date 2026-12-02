@@ -60,6 +60,9 @@ const guides="const V2_PRACTICE_JS="+JSON.stringify(practiceJs)+";\nconst V2_PRA
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
 const snapshotFile=process.env.TOEFL_PUBLIC_SNAPSHOT_FILE;
 const signatureFile=process.env.TOEFL_PUBLIC_SNAPSHOT_SIGNATURE_FILE;
+const buildPurpose=process.env.TOEFL_BUILD_PURPOSE??"development";
+if(!["development","release-candidate"].includes(buildPurpose))throw Error("Invalid TOEFL_BUILD_PURPOSE");
+if(buildPurpose==="release-candidate"&&(!snapshotFile||!signatureFile||!process.env.SOURCE_DATE_EPOCH))throw Error("Release candidate requires signed public snapshot and pinned SOURCE_DATE_EPOCH");
 let signedSnapshot=null;
 if(snapshotFile!==undefined||signatureFile!==undefined){
  if(!snapshotFile||!signatureFile)throw Error("Both public snapshot and signature files are required");
@@ -107,6 +110,9 @@ const render=[
 '      const llmsBody=v2LlmsManifest(url.pathname==="/llms-full.txt");',
 '      return new Response(request.method==="HEAD"?null:llmsBody,{status:200,headers:llmsHeaders});',
 '    }',
+'    if(V2_SIGNED_PUBLIC_SNAPSHOT!==null&&url.pathname==="/default-content.json"){',
+'      return new Response(null,{status:["GET","HEAD"].includes(request.method)?410:405,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive","X-Content-Type-Options":"nosniff","Allow":"GET, HEAD"}});',
+'    }',
 '    if(url.pathname==="/api/content"&&["GET","HEAD"].includes(request.method)){',
 '      return v2PublicContent(request,env);',
 '    }',
@@ -150,4 +156,4 @@ main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length)
 if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2AcademicEnglishPage")||!main.includes("function v2SpecialProgramPage")||!main.includes("async function v2Home")||!main.includes("function v2NotFound")||!main.includes("const homeLocale=")||!main.includes("function v2Guides")||!main.includes("function v2PublicContent")||!main.includes("function v2PublicSitemap")||!main.includes("function v2LlmsManifest")||!main.includes("function studentToolsRedirect")||!main.includes("env.LEGACY_CMS.fetch")||!main.includes("Never proxy to the retired Pages origin"))throw Error("Build missing new routes");
 await mkdir(join(here,"dist"),{recursive:true});
 await writeFile(join(here,"dist/_worker.js"),main);
-console.log(JSON.stringify({output:"dist/_worker.js",bytes:Buffer.byteLength(main),assetRevision,buildDate,cssBytes:Buffer.byteLength(css),clientBytes:Buffer.byteLength(js),retiredOriginProxy:false,publicContentMode:signedSnapshot?"signed-snapshot":"legacy-unqualified"}));
+console.log(JSON.stringify({output:"dist/_worker.js",bytes:Buffer.byteLength(main),assetRevision,buildDate,cssBytes:Buffer.byteLength(css),clientBytes:Buffer.byteLength(js),retiredOriginProxy:false,buildPurpose,publicContentMode:signedSnapshot?"signed-snapshot":"legacy-unqualified"}));
