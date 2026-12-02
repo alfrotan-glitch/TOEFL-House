@@ -18,7 +18,7 @@ test('all 81 public pages preserve canonical and reciprocal language alternates'
  for(const suffix of suffixes)for(const [,prefix] of locales){
   const path=prefix+suffix,response=await worker.fetch(new Request(origin+path),env);
   assert.equal(response.status,200,path);assert.doesNotMatch(response.headers.get('x-robots-tag')||'',/noindex/i);
-  const html=await response.text();assert.doesNotMatch(html,/<meta\s+name=["']robots["'][^>]*noindex/i,path);
+  const html=await response.text();assert.doesNotMatch(html,/(?:toeflhouse\.pages\.dev|the-toefl-house\.pages\.dev)/i,path+' exposes an old public host');assert.doesNotMatch(html,/<meta\s+name=["']robots["'][^>]*noindex/i,path);
   const canonical=[...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?\s*>/g)].map(x=>x[1]);
   assert.deepEqual(canonical,[origin+path],path);
   const alternates=[...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*\/?\s*>/g)].map(x=>({lang:x[1],href:x[2]}));

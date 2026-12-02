@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.com").replace(/\/$/,"");
-const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
-const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
-assert.ok(["https://toeflhouse.com","https://toeflhouse.pages.dev"].includes(expectedOrigin),"Unexpected canonical origin fixture");
+const production=base==="https://toeflhouse.com";
+const expectedOrigin=process.env.TOEFL_QA_CANONICAL||"https://toeflhouse.com";
+assert.equal(expectedOrigin,"https://toeflhouse.com","Only the official domain is canonical");
 const cases=[
 {path:"/fa/courses/toefl-preparation/",paths:["/courses/toefl-preparation/","/fa/courses/toefl-preparation/","/ps/courses/toefl-preparation/","/fa/#programs"],lang:"fa-AF"},
 {path:"/ps/courses/special-speaking/",paths:["/courses/special-speaking/","/fa/courses/special-speaking/","/ps/courses/special-speaking/","/ps/#programs"],lang:"ps-AF"},

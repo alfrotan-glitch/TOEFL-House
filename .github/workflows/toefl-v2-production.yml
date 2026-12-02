@@ -25,5 +25,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify 39 sitemap pages, indexability, CMS, admin, legacy and V2 assets
+      - name: Verify canonical sitemap, indexability, CMS, admin and required assets
         run: node cloudflare/site-v2/production-full-acceptance.mjs
