@@ -4,6 +4,8 @@ on:
     paths:
       - 'cloudflare/website-verification/verify-public-assets.py'
       - 'cloudflare/website-verification/pages-static-manifest.json'
+      - 'cloudflare/website-verification/asset-dispositions.json'
+      - 'cloudflare/site-v2/campus-assets/**'
       - '.github/workflows/toefl-public-asset-integrity.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +28,16 @@ jobs:
         run: |
           set -o pipefail
           python cloudflare/website-verification/verify-public-assets.py | tee public-asset-integrity.json
+      - name: Stage pinned public assets only
+        run: python cloudflare/website-verification/verify-public-assets.py --stage-public-assets
+      - name: Probe six public HTML paths without retaining content
+        run: python cloudflare/website-verification/verify-public-assets.py --probe-html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-public-assets-only
+          path: verified-public-assets/
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
