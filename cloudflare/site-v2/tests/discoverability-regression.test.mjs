@@ -45,7 +45,7 @@ test('sitemap XML and text enumerate exactly 81 canonical pages with reciprocal 
 
 test('robots policy keeps public paths crawlable, private paths excluded and canonical sitemap',async()=>{
  const response=await worker.fetch(new Request(origin+'/robots.txt'),env);
- assert.equal(response.status,200);assert.equal(await response.text(),['User-agent: *','Allow: /','Disallow: /admin/','Disallow: /cms/','Disallow: /login','Disallow: /logout','Disallow: /dashboard/','Disallow: /api/','Disallow: /tools/','Disallow: /fa/tools/','Disallow: /ps/tools/','Sitemap: '+origin+'/sitemap.xml',''].join('\n'));
+ assert.equal(response.status,200);assert.equal(await response.text(),['User-agent: *','Allow: /','Disallow: /admin/','Disallow: /cms/','Disallow: /login','Disallow: /logout','Disallow: /dashboard/','Disallow: /api/','Sitemap: '+origin+'/sitemap.xml',''].join('\n'));
  const head=await worker.fetch(new Request(origin+'/robots.txt',{method:'HEAD'}),env);assert.equal(head.status,200);assert.equal(await head.text(),'');
 });
 
@@ -57,4 +57,16 @@ test('all 324 alias GET and HEAD redirects preserve path and legitimate campaign
   assert.equal(response.status,301,method+' '+host+path);assert.equal(response.headers.get('location'),origin+path);checked++;
  }
  assert.equal(checked,324);
+});
+
+test('compiled site redirects retired tools to working same-language guides',async()=>{
+ const fail=()=>{throw Error('Retired tools must not access old asset or CMS services');};
+ for(const [,prefix] of locales){
+  const r=await worker.fetch(new Request(origin+prefix+'tools/'),{ASSETS:{fetch:fail},LEGACY_CMS:{fetch:fail}});
+  assert.equal(r.status,302);
+  assert.equal(r.headers.get('location'),prefix+'guides/#pathway-advisor');
+  const target=await worker.fetch(new Request(new URL(r.headers.get('location'),origin)),env);
+  assert.equal(target.status,200);
+  assert.match(await target.text(),/id="pathway-advisor"/);
+ }
 });
