@@ -18,8 +18,9 @@ test('historical disposition inventory accounts for every preserved provider-man
  assert.equal(verified.length,18);
  for(const item of verified){const e=item.independentEvidence;assert.equal(e.providerId,historic.files[item.path]);assert.match(e.sha256,/^[a-f0-9]{64}$/);assert.ok(Number.isSafeInteger(e.bytes)&&e.bytes>0);}
  assert.equal(review.entries.filter(x=>x.classification==='unresolved-historical-asset').length,7);
+ for(const path of ['/404.html','/fa/404.html','/ps/404.html'])assert.equal(review.entries.find(x=>x.path===path).proposedDisposition,'candidate-ssr-not-found');
  for(const path of ['/index.html','/fa/index.html','/ps/index.html']){
   const item=review.entries.find(x=>x.path===path);
-  assert.equal(item.classification,'unresolved-historical-asset');assert.equal(item.proposedDisposition,'retain-or-replace-tools');
+  assert.equal(item.classification,'unresolved-historical-asset');assert.equal(item.proposedDisposition,'candidate-redirect-to-current-home');
  }
 });

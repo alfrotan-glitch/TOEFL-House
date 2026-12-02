@@ -137,6 +137,14 @@ export default {
     if(url.pathname==="/sitemap.xml"&&["GET","HEAD"].includes(request.method))return v2PublicSitemap(request);
     if(url.pathname==="/sitemap.txt"&&["GET","HEAD"].includes(request.method))return v2PublicSitemap(request,"text");
     if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname))return studentToolsRedirect(request);
+    // Historical document URLs are compatibility routes, not a second application.
+    const oldDocument=/^\/(?:fa\/|ps\/)?(index|404)\.html$/.exec(url.pathname);
+    if(oldDocument){
+      if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{"Allow":"GET, HEAD","Cache-Control":"no-store"}});
+      if(oldDocument[1]==="index")return new Response(null,{status:302,headers:{"Location":url.pathname.slice(0,-"index.html".length),"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive","X-Content-Type-Options":"nosniff"}});
+      if(typeof v2NotFound==="function")return v2NotFound(request);
+      return new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"}});
+    }
     const legacyCmsPath=/^\/(?:admin|api\/admin|api\/owner\/setup|owner\/setup|owner\/setup\.js)(?:\/|$)/i.test(url.pathname);
     const legacyMediaPath=url.pathname.startsWith("/media/");
     if(CAMPUS_PUBLIC_PATHS.has(url.pathname))return campusPublicAsset(request,env);
@@ -168,11 +176,8 @@ export default {
     if(url.pathname===JS_PATH)return staticResponse(request,CLIENT_JS,"application/javascript; charset=utf-8");
     if(url.pathname===CSS_PATH)return staticResponse(request,STYLE+GUIDE_A11Y_STYLE,"text/css; charset=utf-8");
     if(url.pathname==="/__th/health")return staticResponse(request,JSON.stringify({service:"toefl-house-edge-upgrade",version:1,pinned:"2026-11-09"}),"application/json; charset=utf-8");
-    // Serve unchanged hashed static files locally; never proxy binary/font assets unnecessarily.
-    if(["GET","HEAD"].includes(request.method)&&env&&env.ASSETS&&(
-      url.pathname.startsWith("/assets/")||url.pathname==="/default-content.json"||
-      /^\/(?:fa\/|ps\/)?(?:index|404)\.html$/.test(url.pathname)
-    )){
+    // Historical content JSON remains separately held for CMS consumer review.
+    if(["GET","HEAD"].includes(request.method)&&env?.ASSETS&&url.pathname==="/default-content.json"){
       const asset=await env.ASSETS.fetch(request);
       if(asset.ok)return asset;
     }

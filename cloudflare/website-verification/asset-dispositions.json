@@ -1,13 +1,13 @@
 {
   "schemaVersion": "historical-asset-disposition-v1",
   "historicalManifest": "cloudflare/website-verification/pages-static-manifest.json",
-  "note": "18 public asset responses matched historical provider IDs in independent CI; seven HTML/content paths remain unresolved. This is not a full deployment package or proof of licensing.",
+  "note": "18 public historical assets verified; six historical HTML paths have candidate native routing replacements. One historical content JSON remains under review. This is not a complete deployment or rollback package.",
   "entries": [
     {
       "path": "/404.html",
       "classification": "unresolved-historical-asset",
-      "proposedDisposition": "candidate-retire",
-      "reason": "SSR handles ordinary not-found pages; direct path, external consumers and rollback still require review."
+      "proposedDisposition": "candidate-ssr-not-found",
+      "reason": "Candidate routes use the current not-found response, not historical HTML. Historical bytes and rollback remain unverified."
     },
     {
       "path": "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg",
@@ -252,32 +252,32 @@
     {
       "path": "/fa/404.html",
       "classification": "unresolved-historical-asset",
-      "proposedDisposition": "candidate-retire",
-      "reason": "SSR handles ordinary not-found pages; direct path, external consumers and rollback still require review."
+      "proposedDisposition": "candidate-ssr-not-found",
+      "reason": "Candidate routes use the current not-found response, not historical HTML. Historical bytes and rollback remain unverified."
     },
     {
       "path": "/fa/index.html",
       "classification": "unresolved-historical-asset",
-      "proposedDisposition": "retain-or-replace-tools",
-      "reason": "Legacy tools loads this locale shell; require verified bytes or an authorized compatible replacement and rollback."
+      "proposedDisposition": "candidate-redirect-to-current-home",
+      "reason": "Candidate routes redirect to the localized SSR homepage without reading historical HTML. Historical bytes and provider-side rollback remain unverified."
     },
     {
       "path": "/index.html",
       "classification": "unresolved-historical-asset",
-      "proposedDisposition": "retain-or-replace-tools",
-      "reason": "Legacy tools loads this locale shell; require verified bytes or an authorized compatible replacement and rollback."
+      "proposedDisposition": "candidate-redirect-to-current-home",
+      "reason": "Candidate routes redirect to the localized SSR homepage without reading historical HTML. Historical bytes and provider-side rollback remain unverified."
     },
     {
       "path": "/ps/404.html",
       "classification": "unresolved-historical-asset",
-      "proposedDisposition": "candidate-retire",
-      "reason": "SSR handles ordinary not-found pages; direct path, external consumers and rollback still require review."
+      "proposedDisposition": "candidate-ssr-not-found",
+      "reason": "Candidate routes use the current not-found response, not historical HTML. Historical bytes and rollback remain unverified."
     },
     {
       "path": "/ps/index.html",
       "classification": "unresolved-historical-asset",
-      "proposedDisposition": "retain-or-replace-tools",
-      "reason": "Legacy tools loads this locale shell; require verified bytes or an authorized compatible replacement and rollback."
+      "proposedDisposition": "candidate-redirect-to-current-home",
+      "reason": "Candidate routes redirect to the localized SSR homepage without reading historical HTML. Historical bytes and provider-side rollback remain unverified."
     }
   ]
 }

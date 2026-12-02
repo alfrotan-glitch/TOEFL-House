@@ -70,3 +70,23 @@ test('compiled site redirects retired tools to working same-language guides',asy
   assert.match(await target.text(),/id="pathway-advisor"/);
  }
 });
+
+test('historical HTML documents never load old application assets',async()=>{
+ const reject=()=>{throw Error('Historical HTML must not access static or CMS bindings');};
+ const bindings={ASSETS:{fetch:reject},LEGACY_CMS:{fetch:reject}};
+ for(const [,prefix] of locales){
+  for(const method of ['GET','HEAD']){
+   const index=await worker.fetch(new Request(origin+prefix+'index.html?discard=1',{method}),bindings);
+   assert.equal(index.status,302);
+   assert.equal(index.headers.get('location'),prefix);
+   assert.equal(index.headers.get('cache-control'),'no-store');
+   assert.equal(await index.text(),'');
+   const missing=await worker.fetch(new Request(origin+prefix+'404.html',{method}),bindings);
+   assert.equal(missing.status,404);
+   assert.match(missing.headers.get('x-robots-tag')||'',/noindex/);
+   if(method==='HEAD')assert.equal(await missing.text(),'');
+  }
+  const home=await worker.fetch(new Request(origin+prefix),env);
+  assert.equal(home.status,200);
+ }
+});
