@@ -11,7 +11,7 @@ import {DRAFT_SCHEMA_VERSION} from '../../cms-readiness/draft-public-projection.
 const root=join(dirname(fileURLToPath(import.meta.url)),'../../..');
 const ids=['general-english','academic-english','toefl-preparation','special-speaking','professional-writing','teacher-training','online-individual-zoom'];
 function fixture(){
- const locale=()=>({programs:ids.map(id=>({id,title:'Synthetic public title',summary:'Synthetic approved summary',duration:'Synthetic duration'}))});
+ const locale=()=>({programs:ids.map(id=>({id,title:'Synthetic public title',summary:'Synthetic approved summary',duration:'Synthetic duration',subtitle:'Synthetic subtitle',details:'Synthetic course details',schedule:'Synthetic schedule'}))});
  return {schemaVersion:DRAFT_SCHEMA_VERSION,locales:{en:locale(),fa:locale(),ps:locale()},revision:42,psRevision:43,updatedAt:'2026-01-01T00:00:00.000Z'};
 }
 test('signed build isolates public SSR and API from private CMS; untrusted or changed snapshots fail',async()=>{
@@ -52,7 +52,7 @@ test('signed build isolates public SSR and API from private CMS; untrusted or ch
   assert.equal(urls.length,81);
   for(const url of urls){const response=await worker.fetch(new Request(url),bindings);assert.equal(response.status,200,url);assert.doesNotMatch(await response.text(),/PRIVATE_DB_MUST_NOT_BE_READ/);}
   const api=await worker.fetch(new Request(origin+'/api/content'),bindings);assert.equal(api.status,200);
-  const body=await api.json();assert.equal(body.revision,42);assert.equal(body.psRevision,43);assert.equal(body.locales.en.programs[0].summary,'Synthetic approved summary');assert.deepEqual(body.media,{});
+  const body=await api.json();assert.equal(body.revision,42);assert.equal(body.psRevision,43);assert.equal(body.locales.en.programs[0].summary,'Synthetic approved summary');assert.deepEqual(body.media,{});assert.equal(body.locales.en.programs[0].details,'Synthetic course details');assert.equal(body.locales.ps.programs[0].schedule,'Synthetic schedule');
   const head=await worker.fetch(new Request(origin+'/api/content',{method:'HEAD'}),bindings);assert.equal(head.status,200);assert.equal(await head.text(),'');
   let assetReads=0;
   const oldAssets={ASSETS:{fetch(){assetReads++;return new Response('historical private fixture');}},LEGACY_CMS:{fetch(){assetReads++;throw Error('Legacy service must not be called');}}};

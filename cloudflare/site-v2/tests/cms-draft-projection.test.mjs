@@ -100,3 +100,18 @@ test('draft fields preserve representative SSR and legacy API behavior for synth
  const after=await worker.fetch(new Request('https://toeflhouse.com/api/content'),candidate);
  assert.deepEqual(await after.json(),await before.json());
 });
+
+test('explicitly curated extended course fields survive approval without permitting unknown nested fields',async()=>{
+ const x=fixture();
+ const fields={subtitle:'Synthetic subtitle',details:'Synthetic course details',footer:'Synthetic footer',group:'Synthetic group',levels:'Synthetic levels',recommendedFor:'Synthetic audience',schedule:'Synthetic schedule'};
+ for(const locale of ['en','fa'])Object.assign(x.locales[locale].programs[0],fields);
+ Object.assign(x.locales.ps.programs[0],{subtitle:'Synthetic subtitle',recommended:'Synthetic audience'});
+ const output=await draftProjectCuratedContent(encode(x),ok);
+ assert.equal(output.status,'approved-by-verifier');assert.deepEqual(output.payload,x);
+ for(const bad of [{details:{text:'fixture'}},{schedule:'<script>fixture</script>'},{recommended:42},{footer:'x'.repeat(1001)},{privateNote:'not public'}]){
+  const changed=fixture();Object.assign(changed.locales.en.programs[0],bad);
+  assert.deepEqual(await draftProjectCuratedContent(encode(changed),ok),{status:'not-published'});
+ }
+ const previous=fixture();previous.schemaVersion='toefl-public-content-draft-2';
+ assert.deepEqual(await draftProjectCuratedContent(encode(previous),ok),{status:'not-published'});
+});

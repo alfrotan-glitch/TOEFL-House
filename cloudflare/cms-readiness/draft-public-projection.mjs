@@ -6,7 +6,7 @@
  */
 import {createHash} from 'node:crypto';
 
-export const DRAFT_SCHEMA_VERSION='toefl-public-content-draft-2';
+export const DRAFT_SCHEMA_VERSION='toefl-public-content-draft-3';
 const IDS=Object.freeze(['general-english','academic-english','toefl-preparation','special-speaking','professional-writing','teacher-training','online-individual-zoom']);
 const MAX_BYTES=500_000;
 const INVALID=Object.freeze({status:'not-published'});
@@ -20,9 +20,11 @@ function text(value,max){
  return typeof value==='string'&&value.length>0&&value.length<=max&&value.trim().length>0&&
   !/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069<>]/u.test(value);
 }
+const PROGRAM_PUBLIC_TEXT=Object.freeze({subtitle:300,details:4000,footer:1000,group:200,levels:500,recommendedFor:1000,recommended:1000,schedule:1000});
 function program(value){
- if(!exactObject(value,['id','title','summary','duration'],['highlights']))return false;
+ if(!exactObject(value,['id','title','summary','duration'],['highlights',...Object.keys(PROGRAM_PUBLIC_TEXT)]))return false;
  return IDS.includes(value.id)&&text(value.title,200)&&text(value.summary,1000)&&text(value.duration,200)&&
+  Object.entries(PROGRAM_PUBLIC_TEXT).every(([key,max])=>!Object.hasOwn(value,key)||text(value[key],max))&&
   (!Object.hasOwn(value,'highlights')||(Array.isArray(value.highlights)&&value.highlights.length<=6&&value.highlights.every(x=>text(x,300))));
 }
 function faq(value){
