@@ -387,6 +387,7 @@ test("All 81 canonical trilingual routes, all 324 alias redirects, preview read-
   const engagementJs = await (
     await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/__th/engagement-v1.js"), env())
   ).text();
-  assert.match(engagementJs, /if\(location\.hostname!=="toeflhouse\.com"&&location\.hostname!=="toeflhouse\.pages\.dev"\)\s*return;/);
+  assert.match(engagementJs, /if\(location\.hostname!=="toeflhouse\.com"\)\s*return;/);
+  assert.doesNotMatch(engagementJs, /(?:toeflhouse\.pages\.dev|the-toefl-house\.pages\.dev)/i);
 });
 
