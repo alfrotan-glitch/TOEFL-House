@@ -18,12 +18,14 @@ permissions:
 
 jobs:
   verify-site:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Verify the live English, Dari, Pashto and admissions pages
+      - name: Test public-only smoke contract without network
+        run: node --test cloudflare/website-verification/smoke.test.mjs
+      - name: Verify canonical live English, Dari, Pashto and admissions pages
         run: node cloudflare/website-verification/smoke.mjs
