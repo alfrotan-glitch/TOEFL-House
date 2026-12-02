@@ -9,7 +9,7 @@
 
 Candidate engineering: the signed-snapshot build option now supplies public SSR and API without accessing private CMS_DB when a trusted signature is present. No production trust keys or approved content are configured. Legacy build remains unqualified, and draft media compatibility is unresolved. At `3625ede`, redesign safety passed 162/162 including signed build isolation; five of six CI workflows passed, release hold remains.
 
-Asset integrity verification now reproduces the official provider hash for the 18 public static paths; seven HTML/content paths are excluded pending review. Actual match results pending.
+Asset integrity verification now reproduces the official provider hash for the 18 public static paths; seven HTML/content paths are excluded pending review. CI 46822346947 verified 18/18, zero mismatches or unavailable responses; SHA-256 and sizes recorded in the existing asset disposition inventory. Seven excluded paths still require qualification.
 
 Release gates: approved public CMS values and consumer parity; coordinated conversion privacy; complete asset/rollback integrity; isolated real preview and exact-candidate acceptance. See [release hold](RELEASE_HOLD_AND_PREVIEW.md). Previous reports and scores remain in Git history, not current acceptance claims.
 
