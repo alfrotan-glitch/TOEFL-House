@@ -80,3 +80,69 @@ export async function waitForPreview(base,{attempts=24,intervalMs=5000,
  }
  throw Error("Immutable preview not ready after "+attempts+" attempts: "+last);
 }
+
+
+// A passing sitemap/robots probe does not prove that every page is being
+// served by the new Worker. Require two complete consecutive clean sweeps
+// before the unchanged full QA, using only the immutable candidate origin.
+export async function waitForPreviewRoutes(base,{
+ fetchImpl=fetch,sleep=delay,report=message=>console.log(message),
+ now=()=>Date.now(),budgetMs=180000,intervalMs=5000,attempts=12
+}={}){
+ const parsed=new URL(base);
+ if(parsed.origin!==base||parsed.protocol!=="https:"||parsed.port||
+    !/^[a-f0-9]{8}\.toeflhouse\.pages\.dev$/.test(parsed.hostname)||
+    parsed.username||parsed.password)throw Error("Invalid immutable Pages preview origin");
+ if(!Number.isInteger(budgetMs)||budgetMs<1||budgetMs>180000||
+    !Number.isInteger(attempts)||attempts<2||attempts>12||
+    !Number.isInteger(intervalMs)||intervalMs<0||intervalMs>5000)
+  throw Error("Invalid route readiness bounds");
+ const deadline=now()+budgetMs;
+ const request=async(path)=>{
+  const left=deadline-now();
+  if(left<=0)throw Error("Preview route readiness deadline exceeded");
+  return fetchImpl(base+path,{redirect:"manual",cache:"no-store",
+   signal:AbortSignal.timeout(Math.max(1,Math.min(left,8000)))});
+ };
+ const sitemap=await request("/sitemap.xml");
+ if(sitemap.status!==200)throw Error("Route readiness sitemap HTTP "+sitemap.status);
+ const urls=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
+ if(urls.length!==81||new Set(urls.map(u=>u.href)).size!==81||
+    urls.some(u=>u.origin!=="https://toeflhouse.com"||u.search||u.hash||
+      u.username||u.password||!/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)))
+  throw Error("Invalid route readiness sitemap");
+ let consecutive=0;
+ for(let attempt=1;attempt<=attempts&&now()<deadline;attempt++){
+  const failures=[];
+  // Low parallelism bounds edge and runner pressure.
+  for(let offset=0;offset<urls.length&&now()<deadline;offset+=6){
+   const batch=urls.slice(offset,offset+6);
+   const results=await Promise.all(batch.map(async u=>{
+    let response,html;
+    try{
+     response=await request(u.pathname);
+     if(response.status===200)html=await response.text();
+     else if(response.body)await response.body.cancel().catch(()=>{});
+    }catch{return u.pathname+" network/deadline failure";}
+    if(response.status!==200)return u.pathname+" HTTP "+response.status;
+    const canonical=html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    if(!/text\/html/i.test(response.headers.get("content-type")||"")||
+       !/\bnoindex\b/i.test(response.headers.get("x-robots-tag")||"")||
+       canonical!==u.href||!html.includes("/__th/v2/site.css"))
+     return u.pathname+" candidate identity mismatch";
+    return null;
+   }));
+   failures.push(...results.filter(Boolean));
+   if(offset+batch.length<urls.length&&now()>=deadline)
+    failures.push("incomplete sweep: deadline exceeded");
+  }
+  report("Preview routes sweep "+attempt+": "+failures.length+" failures"+
+   (failures.length?" — "+failures.slice(0,12).join("; "):""));
+  if(!failures.length&&now()<deadline){
+   consecutive++;
+   if(consecutive===2)return;
+  }else consecutive=0;
+  if(attempt<attempts&&now()<deadline)await sleep(Math.min(intervalMs,deadline-now()));
+ }
+ throw Error("Immutable preview routes not consistently ready; production unchanged");
+}

@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { waitForPreview } from "./pages-preview-readiness.mjs";
+import { waitForPreview, waitForPreviewRoutes } from "./pages-preview-readiness.mjs";
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const dist=path.join(here,"dist"), bundle=path.join(dist,"pages-direct-upload");
@@ -118,6 +118,7 @@ const preview=await deploy(previewBranch);
 const previewOrigin=preview.url.replace(/\/$/,"");
 console.log("Checking immutable preview readiness: "+preview.id+" / "+previewOrigin);
 await waitForPreview(previewOrigin);
+await waitForPreviewRoutes(previewOrigin);
 await qa(previewOrigin,false);
 currentMain();
 const prior=await api();verifyProject(prior);
