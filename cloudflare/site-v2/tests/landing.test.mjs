@@ -1542,3 +1542,16 @@ test("Campus internal binding uses sanitized exact image paths and preserves pre
  const denied=await worker.fetch(new Request("https://toeflhouse.com"+p,{method:"POST"}),e);assert.equal(denied.status,405);assert.equal(seen.length,count);
  const prev=await worker.fetch(new Request("https://candidate.toeflhouse.pages.dev"+p,{method:"HEAD"}),e);assert.equal(prev.status,200);assert.match(prev.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await prev.text(),"");
 });
+
+test("redundant admissions defaults redirect to each canonical locale, preserving real choices",async()=>{
+ for(const path of ["/admissions/","/fa/admissions/","/ps/admissions/"]){
+  for(const method of ["GET","HEAD"]){
+   const r=await worker.fetch(new Request("https://toeflhouse.com"+path+"?format=campus&when=flexible",{method}),env());
+   assert.equal(r.status,301);assert.equal(r.headers.get("Location"),"https://toeflhouse.com"+path);
+  }
+  for(const query of ["?format=online&when=flexible","?program=general-english&format=campus&when=flexible","?format=campus&when=flexible&utm_source=facebook","?format=campus&format=online"]){
+   const r=await worker.fetch(new Request("https://toeflhouse.com"+path+query),env());
+   assert.equal(r.status,200);assert.match(await r.text(),new RegExp('<link rel="canonical" href="https://toeflhouse\\.com'+path+'"'));
+  }
+ }
+});

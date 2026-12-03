@@ -58,6 +58,16 @@ const V2_SEARCH_TITLES={
   "انتخاب کورس مناسب انگلیسی در کابل | تافل هوس",
   "په کابل کې د انګلیسي مناسب کورس ټاکل | تافل هوس"
  ],
+ "guides/english-for-beginners/": [
+  "Learn English from Zero | The TOEFL House",
+  "آموزش زبان انگلیسی از صفر | تافل هوس",
+  "له صفره د انګلیسي زده‌کړه | تافل هوس"
+ ],
+ "guides/learn-english-online/": [
+  "Learn English Online | The TOEFL House",
+  "آموزش آنلاین زبان انگلیسی | تافل هوس",
+  "د انګلیسي آنلاین زده‌کړه | تافل هوس"
+ ],
  "guides/speaking-practice/": [
   "Build English Speaking Habits | The TOEFL House",
   "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",
@@ -155,6 +165,13 @@ async function v2AdmissionsPage(locale,cms){
 }
 async function v2Detail(request,env,locale,kind,id){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
+ if(kind==="admissions"){
+  const url=new URL(request.url),params=url.searchParams,entries=[...params];
+  // Consolidate only redundant defaults; preserve explicit choices, campaigns and unknown parameters.
+  if(!noindex(url.hostname)&&entries.length&&entries.every(([key,value])=>params.getAll(key).length===1&&((key==="format"&&value==="campus")||(key==="when"&&value==="flexible")))){
+   return new Response(null,{status:301,headers:{"Location":V2_ORIGIN+v2Prefix(locale)+"admissions/","Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
+  }
+ }
  try{
   const cms=await v2Cms(env);
   const body=kind==="admissions"?await v2AdmissionsPage(locale,cms):await v2CoursePage(locale,cms,id);

@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: toefl-v2-quality-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build-and-unit:
@@ -43,6 +43,7 @@ jobs:
           node --check cloudflare/site-v2/site.js
           node --check cloudflare/site-v2/study-tools.js
           node --check cloudflare/site-v2/preview-server.mjs
+          node --check cloudflare/site-v2/release-pages-production.mjs
           node --check cloudflare/site-v2/world-class-browser-qa.cjs
           node --check cloudflare/site-v2/isolated-preview-lighthouse.mjs
       - name: Verify CMS, multilingual pages, conversion tracking and fallback
@@ -159,7 +160,7 @@ jobs:
           if-no-files-found: ignore
 
   cloudflare-pages-direct-upload:
-    name: Stage 25-Asset Direct Upload & Conditional Cloudflare Preview/Production Deploy
+    name: Stage and verify deployment artifact (no Cloudflare credentials)
     needs: [build-and-unit, isolated-preview-release-gate]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -168,11 +169,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build exact worker, verify 25 static assets, and run Direct Upload if Cloudflare secrets exist
+      - name: Build exact worker and stage public assets without deployment credentials
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          DEPLOY_TARGET: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+          DEPLOY_TARGET: preview
+          CLOUDFLARE_API_TOKEN: ''
+          CLOUDFLARE_ACCOUNT_ID: ''
         run: |
           node cloudflare/site-v2/build.mjs
           if ! node cloudflare/site-v2/deploy-pages-direct.mjs > /tmp/direct-upload.out 2>&1; then
@@ -191,10 +192,38 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+  publish-production:
+    name: Publish verified main to Cloudflare Pages
+    needs: [cloudflare-pages-direct-upload]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    environment:
+      name: Production
+      url: https://toeflhouse.com/
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: toefl-v2-direct-upload-bundle
+          path: cloudflare/site-v2/dist
+      - name: Install pinned release CLI before accessing credentials
+        run: npm install --prefix /tmp/toefl-release --no-save --no-audit --no-fund wrangler@3.114.0
+      - name: Validate credentials, verify preview and publish the identical artifact
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node cloudflare/site-v2/release-pages-production.mjs
+
   production-site:
     name: Verify live content and security
-    needs: [build-and-unit, cloudflare-pages-direct-upload]
-    if: github.event_name != 'pull_request'
+    needs: [build-and-unit, cloudflare-pages-direct-upload, publish-production]
+    if: always() && github.event_name != 'pull_request' && needs.build-and-unit.result == 'success' && needs.cloudflare-pages-direct-upload.result == 'success' && (needs.publish-production.result == 'success' || (github.event_name == 'schedule' && needs.publish-production.result == 'skipped'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

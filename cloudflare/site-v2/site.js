@@ -89,8 +89,8 @@ if(enquiry){
    if(dest.origin!==location.origin||!/\/admissions\/$/.test(dest.pathname))return;
    var params=new URLSearchParams();
    if(allowed(courseChoice,courseChoice.value))params.set("program",courseChoice.value);
-   if(allowed(formatChoice,formatChoice.value))params.set("format",formatChoice.value);
-   if(allowed(timeChoice,timeChoice.value))params.set("when",timeChoice.value);
+   if(allowed(formatChoice,formatChoice.value)&&(params.has("program")||formatChoice.value!=="campus"))params.set("format",formatChoice.value);
+   if(allowed(timeChoice,timeChoice.value)&&(params.has("program")||timeChoice.value!=="flexible"))params.set("when",timeChoice.value);
    if(safeSource)params.set("utm_source",safeSource);
    if(safeCampaign)params.set("utm_campaign",safeCampaign);
    link.setAttribute("href",dest.pathname+(params.size?"?"+params.toString():""));
