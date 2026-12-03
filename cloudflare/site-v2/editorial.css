@@ -154,3 +154,8 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 .guide-pathway-links a:hover, .guide-pathway-links a:focus-visible { border-color: var(--red); background: #fff3f3; }
 html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
 @media (max-width: 760px) { .guide-pathway-links ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pathway labels must shrink within their flex link; the arrow remains visible in LTR and RTL. */
+.home-paths .goal-finder-links, .home-paths .goal-finder-links a { min-width: 0; max-width: 100%; }
+.home-paths .goal-finder-links a .home-path-label { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.home-paths .goal-finder-links a > [aria-hidden="true"] { flex: 0 0 auto; }
