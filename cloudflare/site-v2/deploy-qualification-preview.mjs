@@ -24,9 +24,7 @@ assert.equal(initial.source??null,null,'Expected existing Direct Upload project'
 assert.notEqual(branch,initial.production_branch);
 const preview=initial.deployment_configs.preview,production=initial.deployment_configs.production;
 assert.deepEqual(Object.keys(preview.d1_databases||{}).sort(),['CMS_DB','PUBLIC_CONTENT_DB']);
-assert.deepEqual(Object.keys(preview.services||{}),['LEGACY_CMS']);
-assert.equal(preview.services.LEGACY_CMS.service,'toeflhouse-cms-preview-full');
-assert.notEqual(preview.services.LEGACY_CMS.service,production.services?.LEGACY_CMS?.service);
+assert.equal(Object.keys(preview.services||{}).length,0,'Public qualification preview must not reach any service binding');
 const dbs=await api('/d1/database?per_page=100');
 const fixture=dbs.find(x=>x.name==='toeflhouse-pages-qa-public-fixture');
 const staging=dbs.find(x=>x.name==='toefl_house_cms_staging');
@@ -35,11 +33,7 @@ for(const value of Object.values(preview.d1_databases))assert.equal(value.id,fix
 for(const value of Object.values(production.d1_databases||{}))assert.ok(value.id!==fixture.uuid&&value.id!==staging.uuid);
 for(const key of ['kv_namespaces','r2_buckets','durable_object_namespaces','hyperdrive_bindings','queue_producers','analytics_engine_datasets','browsers','ai_bindings','mtls_certificates','vectorize_bindings'])assert.equal(Object.keys(preview[key]||{}).length,0,'Unexpected preview binding');
 assert.ok(Object.values(preview.env_vars||{}).every(x=>x.type==='plain_text'),'Unexpected preview secret');
-const service=await api('/workers/scripts/toeflhouse-cms-preview-full/settings');
-const bindings=service.bindings||[];
-assert.deepEqual(bindings.map(x=>x.name).sort(),['CMS_DB','SITE_ORIGIN']);
-assert.ok(bindings.some(x=>x.type==='d1'&&x.name==='CMS_DB'&&x.id===staging.uuid));
-assert.ok(bindings.some(x=>x.type==='plain_text'&&x.name==='SITE_ORIGIN'));
+// No service binding: staged CMS authentication is intentionally out of scope for public preview.
 const packageRoot=resolve(packageDir),report=JSON.parse(await readFile(join(packageRoot,'QUALIFICATION.json'),'utf8'));
 assert.equal(report.release_qualified,false);assert.equal(report.inventory.sourceRevision,revision);
 const temp=await mkdtemp(join(tmpdir(),'toefl-cloudflare-preview-'));
