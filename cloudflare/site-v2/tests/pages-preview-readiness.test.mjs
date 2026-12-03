@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {waitForPreview,previewRobotsDenyAll} from "../pages-preview-readiness.mjs";
+import {waitForPreview,previewRobotsDenyAll,waitForPreviewRoutes} from "../pages-preview-readiness.mjs";
 const base="https://abcd1234.toeflhouse.pages.dev";
 const sitemap="<urlset>"+Array.from({length:81},(_,i)=>
  "<url><loc>https://toeflhouse.com/route-"+i+"/</loc></url>").join("")+"</urlset>";
@@ -51,4 +51,41 @@ test("temporary wrong robots policy retries without bypassing the gate",async()=
   return ++robotsCalls===1?new Response("User-agent: *\nAllow: /"):robots();
  }));
  assert.equal(robotsCalls,2);
+});
+
+
+function routeResponse(url,{status=200,noindex=true,wrongCanonical=false}={}){
+ const p=new URL(url).pathname;
+ if(status!==200)return new Response(null,{status});
+ return new Response('<link rel="canonical" href="https://toeflhouse.com'+
+  (wrongCanonical?"/wrong/":p)+'"><link href="/__th/v2/site.css">',
+  {headers:{"content-type":"text/html","x-robots-tag":noindex?"noindex":""}});
+}
+test("all 81 exact routes must pass two consecutive sweeps after a partial 404",async()=>{
+ const visits=new Map();
+ await waitForPreviewRoutes(base,{...opts(async(url,init)=>{
+  assert.equal(new URL(url).origin,base);
+  assert.equal(init.redirect,"manual");
+  if(url.endsWith("/sitemap.xml"))return xml();
+  const n=(visits.get(url)||0)+1;visits.set(url,n);
+  return routeResponse(url,{status:url.endsWith("/route-0/")&&n===1?404:200});
+ })});
+ assert.equal(visits.size,81);
+ assert.ok([...visits.values()].every(n=>n===3));
+});
+test("persistent route 404 refuses rather than publishing",async()=>{
+ await assert.rejects(waitForPreviewRoutes(base,opts(async url=>
+  url.endsWith("/sitemap.xml")?xml():routeResponse(url,{status:url.endsWith("/route-0/")?404:200}))),
+  /not consistently ready/);
+});
+test("200 without canonical or noindex cannot pass route readiness",async()=>{
+ for(const wrong of [{wrongCanonical:true},{noindex:false}]){
+  await assert.rejects(waitForPreviewRoutes(base,opts(async url=>
+   url.endsWith("/sitemap.xml")?xml():routeResponse(url,wrong))),/not consistently ready/);
+ }
+});
+test("route readiness refuses untrusted origins and sitemap query strings",async()=>{
+ await assert.rejects(waitForPreviewRoutes("https://toeflhouse.com",opts(async()=>xml())),/Invalid immutable/);
+ await assert.rejects(waitForPreviewRoutes(base,opts(async()=>new Response(
+  sitemap.replace("/route-0/","/route-0/?unexpected=1")))),/Invalid route readiness sitemap/);
 });
