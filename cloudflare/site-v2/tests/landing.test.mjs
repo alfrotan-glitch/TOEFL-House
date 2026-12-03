@@ -1583,3 +1583,22 @@ test("all 81 canonical public pages have parseable linked data and stable instit
   assert.ok(!JSON.stringify(nodes).includes("the-toefl-house.pages.dev"),url);
  }
 });
+
+test("Upgraded trilingual educational guides show the same independent sources that their Article metadata cites",async()=>{
+ const expected={
+ "english-courses-kabul":["https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"],
+ "english-for-beginners":["https://learnenglish.britishcouncil.org/level","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"],
+ "english-job-interview":["https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]
+ };
+ for(const root of ["/","/fa/","/ps/"])for(const [slug,urls] of Object.entries(expected)){
+  const url="https://toeflhouse.com"+root+"guides/"+slug+"/";
+  const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
+  const html=await r.text();
+  const section=html.match(/<section class="guide-references"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section,url+" missing independent resources");
+  const nodes=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1]));
+  assert.deepEqual(nodes.find(x=>x["@type"]==="Article").citation,urls,url);
+  for(const u of urls)assert.ok(section.includes('href="'+u+'"'),url+" invisible citation");
+  assert.doesNotMatch(section,/affiliate|sponsored/);
+ }
+});

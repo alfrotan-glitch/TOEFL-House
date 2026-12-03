@@ -191,6 +191,15 @@
 
       const gRes = await page.goto(base + guidesRoute, { waitUntil: "networkidle", timeout: 30000 });
       assert.equal(gRes.status(), 200, guidesRoute);
+      // The separate live UX suite exposed a guide-index overflow; gate it before publishing.
+      for(const width of [320,390]){
+        await page.setViewportSize({width,height:844});
+        const geometry=await page.evaluate(()=>({
+          viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+          offenders:[...document.querySelectorAll("main *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+3||r.left< -3)}).slice(0,8).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100)}))
+        }));
+        assert.ok(geometry.scrollWidth<=width+3,guidesRoute+" overflow "+JSON.stringify(geometry));
+      }
 
       // Beginner -> TOEFL guided to General English first
       await page.locator("[data-advisor-comfort]").selectOption("beginner");
