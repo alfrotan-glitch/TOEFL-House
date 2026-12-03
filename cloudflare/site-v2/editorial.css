@@ -140,9 +140,9 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 /* Four-program pathway strip on the "Choosing English Courses in Kabul" guide. */
 .guide-pathway-links { margin-block: clamp(18px, 3vw, 28px); padding: clamp(16px, 3vw, 24px); border: 1px solid #d0cacc; border-inline-start: 4px solid var(--red); border-radius: 6px; background: #fff; }
 .guide-pathway-links p { margin: 0 0 .7rem; font-size: 13px; letter-spacing: .04em; color: #424247; }
-.guide-pathway-links ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, minmax(0, 1fr))); column-gap: clamp(14px, 2vw, 22px); margin: 0; padding: 0; list-style: none; }
+.guide-pathway-links ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin: 0; padding: 0; list-style: none; }
 .guide-pathway-links li { min-width: 0; }
-.guide-pathway-links a { display: flex; align-items: center; gap: .4rem; min-height: 48px; padding: .7rem 1rem; border: 1px solid #e5e1e1; border-radius: 4px; background: #faf9f8; color: #242427; font-size: 14px; font-weight: 750; overflow-wrap: anywhere; }
+.guide-pathway-links a { display: block; min-height: 48px; padding: .7rem 1rem; border: 1px solid #e5e1e1; border-radius: 4px; background: #faf9f8; color: #242427; font-size: 14px; font-weight: 750; overflow-wrap: anywhere; }
 .guide-pathway-links a:hover, .guide-pathway-links a:focus-visible { border-color: var(--red); background: #fff3f3; }
 html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
 @media (max-width: 760px) { .guide-pathway-links ul { grid-template-columns: minmax(0, 1fr); } }
