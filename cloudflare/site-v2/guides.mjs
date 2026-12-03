@@ -1,5 +1,21 @@
 /* Guide copy is loaded once per isolate. The learner receives a complete HTML page. */
 const V2_GUIDE_SLUGS=V2_PUBLIC_GUIDES;
+const V2_GUIDE_REFERENCES={
+ "english-courses-kabul":[["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
+ "english-for-beginners":[["British Council — LearnEnglish level test","https://learnenglish.britishcouncil.org/level"],["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
+ "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]]
+};
+const V2_GUIDE_REFERENCE_COPY={
+ en:["Further reading and practice","Independent learning resources; these links do not imply endorsement or accreditation of The TOEFL House."],
+ fa:["منابع برای مطالعه و تمرین بیشتر","این منابع آموزشی مستقل‌اند؛ معرفی آن‌ها به معنای تأیید یا اعتباردهی تافل هوس از سوی این نهادها نیست."],
+ ps:["د لا زیاتې مطالعې او تمرین سرچینې","دا خپلواکې زده‌کړیزې سرچینې دي؛ لینکونه د دغو ادارو له خوا د تافل هوس د تایید یا اعتبار ورکولو معنا نه لري."]
+};
+function v2GuideReferences(locale,slug){
+ const links=V2_GUIDE_REFERENCES[slug];if(!links)return "";
+ const [heading,note]=V2_GUIDE_REFERENCE_COPY[locale];
+ return '<section class="guide-references" aria-labelledby="guide-references-title"><h2 id="guide-references-title">'+v2T(heading)+'</h2><ul>'+links.map(([name,url])=>'<li><a href="'+v2T(url)+'" lang="en" dir="ltr" rel="noopener noreferrer">'+v2T(name)+'</a></li>').join("")+'</ul><p>'+v2T(note)+'</p></section>';
+}
+
 let v2GuideRenderer;
 async function v2Guides(request,env,locale,slug){
  if(!v2GuideRenderer)v2GuideRenderer=v2LoadGuideRenderer().catch(error=>{v2GuideRenderer=undefined;throw error;});
@@ -89,7 +105,7 @@ async function renderGuide(request,env,locale,slug){
  const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"}};
  record["@id"]=canon+(isArticle?"#article":"#webpage");
  record.isPartOf={"@id":V2_ORIGIN+"/#website"};
- if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon};}
+ if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon};if(V2_GUIDE_REFERENCES[slug])record.citation=V2_GUIDE_REFERENCES[slug].map(([,url])=>url);}
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};
  if(isArticle)breadcrumbs.itemListElement.push({"@type":"ListItem","position":3,"name":title,"item":canon});
  const top=v2SubpageHead(locale,route,title+" | The TOEFL House",description,[record,breadcrumbs]).replace("</head>",v2EditorialStyles()+"</head>");
@@ -108,7 +124,7 @@ async function renderGuide(request,env,locale,slug){
   const related=V2_RELATED_GUIDES[slug];
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
   const guideTool=slug==='toefl-ibt-2026'?await v2ToeflBandPlanner(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':'';
-  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
+  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
  }else{
   const advisorHtml=await v2PathwayAdvisor(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>';
   body=v2LibraryPaths(locale,p)+'<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section>'+advisorHtml;
