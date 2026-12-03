@@ -87,7 +87,9 @@ async function renderGuide(request,env,locale,slug){
  const cms=await v2Cms(env).catch(()=>null);
  const isArticle=Boolean(slug),canon=V2_ORIGIN+route;
  const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"}};
- if(isArticle)record.headline=title;
+ record["@id"]=canon+(isArticle?"#article":"#webpage");
+ record.isPartOf={"@id":V2_ORIGIN+"/#website"};
+ if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon};}
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};
  if(isArticle)breadcrumbs.itemListElement.push({"@type":"ListItem","position":3,"name":title,"item":canon});
  const top=v2SubpageHead(locale,route,title+" | The TOEFL House",description,[record,breadcrumbs]).replace("</head>",v2EditorialStyles()+"</head>");

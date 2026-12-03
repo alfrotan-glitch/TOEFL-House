@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../worker.mjs";
+import {runInNewContext} from "node:vm";
 
 const canonical="https://toeflhouse.com";
 const preview="https://f3d23a88.toeflhouse.pages.dev";
@@ -154,4 +155,42 @@ test("Legacy tools brand correction is scoped and does not touch data entry",asy
   const home=await worker.fetch(new Request(canonical+"/fa/"),{});
   assert.ok(!(await home.text()).includes("tools-brand-v1.js"));
  });
+});
+
+test("IndexNow verification is exact-host, read-only and not a search landing page",async()=>{
+ const key="031eae0168934a01bd08407a30b4a739",path="/"+key+".txt";
+ for(const method of ["GET","HEAD"]){
+  const r=await worker.fetch(new Request(canonical+path,{method}),{});
+  assert.equal(r.status,200);assert.equal(r.headers.get("Content-Type"),"text/plain; charset=utf-8");
+  assert.match(r.headers.get("X-Robots-Tag"),/noindex/);
+  assert.equal(await r.text(),method==="GET"?key:"");
+ }
+ for(const host of [preview,"https://www.toeflhouse.com","https://toeflhouse.pages.dev","https://lookalike.example"]){
+  const r=await worker.fetch(new Request(host+path),{});assert.equal(r.status,404);
+ }
+ assert.equal((await worker.fetch(new Request(canonical+path,{method:"POST"}),{})).status,405);
+ const robots=await worker.fetch(new Request(canonical+"/robots.txt"),{});
+ const rules=await robots.text();
+ assert.match(rules,/User-agent: \*/);assert.match(rules,/Allow: \//);
+ assert.match(rules,/Disallow: \/admin\//);assert.match(rules,/Disallow: \/api\//);
+ assert.doesNotMatch(rules,/^Disallow: \/$/m);
+});
+
+test("AI referral classification is exact-host and preserves campaign attribution without sending events",async()=>{
+ const script=await (await worker.fetch(new Request(canonical+"/__th/engagement-v1.js"),{})).text();
+ assert.ok(script.includes("var recent={};"));
+ const probe=script.replace("var recent={};","globalThis.observedSource=source;var recent={};");
+ const cases=[
+ ["https://chatgpt.com/","", "chatgpt"],["https://chat.openai.com/","", "chatgpt"],
+ ["https://gemini.google.com/","", "gemini"],["https://www.perplexity.ai/","", "perplexity"],
+ ["https://copilot.microsoft.com/","", "copilot"],["https://claude.ai/","", "claude"],
+ ["https://chatgpt.com.evil.example/","", "website"],["https://fakefacebook.com/","", "website"],
+ ["https://www.google.com/","", "google"],["https://bing.com/","", "website"],
+ ["https://chatgpt.com/","?utm_source=partner","partner"],["","?utm_source=chatgpt.com","chatgpt"],["","?utm_source=perplexity.ai","perplexity"],["","?utm_source=chatgpt.com.evil.example","website"],["","", "website"]
+ ];
+ for(const [referrer,search,want] of cases){
+  const context={URL,URLSearchParams,location:{hostname:"toeflhouse.com",search,pathname:"/"},document:{referrer,addEventListener(){}},sessionStorage:{getItem(){return null},setItem(){}}};
+  runInNewContext(probe,context);
+  assert.equal(context.observedSource,want,referrer+" "+search);
+ }
 });
