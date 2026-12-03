@@ -3,14 +3,14 @@
  */
 const V2_DETAIL_LABELS={
  en:{"back":"All programs","course":"PROGRAM OVERVIEW","duration":"Course duration","who":"Who is this program for?","learn":"Skills you'll develop","curriculum":"Program details","levels":"Levels and learning pathway","schedule":"Class schedule","notice":"Confirm current class times, tuition and availability with the admissions team.","start":"Request a free placement assessment","whatsapp":"Ask admissions on WhatsApp","related":"Explore related programs","all":"Discover more English programs","proof":"How to enroll","steps":["Choose your learning goal","Complete a free placement assessment","Confirm your class, schedule and tuition"],"admissionEyebrow":"ADMISSIONS","admissionTitle":"Find the English program that fits your goals.","admissionIntro":"Choose your preferred program, learning format and class time. Review the WhatsApp message before sending it to our admissions team.","formTitle":"Tell us what you want to learn","program":"Your preferred program","programPlaceholder":"Choose a program","format":"Class format","campus":"In person · Kabul","online":"One-to-one online lessons · Google Meet","when":"Preferred class time","morning":"Morning","afternoon":"Afternoon","flexible":"Flexible / discuss with admissions","formLink":"Go to assessment form","submit":"Open draft in WhatsApp","formNote":"This form prepares a WhatsApp message; it does not store your information on the website. Nothing is sent until you confirm in WhatsApp.","noEmail":"No email required","free":"Free placement assessment","legacy":"Explore student learning tools","need":"Not sure which program to choose?","needCopy":"Our admissions team can advise you about programs and placement. You can also contact reception by phone.","call":"Call reception","faqs":[["Is the placement assessment free?","Yes. The placement assessment is free."],["Is an email address required?","No. You can enquire through WhatsApp or by phone."],["Can I attend online?","One-to-one classes via Google Meet may be arranged subject to teacher availability and scheduling."]]},
- fa:{"back":"تمام برنامه‌ها","course":"معرفی برنامهٔ آموزشی","duration":"مدت دوره","who":"این برنامه برای چه کسانی مناسب است؟","learn":"مهارت‌هایی که می‌آموزید","curriculum":"معرفی کامل برنامه","levels":"سطح‌ها و مسیر آموزشی","schedule":"تقسیم اوقات صنف‌ها","notice":"تقسیم اوقات، فیس و ظرفیت فعلی صنف‌ها را با بخش پذیرش تأیید کنید.","start":"درخواست تعیین سطح رایگان","whatsapp":"تماس با پذیرش در واتساپ","related":"برنامه‌های مرتبط","all":"دیگر برنامه‌های انگلیسی را بشناسید","proof":"مراحل ثبت‌نام","steps":["هدف آموزشی خود را مشخص کنید","تعیین سطح رایگان انجام دهید","صنف، تقسیم اوقات و فیس را تأیید کنید"],"admissionEyebrow":"ثبت‌نام و پذیرش","admissionTitle":"برنامهٔ انگلیسی متناسب با هدف‌تان را انتخاب کنید.","admissionIntro":"برنامهٔ دلخواه، شیوهٔ آموزش و وقت مناسب خود را انتخاب کنید. پس از بررسی پیام آماده‌شده، می‌توانید آن را از طریق واتساپ به بخش پذیرش بفرستید.","formTitle":"معلومات صنف مورد نظر خود را مشخص کنید","program":"برنامهٔ مورد نظر","programPlaceholder":"برنامهٔ آموزشی را انتخاب کنید","format":"شیوهٔ برگزاری صنف","campus":"حضوری در کابل","online":"آنلاین انفرادی از طریق Google Meet","when":"وقت دلخواه صنف","morning":"صبح","afternoon":"بعد از ظهر","flexible":"با پذیرش هماهنگ می‌کنم","formLink":"رفتن به فورم تعیین سطح","submit":"باز کردن پیش‌نویس در واتساپ","formNote":"این فورم صرفاً پیام واتساپ را آماده می‌سازد و معلومات شما را در سایت ذخیره نمی‌کند. پیام تنها پس از تأیید شما در واتساپ فرستاده می‌شود.","noEmail":"ایمیل ضروری نیست","free":"تعیین سطح رایگان","legacy":"دیدن ابزارهای آموزشی شاگردان","need":"برای انتخاب برنامه به رهنمایی ضرورت دارید؟","needCopy":"بخش پذیرش در انتخاب برنامه و سطح مناسب کمک‌تان می‌کند. از طریق تماس تلفونی نیز می‌توانید معلومات دریافت کنید.","call":"تماس با پذیرش","faqs":[["آیا تعیین سطح رایگان است؟","بلی. تعیین سطح رایگان است؛ صنف‌های آموزشی فیس دارند."],["آیا برای دریافت معلومات ایمیل ضروری است؟","نخیر. می‌توانید از طریق واتساپ یا تماس تلفونی با پذیرش در ارتباط شوید."],["آیا صنف آنلاین نیز برگزار می‌شود؟","صنف‌های آنلاین انفرادی از طریق Google Meet با توجه به وقت و دسترسی استاد، با هماهنگی قبلی برگزار می‌شوند."]]},
+ fa:{"back":"تمام برنامه‌ها","course":"معرفی برنامهٔ آموزشی","duration":"مدت دوره","who":"این برنامه برای چه کسانی مناسب است؟","learn":"مهارت‌هایی که می‌آموزید","curriculum":"معرفی کامل برنامه","levels":"سطح‌ها و مسیر آموزشی","schedule":"تقسیم اوقات صنف‌ها","notice":"تقسیم اوقات، فیس و ظرفیت فعلی صنف‌ها را با بخش پذیرش تأیید کنید.","start":"درخواست تعیین سطح رایگان","whatsapp":"تماس با پذیرش در واتساپ","related":"برنامه‌های مرتبط","all":"دیگر برنامه‌های انگلیسی را بشناسید","proof":"مراحل ثبت‌نام","steps":["هدف آموزشی خود را مشخص کنید","تعیین سطح رایگان انجام دهید","صنف، تقسیم اوقات و فیس را تأیید کنید"],"admissionEyebrow":"ثبت‌نام و پذیرش","admissionTitle":"برنامهٔ انگلیسی متناسب با هدف‌تان را انتخاب کنید.","admissionIntro":"برنامهٔ دلخواه، شیوهٔ آموزش و وقت مناسب خود را انتخاب کنید. پس از بررسی پیام آماده‌شده، می‌توانید آن را از طریق واتساپ به بخش پذیرش بفرستید.","formTitle":"معلومات صنف مورد نظر خود را مشخص کنید","program":"برنامهٔ مورد نظر","programPlaceholder":"برنامهٔ آموزشی را انتخاب کنید","format":"شیوهٔ برگزاری صنف","campus":"حضوری در کابل","online":"آنلاین انفرادی از طریق Google Meet","when":"وقت دلخواه صنف","morning":"صبح","afternoon":"بعد از ظهر","flexible":"با پذیرش هماهنگ می‌کنم","formLink":"رفتن به فورم تعیین سطح","submit":"باز کردن پیش‌نویس در واتساپ","formNote":"این فورم صرفاً پیام واتساپ را آماده می‌سازد و معلومات شما را در سایت ذخیره نمی‌کند. پیام تنها پس از تأیید شما در واتساپ فرستاده می‌شود.","noEmail":"ایمیل ضروری نیست","free":"تعیین سطح رایگان","legacy":"دیدن ابزارهای آموزشی شاگردان","need":"برای انتخاب برنامه به رهنمایی ضرورت دارید؟","needCopy":"بخش پذیرش در انتخاب برنامه و سطح مناسب کمک‌تان می‌کند. از طریق تماس تلفونی نیز می‌توانید معلومات دریافت کنید.","call":"تماس با پذیرش","faqs":[["آیا تعیین سطح رایگان است؟","بلی. تعیین سطح رایگان است."],["آیا برای دریافت معلومات ایمیل ضروری است؟","نخیر. می‌توانید از طریق واتساپ یا تماس تلفونی با پذیرش در ارتباط شوید."],["آیا صنف آنلاین نیز برگزار می‌شود؟","صنف‌های آنلاین انفرادی از طریق Google Meet با توجه به وقت و دسترسی استاد، با هماهنگی قبلی برگزار می‌شوند."]]},
  ps:{"back":"ټول پروګرامونه","course":"د ښوونیز پروګرام پېژندنه","duration":"د کورس موده","who":"دا پروګرام د چا لپاره مناسب دی؟","learn":"د زده‌کړې مهارتونه","curriculum":"د پروګرام بشپړ معلومات","levels":"کچې او د زده‌کړې بهیر","schedule":"د ټولګیو مهالوېش","notice":"د ټولګیو مهالوېش، فیس او شته ځایونه له نوم‌لیکنې څانګې سره تایید کړئ.","start":"د سویې د وړیا ارزونې غوښتنه","whatsapp":"د واټساپ له لارې اړیکه","related":"اړوند پروګرامونه","all":"د انګلیسي نور پروګرامونه وګورئ","proof":"د نوم‌لیکنې پړاوونه","steps":["خپله زده‌کړیزه موخه وټاکئ","د سویې وړیا ارزونه ترسره کړئ","ټولګی، مهالوېش او فیس تایید کړئ"],"admissionEyebrow":"نوم‌لیکنه","admissionTitle":"د خپلې موخې لپاره مناسب انګلیسي پروګرام وټاکئ.","admissionIntro":"خپل پروګرام، د زده‌کړې بڼه او مناسب وخت وټاکئ. چمتو شوی پیغام وڅېړئ او د واټساپ له لارې یې د نوم‌لیکنې څانګې ته واستوئ.","formTitle":"د خپلې خوښې ټولګي معلومات وټاکئ","program":"د خوښې پروګرام","programPlaceholder":"یو ښوونیز پروګرام وټاکئ","format":"د ټولګي بڼه","campus":"په کابل کې حضوري","online":"انفرادي آنلاین ټولګي د Google Meet له لارې","when":"د ټولګي مناسب وخت","morning":"سهار","afternoon":"ماسپښین","flexible":"له ادارې سره همغږي کوم","formLink":"د سویې معلومولو فورم ته لاړ شئ","submit":"په واټساپ کې مسوده پرانیزئ","formNote":"دا فورم یوازې د واټساپ پیغام چمتو کوي؛ ستاسو معلومات په ویب‌سایټ کې نه ساتل کېږي. پیغام ستاسو له تایید وروسته استول کېږي.","noEmail":"ایمیل ته اړتیا نشته","free":"د سویې وړیا ارزونه","legacy":"د زده‌کوونکو روزنیز وسایل","need":"د پروګرام په ټاکلو کې لارښوونې ته اړتیا لرئ؟","needCopy":"د نوم‌لیکنې څانګه د مناسب پروګرام او کچې په ټاکلو کې مرسته کوي. په ټیلیفون هم معلومات ترلاسه کولای شئ.","call":"ادارې ته زنګ ووهئ","faqs":[["ایا د سویې ارزونه وړیا ده؟","هو. د سویې ارزونه وړیا ده."],["ایا ایمیل اړین دی؟","نه. د واټساپ یا ټیلیفون له لارې معلومات ترلاسه کولای شئ."],["ایا آنلاین ټولګي شته؟","انفرادي آنلاین ټولګي د Google Meet له لارې د ښوونکو د شتون او د وختونو د همغږۍ له مخې برابرېږي."]]}
 };
 // Editorial metadata for stable, publicly described routes. Keep localized page content and CMS untouched.
 const V2_SEARCH_TITLES={
  "admissions/": [
   "English Course Admissions in Kabul | The TOEFL House",
-  "ثبت‌نام و تعیین سویه رایگان | تافل هوس کابل",
+  "ثبت‌نام کورس انگلیسی و تعیین سطح رایگان | تافل هوس کابل",
   "نوم‌لیکنه او د سویې وړیا ارزونه | تافل هوس"
  ],
  "courses/academic-english/": [
@@ -54,14 +54,14 @@ const V2_SEARCH_TITLES={
   "Longman Academic Writing: اکاډمیکه لیکنه | تافل هوس"
  ],
  "guides/english-courses-kabul/": [
-  "How to Choose English Courses in Kabul | TOEFL House",
-  "انتخاب کورس مناسب انگلیسی در کابل | تافل هوس",
-  "په کابل کې د انګلیسي مناسب کورس ټاکل | تافل هوس"
+  "How to Choose English Courses in Kabul & Barchi | TOEFL House",
+  "انتخاب کورس انگلیسی در کابل و دشت برچی | تافل هوس",
+  "په کابل او برچي کې د انګلیسي کورس ټاکل | تافل هوس"
  ],
  "guides/english-for-beginners/": [
-  "Learn English from Zero | The TOEFL House",
-  "آموزش زبان انگلیسی از صفر | تافل هوس",
-  "له صفره د انګلیسي زده‌کړه | تافل هوس"
+  "Learn English from Zero in Kabul: Beginner Guide | TOEFL House",
+  "آموزش زبان انگلیسی از صفر در کابل | رهنمای مبتدیان تافل هوس",
+  "په کابل کې له صفره د انګلیسي زده‌کړه | تافل هوس"
  ],
  "guides/learn-english-online/": [
   "Learn English Online | The TOEFL House",
@@ -79,7 +79,7 @@ const V2_SEARCH_TITLES={
   "د TOEFL iBT د ۲۰۲۶ بڼې لارښود | تافل هوس"
  ]
 };
-const V2_SEARCH_EN_DESCRIPTIONS={"courses/general-english/":"Learn practical English in five stages with Oxford Got it! lessons and speaking practice. Start with a free placement assessment in Kabul.","courses/special-speaking/":"Build fluency in Kabul with a two-month Special Speaking program, Master Speaking and practical grammar. Request a free placement assessment."};
+const V2_SEARCH_EN_DESCRIPTIONS={"courses/general-english/":"Start English from zero in Pre-Starter (1 mo, AFN 500) or study 5 General English stages with 2 instructors & Oxford Got it! in Dasht-e-Barchi, Kabul.","courses/special-speaking/":"Build fluency in Kabul with a two-month Special Speaking program, Master Speaking and practical grammar. Request a free placement assessment."};
 function v2SubpageHead(locale,route,title,description,schema){
  const slug=route.replace(/^\/(?:fa\/|ps\/)?/,""),index={en:0,fa:1,ps:2}[locale];
  const authored=V2_SEARCH_TITLES[slug]?.[index];
@@ -114,7 +114,10 @@ async function v2CoursePage(locale,cms,id){
  const summary=ge?ge.heroIntro:(program.summary||"");
  const apply=v2AdmissionHref(locale,id);
  const courseSchema={"@context":"https://schema.org","@type":"Course","name":title,"description":summary||title,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route};
- if(ge)courseSchema.offers={"@type":"Offer","price":"500","priceCurrency":"AFN","description":"Monthly tuition (AFN 1,000 per two-month stage)"};
+ if(ge){
+  courseSchema.educationalLevel="Beginner to Intermediate (Pre-Starter, Starter, Prep One, Prep Two, Prep Three)";
+  courseSchema.offers={"@type":"Offer","price":"500","priceCurrency":"AFN","description":"Monthly tuition (AFN 500 for 1-month Pre-Starter; AFN 1,000 per two-month stage)"};
+ }
  const structured=[courseSchema,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":c.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":title,"item":V2_ORIGIN+route}]}];
  const faqItems=ge?ge.faqs:supp.faqs;
  if(Array.isArray(faqItems)&&faqItems.length)structured.push(v2FaqSchema(faqItems));
@@ -126,7 +129,7 @@ async function v2CoursePage(locale,cms,id){
 // Reviewable, user-confirmed tuition and duration facts. Unknown fees stay unknown.
 const V2_ADMISSIONS_FACTS={
  "en": {
-  "general-english": "Pre-Starter: 1 month; other levels: 2 months each. Tuition: AFN 500 per month. Confirm current class times.",
+  "general-english": "Start from zero in Pre-Starter (1 month, AFN 500) or study Starter to Prep Three (2 months each, AFN 500 per month / AFN 1,000 per stage) with 2 instructors.",
   "academic-english": "Four levels, 2 months each. Tuition: AFN 1,000 per month (AFN 2,000 per level).",
   "toefl-preparation": "Four-month preparation for the 2026 TOEFL iBT. Confirm tuition, class times and current enrollment.",
   "special-speaking": "Two-month semester with a 16-lesson Grammar book and the Master Speaking schedule. Semester tuition: AFN 2,000; book cost is confirmed separately.",
@@ -135,7 +138,7 @@ const V2_ADMISSIONS_FACTS={
   "online-individual-zoom": "One-to-one online learning via Google Meet by arrangement. Subject, instructor, time zone and fee are confirmed with admissions."
  },
  "fa": {
-  "general-english": "Pre-Starter: یک ماه؛ سایر سطح‌ها: هر کدام دو ماه. فیس ماهانه: ۵۰۰ افغانی. وقت فعلی صنف را از پذیرش بپرسید.",
+  "general-english": "شروع از صفر در Pre-Starter (یک ماه، ۵۰۰ افغانی) یا Starter تا Prep Three (هر سطح دو ماه، ماهانه ۵۰۰ افغانی / هر سمستر ۱٬۰۰۰ افغانی) با ۲ استاد.",
   "academic-english": "چهار سطح؛ هر سطح دو ماه. فیس ماهانه ۱٬۰۰۰ افغانی (هر سطح ۲٬۰۰۰ افغانی).",
   "toefl-preparation": "دورهٔ چهارماهه مطابق ساختار TOEFL iBT سال ۲۰۲۶. فیس و تقسیم اوقات را با پذیرش تأیید کنید.",
   "special-speaking": "سمستر دوماهه؛ کتاب Grammar (۱۶ درس) و برنامهٔ Master Speaking. فیس سمستر ۲٬۰۰۰ افغانی است؛ هزینهٔ کتاب جداگانه تأیید می‌شود.",
@@ -144,7 +147,7 @@ const V2_ADMISSIONS_FACTS={
   "online-individual-zoom": "صنف آنلاین انفرادی از طریق Google Meet با هماهنگی قبلی. موضوع، استاد، منطقهٔ زمانی و فیس با پذیرش مشخص می‌شود."
  },
  "ps": {
-  "general-english": "Pre-Starter: یوه میاشت؛ نورې کچې: هره یوه دوه میاشتې. میاشتنی فیس: ۵۰۰ افغانۍ. دقیق مهالویش تایید کړئ.",
+  "general-english": "په Pre-Starter کې له صفره پیل (یوه میاشت، ۵۰۰ افغانۍ) یا له Starter تر Prep Three (هره کچه دوه میاشتې، میاشتنی فیس ۵۰۰ افغانۍ / سمستر ۱٬۰۰۰ افغانۍ) له ۲ ښوونکو سره.",
   "academic-english": "څلور کچې، هره کچه دوه میاشتې. میاشتنی فیس ۱٬۰۰۰ افغانۍ (د هرې کچې فیس ۲٬۰۰۰ افغانۍ).",
   "toefl-preparation": "د ۲۰۲۶ TOEFL iBT له نوې بڼې سره سم څلور میاشتنی چمتووالی. فیس او مهالویش له ادارې سره تایید کړئ.",
   "special-speaking": "دوه میاشتنی سمستر؛ د Grammar ۱۶ درسي کتاب او د Master Speaking مهالویش. د سمستر فیس ۲٬۰۰۰ افغانۍ دی؛ د کتاب بیه جلا تاییدېږي.",

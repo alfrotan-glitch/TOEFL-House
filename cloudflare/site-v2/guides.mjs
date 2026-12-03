@@ -45,7 +45,7 @@ function v2BookFeedback(locale,slug){
 function v2GuideText(text,locale,max=1000){
  const value=String(text??'').slice(0,max);
  if(locale==='en')return v2T(value,max);
- return value.split(/(A student reviews new vocabulary for ten minutes each evening and uses three words in a short paragraph\.|Longman Academic Writing Series|Longman Academic Writing|ACTIVE Skills for Reading|Contemporary Topics|Got it! Series|Got it!|Neil J\. Anderson|TOEFL iBT|Longman|Pearson|Starter|EAP)/g).map((part,i)=>i%2?'<bdi'+(part==='TOEFL iBT'?' class="guide-mark"':'')+' lang="en" dir="ltr">'+v2T(part,max)+'</bdi>':v2T(part,max)).join('');
+ return value.split(/(A student reviews new vocabulary for ten minutes each evening and uses three words in a short paragraph\.|Could you repeat that, please\?|What did you do yesterday\?|Longman Academic Writing Series|Longman Academic Writing|ACTIVE Skills for Reading|Oxford University Press|Contemporary Topics|TOEFL Preparation|Academic English|Special Speaking|Master Speaking|General English|British Council|Got it! Series|Got it!|Neil J\. Anderson|Pre-Starter|Prep Three|Prep Two|Prep One|Google Meet|TOEFL iBT|Longman|Pearson|Starter|CEFR|EAP)/g).map((part,i)=>i%2?'<bdi'+(part==='TOEFL iBT'?' class="guide-mark"':'')+' lang="en" dir="ltr">'+v2T(part,max)+'</bdi>':v2T(part,max)).join('');
 }
 // One curated learning pathway per guide. These are navigation, not a claim
 // that a book is required or a substitute for institutional advice.
@@ -120,11 +120,19 @@ async function renderGuide(request,env,locale,slug){
   const nav=V2_GUIDE_NAV[locale];
   const contents='<nav class="guide-contents" aria-label="'+v2T(nav.contents)+'"><p>'+v2T(nav.contents)+'</p><ol>'+item.sections.map((section,index)=>'<li><a href="#guide-section-'+(index+1)+'">'+v2GuideText(section.heading,locale,180)+'</a></li>').join('')+'</ol><a class="guide-back" href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></nav>';
   const course=available&&!item.publisher?'<a class="guide-course" href="'+p+'courses/'+item.program+'/">'+v2T(nav.course)+' <span aria-hidden="true">↗</span></a>':'';
+  const kabulLinks=slug==='english-courses-kabul'?(()=>{
+   const copy={
+    en:["Explore programs compared in this guide",[["general-english","General English · From Zero (AFN 500/mo)"],["special-speaking","Special Speaking (AFN 2,000)"],["academic-english","Academic English · EAP (AFN 1,000/mo)"],["toefl-preparation","2026 TOEFL iBT Preparation"]]],
+    fa:["مشاهدهٔ برنامه‌های معرفی‌شده در این رهنما",[["general-english","انگلیسی عمومی · از صفر (ماهانه ۵۰۰ افغانی)"],["special-speaking","مکالمهٔ ویژه (۲٬۰۰۰ افغانی)"],["academic-english","انگلیسی اکادمیک · EAP (ماهانه ۱٬۰۰۰ افغانی)"],["toefl-preparation","آمادگی TOEFL iBT ۲۰۲۶"]]],
+    ps:["په دې لارښود کې معرفي شوي پروګرامونه وګورئ",[["general-english","عمومي انګلیسي · له صفره (۵۰۰ افغانۍ)"],["special-speaking","ځانګړې خبرې (۲٬۰۰۰ افغانۍ)"],["academic-english","اکاډمیکه انګلیسي · EAP (۱٬۰۰۰ افغانۍ)"],["toefl-preparation","د ۲۰۲۶ TOEFL iBT چمتووالی"]]]
+   }[locale];
+   return '<nav class="guide-pathway-links" aria-label="'+v2T(copy[0])+'"><p><strong>'+v2T(copy[0])+'</strong></p><ul>'+copy[1].map(([id,label])=>'<li><a href="'+p+'courses/'+id+'/">'+v2T(label)+' <span aria-hidden="true">↗</span></a></li>').join('')+'</ul></nav>';
+  })():'';
   const official=slug==='toefl-ibt-2026'?'<p><a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026" rel="noopener noreferrer">'+v2T(nav.ets)+' <span aria-hidden="true">↗</span></a></p>':'';
   const related=V2_RELATED_GUIDES[slug];
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
   const guideTool=slug==='toefl-ibt-2026'?await v2ToeflBandPlanner(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':'';
-  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
+  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+kabulLinks+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
  }else{
   const advisorHtml=await v2PathwayAdvisor(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>';
   body=v2LibraryPaths(locale,p)+'<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section>'+advisorHtml;

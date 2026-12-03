@@ -1,10 +1,10 @@
 # General English — verified website content and editorial notes
 
-**Owner-approved tuition and structure, 19 November 2026**
+**Owner-approved tuition and structure, 19 November 2026 — updated 3 December 2026**
 
 | The TOEFL House course stage | Duration | Published tuition |
 | --- | --- | --- |
-| Pre-Starter | 1 month | AFN 500 |
+| Pre-Starter (zero prior English) | 1 month | AFN 500 |
 | Starter | 2-month semester | AFN 1,000 |
 | Prep One | 2-month semester | AFN 1,000 |
 | Prep Two | 2-month semester | AFN 1,000 |
@@ -13,6 +13,8 @@
 Monthly rate **AFN 500**. The standard two-month semester tuition **AFN 1,000**, collected semester by semester. Completing all five sequentially means **9 months and AFN 4,500 tuition**, **not** compulsory advance payment. No textbook purchase prices were confirmed. Placement assessment remains **free**; course tuition is **not free**.
 
 **Teaching model:** two instructors teach the General English program, with an extra **Speaking chapter** in addition to core Got it! lessons. Roles of instructors, the specific Speaking-chapter title, book edition, book allocation per course stage, and class-specific current times were **not supplied**, so the public copy does not invent them.
+
+**Beginner / zero-English positioning (3 December 2026):** General English is now explicitly framed as the entry point for learners with **zero prior English**, starting in one-month `Pre-Starter` (AFN 500). This positioning is reflected across the homepage, the General English course page (`#ge-enrollment`), the program-comparison row and Pathway Advisor, the "Choosing English Courses in Kabul" guide (with a localized four-program pathway strip), the "Learning English from Zero" guide, and `/llms.txt` + `/llms-full.txt`. All beginner-entry copy is restrained, factual, and does not promise fluency, CEFR attainment, or admission outcomes.
 
 ## Textbook research
 

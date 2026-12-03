@@ -240,6 +240,12 @@ jobs:
         run: |
           node cloudflare/cms-readiness/public-auth-readonly.mjs
           node cloudflare/cms-readiness/legacy-dependency.mjs
+      - name: Submit changed canonical URLs to IndexNow once after live verification
+        # Only on pushes to main after a successful production publish: submit
+        # changed canonical sitemap URLs a single time. The shared-secret key
+        # file is already served by the worker at /<key>.txt.
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && needs.publish-production.result == 'success'
+        run: node cloudflare/site-v2/indexnow-notify.mjs
 
   accessibility:
     name: WCAG A and AA audit

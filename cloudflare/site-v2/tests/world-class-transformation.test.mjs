@@ -183,6 +183,101 @@ test("AI / Answer Engine Optimization manifests (/llms.txt and /llms-full.txt) s
   assert.doesNotMatch(robots, /Disallow:\s*\/llms/i);
 });
 
+test("General English beginner-entry positioning surfaces zero-English Pre-Starter in all three languages", async () => {
+  const origin = "https://toeflhouse.com";
+  // 1. General English course page: zero-English Pre-Starter framing + enrollment block.
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    const html = await (await worker.fetch(new Request(origin + prefix + "courses/general-english/"), env())).text();
+    assert.match(html, /Pre-Starter/, `Missing Pre-Starter on ${prefix} General English`);
+    assert.match(html, /AFN 500|۵۰۰ افغانی|۵۰۰ افغانۍ/, `Missing AFN 500 on ${prefix} General English`);
+    assert.match(html, /ge-enrollment/, `Missing ge-enrollment block on ${prefix} General English`);
+    assert.match(html, /id="ge-enroll-title"/, `Missing ge-enroll-title on ${prefix} General English`);
+    // All admissions links inside GE main point to the general-english program.
+    const admLinks = [...html.matchAll(/<a[^>]+href="([^"]*admissions\/[^"]*)"/g)].map((m) => m[1]);
+    for (const href of admLinks) {
+      if (href.includes("admissions/")) assert.ok(href.endsWith("admissions/?program=general-english"), `Unexpected admissions link: ${href}`);
+    }
+  }
+
+  // 2. Homepage: zero-English entry positioning in all three languages.
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    const html = await (await worker.fetch(new Request(origin + prefix), env())).text();
+    assert.match(html, /Pre-Starter/, `Missing Pre-Starter on ${prefix} homepage`);
+    // EN uses "AFN 500"; Dari/Pashto use localized 500 افغانی / ۵۰۰ افغانۍ.
+    assert.match(html, /AFN 500|۵۰۰ افغانی|۵۰۰ افغانۍ/, `Missing AFN 500 on ${prefix} homepage`);
+  }
+
+  // 3. Program comparison row + Pathway Advisor beginner comfort across all three languages.
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    const homeHtml = await (await worker.fetch(new Request(origin + prefix), env())).text();
+    assert.match(homeHtml, /program-compare-table/, `Missing compare table on ${prefix}`);
+    // Pathway advisor appears on guides and admissions pages.
+    for (const page of [prefix + "guides/", prefix + "admissions/"]) {
+      const pageHtml = await (await worker.fetch(new Request(origin + page), env())).text();
+      assert.match(pageHtml, /id="pathway-advisor"/, `Missing pathway advisor on ${page}`);
+    }
+  }
+});
+
+test("Choosing English Courses in Kabul guide renders a localized four-program pathway strip", async () => {
+  const origin = "https://toeflhouse.com";
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    const html = await (await worker.fetch(new Request(origin + prefix + "guides/english-courses-kabul/"), env())).text();
+    assert.match(html, /guide-pathway-links/, `Missing pathway strip on ${prefix}`);
+    assert.match(html, /courses\/general-english\//, `Missing GE link on ${prefix}`);
+    assert.match(html, /courses\/special-speaking\//, `Missing Special Speaking link on ${prefix}`);
+    assert.match(html, /courses\/academic-english\//, `Missing EAP link on ${prefix}`);
+    assert.match(html, /courses\/toefl-preparation\//, `Missing TOEFL link on ${prefix}`);
+    // The guide is tied to general-english in all three languages.
+    assert.match(html, /guide-course[^>]*href="[^"]*courses\/general-english\/"/, `Guide not linked to general-english on ${prefix}`);
+  }
+});
+
+test("Dari register and Pashto authenticity are enforced across served pages", async () => {
+  const origin = "https://toeflhouse.com";
+  const pages = ["/", "/courses/general-english/", "/guides/", "/guides/english-courses-kabul/", "/guides/english-for-beginners/", "/admissions/"];
+  // 1. Dari pages must never use Pashto-only terms or retired names.
+  for (const path of pages) {
+    const html = await (await worker.fetch(new Request(origin + "/fa/" + path.replace(/^\//, "")), env())).text();
+    assert.doesNotMatch(html, /پوهنتون/, `Dari leaked Pashto term on /fa${path}`);
+    assert.doesNotMatch(html, /خانه موفقیت/, `Dari leaked retired name on /fa${path}`);
+  }
+  // 2. Dari guide content uses natural Dari terminology.
+  const faGuide = await (await worker.fetch(new Request(origin + "/fa/guides/english-courses-kabul/"), env())).text();
+  assert.match(faGuide, /دانشگاه/, "Dari guide should use دانشگاه");
+  assert.match(faGuide, /برنامه/, "Dari guide should use برنامه");
+  // 3. Pashto pages must not leak Dari-only terms into Pashto.
+  for (const path of ["/", "/courses/general-english/", "/guides/", "/guides/english-courses-kabul/"]) {
+    const html = await (await worker.fetch(new Request(origin + "/ps/" + path.replace(/^\//, "")), env())).text();
+    assert.match(html, /پوهنتون/, `Pashto should use پوهنتون on /ps${path}`);
+  }
+});
+
+test("llms.txt / llms-full.txt carry exact NAP, lookalike disambiguation and zero-English Pre-Starter FAQ", async () => {
+  const origin = "https://toeflhouse.com";
+  const full = await (await worker.fetch(new Request(origin + "/llms-full.txt"), env())).text();
+  const summary = await (await worker.fetch(new Request(origin + "/llms.txt"), env())).text();
+
+  // Exact NAP — no drift to "Mughaza Stop" or "District 13".
+  assert.match(full, /Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan/);
+  assert.doesNotMatch(full, /Mughaza Stop/, "Must not use drifted Mughaza Stop address");
+  assert.doesNotMatch(full, /District 13/, "Must not use District 13 address fragment");
+
+  // Lookalike disambiguation.
+  assert.match(full, /Pul-e-Khushk/, "Must disambiguate TOEFL Academy lookalike");
+  assert.match(full, /Koteh Sangi/, "Must disambiguate Kabul TOEFL School lookalike");
+  assert.match(summary, /Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan/);
+
+  // Zero-English Pre-Starter FAQ + program pathway.
+  assert.match(full, /zero prior English/i, "Must include zero-prior-English FAQ");
+  assert.match(full, /Pre-Starter/, "Must reference Pre-Starter");
+
+  // Trilingual general-english canonical links.
+  assert.match(summary, /https:\/\/toeflhouse\.com\/fa\/courses\/general-english\//);
+  assert.match(summary, /https:\/\/toeflhouse\.com\/ps\/courses\/general-english\//);
+  assert.match(summary, /https:\/\/toeflhouse\.com\/courses\/general-english\//);
+});
+
 test("Interactive study tools, comparison matrix, and academic course supplements render across all 3 languages", async () => {
   const scriptRes = await worker.fetch(new Request("https://toeflhouse.com/__th/v2/study-tools.js"), env());
   assert.equal(scriptRes.status, 200);

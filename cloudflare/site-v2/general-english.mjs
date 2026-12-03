@@ -72,16 +72,52 @@ const V2_GENERAL_ENGLISH={
   "faqTitle": "Make an informed decision",
   "faqs": [
    [
-    "Where should I start if I already know some English?",
-    "You do not necessarily need to begin at Pre-Starter. A free placement assessment helps the academic team recommend a suitable class."
+    "Can I start with zero prior English, or enter a higher stage if I already know some?",
+    "Yes to both. Complete beginners start in one-month Pre-Starter (AFN 500) with no prior English required, while learners with some background take a free placement assessment to enter Starter, Prep One, Prep Two or Prep Three."
    ],
    [
-    "Will I follow all four Oxford book levels?",
-    "The five school stages and four Got it! book levels are different. Your class plan determines which book or selected lessons are used."
+    "Will I follow all four Oxford book levels, and who teaches my class?",
+    "The five school stages and four Got it! book levels are distinct. Two instructors teach each class—combining selected Oxford Got it! lessons with a dedicated Speaking chapter—according to your stage plan."
    ],
    [
-    "What is included in the tuition?",
-    "The published amounts cover teaching. Confirm your book edition, material costs and any online access with admissions before you enroll."
+    "What is included in the AFN 500 monthly tuition?",
+    "Published tuition (AFN 500 for one-month Pre-Starter; AFN 1,000 per two-month stage) covers classroom instruction. Confirm your textbook edition, separate material costs and shift times with admissions before enrolling."
+   ]
+  ],
+  "enrollLabel": "ENROLLMENT & PROGRESSION",
+  "enrollTitle": "Everything beginners ask before day one",
+  "enrollIntro": "Clear answers on prior knowledge, daily class times in Dasht-e-Barchi, next pathways after Prep Three, and how to register.",
+  "enrollCards": [
+   [
+    "Starting from zero vs. placement",
+    "Never studied English? Begin in one-month Pre-Starter (AFN 500) for alphabet, core sounds and first sentences. Studied before? Take our free diagnostic placement check."
+   ],
+   [
+    "Campus shifts & 1-to-1 online",
+    "Attend 70-minute daily sessions Saturday–Thursday across seven separate men's and women's shifts at Maghaza Station, Dasht-e-Barchi, or request 1-to-1 live Google Meet lessons."
+   ],
+   [
+    "Where Prep Three leads next",
+    "Completing Prep Three prepares learners to enter two-month Special Speaking (AFN 2,000) or four-level Academic English (EAP, AFN 1,000/month), and later 2026 TOEFL iBT preparation."
+   ],
+   [
+    "Simple walk-in or WhatsApp registration",
+    "No email address or student portal account is needed to inquire. Visit Opposite Jalili Center in Dasht-e-Barchi, call 0745 651 844, or message admissions on WhatsApp."
+   ]
+  ],
+  "nextLabel": "Next pathways after Prep Three:",
+  "nextCourses": [
+   [
+    "special-speaking",
+    "Special Speaking (2 mo · AFN 2,000)"
+   ],
+   [
+    "academic-english",
+    "Academic English · EAP (4 levels)"
+   ],
+   [
+    "toefl-preparation",
+    "2026 TOEFL iBT Preparation"
    ]
   ],
   "sourcesTitle": "Textbook information and references",
@@ -89,7 +125,7 @@ const V2_GENERAL_ENGLISH={
   "cta": "Request a free placement assessment",
   "ctaSub": "Request your free placement assessment, then confirm your class, timetable and materials with admissions.",
   "heroTitle": "General English",
-  "heroIntro": "Learn to understand, communicate and express yourself in English. A five-stage pathway, selected Got it! lessons and dedicated speaking practice help you build a foundation for everyday life and further study.",
+  "heroIntro": "Start from zero in Pre-Starter or enter at your assessed stage in Dasht-e-Barchi, Kabul. Across five structured stages taught by two instructors, selected Oxford Got it! lessons and a dedicated Speaking chapter build practical English for everyday life and university pathways.",
   "heroDuration": "1–2 months per stage",
   "heroSkills": [
    "Listen with understanding",
@@ -98,10 +134,10 @@ const V2_GENERAL_ENGLISH={
    "Write with clarity"
   ],
   "overviewTitle": "A practical foundation for your next step",
-  "overview": "Whether you are beginning or returning to English, build skills that work together rather than studying grammar in isolation. Learn language in context, practise using it and strengthen the foundations you need for your next learning goal.",
-  "audience": "For new learners, returning learners and anyone strengthening their English before further study. You do not need to guess your level: begin with a free placement assessment.",
-  "seoTitle": "General English Courses in Kabul | The TOEFL House",
-  "seoDescription": "Learn practical English in five stages, with Oxford Got it! lessons and dedicated speaking practice. AFN 500 monthly tuition. Free placement assessment in Kabul.",
+  "overview": "Whether you are learning your very first English words or returning to strengthen school and university foundations, all four skills develop together rather than through isolated grammar drills. Practise real dialogues in class and prepare steadily for Special Speaking, EAP and future exam study.",
+  "audience": "Designed for complete beginners with zero prior English, school and university students in Kabul, and working adults rebuilding core fluency. Begin in Pre-Starter or take a free placement assessment—individual progress depends on regular attendance and practice.",
+  "seoTitle": "General English Courses in Kabul & Barchi | The TOEFL House",
+  "seoDescription": "Start English from zero in Pre-Starter (1 mo, AFN 500) or study 5 General English stages with 2 instructors & Oxford Got it! in Dasht-e-Barchi, Kabul.",
   "heroTagline": "English for life. A foundation for what comes next.",
   "stageFocus": [
    "Discover the basics",
@@ -201,16 +237,52 @@ const V2_GENERAL_ENGLISH={
   "faqTitle": "با معلومات کامل تصمیم بگیرید",
   "faqs": [
    [
-    "اگر کمی انگلیسی بلد باشم، از کجا شروع کنم؟",
-    "ضروری نیست همه از Pre-Starter آغاز کنند. تعیین سطح رایگان به مسئولان آموزشی کمک می‌کند صنف مناسب را برای شما پیشنهاد کنند."
+    "آیا می‌توانم کاملاً از صفر شروع کنم، یا اگر کمی انگلیسی بلدم وارد سطح بالاتر شوم؟",
+    "هر دو ممکن است. افراد کاملاً مبتدی بدون هیچ پیش‌زمینهٔ قبلی از سطح یک‌ماههٔ Pre-Starter (۵۰۰ افغانی) آغاز می‌کنند و سایر زبان‌آموزان با تعیین سطح رایگان وارد Starter یا سطوح Prep می‌شوند."
    ],
    [
-    "آیا هر چهار کتاب آکسفورد را می‌خوانم؟",
-    "پنج سطح مرکز با چهار سطح کتاب‌های Got it! متفاوت است. پلان درسی صنف مشخص می‌کند کدام کتاب یا درس‌های منتخب تدریس شوند."
+    "آیا هر چهار کتاب آکسفورد را می‌خوانم و صنف چند استاد دارد؟",
+    "پنج سطح تافل هوس با چهار سطح کتاب‌های Got it! یکسان نیست. در هر صنف دو استاد تدریس می‌کنند و درس‌های منتخب Got it! را با چپتر اختصاصی مکالمه (Speaking) پیش می‌برند."
    ],
    [
-    "فیس آموزشی شامل چه چیزهایی است؟",
-    "مبلغ اعلام‌شده برای تدریس است. ویرایش کتاب، قیمت مواد درسی و دسترسی احتمالی آنلاین را پیش از ثبت‌نام با پذیرش تأیید کنید."
+    "فیس ماهانهٔ ۵۰۰ افغانی شامل چه چیزهایی است؟",
+    "فیس اعلام‌شده (۵۰۰ افغانی برای Pre-Starter یک‌ماهه و ۱٬۰۰۰ افغانی برای هر سمستر دوماهه) مربوط به تدریس است. قیمت جداگانهٔ کتاب، مواد درسی و وقت صنف را پیش از ثبت‌نام از پذیرش بپرسید."
+   ]
+  ],
+  "enrollLabel": "ثبت‌نام و ادامهٔ مسیر",
+  "enrollTitle": "پاسخ روشن به پرسش‌های آغاز یادگیری",
+  "enrollIntro": "معلومات ضروری دربارهٔ شروع از صفر، شیفت‌های درسی در دشت برچی، مسیر بعدی پس از Prep Three و شیوهٔ نام‌نویسی.",
+  "enrollCards": [
+   [
+    "شروع از صفر یا تعیین سطح رایگان",
+    "اگر هیچ آشنایی قبلی با انگلیسی ندارید، از Pre-Starter یک‌ماهه (۵۰۰ افغانی) با حروف، صداها و جمله‌های ابتدایی آغاز کنید؛ اگر قبلاً خوانده‌اید، تعیین سطح رایگان صنف مناسب را مشخص می‌سازد."
+   ],
+   [
+    "شیفت‌های حضوری کابل و صنف آنلاین",
+    "صنف‌های حضوری ۷۰ دقیقه‌ای از شنبه تا پنج‌شنبه در هفت شیفت جداگانهٔ برادران و خواهران در ایستگاه مغازه، دشت برچی برگزار می‌شوند؛ صنف آنلاین انفرادی نیز از طریق Google Meet هماهنگ می‌گردد."
+   ],
+   [
+    "پس از تکمیل Prep Three چه می‌خوانید؟",
+    "با تکمیل Prep Three، زبان‌آموزان آمادهٔ ورود به مکالمهٔ ویژهٔ دوماهه (۲٬۰۰۰ افغانی) یا انگلیسی اکادمیک چهارسطحی (EAP، ماهانه ۱٬۰۰۰ افغانی) و سپس آمادگی TOEFL iBT ۲۰۲۶ می‌شوند."
+   ],
+   [
+    "ثبت‌نام آسان حضوری یا در واتساپ",
+    "برای دریافت مشوره یا ثبت‌نام نیازی به ایمیل یا حساب کاربری نیست. حضوری به روبه‌روی مرکز جلیلی در دشت برچی مراجعه کنید، به ۰۷۴۵۶۵۱۸۴۴ زنگ بزنید یا در واتساپ پیام بدهید."
+   ]
+  ],
+  "nextLabel": "مسیرهای بعدی پس از Prep Three:",
+  "nextCourses": [
+   [
+    "special-speaking",
+    "مکالمهٔ ویژه (۲ ماه · ۲٬۰۰۰ افغانی)"
+   ],
+   [
+    "academic-english",
+    "انگلیسی اکادمیک · EAP (۴ سطح)"
+   ],
+   [
+    "toefl-preparation",
+    "آمادگی TOEFL iBT ۲۰۲۶"
    ]
   ],
   "sourcesTitle": "مراجع معلومات کتاب‌ها",
@@ -218,7 +290,7 @@ const V2_GENERAL_ENGLISH={
   "cta": "درخواست تعیین سطح رایگان",
   "ctaSub": "درخواست تعیین سطح رایگان بدهید و سپس صنف، تقسیم اوقات و کتاب‌های درسی را با پذیرش تأیید کنید.",
   "heroTitle": "انگلیسی عمومی",
-  "heroIntro": "انگلیسی را برای درک بهتر، ارتباط مؤثر و بیان افکار خود بیاموزید. پنج سطح آموزشی، درس‌های منتخب Got it! و تمرین اختصاصی مکالمه، بنیادی برای زندگی روزمره و ادامهٔ تحصیل فراهم می‌کنند.",
+  "heroIntro": "یادگیری انگلیسی را از صفر در Pre-Starter یا از سطح متناسب با توانایی خود در دشت برچی، کابل آغاز کنید. در پنج سطح منظم با تدریس دو استاد، درس‌های منتخب Got it! و چپتر اختصاصی مکالمه، پایهٔ عملی زبان برای زندگی روزمره و دانشگاه شکل می‌گیرد.",
   "heroDuration": "۱ تا ۲ ماه برای هر سطح",
   "heroSkills": [
    "شنیدن و درک بهتر پیام‌ها",
@@ -227,10 +299,10 @@ const V2_GENERAL_ENGLISH={
    "نوشتن روشن و منظم"
   ],
   "overviewTitle": "بنیادی استوار برای گام بعدی شما",
-  "overview": "چه تازه آغاز می‌کنید و چه دوباره به یادگیری انگلیسی روی آورده‌اید، مهارت‌های زبان را در کنار هم تقویت کنید؛ نه فقط با حفظ قواعد گرامر. زبان را در موقعیت‌های معنادار بیاموزید، کاربرد آن را تمرین کنید و برای هدف آموزشی بعدی خود آماده شوید.",
-  "audience": "برای شاگردان مبتدی، کسانی که دوباره به یادگیری بازگشته‌اند و افرادی که می‌خواهند پیش از ادامهٔ تحصیل پایهٔ زبان خود را تقویت کنند. با تعیین سطح رایگان، از نقطهٔ مناسب آغاز کنید.",
-  "seoTitle": "کورس انگلیسی عمومی در کابل | تافل هوس",
-  "seoDescription": "آموزش کاربردی انگلیسی در پنج سطح با درس‌های Got it! آکسفورد و بخش اختصاصی مکالمه. فیس ماهانه ۵۰۰ افغانی؛ تعیین سطح رایگان در کابل.",
+  "overview": "چه نخستین کلمه‌های انگلیسی را می‌آاموزید و چه برای تقویت درس‌های مکتب و دانشگاه دوباره به یادگیری بازگشته‌اید، هر چهار مهارت در کنار هم رشد می‌کنند؛ نه صرفاً با حفظ قواعد گرامر. با تمرین مکالمهٔ روزمره، برای مکالمهٔ ویژه، EAP و مراحل بعدی آماده شوید.",
+  "audience": "مناسب برای افراد کاملاً مبتدی بدون پیش‌زمینهٔ قبلی، دانش‌آموزان مکتب، محصلان دانشگاه و بزرگ‌سالان در کابل. از Pre-Starter آغاز کنید یا تعیین سطح رایگان بدهید؛ پیشرفت هر زبان‌آموز به حضور منظم و تمرین وابسته است.",
+  "seoTitle": "کورس انگلیسی عمومی در کابل و دشت برچی | تافل هوس",
+  "seoDescription": "آموزش انگلیسی عمومی از صفر در Pre-Starter تا Prep Three با دو استاد، درس‌های Got it! و چپتر مکالمه در دشت برچی، کابل؛ فیس ماهانه ۵۰۰ افغانی.",
   "heroTagline": "انگلیسی برای زندگی؛ بنیادی برای آینده.",
   "stageFocus": [
    "آشنایی با پایه‌های زبان",
@@ -330,16 +402,52 @@ const V2_GENERAL_ENGLISH={
   "faqTitle": "په بشپړو معلوماتو پرېکړه وکړئ",
   "faqs": [
    [
-    "که لږ انګلیسي پوهېږم، له کومې کچې پیل وکړم؟",
-    "ټول زده‌کوونکي اړ نه دي چې له Pre-Starter څخه پیل وکړي. د سویې وړیا ارزونه له ښوونیز ټیم سره د مناسب ټولګي په ټاکلو کې مرسته کوي."
+    "ایا له صفره پیل کولای شم، او که لږ انګلیسي پوهېږم لوړې کچې ته تللی شم؟",
+    "هو، دواړه شونې دي. بشپړ نوي زده‌کوونکي له پخوانۍ بلدتیا پرته له یو میاشتنۍ Pre-Starter کچې (۵۰۰ افغانۍ) پیل کوي او نور زده‌کوونکي د سویې د وړیا ارزونې له لارې مناسب ټولګي ته داخلېږي."
    ],
    [
-    "ایا د Oxford ټول څلور کتابونه لولم؟",
-    "د مرکز پنځه کچې د Got it! له څلورو کتابي کچو سره توپیر لري. درسي پلان ټاکي چې کوم کتاب یا ټاکلي درسونه تدریسېږي."
+    "ایا د Oxford ټول څلور کتابونه لولم او ټولګی څو ښوونکي لري؟",
+    "د مرکز پنځه کچې د Got it! له څلورو کتابي کچو سره توپیر لري. په هر ټولګي کې دوه ښوونکي تدریس کوي او د Got it! ټاکلي درسونه د خبرو له ځانګړي څپرکي سره یوځای پر مخ وړي."
    ],
    [
-    "په درسي فیس کې څه شامل دي؟",
-    "اعلان شوې پیسې د تدریس فیس دی. د کتاب چاپ، درسي موادو او احتمالي آنلاین لاسرسي لګښت له نوم‌لیکنې څانګې سره تایید کړئ."
+    "په ۵۰۰ افغانیو میاشتني فیس کې څه شامل دي؟",
+    "اعلان شوی فیس (د یو میاشتني Pre-Starter لپاره ۵۰۰ افغانۍ او د هر دوه میاشتني سمستر لپاره ۱٬۰۰۰ افغانۍ) د تدریس لپاره دی. د کتاب جلا بیه، درسي مواد او شفټ له نوم‌لیکنې مخکې له ادارې وپوښتئ."
+   ]
+  ],
+  "enrollLabel": "نوم‌لیکنه او راتلونکی بهیر",
+  "enrollTitle": "له لومړۍ ورځې مخکې مهم معلومات",
+  "enrollIntro": "له صفره د پیل، په دشت برچي کې د ورځنیو شفټونو، له Prep Three وروسته پړاوونو او د نوم‌لیکنې د اسانه لارې په اړه روښانه ځوابونه.",
+  "enrollCards": [
+   [
+    "له صفره پیل او وړیا سویه ارزونه",
+    "که پخوانۍ انګلیسي نه لرئ، له یو میاشتني Pre-Starter (۵۰۰ افغانۍ) څخه د تورو، غږونو او لومړنیو جملو زده‌کړه پیل کړئ؛ که مخکې مو لوستې وي، د سویې وړیا ارزونه مناسبه کچه ټاکي."
+   ],
+   [
+    "په برچي کې حضوري شفټونه او آنلاین درسونه",
+    "په مغازه تمځای، دشت برچي کې له شنبې تر پنجشنبې د وروڼو او خویندو په اوو جلا ۷۰ دقیقه‌یي شفټونو کې ګډون وکړئ، یا د Google Meet له لارې انفرادي آنلاین ټولګي وغواړئ."
+   ],
+   [
+    "له Prep Three وروسته کوم پړاوونه دي؟",
+    "د Prep Three تر بشپړولو وروسته زده‌کوونکي کولای شي دوه میاشتنیو ځانګړو خبرو (۲٬۰۰۰ افغانۍ) یا څلورکچیزې اکاډمیکې انګلیسي (EAP، میاشتنی ۱٬۰۰۰ افغانۍ) او بیا ۲۰۲۶ TOEFL iBT چمتووالي ته لاړ شي."
+   ],
+   [
+    "پرته له ایمیل او حساب څخه اسانه نوم‌لیکنه",
+    "د معلوماتو یا نوم‌لیکنې لپاره ایمیل ته اړتیا نشته. په دشت برچي کې د جلیلي مرکز مخامخ دفتر ته راشئ، ۰۷۴۵۶۵۱۸۴۴ ته زنګ ووهئ یا په واټساپ پیغام واستوئ."
+   ]
+  ],
+  "nextLabel": "له Prep Three وروسته راتلونکې لارې:",
+  "nextCourses": [
+   [
+    "special-speaking",
+    "ځانګړې خبرې (۲ میاشتې · ۲٬۰۰۰ افغانۍ)"
+   ],
+   [
+    "academic-english",
+    "اکاډمیکه انګلیسي · EAP (۴ کچې)"
+   ],
+   [
+    "toefl-preparation",
+    "د ۲۰۲۶ TOEFL iBT چمتووالی"
    ]
   ],
   "sourcesTitle": "د کتابونو باوري سرچینې",
@@ -347,7 +455,7 @@ const V2_GENERAL_ENGLISH={
   "cta": "د سویې د وړیا ارزونې غوښتنه",
   "ctaSub": "د سویې وړیا ارزونه وغواړئ او بیا ټولګی، مهالوېش او درسي مواد له ادارې سره تایید کړئ.",
   "heroTitle": "عمومي انګلیسي",
-  "heroIntro": "د ښه درک، اغېزناکو اړیکو او د خپلو نظریو د بیان لپاره انګلیسي زده کړئ. پنځه کچې، د Got it! ټاکلي درسونه او د خبرو ځانګړی تمرین د ورځني ژوند او نورو زده‌کړو لپاره بنسټ برابروي.",
+  "heroIntro": "په دشت برچي، کابل کې له صفره په Pre-Starter کې یا له خپلې ارزول شوې کچې پیل وکړئ. په پنځو منظمو کچو کې د دوو ښوونکو تدریس، د Got it! ټاکلي درسونه او د خبرو ځانګړی څپرکی د ورځني ژوند او پوهنتوني زده‌کړو لپاره بنسټ جوړوي.",
   "heroDuration": "د هرې کچې لپاره ۱ تر ۲ میاشتو",
   "heroSkills": [
    "د پیغامونو ښه اورېدل او درک",
@@ -356,10 +464,10 @@ const V2_GENERAL_ENGLISH={
    "روښانه او منظم لیکل"
   ],
   "overviewTitle": "د راتلونکي ګام لپاره پیاوړی بنسټ",
-  "overview": "که تازه انګلیسي پیلوئ او که بېرته زده‌کړې ته راګرځئ، د ژبې مهارتونه یوځای پیاوړي کړئ؛ یوازې قواعد مه یادوئ. ژبه په مانا لرونکو حالتونو کې زده کړئ، کارول یې تمرین کړئ او د خپلې راتلونکې ښوونیزې موخې لپاره چمتو شئ.",
-  "audience": "د پیل کوونکو، بېرته زده‌کړې ته راستنو شویو او هغو کسانو لپاره چې غواړي له نورو زده‌کړو مخکې خپله انګلیسي پیاوړې کړي. د سویې وړیا ارزونې له لارې له مناسبې کچې پیل وکړئ.",
-  "seoTitle": "په کابل کې د عمومي انګلیسي کورس | تافل هوس",
-  "seoDescription": "په پنځو کچو کې عملي انګلیسي زده کړئ، د Got it! درسونه او د خبرو ځانګړی تمرین. میاشتنی فیس ۵۰۰ افغانۍ؛ د سویې ارزونه وړیا ده.",
+  "overview": "که خپلې لومړنۍ انګلیسي کلمې زده کوئ او که د ښوونځي او پوهنتون د درسونو د پیاوړتیا لپاره بېرته زده‌کړې ته راګرځئ، څلور واړه مهارتونه یوځای وده کوي؛ نه یوازې د قواعدو په یادولو. په ټولګي کې عملي خبرې تمرین کړئ او د ځانګړو خبرو، EAP او راتلونکو ازموینو لپاره چمتو شئ.",
+  "audience": "د بشپړ نویو زده‌کوونکو (له صفره)، د ښوونځي او پوهنتون محصلینو او لویانو لپاره. له Pre-Starter پیل وکړئ یا د سویې وړیا ارزونه واخلئ؛ پرمختګ له منظم حضور او تمرین سره تړلی دی.",
+  "seoTitle": "په کابل کې د عمومي انګلیسي کورس — برچي | تافل هوس",
+  "seoDescription": "په دشت برچي، کابل کې له صفره (Pre-Starter) تر Prep Three عمومي انګلیسي له دوو ښوونکو، Got it! او د خبرو څپرکي سره؛ میاشتنی فیس ۵۰۰ افغانۍ.",
   "heroTagline": "د ژوند لپاره انګلیسي؛ د راتلونکي لپاره بنسټ.",
   "stageFocus": [
    "د ژبې له بنسټ سره اشنايي",
@@ -425,11 +533,13 @@ function v2GeneralEnglish(locale,geData){
  const faqs=c.faqs.map(pair=>
   '<details class="ge-faq"><summary>'+esc(pair[0])+'</summary><p>'+esc(pair[1])+'</p></details>'
  ).join("");
- const sourceLinks=[
-  ['Oxford University Press — Got it! Starter, Teacher’s Book (2nd ed.)','https://books.google.com/books/about/Got_It_Starter_Teacher_Book.html?id=fr7YwQEACAAJ'],
-  ['Oxford ELT catalogue — Got it! series and editions','https://fliphtml5.com/eata/byzg/OUP_Catalogue_2016/'],
-  ['Oxford Learner’s Bookshelf — digital book platform','https://www.oxfordlearnersbookshelf.com/']
- ].map(entry=>'<li><a href="'+entry[1]+'" target="_blank" rel="noopener noreferrer">'+esc(entry[0])+' <span aria-hidden="true">↗</span></a></li>').join("");
+ const enrollCards=(c.enrollCards||[]).map(pair=>
+  '<article class="ge-panel"><h4>'+esc(pair[0])+'</h4><p>'+esc(pair[1])+'</p></article>'
+ ).join("");
+ const nextLinks=(c.nextCourses||[]).map(pair=>
+  '<a class="text-link" href="'+prefix+'courses/'+pair[0]+'/">'+esc(pair[1])+' <span aria-hidden="true">↗</span></a>'
+ ).join(" ");
+ const enrollBlock=enrollCards?'<section class="ge-stages-block ge-enroll-block" id="ge-enrollment" aria-labelledby="ge-enroll-title"><div class="ge-section-intro"><span class="eyebrow">'+esc(c.enrollLabel)+'</span><h3 id="ge-enroll-title">'+esc(c.enrollTitle)+'</h3><p>'+esc(c.enrollIntro)+'</p></div><div class="ge-enroll-grid">'+enrollCards+'</div>'+(nextLinks?'<p class="ge-next-links"><strong>'+esc(c.nextLabel)+'</strong> '+nextLinks+'</p>':'')+'</section>':"";
  return '<section class="ge-section section" id="general-english-details" aria-labelledby="ge-headline"><div class="shell">'+
   '<header class="ge-heading"><p class="eyebrow">'+esc(c.eyebrow)+'</p><h2 id="ge-headline">'+esc(c.title)+'</h2>'+
   '<p>'+esc(c.intro)+'</p></header>'+
@@ -455,6 +565,7 @@ function v2GeneralEnglish(locale,geData){
   '<div class="ge-fee-total"><div><strong>'+esc(c.totalTitle)+'</strong><span>'+esc(c.totalDuration)+'</span></div>'+
   '<strong class="ge-total-money">'+esc(c.totalFee)+'</strong></div>'+
   '<p class="ge-fee-note">'+esc(c.totalNote)+'</p></section>'+
+  enrollBlock+
   '<section class="ge-questions" aria-labelledby="ge-faq-title"><h3 id="ge-faq-title">'+esc(c.faqTitle)+'</h3>'+faqs+'</section>'+
   '<div class="ge-cta"><div><strong>'+esc(c.ctaTitle)+'</strong><span>'+esc(c.ctaSub)+'</span></div>'+
   '<a class="button button-primary" href="'+prefix+'admissions/?program=general-english">'+esc(c.cta)+' <span aria-hidden="true">↗</span></a></div>'+
