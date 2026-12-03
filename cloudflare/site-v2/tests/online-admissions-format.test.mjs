@@ -41,3 +41,14 @@ test("switching out of private online restores earlier format without restrictin
  x.program.value="general-english";x.change();
  assert.equal(x.format.value,"online");
 });
+
+test("unselected defaults do not create duplicate crawlable language URLs",()=>{
+ const x=scenario("");
+ assert.equal(x.link.href,"/fa/admissions/");
+ x.format.value="online";x.change();
+ assert.equal(x.link.href,"/fa/admissions/?format=online");
+ x.time.value="morning";x.change();
+ assert.equal(x.link.href,"/fa/admissions/?format=online&when=morning");
+ x.program.value="general-english";x.change();
+ assert.match(x.link.href,/program=general-english&format=online&when=morning/);
+});
