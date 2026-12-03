@@ -1,62 +1,43 @@
 #!/usr/bin/env node
-/* Submit canonical sitemap URLs to IndexNow exactly once after a production deploy.
- *
- * Runs only inside the `production-site` job in the production workflow, after
- * `publish-production` has succeeded on a push to `main`. It fetches the live
- * canonical sitemap and submits the complete canonical URL list exactly once
- * to the IndexNow API. The shared-secret key file is already served by the
- * production worker at /<key>.txt, so no credentials are stored here. The
- * submission is a single POST per deploy; IndexNow itself deduplicates repeat
- * notifications, so no automatic retry is performed.
- *
- * No PII, no student/ERP data. Read-only against the public sitemap and the
- * IndexNow API. Fails the step on network or verification error.
- */
-const CANONICAL_ORIGIN = "https://toeflhouse.com";
-const SITEMAP_URL = CANONICAL_ORIGIN + "/sitemap.xml";
-const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
-const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "031eae0168934a01bd08407a30b4a739";
+// Operator-only notification after verified production release. Require explicit
+// reviewed changed canonical URLs; never fall back to the entire sitemap.
+import { pathToFileURL } from "node:url";
+const ORIGIN = "https://toeflhouse.com";
+const ENDPOINT = "https://api.indexnow.org/indexnow";
+const KEY = "031eae0168934a01bd08407a30b4a739";
 
-async function main() {
-  const sitemapRes = await fetch(SITEMAP_URL, { signal: AbortSignal.timeout(20000) });
-  if (!sitemapRes.ok) throw new Error(`GET ${SITEMAP_URL} -> ${sitemapRes.status}`);
-  const xml = await sitemapRes.text();
-
-  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
-    .map((m) => m[1])
-    .map((u) => { const p = new URL(u); return p.origin.replace(/\/$/, "") + p.pathname.replace(/\/+$/, "/"); });
-
-  if (urls.length === 0) throw new Error("Live sitemap returned no <loc> URLs");
-
-  const body = {
-    host: "toeflhouse.com",
-    key: INDEXNOW_KEY,
-    keyLocation: CANONICAL_ORIGIN + "/" + INDEXNOW_KEY + ".txt",
-    urlList: urls
-  };
-
-  const res = await fetch(INDEXNOW_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(30000)
-  });
-
-  let result = "";
-  try { result = await res.text(); } catch { result = ""; }
-
-  if (!res.ok) throw new Error(`IndexNow submit -> HTTP ${res.status} ${result.slice(0, 500)}`);
-
-  console.log(JSON.stringify({
-    status: "PASS",
-    submitted: urls.length,
-    endpoint: INDEXNOW_ENDPOINT,
-    host: "toeflhouse.com",
-    keyLocation: body.keyLocation
-  }, null, 2));
+export function selectChangedUrls(requested, xml) {
+  if (!Array.isArray(requested) || !requested.length) throw Error("Explicit changed canonical URLs required");
+  const sitemap = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
+  if (!sitemap.size) throw Error("Empty live sitemap");
+  const selected = new Set();
+  for (const value of requested) {
+    const u = new URL(value);
+    if (u.origin !== ORIGIN || u.username || u.password || u.search || u.hash ||
+        u.href !== value || !sitemap.has(value)) throw Error("URL is not an exact live canonical sitemap entry");
+    selected.add(value);
+  }
+  return [...selected];
 }
 
-main().catch((error) => {
-  console.error(JSON.stringify({ status: "FAIL", error: String(error && error.message || error) }));
-  process.exitCode = 1;
-});
+export async function notifyChangedUrls(requested, fetchImpl = fetch) {
+  if (!requested.length) return { status: "SKIP", submitted: 0 };
+  const sitemap = await fetchImpl(ORIGIN + "/sitemap.xml", { redirect: "error", signal: AbortSignal.timeout(20000) });
+  if (!sitemap.ok) throw Error("Live sitemap HTTP " + sitemap.status);
+  const urls = selectChangedUrls(requested, await sitemap.text());
+  const body = { host: "toeflhouse.com", key: KEY, keyLocation: ORIGIN + "/" + KEY + ".txt", urlList: urls };
+  const keyResponse = await fetchImpl(body.keyLocation, { redirect: "error", signal: AbortSignal.timeout(20000) });
+  if (!keyResponse.ok || (await keyResponse.text()).trim() !== KEY) throw Error("Live IndexNow key verification failed");
+  const res = await fetchImpl(ENDPOINT, { method: "POST", redirect: "error",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw Error("IndexNow HTTP " + res.status);
+  return { status: "PASS", submitted: urls.length, httpStatus: res.status };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  notifyChangedUrls(process.argv.slice(2)).then(result => console.log(JSON.stringify(result))).catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
