@@ -108,7 +108,9 @@ function v2PublicSitemap(request,format="xml"){
 function v2PublicRobots(request){
   const preview=noindex(new URL(request.url).hostname);
   const rules=preview?"User-agent: *\nDisallow: /\n":"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /cms/\nDisallow: /login\nDisallow: /logout\nDisallow: /dashboard/\nDisallow: /api/\nDisallow: /tools/\nDisallow: /fa/tools/\nDisallow: /ps/tools/\nSitemap: "+CANONICAL_ORIGIN+"/sitemap.xml\n";
-  return new Response(request.method==="HEAD"?null:rules,{status:200,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"}});
+  const headers={"Content-Type":"text/plain; charset=utf-8","Cache-Control":preview?"private, no-store":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
+  if(preview)headers["X-Robots-Tag"]="noindex, nofollow, noarchive";
+  return new Response(request.method==="HEAD"?null:rules,{status:200,headers});
 }
 async function v2ServeLegacyTools(request,env){
   if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});

@@ -194,3 +194,19 @@ test("AI referral classification is exact-host and preserves campaign attributio
   assert.equal(context.observedSource,want,referrer+" "+search);
  }
 });
+
+
+test("immutable preview robots are private, uncached and deny all crawling",async()=>{
+ for(const host of [preview,"https://preview-qual-test.toeflhouse.pages.dev"]){
+  for(const method of ["GET","HEAD"]){
+   const response=await worker.fetch(new Request(host+"/robots.txt",{method}),{});
+   assert.equal(response.status,200);
+   assert.equal(response.headers.get("cache-control"),"private, no-store");
+   assert.match(response.headers.get("x-robots-tag"),/\bnoindex\b/);
+   assert.equal(await response.text(),method==="HEAD"?"":"User-agent: *\nDisallow: /\n");
+  }
+ }
+ const live=await worker.fetch(new Request(canonical+"/robots.txt"),{});
+ assert.equal(live.headers.get("x-robots-tag"),null);
+ assert.match(await live.text(),/^Allow: \/$/m);
+});
