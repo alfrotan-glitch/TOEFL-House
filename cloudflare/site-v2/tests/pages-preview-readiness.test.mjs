@@ -67,6 +67,7 @@ test("all 81 exact routes must pass two consecutive sweeps after a partial 404",
   assert.equal(new URL(url).origin,base);
   assert.equal(init.redirect,"manual");
   if(url.endsWith("/sitemap.xml"))return xml();
+  if(url.endsWith("/robots.txt"))return robots();
   const n=(visits.get(url)||0)+1;visits.set(url,n);
   return routeResponse(url,{status:url.endsWith("/route-0/")&&n===1?404:200});
  })});
@@ -75,17 +76,45 @@ test("all 81 exact routes must pass two consecutive sweeps after a partial 404",
 });
 test("persistent route 404 refuses rather than publishing",async()=>{
  await assert.rejects(waitForPreviewRoutes(base,opts(async url=>
-  url.endsWith("/sitemap.xml")?xml():routeResponse(url,{status:url.endsWith("/route-0/")?404:200}))),
+  url.endsWith("/sitemap.xml")?xml():url.endsWith("/robots.txt")?robots():routeResponse(url,{status:url.endsWith("/route-0/")?404:200}))),
   /not consistently ready/);
 });
 test("200 without canonical or noindex cannot pass route readiness",async()=>{
  for(const wrong of [{wrongCanonical:true},{noindex:false}]){
   await assert.rejects(waitForPreviewRoutes(base,opts(async url=>
-   url.endsWith("/sitemap.xml")?xml():routeResponse(url,wrong))),/not consistently ready/);
+   url.endsWith("/sitemap.xml")?xml():url.endsWith("/robots.txt")?robots():routeResponse(url,wrong))),/not consistently ready/);
  }
 });
 test("route readiness refuses untrusted origins and sitemap query strings",async()=>{
  await assert.rejects(waitForPreviewRoutes("https://toeflhouse.com",opts(async()=>xml())),/Invalid immutable/);
  await assert.rejects(waitForPreviewRoutes(base,opts(async()=>new Response(
   sitemap.replace("/route-0/","/route-0/?unexpected=1")))),/Invalid route readiness sitemap/);
+});
+
+test("transient discovery 404 after prior readiness resets the full sweep",async()=>{
+ let scans=0,html=0;
+ await waitForPreviewRoutes(base,{...opts(async url=>{
+  if(url.endsWith("/sitemap.xml"))return ++scans===2?new Response(null,{status:404}):xml();
+  if(url.endsWith("/robots.txt"))return robots();
+  html++;return routeResponse(url);
+ }),attempts:4});
+ assert.equal(scans,4);assert.equal(html,243);
+});
+test("persistent discovery failures never reach a successful sweep",async()=>{
+ for(const status of [404,429,503]){
+  let calls=0;
+  await assert.rejects(waitForPreviewRoutes(base,opts(async()=>{
+   calls++;return new Response(null,{status});
+  })),/not consistently ready/);
+  assert.equal(calls,3);
+ }
+});
+test("robots becomes unsafe between clean route sweeps",async()=>{
+ let scans=0,html=0;
+ await waitForPreviewRoutes(base,{...opts(async url=>{
+  if(url.endsWith("/sitemap.xml"))return xml();
+  if(url.endsWith("/robots.txt"))return ++scans===2?new Response("User-agent: *\nAllow: /"):robots();
+  html++;return routeResponse(url);
+ }),attempts:4});
+ assert.equal(scans,4);assert.equal(html,243);
 });

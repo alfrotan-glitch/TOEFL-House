@@ -104,16 +104,40 @@ export async function waitForPreviewRoutes(base,{
   return fetchImpl(base+path,{redirect:"manual",cache:"no-store",
    signal:AbortSignal.timeout(Math.max(1,Math.min(left,8000)))});
  };
- const sitemap=await request("/sitemap.xml");
- if(sitemap.status!==200)throw Error("Route readiness sitemap HTTP "+sitemap.status);
- const urls=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
- if(urls.length!==81||new Set(urls.map(u=>u.href)).size!==81||
-    urls.some(u=>u.origin!=="https://toeflhouse.com"||u.search||u.hash||
-      u.username||u.password||!/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)))
-  throw Error("Invalid route readiness sitemap");
- let consecutive=0;
+ let consecutive=0,previousInventory=null;
+ const transientStatus=status=>status===404||status===429||(status>=500&&status<=599);
  for(let attempt=1;attempt<=attempts&&now()<deadline;attempt++){
   const failures=[];
+  let urls=[];
+  // Discovery must remain healthy on EVERY sweep. A transient sitemap
+  // failure between readiness stages resets the streak, not the release.
+  for(const route of ["/sitemap.xml","/robots.txt"]){
+   let response,body;
+   try{
+    response=await request(route);
+    if(response.status===200)body=await response.text();
+    else if(response.body)await response.body.cancel().catch(()=>{});
+   }catch{failures.push(route+" network/deadline failure");break;}
+   if(transientStatus(response.status)){
+    failures.push(route+" HTTP "+response.status);break;
+   }
+   if(response.status!==200)throw Error("Route readiness refused: "+route+" HTTP "+response.status);
+   if(route==="/sitemap.xml"){
+    urls=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
+    if(!/xml/i.test(response.headers.get("content-type")||"")||
+       urls.length!==81||new Set(urls.map(u=>u.href)).size!==81||
+       urls.some(u=>u.origin!=="https://toeflhouse.com"||u.search||u.hash||
+        u.username||u.password||!/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)))
+     throw Error("Invalid route readiness sitemap");
+    const inventory=urls.map(u=>u.href).sort().join("\n");
+    if(previousInventory!==null&&previousInventory!==inventory)
+     throw Error("Immutable preview sitemap changed between sweeps");
+    previousInventory=inventory;
+   }else if(!previewRobotsDenyAll(body)){
+    failures.push("Preview indexing is not disabled: "+robotsDiagnostic(response,body));break;
+   }
+  }
+  if(failures.length)urls=[];
   // Low parallelism bounds edge and runner pressure.
   for(let offset=0;offset<urls.length&&now()<deadline;offset+=6){
    const batch=urls.slice(offset,offset+6);
