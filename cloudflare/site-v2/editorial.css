@@ -118,9 +118,17 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 /* Trilingual program-pathway layouts: General English / EAP spotlight pair,
    beginner enrollment grid, next-step links, and guide-route strip. */
 .semester-spotlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin-block-start: 16px; }
-.semester-spotlights .semester-eap-spotlight { margin-top: 0; }
+.semester-spotlights .semester-eap-spotlight { margin-top: 0; min-width: 0; max-width: 100%; }
+.semester-spotlights .semester-eap-copy, .semester-spotlights .semester-eap-link { min-width: 0; overflow-wrap: anywhere; }
+.semester-spotlights .semester-eap-link { white-space: normal; }
 .semester-spotlights .semester-ge-spotlight { background: #fff3f3; border-color: #f8d7dc; }
-@media (max-width: 760px) { .semester-spotlights { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .semester-spotlights { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } }
+@media (max-width: 460px) {
+  .semester-spotlights .semester-eap-spotlight { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; padding: 16px; }
+  .semester-spotlights .semester-eap-link { grid-column: 2; width: auto; margin-inline-start: 0; }
+  .programs-section .section-head > *, .journey-step { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .programs-section .course-bottom > * { max-width: 100%; overflow-wrap: anywhere; }
+}
 
 /* Beginner-facing enrollment grid on the General English page. */
 .ge-enroll-block { padding-block: clamp(28px, 5vw, 56px); border-block-start: 1px solid #e5e1e1; }
