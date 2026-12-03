@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { waitForPreview } from "./pages-preview-readiness.mjs";
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const dist=path.join(here,"dist"), bundle=path.join(dist,"pages-direct-upload");
@@ -114,7 +115,10 @@ if(metadata(previous).commit_hash===sha){
 }
 const previewBranch="preview-qual-"+sha.slice(0,8)+"-"+process.env.GITHUB_RUN_ID+"-"+process.env.GITHUB_RUN_ATTEMPT;
 const preview=await deploy(previewBranch);
-await qa(preview.url.replace(/\/$/,""),false);
+const previewOrigin=preview.url.replace(/\/$/,"");
+console.log("Checking immutable preview readiness: "+preview.id+" / "+previewOrigin);
+await waitForPreview(previewOrigin);
+await qa(previewOrigin,false);
 currentMain();
 const prior=await api();verifyProject(prior);
 assert.equal(prior.canonical_deployment?.id,previous.id,"Production changed during preview; refuse competing publish");
