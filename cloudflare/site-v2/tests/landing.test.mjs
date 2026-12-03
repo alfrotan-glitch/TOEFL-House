@@ -1555,3 +1555,31 @@ test("redundant admissions defaults redirect to each canonical locale, preservin
   }
  }
 });
+
+test("all 81 canonical public pages have parseable linked data and stable institution identity",async()=>{
+ const origin="https://toeflhouse.com";
+ const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
+ const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+ assert.equal(urls.length,81);
+ for(const url of urls){
+  const response=await worker.fetch(new Request(url),env());assert.equal(response.status,200,url);
+  const html=await response.text();
+  const nodes=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1]));
+  assert.ok(nodes.length,url);
+  const route=new URL(url).pathname;
+  if(["/","/fa/","/ps/"].includes(route)){
+   const site=nodes.find(x=>x["@type"]==="WebSite"),page=nodes.find(x=>x["@type"]==="WebPage");
+   assert.equal(site["@id"],origin+"/#website");
+   assert.equal(site.url,origin+"/");assert.deepEqual(site.inLanguage,["en","fa-AF","ps-AF"]);
+   assert.equal(page.url,url);assert.equal(page.isPartOf["@id"],site["@id"]);
+   assert.equal(page.about["@id"],origin+"/#organization");
+  }else if(route.includes("/guides/")&&!route.endsWith("/guides/")){
+   const article=nodes.find(x=>x["@type"]==="Article");
+   assert.equal(article["@id"],url+"#article");
+   assert.equal(article.mainEntityOfPage["@id"],url);
+   assert.equal(article.publisher["@id"],origin+"/#organization");
+   assert.equal(article.isPartOf["@id"],origin+"/#website");
+  }
+  assert.ok(!JSON.stringify(nodes).includes("the-toefl-house.pages.dev"),url);
+ }
+});
