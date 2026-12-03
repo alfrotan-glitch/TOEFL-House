@@ -3,7 +3,7 @@
 **Institution:** The TOEFL House (`تافل هوس`)
 **Canonical Origin:** `https://toeflhouse.com/`
 **Related Open Issue:** `#94` *(remains open pending owner-authorized third-party profile edits and independent public readback)*
-**Last Reviewed:** 2026-11-30
+**Last Reviewed:** 2026-12-03
 
 ---
 
@@ -51,4 +51,28 @@ Per the 2026-11-30 local visibility audit (`Issue #94`), external third-party li
 - **Honest Academic Claims:** Never promise guaranteed official TOEFL iBT bands, university admission, visas, or scholarships. Clearly distinguish The TOEFL House's **free internal placement assessment** from the **official ETS TOEFL iBT examination**.
 - **Terminology Discipline:** In Afghan Dari copy, use `دانشگاه` (never `پوهنتون`, which belongs to Pashto copy) and `تافل هوس` (never the retired name `خانه موفقیت`), and specify `Google Meet` for 1-to-1 online classes.
 - **Machine-Readable Reference Scope (`/llms.txt` & `/llms-full.txt`):** `/llms.txt` and `/llms-full.txt` publish verified institutional facts and canonical route directories as an informational public convenience; they carry **no guarantee** of AI crawler adoption, indexing, citation, or search/AI discoverability.
+
+## 4. Lookalike Disambiguation (3 December 2026)
+
+Kabul has local language centers that share the "TOEFL" name but are **not** The TOEFL House. Every directory claim, ad, and map listing must carry explicit NAP disambiguation to avoid confusing students:
+
+- **TOEFL Academy** — Pul-e-Khushk / Dasht-e-Barchi area. Not The TOEFL House; do not merge directory records.
+- **Kabul TOEFL School** — Koteh Sangi area. Not The TOEFL House; do not merge directory records.
+
+**Disambiguation statement used on the site and in directories:**
+> The TOEFL House operates solely from **Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan**, and is distinct from any similarly named language centers in Pul-e-Khushk, Koteh Sangi, or other Kabul locations.
+
+This statement is now embedded in `/llms.txt` and `/llms-full.txt` (entity disambiguation) and on the "Choosing English Courses in Kabul" guide so AI crawlers and searchers can distinguish The TOEFL House from local lookalikes.
+
+## 5. External Directory & Social Discrepancy Log (3 December 2026)
+
+| Source | Observed | Required Owner Action |
+|---|---|---|
+| Official Facebook `facebook.com/thetoeflhouse` | Legacy bio (*"Academic English & test preparation"*), `+93 74 799 4244`, `toeflhouse@gmail.com`; ~58K likes, ~60K followers | Confirm whether legacy phone is retired; align bio to trilingual General/Academic/TOEFL positioning |
+| `business.connectub.com/company/toefl-house` | Stale phone `+93 78 940 0401` | Owner-authorized update to `+93 794 357 509` / `+93 745 651 844` |
+| `vymaps.com/AF/TOEFL-House-31549/` | Stale phone `+93 747 994 244` | Owner-authorized update or owner-confirmed de-listing |
+| `business.connectub.com/company/kabul-toefl-school` | Separate lookalike entity (Koteh Sangi) | Keep distinct; do not merge |
+| `facebook.com/p/TOEFL-Academy-100088583355535/` | Separate lookalike entity | Keep distinct; do not merge |
+
+These entries are **not** edited by the website team without owner confirmation; they are documented here so any future directory cleanup or Issue #94 closure can proceed accurately.
 

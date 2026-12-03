@@ -34,51 +34,49 @@
   "data": {
     "en": {
       "english-courses-kabul": {
-        "title": "How to choose an English course in Kabul",
-        "description": "A practical way to match your current level, learning goal and available study time to an English program.",
-        "intro": "The best course is not simply the most advanced one. It is the program that matches your current ability and the reason you want to use English. Start with a level assessment, then choose a clear learning goal.",
-        "program": "",
+        "title": "How to choose the right English course in Kabul",
+        "description": "Compare beginner General English from zero, speaking, university EAP and 2026 TOEFL iBT courses in Dasht-e-Barchi, Kabul.",
+        "intro": "The right English course is not necessarily the highest-named level—it is the class that matches your current ability, schedule and next goal, whether you are starting from zero in Pre-Starter or preparing for university.",
+        "program": "general-english",
         "sections": [
           {
-            "heading": "Begin with your current level",
+            "heading": "Start with your current level, even from zero",
             "paragraphs": [
-              "A free placement assessment helps identify the skills you already have and the areas that need work. It is a starting point for course placement, not a guarantee of a particular result."
+              "If you have never studied English before, look for a center with a true beginner entry stage rather than joining an intermediate grammar class. If you have studied before, a free placement assessment identifies your current strengths and starting stage without guaranteeing a fixed future score."
             ],
             "bullets": [
-              "Be ready to read, listen and answer simple questions.",
-              "Tell the academic team whether you need English for everyday communication, university study, work or an exam.",
-              "Ask which class level and schedule fit your current ability."
+              "Zero prior English: begin in a dedicated alphabet, sound and first-sentence stage such as one-month Pre-Starter (AFN 500).",
+              "Returning learners: read, listen and answer simple questions in a free diagnostic check to enter Starter, Prep or EAP.",
+              "Tell the academic team whether you need English for school, university, daily conversation, work or an international exam."
             ]
           },
           {
             "heading": "Match the program to your goal",
             "paragraphs": [
-              "General English builds the foundations of communication through structured levels. Academic English (EAP) focuses on the language needed for academic reading, listening, writing and study. Special Speaking places additional emphasis on spoken communication. TOEFL Preparation is a separate four-month program.",
-              "Compare the actual starting level, lesson goals, practice opportunities and feedback rather than a course label. The Council of Europe's CEFR self-assessment grid is a useful reference for describing your listening, reading, speaking and writing ability; it is not an official exam result or proof that a local course is CEFR-accredited."
+              "General English builds listening, speaking, reading and writing step by step across five progressive stages. Special Speaking focuses intensively on spoken fluency and conversation grammar. Academic English (EAP) develops university reading, lecture listening, discussion and essay writing, while TOEFL Preparation is a dedicated four-month exam program.",
+              "Compare the starting stage, teaching model, classroom speaking time and instructor feedback rather than course titles alone. The Council of Europe CEFR self-assessment grid helps describe practical listening, reading, speaking and writing ability, though it is not an official exam score or local school accreditation."
             ],
             "bullets": [
-              "General English: a progressive path from Pre-Starter and Starter through Prep levels.",
-              "Academic English (EAP): four levels designed for academic language development.",
-              "Special Speaking: a two-month semester with speaking practice and supporting learning materials.",
-              "TOEFL Preparation: four months of preparation for the current TOEFL iBT format.",
-              "Ask for the full cost: tuition, books and any separate charges.",
-              "Ask how the teacher checks progress and whether you can see an example lesson.",
-              "Write down the options and compare them against the same criteria."
+              "General English (AFN 500/month): five stages from Pre-Starter (1 month, AFN 500) through Starter, Prep One, Prep Two and Prep Three (2 months / AFN 1,000 per stage), taught by two instructors with selected Oxford Got it! lessons and a Speaking chapter.",
+              "Special Speaking (AFN 2,000 full two-month semester): Master Speaking plus a 16-lesson conversation grammar book.",
+              "Academic English — EAP (AFN 1,000/month; AFN 2,000 per two-month level): four levels taught by three instructors using three academic textbook series.",
+              "TOEFL Preparation (4 months): aligned to the post-January-2026 TOEFL iBT adaptive format and 1–6 score bands.",
+              "Ask about monthly tuition, separate textbook costs and how instructors review student progress."
             ]
           },
           {
-            "heading": "Check the practical details",
+            "heading": "Check practical details before enrolling",
             "paragraphs": [
-              "Before enrolling, confirm the class location or online option, available shift, course duration, tuition and any separate book costs. A free placement assessment does not mean that course tuition is free.",
-              "The TOEFL House is based in Kabul and also offers online learning options. Ask admissions to confirm the current schedule before making travel plans."
+              "Before registering, confirm the exact campus address or 1-to-1 online option, open men’s and women’s shift times, stage duration, monthly tuition and any separate book cost.",
+              "The TOEFL House teaches in person in Dasht-e-Barchi, Kabul and arranges live one-to-one online lessons via Google Meet. Confirm current shift availability with admissions before commuting."
             ]
           },
           {
             "heading": "Comparing English courses in Dasht-e-Barchi, Kabul",
             "paragraphs": [
-              "When comparing language institutes, ask each one about the placement process, curriculum, practice opportunities, teacher feedback, class times and total semester costs. Compare these answers against your own learning goals rather than relying on advertising claims.",
-              "The TOEFL House is an English language education institute established in 2013. Its published institutional figures report more than 6,000 graduates since 2013. The campus is opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul. It offers six in-person English programs, free placement assessment, seven daily shifts Saturday through Thursday, and private one-to-one Google Meet lessons by arrangement.",
-              "For speaking practice, explore the two-month Special Speaking program. For university study, compare the four-level EAP pathway. For the updated 2026 TOEFL iBT, explore the four-month TOEFL Preparation program. Confirm current class availability, tuition and schedule directly with admissions. These are the institute's own published details, not an independent ranking of Kabul's language schools."
+              "When comparing language centers in Dasht-e-Barchi and across Kabul, ask each institute about beginner support from zero, diagnostic placement, daily speaking time, number of instructors per class, shift schedules and total semester tuition rather than relying on advertising slogans.",
+              "Established in 2013 at Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, The TOEFL House reports more than 6,000 graduates since 2013. It offers six in-person programs, a free placement assessment, seven daily 70-minute shifts Saturday–Thursday (with separate men’s and women’s timings) and private 1-to-1 Google Meet classes by arrangement.",
+              "Complete beginners start in General English (Pre-Starter, AFN 500/month), spoken-fluency learners join two-month Special Speaking (AFN 2,000), university-bound students study four-level EAP (AFN 1,000/month) and exam candidates take four-month 2026 TOEFL iBT Preparation. Confirm current shifts, fees and seat availability with admissions; these are the institute’s own published facts, not an independent ranking of Kabul language centers."
             ]
           }
         ]
@@ -154,38 +152,39 @@
         ]
       },
       "english-for-beginners": {
-        "title": "Learn English from zero: a beginner’s guide",
-        "description": "Start learning English with simple listening, speaking, vocabulary and reading exercises. Build a realistic beginner study plan.",
-        "intro": "You do not need to know all the grammar rules before you start speaking. Begin with words and short sentences that help you express real needs. Use a placement assessment if you are unsure about your level.",
+        "title": "How to start learning English from zero in Kabul",
+        "description": "A step-by-step beginner guide to starting English from zero in Pre-Starter, building daily speaking habits and choosing a class in Dasht-e-Barchi, Kabul.",
+        "intro": "Starting English from zero feels manageable when your first month focuses on clear sounds, high-frequency words and short spoken sentences rather than heavy grammar theory.",
         "program": "general-english",
         "sections": [
           {
-            "heading": "Start with useful sentences",
+            "heading": "Begin with Pre-Starter sounds, greetings and short answers",
             "paragraphs": [
-              "Learn greetings, numbers, personal information and classroom expressions. Listen to a short example, repeat it aloud and change one detail to make it your own. For example: “My name is Ali. I live in Kabul.”"
+              "True beginners do not need prior English before day one. Focus first on recognizing letter sounds, classroom instructions, numbers, polite greetings and everyday questions about your name, family, study and daily routine.",
+              "At The TOEFL House in Dasht-e-Barchi, Kabul, absolute beginners enter one-month Pre-Starter (AFN 500) before progressing into two-month Starter, Prep One, Prep Two and Prep Three stages (AFN 500/month; AFN 1,000 per stage) taught by two instructors."
             ],
             "bullets": [
-              "I am a student.",
-              "I need help.",
-              "Could you repeat that, please?"
+              "Practise saying hello, introducing yourself and spelling your name aloud.",
+              "Learn classroom phrases such as “Could you repeat that, please?” and “What does this word mean?”",
+              "Keep a small notebook of five useful words per day inside complete short sentences."
             ]
           },
           {
-            "heading": "A 20-minute practice routine",
+            "heading": "Connect listening, speaking, reading and writing every day",
             "paragraphs": [
-              "Spend five minutes listening and repeating, five reviewing five useful words, five reading a short dialogue and five speaking without looking at the text. Practise regularly rather than trying to memorize an entire dictionary."
+              "Do not wait until your grammar feels perfect to speak. In General English, selected Oxford Got it! lessons pair with a dedicated Speaking chapter so you hear a short dialogue, read it, practise it with a partner and write two or three personal sentences.",
+              "Fifteen minutes of aloud review at home after a 70-minute Saturday–Thursday class reinforces memory far better than cramming once a week."
             ]
           },
           {
-            "heading": "Check your progress",
+            "heading": "Check your starting stage without guessing",
             "paragraphs": [
-              "Record a short introduction today and again after a week. Can you introduce yourself, ask a question and understand a simple answer? If not, revisit the same dialogue. A structured General English course and feedback can help you choose the next step.",
-              "Keep a small weekly log with the date, one sentence you can say without notes, one question you can understand and one skill to practise next. If you want another perspective, use the British Council's online level test as an approximate guide and the CEFR self-assessment grid for skill-specific goals. Neither replaces a placement assessment."
+              "If you already know the alphabet and basic phrases from school, you may be ready for Starter or Prep One rather than Pre-Starter. Independent self-checks such as the British Council level check and the CEFR self-assessment grid offer general orientation, while a free in-person or WhatsApp placement check at The TOEFL House recommends your exact class."
             ],
             "bullets": [
-              "Week 1: introduce yourself and ask a simple question.",
-              "Week 2: describe your daily routine in five sentences.",
-              "Week 3: listen to a short dialogue, then answer two questions without reading the transcript."
+              "Zero prior English: ask admissions for one-month Pre-Starter in Dasht-e-Barchi or 1-to-1 on Google Meet.",
+              "Some school English: request a free placement assessment before choosing a shift.",
+              "Confirm shift times (separate men’s and women’s schedules), monthly AFN 500 tuition and book details with admissions."
             ]
           }
         ]
@@ -225,7 +224,7 @@
         "title": "Daily English study plan: four skills",
         "description": "Practise English at home with a 30-minute routine for listening, speaking, reading, writing, vocabulary and grammar.",
         "intro": "A realistic daily routine can make learning easier to sustain. Use material you mostly understand and focus on a small number of useful expressions. Adjust the time and difficulty to your level.",
-        "program": "",
+        "program": "general-english",
         "sections": [
           {
             "heading": "A 30-minute routine",
@@ -481,50 +480,48 @@
     "fa": {
       "english-courses-kabul": {
         "title": "چگونه کورس مناسب انگلیسی را در کابل انتخاب کنیم؟",
-        "description": "راهی کاربردی برای هماهنگ‌کردن سطح فعلی، هدف آموزشی و زمان در دسترس با برنامهٔ مناسب انگلیسی.",
-        "intro": "بهترین کورس الزاماً پیشرفته‌ترین کورس نیست؛ برنامه‌ای است که با سطح فعلی و هدف شما هماهنگ باشد. نخست سطح خود را ارزیابی کنید و سپس هدف روشن آموزشی انتخاب نمایید.",
-        "program": "",
+        "description": "رهنمای عملی مقایسه و انتخاب کورس انگلیسی عمومی از صفر، مکالمه، EAP دانشگاهی و آمادگی TOEFL ۲۰۲۶ در دشت برچی، کابل.",
+        "intro": "بهترین کورس الزاماً پیشرفته‌ترین نام را ندارد؛ برنامه‌ای است که با سطح فعلی، وقت روزانه و هدف واقعی شما هماهنگ باشد—چه بخواهید کاملاً از صفر در Pre-Starter شروع کنید و چه هدف دانشگاهی داشته باشید.",
+        "program": "general-english",
         "sections": [
           {
-            "heading": "از سطح فعلی خود آغاز کنید",
+            "heading": "از سطح واقعی خود آغاز کنید؛ حتی کاملاً از صفر",
             "paragraphs": [
-              "ارزیابی رایگان تعیین سطح کمک می‌کند توانایی‌های فعلی و بخش‌هایی را که به تمرین بیشتر نیاز دارند بشناسید. این ارزیابی برای تعیین سطح آغازین است و نتیجهٔ مشخصی را تضمین نمی‌کند."
+              "اگر تا کنون انگلیسی نخوانده‌اید، مرکزی را انتخاب کنید که سطح ویژهٔ آغاز از صفر داشته باشد تا از همان ماه اول پایه‌های درست صدا، لغت و جمله‌سازی را بیاموزید. اگر پیش‌زمینه دارید، ارزیابی رایگان تعیین سطح نقطهٔ آغاز مناسب را مشخص می‌کند، بی‌آنکه نتیجهٔ قطعی آینده را تضمین نماید."
             ],
             "bullets": [
-              "برای خواندن، شنیدن و پاسخ‌دادن به پرسش‌های ساده آماده باشید.",
-              "به بخش علمی بگویید انگلیسی را برای مکالمهٔ روزمره، تحصیل دانشگاهی، کار یا آزمون نیاز دارید.",
-              "دربارهٔ سطح صنف و زمان‌بندی مناسب پرس‌وجو کنید."
+              "شروع از صفر مطلق: آغاز از سطح یک‌ماههٔ Pre-Starter (۵۰۰ افغانی) بدون نیاز به دانش قبلی.",
+              "زبان‌آموزان دارای پیش‌زمینه: انجام تعیین سطح رایگان برای ورود به Starter، سطوح Prep یا EAP.",
+              "به بخش علمی بگویید انگلیسی را برای مکتب، دانشگاه، مکالمهٔ روزمره، کار یا آزمون بین‌المللی نیاز دارید."
             ]
           },
           {
-            "heading": "برنامه را با هدف خود هماهنگ کنید",
+            "heading": "برنامهٔ آموزشی را با هدف خود هماهنگ کنید",
             "paragraphs": [
-              "General English پایه‌های ارتباط به زبان انگلیسی را در سطح‌های پیوسته تقویت می‌کند. Academic English یا EAP بر زبان مورد نیاز برای مطالعهٔ دانشگاهی تمرکز دارد. Special Speaking تمرین مکالمه را بیشتر مورد توجه قرار می‌دهد. TOEFL Preparation یک برنامهٔ جداگانهٔ چهارماهه است.",
-              "سطح آغازین، هدف هر درس، فرصت تمرین و بازخورد استاد را مقایسه کنید، نه صرفاً نام کورس را. جدول خودارزیابی CEFR شورای اروپا برای توصیف توانایی شنیدن، خواندن، صحبت‌کردن و نوشتن مفید است؛ اما نمرۀ رسمی امتحان یا سند تأیید یک کورس محلی نیست."
+              "انگلیسی عمومی (General English) پایه‌های چهار مهارت را در پنج سطح پیوسته تقویت می‌کند. مکالمهٔ ویژه (Special Speaking) بر روانی گفتار و گرامر مکالمه متمرکز است. انگلیسی اکادمیک (EAP) زبان مورد نیاز مطالعهٔ دانشگاهی را می‌سازد و آمادگی تافل یک دورهٔ تخصصی چهارماهه است.",
+              "به‌جای نام تبلیغاتی کورس، سطح آغازین، تعداد استادان، سهم مکالمه در صنف و بازخورد آموزشی را مقایسه کنید. جدول خودارزیابی CEFR شورای اروپا برای شناخت توانایی شنیدن، خواندن، صحبت‌کردن و نوشتن مفید است؛ اما نمرهٔ رسمی امتحان یا سند اعتباردهی یک مرکز محلی نیست."
             ],
             "bullets": [
-              "General English: مسیر مرحله‌وار از Pre-Starter و Starter تا سطح‌های Prep.",
-              "Academic English (EAP): چهار سطح برای رشد مهارت‌های زبان دانشگاهی.",
-              "Special Speaking: سمستر دوماهه با تمرین مکالمه و مواد آموزشی تکمیلی.",
-              "TOEFL Preparation: برنامهٔ چهارماهه برای آمادگی با ساختار فعلی TOEFL iBT.",
-              "مجموع فیس، قیمت کتاب و مصارف جداگانه را بپرسید.",
-              "بپرسید استاد چگونه پیشرفت شاگرد را ارزیابی می‌کند و آیا می‌توانید نمونۀ درس را ببینید.",
-              "گزینه‌ها را یادداشت و با معیارهای یکسان مقایسه کنید."
+              "General English (ماهانه ۵۰۰ افغانی): پنج سطح از Pre-Starter یک‌ماهه (۵۰۰ افغانی) تا Starter و Prep One–Three (هر سطح دو ماه / ۱٬۰۰۰ افغانی) با دو استاد، درس‌های منتخب Got it! و چپتر مکالمه.",
+              "Special Speaking (سمستر کامل دوماهه ۲٬۰۰۰ افغانی): کتاب Master Speaking همراه با کتاب ۱۶ درس گرامر مکالمه.",
+              "Academic English — EAP (ماهانه ۱٬۰۰۰ افغانی؛ هر سطح دوماهه ۲٬۰۰۰ افغانی): چهار سطح با سه استاد و سه مجموعهٔ کتاب دانشگاهی.",
+              "TOEFL Preparation (چهارماهه): منطبق با ساختار جدید TOEFL iBT سال ۲۰۲۶ و مقیاس نمره‌دهی ۱ تا ۶.",
+              "پیش از ثبت‌نام، فیس تدریس، هزینهٔ جداگانهٔ کتاب و شیوهٔ ارزیابی پیشرفت شاگرد را بپرسید."
             ]
           },
           {
-            "heading": "جزئیات عملی را پیش از ثبت‌نام بررسی کنید",
+            "heading": "جزئیات عملی را پیش از نام‌نویسی بررسی کنید",
             "paragraphs": [
-              "پیش از ثبت‌نام، محل صنف یا گزینهٔ آنلاین، شیفت موجود، مدت کورس، فیس و هزینهٔ احتمالی جداگانهٔ کتاب را تأیید کنید. رایگان‌بودن ارزیابی تعیین سطح به معنای رایگان‌بودن کورس نیست.",
-              "تافل هوس در کابل فعالیت دارد و گزینه‌های آموزش آنلاین نیز ارائه می‌کند. پیش از رفت‌وآمد، برنامهٔ زمانی فعلی را از بخش پذیرش تأیید بگیرید."
+              "پیش از ثبت‌نام، نشانی دقیق مرکز یا شرایط صنف آنلاین، شیفت‌های باز برادران و خواهران، مدت هر سطح، فیس ماهانه و قیمت جداگانهٔ کتاب درسی را با پذیرش روشن سازید.",
+              "تافل هوس در دشت برچی، کابل صنف‌های حضوری برگزار می‌کند و صنف‌های زندهٔ انفرادی را نیز از طریق Google Meet هماهنگ می‌سازد. پیش از مراجعه، ظرفیت شیفت دلخواه خود را از پذیرش بپرسید."
             ]
           },
           {
             "heading": "مقایسۀ کورس‌های انگلیسی در دشت برچی کابل",
             "paragraphs": [
-              "هنگام مقایسۀ مراکز آموزشی، از هر مرکز دربارۀ تعیین سطح، نصاب درسی، فرصت تمرین، رهنمایی استاد، تایم صنف‌ها و مجموع فیس سمستر معلومات بگیرید. پاسخ‌ها را با هدف آموزشی خود مقایسه کنید، نه صرفاً با شعارهای تبلیغاتی.",
-              "تافل هوس یک مرکز آموزش زبان انگلیسی است که در سال ۲۰۱۳ تأسیس شده است. براساس آمار منتشرشدۀ خود مرکز، از سال ۲۰۱۳ بیش از ۶٬۰۰۰ فارغ دارد. ساختمان تافل هوس در کابل، دشت برچی، ایستگاه مغازه، مقابل مرکز جلیلی موقعیت دارد. این مرکز شش پروگرام آموزشی حضوری، تعیین سطح رایگان، هفت تایم درسی روزانه از شنبه تا پنج‌شنبه و صنف‌های آنلاین انفرادی از طریق Google Meet با هماهنگی قبلی ارائه می‌کند.",
-              "برای تقویت مکالمه، پروگرام دوماهۀ Special Speaking را بررسی کنید. برای تحصیلات در پوهنتون، با چهار سطح EAP آشنا شوید و برای آمادگی با ساختار جدید TOEFL iBT سال ۲۰۲۶، پروگرام چهارماهۀ آمادگی تافل را بررسی کنید. تایم، فیس و ظرفیت فعلی صنف‌ها را از بخش پذیرش تأیید بگیرید. این معلومات از خود مرکز است و به معنای رتبه‌بندی مستقل کورس‌های کابل نیست."
+              "هنگام مقایسهٔ مراکز زبان در دشت برچی و سطح شهر کابل، دربارهٔ امکان شروع از صفر، تعیین سطح رایگان، نصاب درسی، فرصت مکالمه در صنف، تعداد استادان، شیفت‌های درسی و مجموع فیس سمستر پرس‌وجو کنید و پاسخ‌ها را با هدف خود بسنجید.",
+              "تافل هوس در سال ۲۰۱۳ تأسیس شده و بر اساس آمار منتشرشدهٔ خود مرکز، بیش از ۶٬۰۰۰ فارغ‌التحصیل دارد. نشانی مرکز در کابل، دشت برچی، ایستگاه مغازه، روبه‌روی مرکز جلیلی است و شش برنامهٔ حضوری، تعیین سطح رایگان، هفت شیفت ۷۰ دقیقه‌ای روزانه از شنبه تا پنج‌شنبه و صنف‌های آنلاین انفرادی از طریق Google Meet ارائه می‌کند.",
+              "افراد مبتدی از انگلیسی عمومی (ماهانه ۵۰۰ افغانی) آغاز می‌کنند؛ برای تقویت گفتار دورهٔ دوماههٔ Special Speaking (۲٬۰۰۰ افغانی)، برای تحصیل در دانشگاه چهار سطح EAP (ماهانه ۱٬۰۰۰ افغانی) و برای آزمون بین‌المللی دورهٔ چهارماههٔ TOEFL iBT ۲۰۲۶ در دسترس است. این معلومات مشخصات رسمی خود مرکز است و به معنای رتبه‌بندی مستقل کورس‌های کابل نیست."
             ]
           }
         ]
@@ -600,38 +597,39 @@
         ]
       },
       "english-for-beginners": {
-        "title": "آموزش زبان انگلیسی از صفر؛ رهنمای مبتدیان",
-        "description": "یادگیری انگلیسی را با تمرین‌های سادهٔ مکالمه، لغات، شنیدن و خواندن آغاز کنید و یک پلان عملی بسازید.",
-        "intro": "برای شروع مکالمه لازم نیست تمام قواعد گرامر را بلد باشید. از کلمات و جمله‌هایی آغاز کنید که نیازهای روزمرۀ شما را بیان می‌کنند. اگر سطح خود را نمی‌دانید، تعیین سطح می‌تواند به انتخاب مسیر کمک کند.",
+        "title": "چگونه زبان انگلیسی را در کابل از صفر آغاز کنیم؟",
+        "description": "رهنمای گام‌به‌گام شروع زبان انگلیسی از صفر در سطح Pre-Starter، تمرین روزانهٔ مکالمه و انتخاب صنف مناسب در دشت برچی، کابل.",
+        "intro": "شروع یادگیری انگلیسی از صفر زمانی نتیجه‌بخش و آرامش‌بخش است که ماه نخست بر صداهای پایه، واژگان پرکاربرد و جمله‌های کوتاه گفتاری استوار باشد، نه حفظ قواعد سنگین گرامر.",
         "program": "general-english",
         "sections": [
           {
-            "heading": "از جمله‌های کاربردی شروع کنید",
+            "heading": "از صداها، احوال‌پرسی و جمله‌های کوتاه در Pre-Starter آغاز کنید",
             "paragraphs": [
-              "سلام و احوال‌پرسی، اعداد، معرفی خود و اصطلاحات صنف را یاد بگیرید. یک مثال کوتاه را بشنوید، با صدای بلند تکرار کنید و بخشی از آن را تغییر بدهید تا دربارۀ زندگی خودتان باشد."
+              "برای شروع در روز اول نیازی به هیچ پیش‌زمینهٔ انگلیسی ندارید. نخست بر شناخت حروف و صداها، اعداد، دستورهای سادهٔ صنفی و معرفی خود، خانواده و برنامهٔ روزانه تمرکز کنید.",
+              "در تافل هوس (دشت برچی، کابل)، افراد کاملاً مبتدی از سطح یک‌ماههٔ Pre-Starter (با فیس ۵۰۰ افغانی) آغاز می‌کنند و سپس گام‌به‌گام وارد سطوح دوماههٔ Starter، Prep One، Prep Two و Prep Three (ماهانه ۵۰۰ افغانی؛ هر سمستر ۱٬۰۰۰ افغانی) با تدریس دو استاد می‌شوند."
             ],
             "bullets": [
-              "My name is Ali. — نام من علی است.",
-              "I need help. — به کمک ضرورت دارم.",
-              "Could you repeat that, please? — لطفاً دوباره بگویید."
+              "معرفی خود، هجی‌کردن نام و احوال‌پرسی روزمره را با صدای بلند تمرین کنید.",
+              "جمله‌های کاربردی صنف مانند «Could you repeat that, please?» را از هفتهٔ اول به کار ببرید.",
+              "روزانه پنج واژهٔ تازه را نه به‌تنهایی، بلکه داخل جمله‌های کوتاه یادداشت کنید."
             ]
           },
           {
-            "heading": "پلان تمرین ۲۰ دقیقه‌ای",
+            "heading": "هر چهار مهارت را هم‌زمان با چپتر مکالمه پیش ببرید",
             "paragraphs": [
-              "پنج دقیقه شنیدن و تکرار، پنج دقیقه مرور پنج لغت کاربردی، پنج دقیقه خواندن یک گفت‌وگوی کوتاه و پنج دقیقه صحبت بدون نگاه به متن. تمرین منظم بهتر از حفظ کردن یک فهرست بزرگ کلمات است."
+              "منتظر کامل‌شدن گرامر نمانید تا صحبت کنید. در برنامهٔ انگلیسی عمومی تافل هوس، درس‌های منتخب مجموعهٔ Got it! با چپتر اختصاصی مکالمه (Speaking) همراه می‌شوند تا هر گفتگو را بشنوید، بخوانید، با هم‌صنفی تمرین کنید و چند جمله دربارهٔ خود بنویسید.",
+              "ده تا پانزده دقیقه مرور با صدای بلند در خانه پس از جلسهٔ ۷۰ دقیقه‌ای (شنبه تا پنج‌شنبه)، ماندگاری مطالب را چند برابر می‌سازد."
             ]
           },
           {
-            "heading": "پیشرفت خود را بررسی کنید",
+            "heading": "سطح آغاز خود را بدون حدس‌زدن مشخص کنید",
             "paragraphs": [
-              "امروز معرفی کوتاهی از خود ثبت صوتی کنید و یک هفته بعد دوباره آن را انجام دهید. آیا می‌توانید خود را معرفی کنید، سوال بپرسید و جواب ساده را بفهمید؟ اگر دشوار است، همان گفت‌وگو را تمرین کنید. کورس منظم انگلیسی عمومی و بازخورد استاد می‌تواند در انتخاب گام بعدی کمک کند.",
-              "در یک دفترچۀ هفتگی تاریخ، یک جمله که بدون نگاه به متن می‌گویید، یک سوال که می‌فهمید و مهارتی که باید بیشتر تمرین کنید را ثبت نمایید. آزمون آنلاین British Council تخمینی از سطح می‌دهد و جدول CEFR برای تعیین اهداف هر مهارت کمک می‌کند. هیچ‌کدام جای تعیین سطح کورس را نمی‌گیرد."
+              "اگر حروف الفبا و جمله‌های ابتدایی مکتب را می‌دانید، شاید Starter یا Prep One برای شما مناسب‌تر از Pre-Starter باشد. ابزارهای عمومی مانند آزمون آنلاین British Council و جدول خودارزیابی CEFR دید کلی می‌دهند و تعیین سطح رایگان تافل هوس صنف دقیق شما را مشخص می‌سازد."
             ],
             "bullets": [
-              "هفتۀ اول: خود را معرفی کنید و یک سوال ساده بپرسید.",
-              "هفتۀ دوم: کارهای روزمرۀ خود را در پنج جمله بیان کنید.",
-              "هفتۀ سوم: به یک گفت‌وگوی کوتاه گوش دهید و بدون خواندن متن به دو سوال جواب بدهید."
+              "کاملاً از صفر: سطح یک‌ماههٔ Pre-Starter را به‌صورت حضوری در دشت برچی یا آنلاین انفرادی در Google Meet بپرسید.",
+              "دارای پیش‌زمینهٔ مکتب: پیش از انتخاب شیفت، تعیین سطح رایگان انجام دهید.",
+              "شیفت‌های جداگانهٔ برادران و خواهران، فیس ماهانهٔ ۵۰۰ افغانی و جزئیات کتاب را با پذیرش تأیید کنید."
             ]
           }
         ]
@@ -671,7 +669,7 @@
         "title": "پلان روزانۀ یادگیری انگلیسی در خانه",
         "description": "تمرین روزانۀ ۳۰ دقیقه‌ای مکالمه، شنیدن، خواندن، نوشتن، لغات و گرامر برای خودآموزی زبان انگلیسی.",
         "intro": "پلان واقع‌بینانه به شما کمک می‌کند تمرین را ادامه بدهید. از متن و فایل صوتی متناسب با سطح خود استفاده کنید و روی چند اصطلاح کاربردی تمرکز داشته باشید.",
-        "program": "",
+        "program": "general-english",
         "sections": [
           {
             "heading": "پلان تمرین ۳۰ دقیقه‌ای",
@@ -927,50 +925,48 @@
     "ps": {
       "english-courses-kabul": {
         "title": "په کابل کې د انګلیسي مناسب کورس څنګه وټاکئ؟",
-        "description": "د خپلې اوسنۍ کچې، زده‌کړیز هدف او شته وخت له مخې د مناسب انګلیسي پروګرام ټاکلو عملي لار.",
-        "intro": "تر ټولو ښه کورس حتمي نه ده چې تر ټولو لوړه کچه ولري؛ بلکې هغه پروګرام دی چې ستاسو له اوسني توان او موخې سره برابر وي. لومړی خپله کچه وارزوئ او وروسته روښانه زده‌کړیز هدف وټاکئ.",
-        "program": "",
+        "description": "په دشت برچي، کابل کې له صفره د عمومي انګلیسي، ځانګړو خبرو، پوهنتوني EAP او ۲۰۲۶ TOEFL کورسونو د پرتله کولو عملي لارښود.",
+        "intro": "تر ټولو مناسب کورس حتمي نه ده چې تر ټولو لوړه کچه ولري؛ غوره پروګرام هغه دی چې ستاسو له اوسنۍ کچې، ورځني وخت او موخې سره برابر وي—که له صفره په Pre-Starter کې پیل کوئ او که پوهنتون ته چمتو کېږئ.",
+        "program": "general-english",
         "sections": [
           {
-            "heading": "له خپلې اوسنۍ کچې پیل وکړئ",
+            "heading": "له خپلې رښتینې کچې پیل وکړئ؛ ان له صفره",
             "paragraphs": [
-              "د انګلیسي ژبې وړیا ارزونه ستاسو اوسني مهارتونه او د لا ډېر تمرین اړتیاوې څرګندوي. دا ارزونه د مناسبې کچې د ټاکلو لپاره ده، نه د یوې ځانګړې پایلې د تضمین لپاره."
+              "که تر اوسه مو انګلیسي نه وي لوستې، داسې مرکز وټاکئ چې د بشپړ نویو زده‌کوونکو لپاره جلا پیلنۍ کچه ولري. که مخکېنۍ بلدتیا لرئ، د سویې وړیا ارزونه ستاسو د پیل مناسب ټولګی ټاکي، پرته له دې چې ټاکلې پایله تضمین کړي."
             ],
             "bullets": [
-              "د لوستلو، اورېدو او ساده پوښتنو ته د ځواب ویلو لپاره چمتو اوسئ.",
-              "اکادمیک ټیم ته ووایاست چې انګلیسي د ورځني خبرو، پوهنتون، کار یا ازموینې لپاره غواړئ.",
-              "د خپلې کچې او مناسب مهالویش په اړه پوښتنه وکړئ."
+              "له صفره پیل: له پخوانۍ انګلیسي پرته په یو میاشتني Pre-Starter (۵۰۰ افغانۍ) کې د تورو، غږونو او لومړنیو جملو زده‌کړه.",
+              "پخواني زده‌کوونکي: د Starter، Prep یا EAP کچو ته د داخلېدو لپاره د سویې وړیا ارزونه.",
+              "ښوونیز ټیم ته ووایاست چې انګلیسي د ښوونځي، پوهنتون، ورځنیو خبرو، کار که نړیوالې ازموینې لپاره غواړئ."
             ]
           },
           {
             "heading": "پروګرام له خپلې موخې سره برابر کړئ",
             "paragraphs": [
-              "General English د پرله‌پسې کچو له لارې د اړیکو بنسټیز مهارتونه پیاوړي کوي. Academic English یا EAP د پوهنتوني لوست، اورېدو، لیکلو او زده‌کړې ژبې ته پام کوي. Special Speaking د خبرو اترو تمرین ته ځانګړې پاملرنه کوي. TOEFL Preparation جلا څلور میاشتنی پروګرام دی.",
-              "د کورس د نوم پر ځای د پیل کچه، د درس موخې، د تمرین فرصتونه او د ښوونکي لارښوونه پرتله کړئ. د اروپا شورا د CEFR د ځان ارزونې جدول د اورېدو، لوستلو، خبرو او لیکلو د وړتیاوو د بیان لپاره ګټور دی؛ خو د رسمي ازموینې نمره یا د ځایي کورس د اعتبار سند نه دی."
+              "General English په پنځو پرله‌پسې کچو کې د څلورو مهارتونو بنسټ جوړوي. Special Speaking پر روانو خبرو او د مکالمې پر ګرامر تمرکز کوي. Academic English (EAP) د پوهنتوني لوستلو، لکچر اورېدلو او لیکنې مهارتونه روزي او TOEFL Preparation جلا څلور میاشتنی پروګرام دی.",
+              "یوازې د کورس د نوم پر ځای د پیل کچه، د ښوونکو شمېر، په ټولګي کې د خبرو وخت او د استاد لارښوونه پرتله کړئ. د اروپا شورا د CEFR جدول د مهارتونو د بیان لپاره ګټور دی، خو د رسمي ازموینې نومره یا د محلي کورس اعتبارپاڼه نه ده."
             ],
             "bullets": [
-              "General English: له Pre-Starter او Starter څخه تر Prep کچو پورې پړاویز مسیر.",
-              "Academic English (EAP): د اکادمیکې ژبې د ودې لپاره څلور کچې.",
-              "Special Speaking: دوه میاشتنی سمستر، د خبرو تمرین او مرستندویه زده‌کړیز مواد.",
-              "TOEFL Preparation: د اوسني TOEFL iBT لپاره څلور میاشتنی چمتووالی.",
-              "ټول فیس، د کتابونو بیه او نور جلا لګښتونه وپوښتئ.",
-              "وپوښتئ چې ښوونکی پرمختګ څنګه ارزوي او ایا د درس بېلګه لیدلای شئ.",
-              "انتخابونه ولیکئ او په یو شان معیارونو یې پرتله کړئ."
+              "General English (میاشتنی ۵۰۰ افغانۍ): له یو میاشتني Pre-Starter (۵۰۰ افغانۍ) څخه تر Starter او Prep One–Three (هره کچه دوه میاشتې / ۱٬۰۰۰ افغانۍ) له دوو ښوونکو، Got it! درسونو او د خبرو څپرکي سره.",
+              "Special Speaking (بشپړ دوه میاشتنی سمستر ۲٬۰۰۰ افغانۍ): Master Speaking او د ۱۶ درسونو د خبرو ګرامر کتاب.",
+              "Academic English — EAP (میاشتنی ۱٬۰۰۰ افغانۍ؛ هره کچه ۲٬۰۰۰ افغانۍ): څلور کچې له درې ښوونکو او درې درسي لړیو سره.",
+              "TOEFL Preparation (څلور میاشتې): د ۲۰۲۶ کال له نوې TOEFL iBT بڼې او ۱–۶ نومرو سره برابر.",
+              "میاشتنی فیس، د کتاب جلا بیه او د پرمختګ د ارزونې تګلاره وپوښتئ."
             ]
           },
           {
             "heading": "له نوم‌لیکنې مخکې عملي جزئیات تایید کړئ",
             "paragraphs": [
-              "د نوم‌لیکنې مخکې د ټولګي ځای یا آنلاین انتخاب، موجود وخت، د کورس موده، فیس او د کتاب احتمالي جلا لګښت تایید کړئ. د کچې وړیا ارزونه د کورس د وړیا کېدو معنا نه لري.",
-              "تافل هوس په کابل کې فعالیت کوي او آنلاین زده‌کړه هم وړاندې کوي. د تګ راتګ له پلان مخکې د نوم‌لیکنې له څانګې اوسنی مهالویش تایید کړئ."
+              "تر نوم‌لیکنې مخکې د مرکز دقیقه پته یا انفرادي آنلاین بڼه، د وروڼو او خویندو شته شفټونه، د کچې موده، میاشتنی فیس او د کتاب جلا بیه له ادارې سره روښانه کړئ.",
+              "تافل هوس په دشت برچي، کابل کې حضوري ټولګي لري او د Google Meet له لارې ژوندۍ انفرادي آنلاین زده‌کړه هم برابروي."
             ]
           },
           {
             "heading": "د کابل په دشت برچي کې د انګلیسي کورسونو پرتله",
             "paragraphs": [
-              "د ژبې د زده‌کړې مرکزونو د پرتله کولو پر مهال د کچې ټاکلو، درسي نصاب، تمرین، د استاد لارښوونې، د ټولګیو وختونو او د سمستر ټول فیس په اړه پوښتنه وکړئ. ځوابونه له خپلې زده‌کړیزې موخې سره پرتله کړئ، نه یوازې له اعلانونو سره.",
-              "تافل هوس د انګلیسي ژبې د زده‌کړې مرکز دی چې په ۲۰۱۳ کال کې جوړ شوی. د مرکز د خپرو شویو شمېرو له مخې، له ۲۰۱۳ کال راهیسې تر ۶٬۰۰۰ ډېر فارغان لري. د مرکز ودانۍ د کابل په دشت برچي، د مغازې تمځای، د جلیلي مرکز مخامخ موقعیت لري. مرکز شپږ حضوري پروګرامونه، د کچې وړیا ارزونه، له شنبې تر پنجشنبې هره ورځ اووه درسي وختونه او په همغږۍ د Google Meet له لارې انفرادي آنلاین درسونه وړاندې کوي.",
-              "د خبرو د مهارت لپاره دوه میاشتنی Special Speaking، د پوهنتوني زده‌کړو لپاره څلور کچیز EAP او د ۲۰۲۶ کال د نوي TOEFL iBT لپاره څلور میاشتنی چمتووالی وڅېړئ. د ټولګیو اوسني وختونه، فیس او ظرفیت د نوم‌لیکنې له څانګې تایید کړئ. دا د مرکز خپل خپاره شوي معلومات دي، نه د کابل د ژبې مرکزونو خپلواکه درجه‌بندي."
+              "په دشت برچي او کابل کې د ژبې مرکزونو د پرتله کولو پر مهال له صفره د پیل، وړیا سویه ارزونې، درسي نصاب، د ښوونکو شمېر، ورځنیو شفټونو او د سمستر د ټول فیس په اړه پوښتنه وکړئ.",
+              "تافل هوس په ۲۰۱۳ کال کې جوړ شوی او د مرکز د خپرو شویو شمېرو له مخې تر ۶٬۰۰۰ ډېر فارغان لري. پته یې په کابل، دشت برچي، مغازه تمځای، د جلیلي مرکز مخامخ ده او شپږ حضوري پروګرامونه، وړیا سویه ارزونه، له شنبې تر پنجشنبې اووه ۷۰ دقیقه‌یي شفټونه او په Google Meet کې انفرادي آنلاین درسونه وړاندې کوي.",
+              "پیل کوونکي له عمومي انګلیسي (میاشتنی ۵۰۰ افغانۍ) څخه پیل کوي؛ د خبرو لپاره دوه میاشتنی Special Speaking (۲٬۰۰۰ افغانۍ)، د پوهنتون لپاره څلورکچیز EAP (میاشتنی ۱٬۰۰۰ افغانۍ) او د ازموینې لپاره څلور میاشتنی ۲۰۲۶ TOEFL iBT چمتووالی شته. دا د مرکز خپل رسمي معلومات دي، نه د کابل د کورسونو خپلواکه درجه‌بندي."
             ]
           }
         ]
@@ -1046,38 +1042,39 @@
         ]
       },
       "english-for-beginners": {
-        "title": "له صفره د انګلیسي زده‌کړه: د نويو زده‌کوونکو لارښود",
-        "description": "انګلیسي د خبرو، اورېدو، لوستلو او لغتونو له ساده تمرینونو سره پیل کړئ.",
-        "intro": "د خبرو د پیل لپاره د ګرامر پر ټولو اصولو پوهېدل اړین نه دي. له هغو کلمو او جملو پیل وکړئ چې ورځنۍ اړتیاوې مو بیانوي. که خپله سویه نه پېژنئ، د سویې ارزونه درسره مرسته کولای شي.",
+        "title": "په کابل کې انګلیسي ژبه له صفره څنګه پیل کړو؟",
+        "description": "په دشت برچي، کابل کې له صفره په Pre-Starter کې د انګلیسي د پیل، ورځني تمرین او مناسب ټولګي د ټاکلو ګام په ګام لارښود.",
+        "intro": "له صفره د انګلیسي زده‌کړه هغه مهال اسانه او اغېزمنه وي چې لومړۍ میاشت پر بنسټیزو غږونو، عامو لغتونو او لنډو خبرو متمرکزه وي، نه پر درنو ګرامري قواعدو.",
         "program": "general-english",
         "sections": [
           {
-            "heading": "له ګټورو جملو پیل وکړئ",
+            "heading": "په Pre-Starter کې له تورو، غږونو او لنډو جملو پیل وکړئ",
             "paragraphs": [
-              "سلامونه، شمېرې، د ځان پېژندنه او د ټولګي عبارتونه زده کړئ. یوه لنډه بېلګه واورئ، په لوړ غږ یې تکرار کړئ او د خپل ژوند اړوند معلومات پکې بدل کړئ."
+              "د لومړۍ ورځې لپاره هېڅ پخوانۍ انګلیسي ته اړتیا نشته. لومړی د تورو غږونه، شمېرې، د ټولګي ساده لارښوونې، روغبړ او د خپل نوم او ورځني ژوند په اړه لنډې پوښتنې او ځوابونه زده کړئ.",
+              "د کابل په دشت برچي کې د تافل هوس بشپړ نوي زده‌کوونکي له یو میاشتني Pre-Starter (۵۰۰ افغانۍ) څخه پیل کوي او وروسته دوه میاشتنیو Starter، Prep One، Prep Two او Prep Three کچو (میاشتنی ۵۰۰ افغانۍ؛ هر سمستر ۱٬۰۰۰ افغانۍ) ته له دوو ښوونکو سره ځي."
             ],
             "bullets": [
-              "My name is Ali. — زما نوم علي دی.",
-              "I need help. — زه مرستې ته اړتیا لرم.",
-              "Could you repeat that, please? — مهرباني وکړئ بیا یې ووایئ."
+              "خپله پېژندنه، د نوم سپېل کول او ورځنی روغبړ په لوړ غږ تمرین کړئ.",
+              "د ټولګي ګټورې جملې لکه «Could you repeat that, please?» له لومړۍ اونۍ وکاروئ.",
+              "هره ورځ پنځه نوي لغتونه په لنډو بشپړو جملو کې ولیکئ."
             ]
           },
           {
-            "heading": "د شلو دقیقو تمرین",
+            "heading": "څلور واړه مهارتونه د خبرو له څپرکي سره یوځای تمرین کړئ",
             "paragraphs": [
-              "پنځه دقیقې اورېدل او تکرار، پنځه دقیقې د ګټورو لغتونو مرور، پنځه دقیقې د لنډو خبرو لوستل او پنځه دقیقې له متن پرته خبرې. هره ورځ لږ تمرین وکړئ."
+              "د خبرو پیلولو لپاره د ګرامر بشپړېدو ته مه تم کېږئ. په عمومي انګلیسي کې د Got it! ټاکلي درسونه د خبرو له ځانګړي څپرکي (Speaking) سره مل وي څو خبرې واورئ، ولولئ، له ټولګیوال سره یې ووایئ او څو جملې ولیکئ.",
+              "تر ۷۰ دقیقه‌یي ورځني درس (له شنبې تر پنجشنبې) وروسته په کور کې ۱۵ دقیقې لوړ غږیز تکرار زده‌کړه پیاوړې ساتي."
             ]
           },
           {
-            "heading": "خپل پرمختګ وڅېړئ",
+            "heading": "خپله د پیل کچه له اټکل پرته معلومه کړئ",
             "paragraphs": [
-              "نن د ځان لنډه پېژندنه ثبت کړئ او یوه اوونۍ وروسته یې بیا ثبت کړئ. ایا ځان پېژندلای، پوښتنه کولای او ساده ځواب درک کولای شئ؟ که نه، هماغه خبرې بیا تمرین کړئ. منظم کورس او د ښوونکي نظر مرسته کولای شي.",
-              "په اوونیز یادښت کې نېټه، یوه جمله چې له متن پرته یې ویلای شئ، یوه پوښتنه چې پرې پوهېږئ او د راتلونکي تمرین مهارت ولیکئ. د British Council آنلاین ازموینه د کچې اټکل درکوي او د CEFR جدول د هر مهارت د هدف ټاکلو کې مرسته کوي. دا د کورس د سویې ارزونې بدیل نه دي."
+              "که د ښوونځي له لارې توري او لومړنۍ جملې پېژنئ، ښایي Starter یا Prep One ستاسو لپاره تر Pre-Starter غوره وي. د British Council آنلاین ازموینه او د CEFR جدول عمومي لید درکوي او په تافل هوس کې د سویې وړیا ارزونه ستاسو دقیق ټولګی ټاکي."
             ],
             "bullets": [
-              "لومړۍ اوونۍ: ځان معرفي او یوه ساده پوښتنه وکړئ.",
-              "دویمه اوونۍ: خپل ورځني کارونه په پنځو جملو کې بیان کړئ.",
-              "درېیمه اوونۍ: لنډې خبرې واورئ او له متن پرته دوو پوښتنو ته ځواب ووایئ."
+              "بشپړ له صفره: په دشت برچي کې حضوري یا په Google Meet کې د Pre-Starter غوښتنه وکړئ.",
+              "لږه مخینه لرونکي: د شفټ له ټاکلو مخکې د سویې وړیا ارزونه وکړئ.",
+              "د وروڼو او خویندو جلا شفټونه، میاشتنی ۵۰۰ افغانۍ فیس او کتابونه له ادارې سره تایید کړئ."
             ]
           }
         ]
@@ -1117,7 +1114,7 @@
         "title": "په کور کې د انګلیسي زده‌کړې ورځنی پلان",
         "description": "د اورېدو، خبرو، لوستلو، لیکلو، لغتونو او ګرامر لپاره دېرش دقیقې ورځنی تمرین.",
         "intro": "د عملي ورځني پلان په مرسته تمرین ته دوام ورکول اسانه کېږي. د خپلې سویې مواد وکاروئ او پر څو ګټورو عبارتونو تمرکز وکړئ.",
-        "program": "",
+        "program": "general-english",
         "sections": [
           {
             "heading": "د دېرشو دقیقو تمرین",
@@ -1398,8 +1395,8 @@
     "en": {
       "got-it-series": {
         "title": "Got it! Series — General English with Got it!",
-        "description": "A four-level American English series: Starter and Levels 1–3. Selected lessons form part of General English at The TOEFL House.",
-        "intro": "The books connect vocabulary and grammar with everyday communication. The school's five stages are not a one-to-one map of the four book levels.",
+        "description": "Oxford University Press’s four-level American English series (Starter & Levels 1–3); selected lessons pair with a Speaking chapter across General English at The TOEFL House.",
+        "intro": "Got it! connects everyday vocabulary and grammar with pair dialogues, listening and short reading tasks. At The TOEFL House (AFN 500/month), two instructors combine selected Got it! lessons with a dedicated Speaking chapter; the five school stages (Pre-Starter to Prep Three) are not a one-to-one map of the four publisher books.",
         "program": "general-english",
         "sections": [
           {
@@ -1488,8 +1485,8 @@
     "fa": {
       "got-it-series": {
         "title": "Got it! Series — انگلیسی عمومی با Got it!",
-        "description": "مجموعهٔ چهارسطحی انگلیسی امریکایی، شامل Starter و سطح‌های ۱ تا ۳. درس‌های منتخب آن در برنامهٔ انگلیسی عمومی تافل هوس تدریس می‌شوند.",
-        "intro": "این مجموعه لغات و گرامر را با ارتباط روزمره پیوند می‌دهد. پنج مرحلهٔ آموزشی مرکز با چهار سطح کتاب‌ها مطابقت یک‌به‌یک ندارد.",
+        "description": "مجموعهٔ چهارسطحی انگلیسی امریکایی از Oxford University Press؛ درس‌های منتخب آن در کنار چپتر مکالمه و دو استاد در انگلیسی عمومی تافل هوس تدریس می‌شوند.",
+        "intro": "مجموعهٔ Got it! واژگان و گرامر را با گفت‌وگوهای دونفری، شنیداری و خواندن کوتاه پیوند می‌دهد. در انگلیسی عمومی تافل هوس (ماهانه ۵۰۰ افغانی)، دو استاد درس‌های منتخب آن را همراه با چپتر اختصاصی مکالمه تدریس می‌کنند و پنج سطح مرکز (Pre-Starter تا Prep Three) مطابقت یک‌به‌یک با چهار کتاب ناشر ندارد.",
         "program": "general-english",
         "sections": [
           {
@@ -1578,8 +1575,8 @@
     "ps": {
       "got-it-series": {
         "title": "Got it! Series — له Got it! سره عمومي انګلیسي",
-        "description": "د امریکایي انګلیسي څلور کچیزه لړۍ: Starter او له ۱ تر ۳ کچې. ټاکلي درسونه یې د تافل هوس په عمومي انګلیسي کې تدریسېږي.",
-        "intro": "دا لړۍ لغتونه او ګرامر له ورځنیو اړیکو سره تړي. د مرکز پنځه پړاوونه د کتابونو له څلورو کچو سره یو په یو برابر نه دي.",
+        "description": "د Oxford University Press څلورکچیزه امریکایي انګلیسي لړۍ؛ ټاکلي درسونه یې د خبرو له څپرکي او دوو ښوونکو سره په عمومي انګلیسي کې تدریسېږي.",
+        "intro": "د Got it! لړۍ لغتونه او ګرامر له دوه‌کسیزو خبرو، اورېدلو او لنډو متنونو سره تړي. د تافل هوس په عمومي انګلیسي (میاشتنی ۵۰۰ افغانۍ) کې دوه ښوونکي د دې کتاب ټاکلي درسونه د خبرو له ځانګړي څپرکي سره یوځای تدریسوي او د مرکز پنځه کچې (له Pre-Starter تر Prep Three) د خپرندوی له څلورو کتابونو سره یو په یو برابرې نه دي.",
         "program": "general-english",
         "sections": [
           {

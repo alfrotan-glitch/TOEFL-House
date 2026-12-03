@@ -11,7 +11,7 @@ const V2_STUDY_DATA = {
    "caption": "Verified program structure at The TOEFL House. Initial placement assessment is free; confirm current intake schedules and book arrangements with admissions.",
    "cols": ["Program", "Levels & Structure", "Duration", "Tuition", "Format"],
    "rows": [
-    ["general-english", "General English", "5 stages (Pre-Starter to Prep Three) · 2 instructors", "Pre-Starter: 1 mo · Other levels: 2 mo", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul); 1:1 online by arrangement"],
+    ["general-english", "General English", "Start from zero: 5 stages (Pre-Starter to Prep Three) · 2 instructors", "Pre-Starter: 1 mo · Other levels: 2 mo", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul); 1:1 online by arrangement"],
     ["academic-english", "Academic English (EAP)", "4 levels (EAP 1–EAP 4) · 3 instructors & 3 book series", "2 months / level", "AFN 1,000 / month (AFN 2,000 / level)", "In person (Kabul); 1:1 online by arrangement"],
     ["toefl-preparation", "TOEFL iBT Preparation", "4 skills · updated post-Jan-2026 tasks & 1–6 scale", "4 months", "Confirm with admissions", "In person (Kabul); 1:1 online by arrangement"],
     ["special-speaking", "Special Speaking", "Master Speaking (8 units) + 16-lesson Grammar book", "2 months (1 semester)", "AFN 2,000 full semester", "In person (Kabul); 1:1 online by arrangement"],
@@ -28,7 +28,7 @@ const V2_STUDY_DATA = {
    "caption": "ساختار تأییدشدهٔ برنامه‌های تافل هوس. تعیین سطح اولیه رایگان است؛ تقسیم اوقات و جزئیات کتاب‌ها را پیش از ثبت‌نام با پذیرش تأیید کنید.",
    "cols": ["برنامهٔ آموزشی", "سطح‌ها و ساختار", "مدت دوره", "فیس آموزشی", "شیوهٔ برگزاری"],
    "rows": [
-    ["general-english", "انگلیسی عمومی", "۵ سطح (Pre-Starter تا Prep Three) · ۲ استاد", "Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه", "۵۰۰ افغانی در ماه (۱٬۰۰۰ افغانی هر سمستر دوماهه)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["general-english", "انگلیسی عمومی", "شروع از صفر: ۵ سطح (Pre-Starter تا Prep Three) · ۲ استاد", "Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه", "۵۰۰ افغانی در ماه (۱٬۰۰۰ افغانی هر سمستر دوماهه)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
     ["academic-english", "انگلیسی اکادمیک (EAP)", "۴ سطح (EAP 1 تا EAP 4) · ۳ استاد و ۳ مجموعهٔ درسی", "۲ ماه در هر سطح", "۱٬۰۰۰ افغانی در ماه (۲٬۰۰۰ افغانی هر سطح)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
     ["toefl-preparation", "آمادگی TOEFL iBT", "۴ مهارت · ساختار جدید ۲۰۲۶ و مقیاس ۱ تا ۶", "۴ ماه", "از پذیرش بپرسید", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
     ["special-speaking", "مکالمهٔ ویژه", "کتاب Master Speaking (۸ واحد) + کتاب ۱۶ درس گرامر", "۲ ماه (یک سمستر کامل)", "۲٬۰۰۰ افغانی تمام سمستر", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
@@ -45,7 +45,7 @@ const V2_STUDY_DATA = {
    "caption": "په تافل هوس کې د پروګرامونو تایید شوی جوړښت. لومړنۍ سویه ارزونه وړیا ده؛ د ټولګیو مهالوېش او کتابونه له نوم‌لیکنې مخکې له ادارې سره تایید کړئ.",
    "cols": ["ښوونیز پروګرام", "کچې او جوړښت", "موده", "درسي فیس", "بڼه"],
    "rows": [
-    ["general-english", "عمومي انګلیسي", "۵ کچې (Pre-Starter تر Prep Three) · ۲ ښوونکي", "Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې", "میاشتنی ۵۰۰ افغانۍ (دوه میاشتنی ۱٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["general-english", "عمومي انګلیسي", "له صفره پیل: ۵ کچې (Pre-Starter تر Prep Three) · ۲ ښوونکي", "Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې", "میاشتنی ۵۰۰ افغانۍ (دوه میاشتنی ۱٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
     ["academic-english", "اکاډمیکه انګلیسي (EAP)", "۴ کچې (EAP 1 تر EAP 4) · ۳ ښوونکي او ۳ درسي لړۍ", "په هره کچه ۲ میاشتې", "میاشتنی ۱٬۰۰۰ افغانۍ (هره کچه ۲٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
     ["toefl-preparation", "د TOEFL iBT چمتووالی", "۴ مهارتونه · د ۲۰۲۶ نوې بڼه او د ۱ تر ۶ نومرو سیستم", "۴ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
     ["special-speaking", "ځانګړې خبرې", "Master Speaking (۸ واحدونه) + د ۱۶ درسونو ګرامر کتاب", "۲ میاشتې (بشپړ سمستر)", "۲٬۰۰۰ افغانۍ بشپړ سمستر", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
@@ -365,14 +365,14 @@ const V2_STUDY_DATA = {
    "lead": "Select your current comfort with English, your main goal and how you prefer to study to see a suggested program to discuss with admissions.",
    "comfortLabel": "Current comfort in English",
    "comforts": [
-    ["beginner", "Beginner — basic words or short phrases"],
+    ["beginner", "Zero prior English or first phrases (start in Pre-Starter)"],
     ["everyday", "Elementary / Intermediate — simple sentences, hesitant speaking"],
     ["academic", "Upper-Intermediate — comfortable reading, preparing for university"],
     ["exam", "Advanced — ready for exam tasks or teaching methodology"]
    ],
    "goalLabel": "Main learning goal",
    "goals": [
-    ["general-english", "Build everyday English step by step"],
+    ["general-english", "Start from zero or build everyday English step by step"],
     ["special-speaking", "Speak more clearly and confidently"],
     ["academic-english", "Read lectures & write for university (EAP)"],
     ["toefl-preparation", "Prepare for the 2026 TOEFL iBT exam"],
@@ -397,7 +397,7 @@ const V2_STUDY_DATA = {
     "online-individual-zoom": "Private 1-to-1 Online Classes via Google Meet"
    },
    "reasons": {
-    "foundationFirst": "When starting with basic words or phrases, building a solid foundation in General English first prepares you for specialized speaking, academic or exam tracks later.",
+    "foundationFirst": "With zero prior English or basic words, starting in General English (one-month Pre-Starter at AFN 500 or your assessed stage with two instructors) builds the foundation needed before speaking, academic or exam tracks.",
     "academicBridge": "TOEFL iBT Preparation and Teacher Training (TTC) require confident upper-intermediate English; strengthening academic reading, speaking and writing in EAP first builds the needed readiness.",
     "onlineMatch": "Because you selected live online study, Private 1-to-1 Google Meet classes can tailor your chosen goal directly to your schedule and time zone.",
     "directMatch": "This program aligns directly with your selected goal and current comfort level; our academic team will confirm the exact stage during placement."
@@ -410,14 +410,14 @@ const V2_STUDY_DATA = {
    "lead": "سطح راحتی فعلی خود در انگلیسی، هدف اصلی و شیوهٔ مطالعهٔ دلخواه را انتخاب کنید تا مسیر پیشنهادی برای گفت‌وگو با پذیرش نمایش داده شود.",
    "comfortLabel": "میزان آشنایی فعلی با انگلیسی",
    "comforts": [
-    ["beginner", "مبتدی — در حد واژگان پایه و عبارت‌های کوتاه"],
+    ["beginner", "کاملاً از صفر یا آشنایی با واژگان ابتدایی (شروع از Pre-Starter)"],
     ["everyday", "پایه تا متوسط — جمله‌های ساده می‌سازم اما در مکالمه مکث دارم"],
     ["academic", "متوسط به بالا — متون را می‌خوانم و هدف دانشگاهی دارم"],
     ["exam", "پیشرفته — آمادهٔ تمرین تخصصی امتحان یا روش تدریس هستم"]
    ],
    "goalLabel": "هدف اصلی یادگیری",
    "goals": [
-    ["general-english", "یادگیری گام‌به‌گام انگلیسی روزمره"],
+    ["general-english", "شروع از صفر و یادگیری گام‌به‌گام انگلیسی روزمره"],
     ["special-speaking", "صحبت‌کردن روان و با اطمینان بیشتر"],
     ["academic-english", "انگلیسی اکادمیک برای تحصیل در دانشگاه (EAP)"],
     ["toefl-preparation", "آمادگی امتحان TOEFL iBT با ساختار ۲۰۲۶"],
@@ -442,7 +442,7 @@ const V2_STUDY_DATA = {
     "online-individual-zoom": "صنف‌های آنلاین یک‌به‌یک از طریق Google Meet"
    },
    "reasons": {
-    "foundationFirst": "وقتی در ابتدای مسیر هستید، ساختن پایهٔ درست در «انگلیسی عمومی» بهترین آمادگی برای ورود بعدی به مکالمهٔ ویژه، EAP یا تافل است.",
+    "foundationFirst": "اگر هیچ پیش‌زمینه‌ای ندارید یا در ابتدای مسیر هستید، ساختن پایه در «انگلیسی عمومی» (شروع از Pre-Starter یک‌ماهه با فیس ۵۰۰ افغانی و تدریس دو استاد) بهترین آمادگی پیش از مکالمهٔ ویژه، EAP یا تافل است.",
     "academicBridge": "آمادگی TOEFL iBT و تربیت معلم (TTC) نیازمند تسلط متوسط به بالا هستند؛ گذراندن سطوح انگلیسی اکادمیک (EAP) آمادگی علمی لازم را پیش از ورود به این دوره‌ها می‌سازد.",
     "onlineMatch": "از آنجا که مطالعهٔ آنلاین را انتخاب کردید، صنف‌های یک‌به‌یک Google Meet هدف آموزشی شما را متناسب با زمان شما پوشش می‌دهند.",
     "directMatch": "این برنامه مستقیماً با هدف و سطح گزارش‌شدهٔ شما هم‌خوانی دارد؛ سطح دقیق صنف در تعیین سطح رایگان مشخص می‌شود."
@@ -455,14 +455,14 @@ const V2_STUDY_DATA = {
    "lead": "په انګلیسي کې خپله اوسنۍ بلدتیا، اصلي موخه او د زده‌کړې بڼه وټاکئ څو د نوم‌لیکنې له څانګې سره د مشورې لپاره مناسب پروګرام دروښودل شي.",
    "comfortLabel": "په انګلیسي کې اوسنۍ بلدتیا",
    "comforts": [
-    ["beginner", "پیلنۍ کچه — یوازې لومړني لغتونه او لنډې جملې"],
+    ["beginner", "له صفره پیل یا یوازې لومړني لغتونه (په Pre-Starter کې پیل)"],
     ["everyday", "منځنۍ پیلنۍ — ساده جملې جوړوم خو په خبرو کې ځنډېږم"],
     ["academic", "منځنۍ لوړه — متنونه لولم او د پوهنتون موخه لرم"],
     ["exam", "پرمختللې — د ازموینې تمرین یا د تدریس روزنې ته چمتو یم"]
    ],
    "goalLabel": "د زده‌کړې اصلي موخه",
    "goals": [
-    ["general-english", "ګام په ګام ورځنۍ انګلیسي زده‌کړه"],
+    ["general-english", "له صفره پیل او ګام په ګام ورځنۍ انګلیسي"],
     ["special-speaking", "په ډاډ او روڼتیا خبرې کول"],
     ["academic-english", "د پوهنتون لپاره اکاډمیکه انګلیسي (EAP)"],
     ["toefl-preparation", "د ۲۰۲۶ بڼې TOEFL iBT ازموینې ته چمتووالی"],
@@ -487,7 +487,7 @@ const V2_STUDY_DATA = {
     "online-individual-zoom": "په Google Meet کې یو په یو آنلاین ټولګي"
    },
    "reasons": {
-    "foundationFirst": "په لومړني پړاو کې د عمومي انګلیسي له لارې د پیاوړي بنسټ جوړول تاسو راتلونکو تخصصي او اکاډمیکو پروګرامونو ته چمتو کوي.",
+    "foundationFirst": "که له صفره پیل کوئ یا یوازې لومړني لغتونه پېژنئ، لومړی په عمومي انګلیسي کې (له یو میاشتني Pre-Starter سره په ۵۰۰ افغانیو او دوو ښوونکو) پیاوړی بنسټ جوړ کړئ او بیا تخصصي یا اکاډمیکو پروګرامونو ته لاړ شئ.",
     "academicBridge": "د TOEFL iBT چمتووالی او د ښوونکو روزنه (TTC) لوړې منځنۍ انګلیسي ته اړتیا لري؛ لومړی په اکاډمیکه انګلیسي (EAP) کې لوستل، خبرې او لیکنه پیاوړې کول اړین چمتووالی برابروي.",
     "onlineMatch": "څرنګه چې تاسو آنلاین زده‌کړه وټاکله، د Google Meet یو په یو ټولګي ستاسو موخه ستاسو له وخت سره سم پر مخ بیایي.",
     "directMatch": "دا پروګرام ستاسو له ټاکلې موخې سره سمون لري؛ ستاسو دقیقه کچه د سویې په وړیا ارزونه کې ټاکل کېږي."

@@ -114,3 +114,35 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 .editorial-guides .growth-card, .editorial-guides .guide-index-nav a, .guide-references a { overflow-wrap: anywhere; }
 .editorial-guides .guide-index-nav li, .editorial-guides .study-tool-card { min-width: 0; max-width: 100%; }
 @media (max-width: 760px) { .editorial-guides .growth-card-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Trilingual program-pathway layouts: General English / EAP spotlight pair,
+   beginner enrollment grid, next-step links, and guide-route strip. */
+.semester-spotlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin-block-start: 16px; }
+.semester-spotlights .semester-eap-spotlight { margin-top: 0; }
+.semester-spotlights .semester-ge-spotlight { background: #fff3f3; border-color: #f8d7dc; }
+@media (max-width: 760px) { .semester-spotlights { grid-template-columns: minmax(0, 1fr); } }
+
+/* Beginner-facing enrollment grid on the General English page. */
+.ge-enroll-block { padding-block: clamp(28px, 5vw, 56px); border-block-start: 1px solid #e5e1e1; }
+.ge-enroll-block .ge-section-intro { max-width: 70ch; }
+.ge-enroll-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin-block: clamp(20px, 3vw, 30px); }
+.ge-enroll-grid .ge-fact { border-inline-start: 3px solid var(--red-dark); background: #faf9f8; border-radius: 4px; }
+.ge-enroll-grid .ge-fact h4 { line-height: 1.5; }
+.ge-enroll-grid .ge-fact p { line-height: 1.7; color: #424247; }
+@media (max-width: 760px) { .ge-enroll-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (forced-colors: active) { .ge-enroll-grid .ge-fact { border: 1px solid CanvasText; } }
+
+/* Localized next-step guide links on General English and study-tools pages. */
+.ge-next-links { margin-block: clamp(20px, 3vw, 30px) 0; font-size: 14px; line-height: 1.8; color: #424247; overflow-wrap: anywhere; }
+.ge-next-links a { color: var(--red-dark); text-decoration: underline; text-underline-offset: .25em; }
+.ge-next-links a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+
+/* Four-program pathway strip on the "Choosing English Courses in Kabul" guide. */
+.guide-pathway-links { margin-block: clamp(18px, 3vw, 28px); padding: clamp(16px, 3vw, 24px); border: 1px solid #d0cacc; border-inline-start: 4px solid var(--red); border-radius: 6px; background: #fff; }
+.guide-pathway-links p { margin: 0 0 .7rem; font-size: 13px; letter-spacing: .04em; color: #424247; }
+.guide-pathway-links ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, minmax(0, 1fr))); column-gap: clamp(14px, 2vw, 22px); margin: 0; padding: 0; list-style: none; }
+.guide-pathway-links li { min-width: 0; }
+.guide-pathway-links a { display: flex; align-items: center; gap: .4rem; min-height: 48px; padding: .7rem 1rem; border: 1px solid #e5e1e1; border-radius: 4px; background: #faf9f8; color: #242427; font-size: 14px; font-weight: 750; overflow-wrap: anywhere; }
+.guide-pathway-links a:hover, .guide-pathway-links a:focus-visible { border-color: var(--red); background: #fff3f3; }
+html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
+@media (max-width: 760px) { .guide-pathway-links ul { grid-template-columns: minmax(0, 1fr); } }

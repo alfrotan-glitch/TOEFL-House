@@ -2,7 +2,8 @@
 
 **System:** Project A — The TOEFL House Public Website (`https://toeflhouse.com/`)  
 **Repository:** `alfrotan-glitch/TOEFL-House` (`cloudflare/pages-edge/`, `cloudflare/site-v2/`, `cloudflare/analytics/`)  
-**Active Replacement PR:** **PR #98** (`https://github.com/alfrotan-glitch/TOEFL-House/pull/98`, `arena/cf0e9d43-toefl-house` -> `main`, resumed directly from verified commit `d63919bee264c63c285f59f2b88e317020d5180f` after superseded PR #97 was closed)  
+**Active Replacement PR:** **PR #98** (`https://github.com/alfrotan-glitch/TOEFL-House/pull/98`, `arena/cf0e9d43-toefl-house` -> `main`, resumed directly from verified commit `d63919bee264c63c285f59f2b88e317020d5180f` after superseded PR #97 was closed)
+**Latest Trilingual Upgrade PR:** **PR #103** (`arena/6e0c3a4f-toefl-house` -> `main`) — General English beginner-entry, competitive search positioning, trilingual copy, AI-manifest NAP fix, IndexNow notification, and docs (December 2026)
 **ERP Boundary:** Project B is a separate, independent **Frappe Framework / ERPNext** system (`livePrivateExchangeEnabled: false`). Zero historical Laravel/PHP/React/PostgreSQL files (`570` files) or `.patch` artifacts in this repository are modified or deleted.
 
 ---
@@ -73,3 +74,28 @@ All 6 routes achieved **Accessibility `100`**, **Best Practices `100`**, **`0` r
 - [x] `v2CampusBindingCache` upgraded to bounded 60s TTL + immediate failure invalidation.
 - [x] All **81** public routes, **324** exact alias `301` redirects, **31** Axe WCAG 2.1 A/AA browser audits, **12** interactive study-tool E2E flows, and **148/148** unit/edge/analytics tests passing.
 - [x] Existing `CMS_DB`, `CAMPUS_ASSETS`, `ASSETS`, `LEGACY_CMS`, and Cloudflare Web Analytics bindings preserved.
+
+---
+
+## 6. Trilingual Competitive Positioning & Beginner-Entry Release (PR #103, December 2026)
+
+**Objective:** Elevate General English (`Pre-Starter` from zero, 1 mo / `AFN 500`) alongside Academic English (EAP, 4 levels, 3 instructors, `AFN 1,000/mo`), Special Speaking (`AFN 2,000`), and 4-month 2026 TOEFL iBT across homepage, course pages, admissions, study tools, guides, structured data, and `/llms.txt` + `/llms-full.txt`, while enforcing natural Kabul Afghan Dari and authentic Pashto.
+
+| # | Upgrade | Key Artifacts | Verification Evidence |
+|---:|---|---|---|
+| **8** | **General English beginner-entry positioning** | `landing.mjs`, `general-english.mjs` (`#ge-enrollment` 4-card grid + progression links), `study-tools.mjs` (compare row, advisor `comforts[0]`, `reasons.foundationFirst`), `guides.json` (`english-courses-kabul`, `english-for-beginners`, `daily-english-study-plan`, `got-it-series`) | All three languages explicitly welcome zero-English `Pre-Starter`; `ge-enrollment` 4 cards, 3 GE FAQs, 5 GE stages locked by `general-english-live-acceptance.mjs` and `landing.test.mjs`. |
+| **9** | **Competitive search & lookalike disambiguation** | `llms-manifest.mjs`, `guides.mjs` (4-program pathway strip on `english-courses-kabul`), `docs/COMPETITIVE_POSITIONING_AND_GROWTH_MEASUREMENT.md`, `docs/DIGITAL_AUTHORITY_NAP_PLAYBOOK.md` §4–5 | Exact NAP (`Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan`), lookalike disambiguation statement in `/llms.txt` + guide, external directory/Facebook discrepancy log, trilingual glossary, KPI baseline-vs-target table. |
+| **10** | **AI-manifest zero-English FAQ + NAP fix** | `llms-manifest.mjs` | `/llms-full.txt` zero-prior-English `Pre-Starter` FAQ, program-pathway FAQ, exact NAP, trilingual `/courses/general-english/` links in `Key Canonical Pages`; `/llms.txt` disambiguation + zero-English entry note. |
+| **11** | **IndexNow changed-URL notification** | `cloudflare/site-v2/indexnow-notify.mjs`, `.github/workflows/toefl-v2-production-quality.yml` | `production-site` step submits all 81 canonical sitemap URLs once via `https://api.indexnow.org/indexnow`, gated on `github.ref == 'refs/heads/main' && github.event_name == 'push' && needs.publish-production.result == 'success'`; key file served by worker at `/<key>.txt`. |
+| **12** | **Responsive RTL-safe editorial styles** | `cloudflare/site-v2/editorial.css` | `.semester-spotlights`, `.ge-enroll-grid`, `.ge-next-links`, `.guide-pathway-links` use only CSS variables / approved 23 hex colors; `site.css` unchanged at `73,970` B (`< 75,000`). |
+
+**Gate checklist for PR #103:**
+
+- [x] Zero-English `Pre-Starter` entry framing present in all 3 languages across homepage, GE page, compare row, advisor, and guides.
+- [x] Dari register fixed (`پوهنتون` → `دانشگاه`, `پروگرام` → `برنامه`, `تایم` → `وقت صنف`); no `خانه موفقیت`.
+- [x] Pashto authentic (`پوهنتون`, `د سویې وړیا ارزونه`); no Dari loanword leakage in `/ps/`.
+- [x] Exact NAP enforced across site, JSON-LD, and `/llms*.txt`.
+- [x] IndexNow notification wired into `production-site` on `main` push after publish success.
+- [x] `node cloudflare/site-v2/build.mjs` clean; 126/127 tests pass (1 pre-existing network-gated live test fails identically on base commit).
+- [x] Draft PR `#99` left untouched; no unrelated issues closed.
+- [x] ERP boundary, security headers, WCAG AA, byte budgets, and Lighthouse performance preserved.
