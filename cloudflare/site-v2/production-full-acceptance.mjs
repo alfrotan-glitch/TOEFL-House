@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { previewRobotsDenyAll, robotsDiagnostic } from "./pages-preview-readiness.mjs";
 const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.com").replace(/\/$/,"");
 const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
 const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
@@ -75,7 +76,7 @@ if(campus.status!==200||!(campus.headers.get("content-type")||"").includes("imag
 if(poster.status!==200||!(poster.headers.get("content-type")||"").includes("image/webp"))failures.push("Embedded teacher-training image missing");
 if(robots.status!==200)failures.push("robots.txt unavailable");
 else if(production){if(!robotsText.includes("Disallow: /admin/")||/^Disallow: \/$/m.test(robotsText))failures.push("Production robots policy incorrect");}
-else if(!/^Disallow: \/$/m.test(robotsText))failures.push("Preview must disallow indexing");
+else if(!previewRobotsDenyAll(robotsText))failures.push("Preview must disallow indexing: "+robotsDiagnostic(robots,robotsText));
 const result={date:new Date().toISOString(),base,sitemapUrls:urls.length,checked:rows.length,failures,versions:{cmsAPI:api.status,admin:admin.status,adminAPI:adminApi.status,tools:tools.status,css:css.status,js:js.status,tracker:tracker.status,campus:campus.status,poster:poster.status,robots:robots.status},rows};
 console.log(JSON.stringify(result,null,2));
 assert.deepEqual(failures,[]);
