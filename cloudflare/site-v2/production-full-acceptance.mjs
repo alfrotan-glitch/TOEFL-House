@@ -4,7 +4,7 @@ const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].inclu
 const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
 assert.ok(["https://toeflhouse.com","https://toeflhouse.pages.dev"].includes(expectedOrigin),"Unexpected canonical origin fixture");
 const sitemap=await fetch(base+"/sitemap.xml",{signal:AbortSignal.timeout(20000)});
-assert.equal(sitemap.status,200);
+assert.equal(sitemap.status,200,"Sitemap endpoint failed: "+base+"/sitemap.xml");
 const xml=await sitemap.text();
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
 assert.ok(urls.every(url=>new URL(url).origin===expectedOrigin),"Unexpected sitemap host");
