@@ -186,7 +186,7 @@ test("AI referral classification is exact-host and preserves campaign attributio
  ["https://copilot.microsoft.com/","", "copilot"],["https://claude.ai/","", "claude"],
  ["https://chatgpt.com.evil.example/","", "website"],["https://fakefacebook.com/","", "website"],
  ["https://www.google.com/","", "google"],["https://bing.com/","", "website"],
- ["https://chatgpt.com/","?utm_source=partner","partner"],["","", "website"]
+ ["https://chatgpt.com/","?utm_source=partner","partner"],["","?utm_source=chatgpt.com","chatgpt"],["","?utm_source=perplexity.ai","perplexity"],["","?utm_source=chatgpt.com.evil.example","website"],["","", "website"]
  ];
  for(const [referrer,search,want] of cases){
   const context={URL,URLSearchParams,location:{hostname:"toeflhouse.com",search,pathname:"/"},document:{referrer,addEventListener(){}},sessionStorage:{getItem(){return null},setItem(){}}};
