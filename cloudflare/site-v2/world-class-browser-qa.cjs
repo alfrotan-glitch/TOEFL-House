@@ -82,7 +82,26 @@
         assert.equal(domCheck.lang, lang);
         assert.equal(domCheck.dir, dir);
         assert.equal(domCheck.stylesheets, 1, root + " must ship exactly 1 consolidated stylesheet");
-        assert.equal(domCheck.overflow, false, root + " horizontal overflow @" + width);
+        if (domCheck.overflow) {
+          // Preserve the existing hard gate; report actual geometry to locate the offending component.
+          const geometry = await page.evaluate(() => ({
+            viewport: innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+            offenders: [...document.querySelectorAll("body *")]
+              .filter(e => !e.closest(".program-compare-wrap"))
+              .map(e => {
+                const r = e.getBoundingClientRect();
+                const s = getComputedStyle(e);
+                return { tag: e.tagName, id: e.id, cls: String(e.className).slice(0, 120),
+                  parent: String(e.parentElement?.className || "").slice(0, 120),
+                  left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width),
+                  scrollWidth: e.scrollWidth, clientWidth: e.clientWidth, overflowX: s.overflowX };
+              })
+              .filter(e => e.width > 0 && (e.right > innerWidth + 2 || e.left < -2))
+              .slice(0, 30)
+          }));
+          assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
+        }
         assert.equal(domCheck.hasHeader, true, root + " missing header");
         assert.equal(domCheck.hasFooter, true, root + " missing footer");
         assert.ok(domCheck.langLinksCount >= 3, root + " missing trilingual language switcher links");
