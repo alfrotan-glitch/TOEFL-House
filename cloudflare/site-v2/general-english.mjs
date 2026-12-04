@@ -85,8 +85,8 @@ const V2_GENERAL_ENGLISH={
    ]
   ],
   "enrollLabel": "ENROLLMENT & PROGRESSION",
-  "enrollTitle": "Everything beginners ask before day one",
-  "enrollIntro": "Clear answers on prior knowledge, daily class times in Dasht-e-Barchi, next pathways after Prep Three, and how to register.",
+  "enrollTitle": "Before you enroll",
+  "enrollIntro": "Find your starting level, understand class arrangements and explore your options for further study.",
   "enrollCards": [
    [
     "Starting from zero vs. placement",
@@ -97,12 +97,12 @@ const V2_GENERAL_ENGLISH={
     "Attend 70-minute daily sessions Saturday–Thursday across seven separate men's and women's shifts at Maghaza Station, Dasht-e-Barchi, or request 1-to-1 live Google Meet lessons."
    ],
    [
-    "Where Prep Three leads next",
-    "Completing Prep Three prepares learners to enter two-month Special Speaking (AFN 2,000) or four-level Academic English (EAP, AFN 1,000/month), and later 2026 TOEFL iBT preparation."
+    "After Prep Three",
+    "Depending on your level and goals, consider Special Speaking (AFN 2,000 per two-month semester), Academic English (AFN 1,000 per month), or TOEFL iBT preparation. Ask the academic team to recommend your next program."
    ],
    [
     "Simple walk-in or WhatsApp registration",
-    "No email address or student portal account is needed to inquire. Visit Opposite Jalili Center in Dasht-e-Barchi, call 0745 651 844, or message admissions on WhatsApp."
+    "No email address or website account is needed to inquire. Visit our campus opposite Jalili Center in Dasht-e-Barchi, call 0745 651 844, or contact admissions on WhatsApp."
    ]
   ],
   "nextLabel": "Next pathways after Prep Three:",
@@ -125,7 +125,7 @@ const V2_GENERAL_ENGLISH={
   "cta": "Request a free placement assessment",
   "ctaSub": "Request your free placement assessment, then confirm your class, timetable and materials with admissions.",
   "heroTitle": "General English",
-  "heroIntro": "Start from zero in Pre-Starter or enter at your assessed stage in Dasht-e-Barchi, Kabul. Across five structured stages taught by two instructors, selected Oxford Got it! lessons and a dedicated Speaking chapter build practical English for everyday life and university pathways.",
+  "heroIntro": "Begin with Pre-Starter if you have never studied English, or join the level recommended after a free assessment. Our five-stage General English program in Dasht-e-Barchi, Kabul, combines selected Oxford Got it! lessons with dedicated speaking practice.",
   "heroDuration": "1–2 months per stage",
   "heroSkills": [
    "Listen with understanding",
@@ -134,10 +134,10 @@ const V2_GENERAL_ENGLISH={
    "Write with clarity"
   ],
   "overviewTitle": "A practical foundation for your next step",
-  "overview": "Whether you are learning your very first English words or returning to strengthen school and university foundations, all four skills develop together rather than through isolated grammar drills. Practise real dialogues in class and prepare steadily for Special Speaking, EAP and future exam study.",
-  "audience": "Designed for complete beginners with zero prior English, school and university students in Kabul, and working adults rebuilding core fluency. Begin in Pre-Starter or take a free placement assessment—individual progress depends on regular attendance and practice.",
+  "overview": "Whether you are learning your first English words or building on what you learned at school, develop listening, speaking, reading and writing together. Practise everyday conversations and build the foundations for further study.",
+  "audience": "For complete beginners, school and university students, and adults who want to strengthen their everyday English. Your progress depends on regular attendance, practice and feedback.",
   "seoTitle": "General English Courses in Kabul & Barchi | The TOEFL House",
-  "seoDescription": "Start English from zero in Pre-Starter (1 mo, AFN 500) or study 5 General English stages with 2 instructors & Oxford Got it! in Dasht-e-Barchi, Kabul.",
+  "seoDescription": "Learn English from zero in Dasht-e-Barchi, Kabul. Five General English stages, two instructors, dedicated speaking practice and AFN 500 monthly tuition.",
   "heroTagline": "English for life. A foundation for what comes next.",
   "stageFocus": [
    "Discover the basics",
@@ -148,7 +148,7 @@ const V2_GENERAL_ENGLISH={
   ],
   "roadmapLink": "Explore the five stages",
   "roadmapNote": "Start where you are. Progress at your own pace.",
-  "ctaTitle": "Find the right starting point.",
+  "ctaTitle": "Find your starting level.",
   "skillTitle": "Four skills. One connected learning experience.",
   "skillIntro": "From understanding a conversation to writing a clear message, each skill supports the others. Vocabulary, grammar and pronunciation provide the foundation for all four.",
   "skills": [
@@ -250,8 +250,8 @@ const V2_GENERAL_ENGLISH={
    ]
   ],
   "enrollLabel": "ثبت‌نام و ادامهٔ مسیر",
-  "enrollTitle": "پاسخ روشن به پرسش‌های آغاز یادگیری",
-  "enrollIntro": "معلومات ضروری دربارهٔ شروع از صفر، شیفت‌های درسی در دشت برچی، مسیر بعدی پس از Prep Three و شیوهٔ نام‌نویسی.",
+  "enrollTitle": "پیش از ثبت‌نام",
+  "enrollIntro": "با سطح آغازین، شیوۀ برگزاری صنف‌ها و گزینه‌های ادامۀ آموزش آشنا شوید.",
   "enrollCards": [
    [
     "شروع از صفر یا تعیین سطح رایگان",
@@ -262,12 +262,12 @@ const V2_GENERAL_ENGLISH={
     "صنف‌های حضوری ۷۰ دقیقه‌ای از شنبه تا پنج‌شنبه در هفت شیفت جداگانهٔ برادران و خواهران در ایستگاه مغازه، دشت برچی برگزار می‌شوند؛ صنف آنلاین انفرادی نیز از طریق Google Meet هماهنگ می‌گردد."
    ],
    [
-    "پس از تکمیل Prep Three چه می‌خوانید؟",
-    "با تکمیل Prep Three، زبان‌آموزان آمادهٔ ورود به مکالمهٔ ویژهٔ دوماهه (۲٬۰۰۰ افغانی) یا انگلیسی اکادمیک چهارسطحی (EAP، ماهانه ۱٬۰۰۰ افغانی) و سپس آمادگی TOEFL iBT ۲۰۲۶ می‌شوند."
+    "پس از Prep Three",
+    "با توجه به سطح و هدف خود، می‌توانید مکالمۀ ویژه (۲٬۰۰۰ افغانی برای سمستر دوماهه)، انگلیسی اکادمیک (ماهانه ۱٬۰۰۰ افغانی) یا آمادگی تافل را بررسی کنید. بخش علمی در انتخاب برنامۀ بعدی راهنمایی‌تان می‌کند."
    ],
    [
     "ثبت‌نام آسان حضوری یا در واتساپ",
-    "برای دریافت مشوره یا ثبت‌نام نیازی به ایمیل یا حساب کاربری نیست. حضوری به روبه‌روی مرکز جلیلی در دشت برچی مراجعه کنید، به ۰۷۴۵۶۵۱۸۴۴ زنگ بزنید یا در واتساپ پیام بدهید."
+    "برای دریافت معلومات نیازی به ایمیل یا حساب کاربری نیست. به ساختمان تافل هوس، روبه‌روی مرکز جلیلی در دشت برچی، مراجعه کنید؛ با ۰۷۴۵۶۵۱۸۴۴ به تماس شوید یا در واتساپ پیام بدهید."
    ]
   ],
   "nextLabel": "مسیرهای بعدی پس از Prep Three:",
@@ -290,7 +290,7 @@ const V2_GENERAL_ENGLISH={
   "cta": "درخواست تعیین سطح رایگان",
   "ctaSub": "درخواست تعیین سطح رایگان بدهید و سپس صنف، تقسیم اوقات و کتاب‌های درسی را با پذیرش تأیید کنید.",
   "heroTitle": "انگلیسی عمومی",
-  "heroIntro": "یادگیری انگلیسی را از صفر در Pre-Starter یا از سطح متناسب با توانایی خود در دشت برچی، کابل آغاز کنید. در پنج سطح منظم با تدریس دو استاد، درس‌های منتخب Got it! و چپتر اختصاصی مکالمه، پایهٔ عملی زبان برای زندگی روزمره و دانشگاه شکل می‌گیرد.",
+  "heroIntro": "اگر تا حالا انگلیسی نخوانده‌اید، از سطح Pre-Starter آغاز کنید. اگر پیش‌زمینۀ آموزشی دارید، با تعیین سطح رایگان وارد صنف مناسب شوید. برنامۀ پنج‌سطحی انگلیسی عمومی در دشت برچی، کابل، درس‌های منتخب Got it! آکسفورد را با تمرین اختصاصی مکالمه همراه می‌سازد.",
   "heroDuration": "۱ تا ۲ ماه برای هر سطح",
   "heroSkills": [
    "شنیدن و درک بهتر پیام‌ها",
@@ -299,10 +299,10 @@ const V2_GENERAL_ENGLISH={
    "نوشتن روشن و منظم"
   ],
   "overviewTitle": "بنیادی استوار برای گام بعدی شما",
-  "overview": "چه نخستین کلمه‌های انگلیسی را می‌آاموزید و چه برای تقویت درس‌های مکتب و دانشگاه دوباره به یادگیری بازگشته‌اید، هر چهار مهارت در کنار هم رشد می‌کنند؛ نه صرفاً با حفظ قواعد گرامر. با تمرین مکالمهٔ روزمره، برای مکالمهٔ ویژه، EAP و مراحل بعدی آماده شوید.",
-  "audience": "مناسب برای افراد کاملاً مبتدی بدون پیش‌زمینهٔ قبلی، دانش‌آموزان مکتب، محصلان دانشگاه و بزرگ‌سالان در کابل. از Pre-Starter آغاز کنید یا تعیین سطح رایگان بدهید؛ پیشرفت هر زبان‌آموز به حضور منظم و تمرین وابسته است.",
+  "overview": "چه نخستین کلمات انگلیسی را می‌آموزید و چه آموخته‌های قبلی خود را تقویت می‌کنید، مهارت‌های شنیدن، صحبت‌کردن، خواندن و نوشتن را در کنار هم تمرین کنید. مکالمه‌های روزمره، زمینه را برای ادامۀ یادگیری فراهم می‌کنند.",
+  "audience": "برای افراد کاملاً مبتدی، شاگردان مکاتب، محصلان دانشگاه‌ها و بزرگسالانی که می‌خواهند انگلیسی روزمرۀ خود را تقویت کنند. پیشرفت هر زبان‌آموز به حضور منظم، تمرین و بازخورد استاد وابسته است.",
   "seoTitle": "کورس انگلیسی عمومی در کابل و دشت برچی | تافل هوس",
-  "seoDescription": "آموزش انگلیسی عمومی از صفر در Pre-Starter تا Prep Three با دو استاد، درس‌های Got it! و چپتر مکالمه در دشت برچی، کابل؛ فیس ماهانه ۵۰۰ افغانی.",
+  "seoDescription": "آموزش انگلیسی از صفر در دشت برچی کابل؛ پنج سطح انگلیسی عمومی، دو استاد، تمرین اختصاصی مکالمه و فیس ماهانه ۵۰۰ افغانی.",
   "heroTagline": "انگلیسی برای زندگی؛ بنیادی برای آینده.",
   "stageFocus": [
    "آشنایی با پایه‌های زبان",
@@ -313,7 +313,7 @@ const V2_GENERAL_ENGLISH={
   ],
   "roadmapLink": "مسیر پنج‌سطحی را ببینید",
   "roadmapNote": "از سطح خود آغاز کنید؛ گام‌به‌گام پیش بروید.",
-  "ctaTitle": "نقطهٔ آغاز مناسب خود را پیدا کنید.",
+  "ctaTitle": "سطح مناسب خود را پیدا کنید.",
   "skillTitle": "چهار مهارت؛ یک تجربهٔ آموزشی پیوسته",
   "skillIntro": "از درک مکالمه تا نوشتن یک پیام روشن، هر مهارت دیگری را تقویت می‌کند. لغات، گرامر و تلفظ، پایهٔ مشترک این چهار مهارت‌اند.",
   "skills": [
@@ -415,8 +415,8 @@ const V2_GENERAL_ENGLISH={
    ]
   ],
   "enrollLabel": "نوم‌لیکنه او راتلونکی بهیر",
-  "enrollTitle": "له لومړۍ ورځې مخکې مهم معلومات",
-  "enrollIntro": "له صفره د پیل، په دشت برچي کې د ورځنیو شفټونو، له Prep Three وروسته پړاوونو او د نوم‌لیکنې د اسانه لارې په اړه روښانه ځوابونه.",
+  "enrollTitle": "له نوم‌لیکنې مخکې",
+  "enrollIntro": "د پیل کچې، د ټولګیو د تنظیم او د نورو زده‌کړو له لارو سره بلد شئ.",
   "enrollCards": [
    [
     "له صفره پیل او وړیا سویه ارزونه",
@@ -427,8 +427,8 @@ const V2_GENERAL_ENGLISH={
     "په مغازه تمځای، دشت برچي کې له شنبې تر پنجشنبې د وروڼو او خویندو په اوو جلا ۷۰ دقیقه‌یي شفټونو کې ګډون وکړئ، یا د Google Meet له لارې انفرادي آنلاین ټولګي وغواړئ."
    ],
    [
-    "له Prep Three وروسته کوم پړاوونه دي؟",
-    "د Prep Three تر بشپړولو وروسته زده‌کوونکي کولای شي دوه میاشتنیو ځانګړو خبرو (۲٬۰۰۰ افغانۍ) یا څلورکچیزې اکاډمیکې انګلیسي (EAP، میاشتنی ۱٬۰۰۰ افغانۍ) او بیا ۲۰۲۶ TOEFL iBT چمتووالي ته لاړ شي."
+    "له Prep Three وروسته",
+    "د خپلې کچې او موخې له مخې، ځانګړي د خبرو پروګرام (دوه میاشتنی سمستر ۲٬۰۰۰ افغانۍ)، اکاډمیکه انګلیسي (میاشتنی ۱٬۰۰۰ افغانۍ) یا TOEFL iBT چمتووالی وڅېړئ. له علمي څانګې څخه د مناسب راتلونکي پروګرام په اړه لارښوونه وغواړئ."
    ],
    [
     "پرته له ایمیل او حساب څخه اسانه نوم‌لیکنه",
@@ -455,7 +455,7 @@ const V2_GENERAL_ENGLISH={
   "cta": "د سویې د وړیا ارزونې غوښتنه",
   "ctaSub": "د سویې وړیا ارزونه وغواړئ او بیا ټولګی، مهالوېش او درسي مواد له ادارې سره تایید کړئ.",
   "heroTitle": "عمومي انګلیسي",
-  "heroIntro": "په دشت برچي، کابل کې له صفره په Pre-Starter کې یا له خپلې ارزول شوې کچې پیل وکړئ. په پنځو منظمو کچو کې د دوو ښوونکو تدریس، د Got it! ټاکلي درسونه او د خبرو ځانګړی څپرکی د ورځني ژوند او پوهنتوني زده‌کړو لپاره بنسټ جوړوي.",
+  "heroIntro": "که مخکې مو انګلیسي نه وي لوستې، له Pre-Starter کچې پیل وکړئ. که مخکې مو لوستې وي، د کچې له وړیا ارزونې وروسته مناسب ټولګي ته لاړ شئ. په کابل، دشت برچي کې د عمومي انګلیسي پنځه‌کچیز پروګرام د Oxford Got it! ټاکلي درسونه د خبرو له ځانګړي تمرین سره یوځای کوي.",
   "heroDuration": "د هرې کچې لپاره ۱ تر ۲ میاشتو",
   "heroSkills": [
    "د پیغامونو ښه اورېدل او درک",
@@ -464,10 +464,10 @@ const V2_GENERAL_ENGLISH={
    "روښانه او منظم لیکل"
   ],
   "overviewTitle": "د راتلونکي ګام لپاره پیاوړی بنسټ",
-  "overview": "که خپلې لومړنۍ انګلیسي کلمې زده کوئ او که د ښوونځي او پوهنتون د درسونو د پیاوړتیا لپاره بېرته زده‌کړې ته راګرځئ، څلور واړه مهارتونه یوځای وده کوي؛ نه یوازې د قواعدو په یادولو. په ټولګي کې عملي خبرې تمرین کړئ او د ځانګړو خبرو، EAP او راتلونکو ازموینو لپاره چمتو شئ.",
-  "audience": "د بشپړ نویو زده‌کوونکو (له صفره)، د ښوونځي او پوهنتون محصلینو او لویانو لپاره. له Pre-Starter پیل وکړئ یا د سویې وړیا ارزونه واخلئ؛ پرمختګ له منظم حضور او تمرین سره تړلی دی.",
+  "overview": "که خپلې لومړنۍ انګلیسي کلمې زده کوئ او که پخوانۍ زده‌کړې پیاوړې کوئ، د اورېدو، خبرو، لوستلو او لیکلو مهارتونه یوځای تمرین کړئ. ورځنۍ خبرې د نورو زده‌کړو لپاره بنسټ جوړوي.",
+  "audience": "د بشپړ نویو زده‌کوونکو، د ښوونځي زده‌کوونکو، محصلانو او هغو لویانو لپاره چې غواړي خپله ورځنۍ انګلیسي پیاوړې کړي. پرمختګ په منظم حضور، تمرین او د ښوونکي په لارښوونه پورې تړلی دی.",
   "seoTitle": "په کابل کې د عمومي انګلیسي کورس — برچي | تافل هوس",
-  "seoDescription": "په دشت برچي، کابل کې له صفره (Pre-Starter) تر Prep Three عمومي انګلیسي له دوو ښوونکو، Got it! او د خبرو څپرکي سره؛ میاشتنی فیس ۵۰۰ افغانۍ.",
+  "seoDescription": "په کابل، دشت برچي کې له صفره انګلیسي زده کړئ. پنځه کچې، دوه ښوونکي، د خبرو ځانګړی تمرین او میاشتنی فیس ۵۰۰ افغانۍ.",
   "heroTagline": "د ژوند لپاره انګلیسي؛ د راتلونکي لپاره بنسټ.",
   "stageFocus": [
    "د ژبې له بنسټ سره اشنايي",
