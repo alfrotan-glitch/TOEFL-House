@@ -63,17 +63,14 @@ test("sitemap is valid XML with correct namespaces and 81 canonical URLs", async
     for (const u of urls) {
       assert.ok(u.loc, "each url has loc");
       assert.ok(u.loc.startsWith(ORIGIN), "loc is canonical: " + u.loc);
-      assert.ok(u.lastmod, "each url has lastmod");
-      assert.match(u.lastmod, /^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(u.lastmod, undefined, "unknown substantive revision dates must be omitted");
     }
   } else {
     // Fallback: regex-based validation
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
     assert.equal(locs.length, 81);
-    assert.equal(lastmods.length, 81);
+    assert.doesNotMatch(xml, /<lastmod>/);
     for (const loc of locs) assert.ok(loc.startsWith(ORIGIN), "loc is canonical: " + loc);
-    for (const lm of lastmods) assert.match(lm, /^\d{4}-\d{2}-\d{2}$/);
   }
 });
 
