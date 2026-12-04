@@ -1613,3 +1613,88 @@ test("Upgraded trilingual educational guides show the same independent sources t
   assert.doesNotMatch(section,/affiliate|sponsored/);
  }
 });
+
+test("Teaching team section renders in all three languages with privacy-safe content", async () => {
+  const content = {
+    en: { label: "TEACHING TEAM", title: "A structured teaching team, documented and reviewed" },
+    fa: { label: "دتیم آموزش", title: "تیمی آموزشی منظم، مستند و بررسی‌شده" },
+    ps: { label: "د زدکړې ډله", title: "منظم، مستند او بیا کتلې زدکړې ډله" }
+  };
+  for (const [locale, expected] of Object.entries(content)) {
+    const prefix = locale === "en" ? "" : "/" + locale;
+    const url = "https://toeflhouse.com" + prefix + "/";
+    const r = await worker.fetch(new Request(url), env());
+    assert.equal(r.status, 200, url);
+    const html = await r.text();
+    // Section exists with correct id
+    assert.ok(html.includes('id="teaching-team"'), url + " missing teaching-team section");
+    assert.ok(html.includes(expected.label), url + " missing label");
+    assert.ok(html.includes(expected.title), url + " missing title");
+    // Privacy-safe: no personal names or credentials published
+    assert.ok(!/@[a-z0-9.-]+\.[a-z]{2,}/i.test(html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || ""), url + " teaching team section exposes email");
+    // Standard title present in all languages
+    const standardText = locale === "en" ? "Qualification and review standard"
+      : locale === "fa" ? "معیار سوابق و بررسی"
+      : "د وړتیاوو او بیاکتو معیار";
+    assert.ok(html.includes(standardText), url + " missing standard title");
+  }
+});
+
+test("Teaching team section does not fabricate individual faculty names or credentials", async () => {
+  // The section must describe team structure and qualification review process
+  // without publishing individual names, personal emails, or fabricated credentials.
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    const url = "https://toeflhouse.com" + prefix;
+    const r = await worker.fetch(new Request(url), env());
+    assert.equal(r.status, 200, url);
+    const html = await r.text();
+    const section = html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || "";
+    assert.ok(section, url + " no teaching team section");
+    // Must mention consent for publishing personal details
+    const consent = section.match(/consent|رضایت|موافق/i);
+    assert.ok(consent, url + " teaching team must mention consent for publishing personal details");
+    // Must not contain fabricated degree claims like "PhD" or "Master's in" for specific people
+    assert.doesNotMatch(section, /PhD|Ph\.D|Doctorate|Master's in [A-Z]/i, url + " fabricated individual credentials");
+  }
+});
+
+test("Student achievements publish only scores below 118 with privacy disclaimer", async () => {
+  // Requirement: historical scores of 118 and above must remain unpublished.
+  // Published scores must be below 118 and include a privacy/disclaimer note.
+  for (const prefix of ["/", "/fa/", "/ps/"]) {
+    const url = "https://toeflhouse.com" + prefix;
+    const r = await worker.fetch(new Request(url), env());
+    assert.equal(r.status, 200, url);
+    const html = await r.text();
+    const section = html.match(/id="student-achievements"[^]*?<\/section>/)?.[0] || "";
+    assert.ok(section, url + " no student achievements section");
+    // No score of 118 or above published
+    const scores = section.match(/\d{2,3}\s*\/\s*120/g) || [];
+    for (const score of scores) {
+      const num = parseInt(score.match(/\d{2,3}/)?.[0] || "0", 10);
+      assert.ok(num < 118, url + " published score " + num + " is >= 118");
+    }
+    // Privacy disclaimer present
+    const hasDisclaimer = /privacy|حریم خصوصی|محرمیت|not been independently verified|تأیید نشده|نه تایید|ETS/i.test(section);
+    assert.ok(hasDisclaimer, url + " missing privacy/verification disclaimer");
+  }
+});
+
+test("Measurement indicators framework separates six distinct indicator categories", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const script = fileURLToPath(new URL("../measurement-indicators.mjs", import.meta.url));
+  const output = execFileSync(process.execPath, [script], { encoding: "utf8", env: { ...process.env, TOEFL_MEASURE_BASE: "http://127.0.0.1:8788" } });
+  const data = JSON.parse(output.split("\n\n")[0]);
+  // Six distinct categories must be present
+  const categories = ["technicalDiscoverability", "actualIndexation", "organicRanking", "localVisibility", "independentAuthority", "admissionsConversions"];
+  for (const cat of categories) {
+    assert.ok(data[cat], "missing indicator category: " + cat);
+    assert.ok(data[cat].total > 0, cat + " has no indicators");
+  }
+  // Technical discoverability must be measured (locally verifiable)
+  assert.ok(data.technicalDiscoverability.measured > 0, "technical discoverability not measured");
+  // External categories must be untested (not fabricated)
+  assert.equal(data.actualIndexation.measured, 0, "indexation should not be measured locally");
+  assert.equal(data.organicRanking.measured, 0, "ranking should not be measured locally");
+});

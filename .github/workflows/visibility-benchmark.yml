@@ -21,10 +21,15 @@ jobs:
       - name: Run visibility benchmark
         run: |
           node cloudflare/site-v2/visibility-benchmark.mjs
-      - name: Upload benchmark results
+      - name: Run measurement indicators framework
+        run: |
+          TOEFL_MEASURE_BASE=https://toeflhouse.com node cloudflare/site-v2/measurement-indicators.mjs
+      - name: Upload benchmark and indicator results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: visibility-benchmark-${{ github.run_number }}
-          path: cloudflare/site-v2/visibility-results/
+          path: |
+            cloudflare/site-v2/visibility-results/
+            cloudflare/site-v2/measurement-results/
           retention-days: 90
