@@ -310,6 +310,17 @@ function v2Programs(c,content,locale,compareHtml=""){
  }).join("");
  return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div>'+goalNav+'<div class="courses-grid">'+cards+'</div>'+compareHtml+'</div></section>';
 }
+// Owner-approved timetable (2026-12-04). Reconcile only exact legacy CMS rows;
+// preserve capacity flags and all subsequent editorial changes. No database writes.
+const V2_TIMETABLE_CORRECTIONS=[["Men 6:20 – 7:30 AM · Women 6:30 – 7:40 AM","برادران: ۶:۲۰ – ۷:۳۰ صبح · خواهران: ۶:۳۰ – ۷:۴۰ صبح","Men 6:30 – 7:40 AM · Women 6:40 – 7:50 AM","برادران: ۶:۳۰ – ۷:۴۰ صبح · خواهران: ۶:۴۰ – ۷:۵۰ صبح"],["Men 7:50 – 9:00 AM · Women 8:00 – 9:10 AM","برادران: ۷:۵۰ – ۹:۰۰ صبح · خواهران: ۸:۰۰ – ۹:۱۰ صبح","Men 8:00 – 9:10 AM · Women 8:10 – 9:20 AM","برادران: ۸:۰۰ – ۹:۱۰ صبح · خواهران: ۸:۱۰ – ۹:۲۰ صبح"],["Men 9:10 – 10:20 AM · Women 9:20 – 10:30 AM","برادران: ۹:۱۰ – ۱۰:۲۰ قبل از ظهر · خواهران: ۹:۲۰ – ۱۰:۳۰ قبل از ظهر","Men 9:20 – 10:30 AM · Women 9:30 – 10:40 AM","برادران: ۹:۲۰ – ۱۰:۳۰ قبل از ظهر · خواهران: ۹:۳۰ – ۱۰:۴۰ قبل از ظهر"],["Men 10:30 – 11:40 AM · Women 10:40 – 11:50 AM","برادران: ۱۰:۳۰ – ۱۱:۴۰ قبل از ظهر · خواهران: ۱۰:۴۰ – ۱۱:۵۰ قبل از ظهر","Men 10:40 – 11:50 AM · Women 10:50 AM – 12:00 PM","برادران: ۱۰:۴۰ – ۱۱:۵۰ قبل از ظهر · خواهران: ۱۰:۵۰ قبل از ظهر – ۱۲:۰۰ ظهر"],["Men 2:00 – 3:10 PM · Women 1:50 – 3:00 PM","برادران: ۲:۰۰ – ۳:۱۰ بعد از ظهر · خواهران: ۱:۵۰ – ۳:۰۰ بعد از ظهر","Men 1:30 – 2:40 PM · Women 1:20 – 2:30 PM","برادران: ۱:۳۰ – ۲:۴۰ بعد از ظهر · خواهران: ۱:۲۰ – ۲:۳۰ بعد از ظهر"],["Men 3:20 – 4:30 PM · Women 3:10 – 4:20 PM","برادران: ۳:۲۰ – ۴:۳۰ عصر · خواهران: ۳:۱۰ – ۴:۲۰ عصر","Men 2:45 – 3:55 PM · Women 2:35 – 3:45 PM","برادران: ۲:۴۵ – ۳:۵۵ بعد از ظهر · خواهران: ۲:۳۵ – ۳:۴۵ بعد از ظهر"],["Men 4:40 – 5:50 PM · Women 4:30 – 5:40 PM","برادران: ۴:۴۰ – ۵:۵۰ شام · خواهران: ۴:۳۰ – ۵:۴۰ شام","Men 4:00 – 5:10 PM · Women 3:50 – 5:00 PM","برادران: ۴:۰۰ – ۵:۱۰ عصر · خواهران: ۳:۵۰ – ۵:۰۰ عصر"]];
+function v2ReviewedTimetable(shifts){
+ if(!Array.isArray(shifts))return shifts;
+ return shifts.map(shift=>{
+  const match=/^shift-([1-7])$/.exec(shift?.id||"");
+  const change=match&&V2_TIMETABLE_CORRECTIONS[Number(match[1])-1];
+  return change&&shift.timeEn===change[0]&&shift.timeFa===change[1]?{...shift,timeEn:change[2],timeFa:change[3]}:shift;
+ });
+}
 function v2ShiftParts(shift,locale){
  const raw=locale==="fa"?(shift.timeFa||shift.timeEn||""):(shift.timeEn||"");
  const parts=String(raw).split("·").map(x=>x.trim());
@@ -321,13 +332,16 @@ function v2ShiftParts(shift,locale){
 function v2PsDigits(s){return String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);}
 function v2PsTime(part){
  const m=/^(\d{1,2}):(\d{2})\s*–\s*(\d{1,2}):(\d{2})\s*(AM|PM)$/.exec(String(part).trim());
- if(!m)return v2PsDigits(part);
+ if(!m){
+  const noon=/^(\d{1,2}:\d{2}) AM\s*–\s*(12:00) PM$/.exec(String(part).trim());
+  return noon?v2PsDigits(noon[1])+" سهار – "+v2PsDigits(noon[2])+" غرمه":v2PsDigits(part);
+ }
  const h24=parseInt(m[1],10)%12+(m[5]==="PM"?12:0);
  const word=h24<12?"سهار":h24<16?"ماسپښین":"ماښام";
  return v2PsDigits(m[1]+":"+m[2]+" – "+m[3]+":"+m[4])+" "+word;
 }
 function v2Schedule(c,content,locale){
- const shifts=content?.main?.timetable;
+ const shifts=v2ReviewedTimetable(content?.main?.timetable);
  if(!Array.isArray(shifts)||!shifts.length)return "";
  const rows=shifts.map((shift,i)=>{
   const num=locale==="en"?String(i+1):v2PsDigits(i+1);

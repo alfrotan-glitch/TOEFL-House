@@ -26,7 +26,7 @@ async function v2PublicContent(request,env){
    return Object.fromEntries(Object.entries(value).filter(([key])=>!forbidden.has(key.toLowerCase())).map(([key,item])=>[key,publicOnly(item)]));
   }
   const payload=publicOnly({locales:{en:published.locales.en,fa:published.locales.fa,ps:pashto},
-   media:published.media||{},timetable:published.timetable||{},
+   media:published.media||{},timetable:v2ReviewedTimetable(published.timetable)||{},
    revision:main.revision,psRevision:ps.revision,updatedAt:main.updated_at||"",cmsStatus:"connected"});
   if(Object.values(payload.locales).some(locale=>!Array.isArray(locale?.programs)||locale.programs.length!==7))throw Error("Unapproved public program count");
   function verify(value){
