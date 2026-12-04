@@ -951,14 +951,18 @@ test("Retired anchor-only routes show the branded 404",async()=>{
  }
 });
 
-test("Sitemap lists canonical URLs and reciprocal language alternates without unverified modification dates",async()=>{
+test("Sitemap lists canonical URLs, reciprocal language alternates and verified lastmod dates",async()=>{
  const origin="https://toeflhouse.com";
  const r=await worker.fetch(new Request(origin+"/sitemap.xml"),env());
  assert.equal(r.status,200);
  assert.match(r.headers.get("Content-Type"),/application\/xml/);
  const xml=await r.text();
  assert.match(xml,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
- assert.doesNotMatch(xml,/<lastmod>|<changefreq>/);
+ // lastmod is present on every URL and matches a valid ISO date
+ const lastmods=[...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m=>m[1]);
+ assert.equal(lastmods.length,81);
+ for(const lm of lastmods)assert.match(lm,/^\d{4}-\d{2}-\d{2}$/,"lastmod must be ISO date: "+lm);
+ assert.doesNotMatch(xml,/<changefreq>/);
  const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
  assert.equal(entries.length,81);
  assert.equal(new Set(entries.map(m=>m[1])).size,81);
