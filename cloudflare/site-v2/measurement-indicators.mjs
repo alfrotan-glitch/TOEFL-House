@@ -344,14 +344,18 @@ async function main() {
   }
   framework.summary = summary;
 
-  // Write to file for CI artifact retention
-  const outDir = join(here, "measurement-results");
-  await mkdir(outDir, { recursive: true });
-  const outFile = join(outDir, `indicators-${DATE}.json`);
-  await writeFile(outFile, JSON.stringify(framework, null, 2) + "\n");
-
   console.log(JSON.stringify(summary, null, 2));
-  console.log(`\nFull results written to: ${outFile}`);
+
+  // Write to file for CI artifact retention (best-effort; never blocks the run)
+  try {
+    const outDir = join(here, "measurement-results");
+    await mkdir(outDir, { recursive: true });
+    const outFile = join(outDir, `indicators-${DATE}.json`);
+    await writeFile(outFile, JSON.stringify(framework, null, 2) + "\n");
+    console.log(`\nFull results written to: ${outFile}`);
+  } catch (e) {
+    console.log(`\nNote: could not write results file: ${e.message}`);
+  }
   console.log("\nNote: Technical discoverability is measured against the local preview server.");
   console.log("Indexation, ranking, local, authority, and conversion indicators require");
   console.log("authenticated external tools or live SERP observation and are marked untested.");
