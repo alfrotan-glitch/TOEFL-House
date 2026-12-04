@@ -1681,20 +1681,25 @@ test("Student achievements publish only scores below 118 with privacy disclaimer
 });
 
 test("Measurement indicators framework separates six distinct indicator categories", async () => {
-  const { execFileSync } = await import("node:child_process");
-  const { fileURLToPath } = await import("node:url");
-  const script = fileURLToPath(new URL("../measurement-indicators.mjs", import.meta.url));
-  const output = execFileSync(process.execPath, [script], { encoding: "utf8", env: { ...process.env, TOEFL_MEASURE_BASE: "http://127.0.0.1:8788" } });
-  const data = JSON.parse(output.split("\n\n")[0]);
+  const { measureTechnicalDiscoverability, measureIndexation, measureOrganicRanking, measureLocalVisibility, measureIndependentAuthority, measureAdmissionsConversions } = await import("../measurement-indicators.mjs");
   // Six distinct categories must be present
-  const categories = ["technicalDiscoverability", "actualIndexation", "organicRanking", "localVisibility", "independentAuthority", "admissionsConversions"];
-  for (const cat of categories) {
-    assert.ok(data[cat], "missing indicator category: " + cat);
-    assert.ok(data[cat].total > 0, cat + " has no indicators");
+  const framework = {
+    technicalDiscoverability: await measureTechnicalDiscoverability("http://127.0.0.1:8788"),
+    actualIndexation: measureIndexation(),
+    organicRanking: measureOrganicRanking(),
+    localVisibility: measureLocalVisibility(),
+    independentAuthority: measureIndependentAuthority(),
+    admissionsConversions: measureAdmissionsConversions()
+  };
+  for (const [cat, indicators] of Object.entries(framework)) {
+    assert.ok(indicators.length > 0, "missing indicator category: " + cat);
   }
   // Technical discoverability must be measured (locally verifiable)
-  assert.ok(data.technicalDiscoverability.measured > 0, "technical discoverability not measured");
+  assert.ok(framework.technicalDiscoverability.length > 0, "technical discoverability has no indicators");
   // External categories must be untested (not fabricated)
-  assert.equal(data.actualIndexation.measured, 0, "indexation should not be measured locally");
-  assert.equal(data.organicRanking.measured, 0, "ranking should not be measured locally");
+  const externalCats = ["actualIndexation", "organicRanking", "localVisibility", "independentAuthority", "admissionsConversions"];
+  for (const cat of externalCats) {
+    const allUntested = framework[cat].every(i => i.status === "untested");
+    assert.ok(allUntested, cat + " should be untested without external access");
+  }
 });

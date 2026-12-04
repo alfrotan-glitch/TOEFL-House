@@ -32,7 +32,7 @@
  */
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ORIGIN = "https://toeflhouse.com";
@@ -49,7 +49,7 @@ async function measureTechnicalDiscoverability(baseUrl) {
 
   // 1a. Robots.txt accessibility
   try {
-    const res = await fetch(baseUrl + "/robots.txt", { redirect: "error", signal: AbortSignal.timeout(10000) });
+    const res = await fetch(baseUrl + "/robots.txt", { redirect: "error", signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const body = await res.text();
       const hasSitemap = /Sitemap:\s*https?:\/\/toeflhouse\.com\/sitemap\.xml/i.test(body);
@@ -69,7 +69,7 @@ async function measureTechnicalDiscoverability(baseUrl) {
 
   // 1b. Sitemap validity
   try {
-    const res = await fetch(baseUrl + "/sitemap.xml", { redirect: "error", signal: AbortSignal.timeout(10000) });
+    const res = await fetch(baseUrl + "/sitemap.xml", { redirect: "error", signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const body = await res.text();
       const urlCount = (body.match(/<loc>/g) || []).length;
@@ -91,7 +91,7 @@ async function measureTechnicalDiscoverability(baseUrl) {
 
   // 1c. Canonical + hreflang on homepage
   try {
-    const res = await fetch(baseUrl + "/", { redirect: "error", signal: AbortSignal.timeout(10000) });
+    const res = await fetch(baseUrl + "/", { redirect: "error", signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const body = await res.text();
       const hasCanonical = /<link rel="canonical" href="https:\/\/toeflhouse\.com\/"/.test(body);
@@ -112,7 +112,7 @@ async function measureTechnicalDiscoverability(baseUrl) {
 
   // 1d. Structured data (JSON-LD) on key pages
   try {
-    const res = await fetch(baseUrl + "/courses/general-english/", { redirect: "error", signal: AbortSignal.timeout(10000) });
+    const res = await fetch(baseUrl + "/courses/general-english/", { redirect: "error", signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const body = await res.text();
       const hasCourseSchema = body.includes('"@type":"Course"');
@@ -344,8 +344,6 @@ async function main() {
   }
   framework.summary = summary;
 
-  console.log(JSON.stringify(summary, null, 2));
-
   // Write to file for CI artifact retention (best-effort; never blocks the run)
   try {
     const outDir = join(here, "measurement-results");
@@ -364,4 +362,10 @@ async function main() {
   return framework;
 }
 
-await main();
+// Export for direct import by tests (avoids subprocess spawning in CI).
+export { measureTechnicalDiscoverability, measureIndexation, measureOrganicRanking, measureLocalVisibility, measureIndependentAuthority, measureAdmissionsConversions, main };
+
+// Only run as CLI when invoked directly.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await main();
+}
