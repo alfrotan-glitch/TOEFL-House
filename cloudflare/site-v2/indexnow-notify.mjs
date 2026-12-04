@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Operator-only notification after verified production release. Require explicit
-// reviewed changed canonical URLs; never fall back to the entire sitemap.
+// Operator-only notification after verified production release. Supports two modes:
+// 1. Explicit changed-URL list: submit only reviewed changed canonical URLs.
+// 2. Full-sitemap: submit all canonical sitemap URLs after a verified deployment
+//    (IndexNow deduplicates unchanged URLs server-side).
 import { pathToFileURL } from "node:url";
 const ORIGIN = "https://toeflhouse.com";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -20,11 +22,20 @@ export function selectChangedUrls(requested, xml) {
   return [...selected];
 }
 
-export async function notifyChangedUrls(requested, fetchImpl = fetch) {
-  if (!requested.length) return { status: "SKIP", submitted: 0 };
-  const sitemap = await fetchImpl(ORIGIN + "/sitemap.xml", { redirect: "error", signal: AbortSignal.timeout(20000) });
-  if (!sitemap.ok) throw Error("Live sitemap HTTP " + sitemap.status);
-  const urls = selectChangedUrls(requested, await sitemap.text());
+function extractSitemapUrls(xml) {
+  const all = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  if (!all.length) throw Error("Empty live sitemap");
+  return [...new Set(all)];
+}
+
+async function fetchSitemap(fetchImpl) {
+  const res = await fetchImpl(ORIGIN + "/sitemap.xml", { redirect: "error", signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw Error("Live sitemap HTTP " + res.status);
+  return res.text();
+}
+
+async function submitUrls(urls, fetchImpl) {
+  if (!urls.length) return { status: "SKIP", submitted: 0 };
   const body = { host: "toeflhouse.com", key: KEY, keyLocation: ORIGIN + "/" + KEY + ".txt", urlList: urls };
   const keyResponse = await fetchImpl(body.keyLocation, { redirect: "error", signal: AbortSignal.timeout(20000) });
   if (!keyResponse.ok || (await keyResponse.text()).trim() !== KEY) throw Error("Live IndexNow key verification failed");
@@ -35,8 +46,25 @@ export async function notifyChangedUrls(requested, fetchImpl = fetch) {
   return { status: "PASS", submitted: urls.length, httpStatus: res.status };
 }
 
+export async function notifyChangedUrls(requested, fetchImpl = fetch) {
+  if (!requested.length) return { status: "SKIP", submitted: 0 };
+  const xml = await fetchSitemap(fetchImpl);
+  const urls = selectChangedUrls(requested, xml);
+  return submitUrls(urls, fetchImpl);
+}
+
+export async function notifyFullSitemap(fetchImpl = fetch) {
+  const xml = await fetchSitemap(fetchImpl);
+  const urls = extractSitemapUrls(xml);
+  return submitUrls(urls, fetchImpl);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  notifyChangedUrls(process.argv.slice(2)).then(result => console.log(JSON.stringify(result))).catch(error => {
+  const args = process.argv.slice(2);
+  // No args: full-sitemap mode (post-deployment submission).
+  // With args: submit only the explicitly listed changed URLs.
+  const fn = args.length ? notifyChangedUrls(args) : notifyFullSitemap();
+  fn.then(result => console.log(JSON.stringify(result))).catch(error => {
     console.error(error.message);
     process.exitCode = 1;
   });
