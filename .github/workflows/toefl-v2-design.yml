@@ -27,14 +27,20 @@ jobs:
       - name: Verify locale, accessible headings, assets, CMS fallback
         run: |
           echo "Node version: $(node --version)"
-          echo "Working directory: $(pwd)"
-          echo "Test files: $(ls cloudflare/site-v2/tests/*.test.mjs | wc -l)"
-          node --test cloudflare/site-v2/tests/*.test.mjs > /tmp/test-output.txt 2>&1
-          TEST_EXIT=$?
-          cat /tmp/test-output.txt
-          if [ $TEST_EXIT -ne 0 ]; then
-            echo "::error::Test suite failed with exit code $TEST_EXIT"
-            grep -B2 -A15 "^not ok" /tmp/test-output.txt | head -100 || true
+          FAIL=0
+          for f in cloudflare/site-v2/tests/*.test.mjs; do
+            echo "--- Running $f ---"
+            OUT=$(node --test "$f" 2>&1)
+            EXIT=$?
+            echo "$OUT" | grep -E "^(not ok|# fail|# pass)" || true
+            if [ $EXIT -ne 0 ]; then
+              echo "::error::FAILED: $f (exit $EXIT)"
+              echo "$OUT" | grep -B2 -A10 "^not ok" | head -30 || true
+              FAIL=1
+            fi
+          done
+          if [ $FAIL -ne 0 ]; then
+            echo "::error::One or more test files failed"
             exit 1
           fi
       - name: Check server bundle and browser payload sizes
