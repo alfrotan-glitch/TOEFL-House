@@ -1,8 +1,5 @@
 #!/usr/bin/env node
-// Operator-only notification after verified production release. Supports two modes:
-// 1. Explicit changed-URL list: submit only reviewed changed canonical URLs.
-// 2. Full-sitemap: submit all canonical sitemap URLs after a verified deployment
-//    (IndexNow deduplicates unchanged URLs server-side).
+// Operator-only notification of explicitly changed canonical URLs after verified release.
 import { pathToFileURL } from "node:url";
 const ORIGIN = "https://toeflhouse.com";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -20,12 +17,6 @@ export function selectChangedUrls(requested, xml) {
     selected.add(value);
   }
   return [...selected];
-}
-
-function extractSitemapUrls(xml) {
-  const all = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  if (!all.length) throw Error("Empty live sitemap");
-  return [...new Set(all)];
 }
 
 async function fetchSitemap(fetchImpl) {
@@ -53,18 +44,9 @@ export async function notifyChangedUrls(requested, fetchImpl = fetch) {
   return submitUrls(urls, fetchImpl);
 }
 
-export async function notifyFullSitemap(fetchImpl = fetch) {
-  const xml = await fetchSitemap(fetchImpl);
-  const urls = extractSitemapUrls(xml);
-  return submitUrls(urls, fetchImpl);
-}
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  // No args: full-sitemap mode (post-deployment submission).
-  // With args: submit only the explicitly listed changed URLs.
-  const fn = args.length ? notifyChangedUrls(args) : notifyFullSitemap();
-  fn.then(result => console.log(JSON.stringify(result))).catch(error => {
+  notifyChangedUrls(args).then(result => console.log(JSON.stringify(result))).catch(error => {
     console.error(error.message);
     process.exitCode = 1;
   });

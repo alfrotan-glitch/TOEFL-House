@@ -97,10 +97,10 @@ function v2PublicSitemap(request,format="xml"){
     const body=routes.flatMap(route=>locales.map(([,prefix])=>CANONICAL_ORIGIN+prefix+route)).join("\n")+"\n";
     return new Response(request.method==="HEAD"?null:body,{status:200,headers});
   }
-  const lastmod=typeof V2_BUILD_DATE!=="undefined"&&V2_BUILD_DATE?V2_BUILD_DATE.slice(0,10):new Date().toISOString().slice(0,10);
+  // Omit lastmod until substantive per-route revision dates are available.
   const xml='<?xml version="1.0" encoding="UTF-8"?>'+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+routes.flatMap(route=>{
     const links=[...locales,["x-default",""]].map(([lang,prefix])=>'<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+CANONICAL_ORIGIN+prefix+route+'"/>').join("");
-    return locales.map(([,prefix])=>'<url><loc>'+CANONICAL_ORIGIN+prefix+route+'</loc><lastmod>'+lastmod+'</lastmod>'+links+'</url>');
+    return locales.map(([,prefix])=>'<url><loc>'+CANONICAL_ORIGIN+prefix+route+'</loc>'+links+'</url>');
   }).join("")+'</urlset>';
   const headers={"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
   if(noindex(new URL(request.url).hostname))headers["X-Robots-Tag"]="noindex, nofollow, noarchive";

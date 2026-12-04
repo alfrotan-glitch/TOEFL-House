@@ -16,11 +16,11 @@
  * as untested. No rankings are fabricated.
  *
  * Usage:
- *   node cloudflare/site-v2/visibility-benchmark.mjs [--json]
+ *   node cloudflare/site-v2/visibility-benchmark.mjs [--evidence=/path/to/evidence.json]
  *
  * Exit code is 0 if the benchmark ran (even with untested platforms).
  */
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,9 +40,9 @@ const QUERIES = [
   { engine: "google", query: "TOEFL preparation Kabul Afghanistan", lang: "en", branded: false },
   { engine: "google", query: "TOEFL House Kabul", lang: "en", branded: true },
   { engine: "google", query: "English classes for beginners Kabul", lang: "en", branded: false },
-  { engine: "google", query: "کرسی انگلیسی کابل دشت برچی", lang: "fa", branded: false },
+  { engine: "google", query: "کورس انگلیسی کابل دشت برچی", lang: "fa", branded: false },
   { engine: "google", query: "تافل هوس کابل", lang: "fa", branded: true },
-  { engine: "google", query: " English course Kabul beginner", lang: "ps", branded: false },
+  { engine: "google", query: "په کابل کې د پیل کوونکو لپاره د انګلیسي کورس", lang: "ps", branded: false },
   { engine: "google", query: "تافل هوس کابل", lang: "ps", branded: true },
 
   { engine: "bing", query: "English courses Kabul Dasht-e-Barchi", lang: "en", branded: false },
@@ -56,63 +56,45 @@ const QUERIES = [
   { engine: "perplexity", query: "English courses Kabul beginner level", lang: "en", branded: false }
 ];
 
-// Platform access from the sandbox: only github.com, npmjs, pypi are reachable.
-// Search engines and AI platforms are not reachable from this environment.
-// The benchmark records them as untested with the exact reason.
-const PLATFORM_ACCESS = {
-  google: { reachable: false, reason: "sandbox egress blocks google.com" },
-  bing: { reachable: false, reason: "sandbox egress blocks bing.com" },
-  chatgpt: { reachable: false, reason: "sandbox egress blocks chatgpt.com" },
-  gemini: { reachable: false, reason: "sandbox egress blocks gemini.google.com" },
-  deepseek: { reachable: false, reason: "sandbox egress blocks deepseek.com" },
-  copilot: { reachable: false, reason: "sandbox egress blocks copilot.microsoft.com" },
-  perplexity: { reachable: false, reason: "sandbox egress blocks perplexity.ai" }
-};
+// Optional evidence is collected externally through supported search interfaces or manual checks.
+// No evidence means untested, never a negative ranking result.
+const evidenceArg = process.argv.find(arg => arg.startsWith("--evidence="));
+const supplied = evidenceArg ? JSON.parse(await readFile(evidenceArg.slice("--evidence=".length), "utf8")) : [];
+if (!Array.isArray(supplied)) throw Error("Evidence must be an array");
+
+function evidenceFor(q) {
+  const matches = supplied.filter(e => e.engine === q.engine && e.query === q.query && e.language === q.lang);
+  if (matches.length > 1) throw Error("Duplicate evidence for " + q.engine + ": " + q.query);
+  const e = matches[0];
+  if (!e) return null;
+  if (typeof e.timestamp !== "string" || !Number.isFinite(Date.parse(e.timestamp)) ||
+      typeof e.geoContext !== "string" || !e.geoContext.trim() ||
+      typeof e.evidence !== "string" || !e.evidence.trim() ||
+      typeof e.brandMention !== "boolean" ||
+      !(e.websiteCitation === null || typeof e.websiteCitation === "string") ||
+      !(e.ranking === null || (Number.isInteger(e.ranking) && e.ranking > 0))) {
+    throw Error("Incomplete observed evidence for " + q.engine + ": " + q.query);
+  }
+  return e;
+}
 
 async function benchmark() {
   const results = [];
-
   for (const q of QUERIES) {
-    const access = PLATFORM_ACCESS[q.engine];
-    if (!access.reachable) {
-      results.push({
-        date: DATE,
-        timestamp: TIMESTAMP,
-        engine: q.engine,
-        query: q.query,
-        language: q.lang,
-        geoContext: "Kabul, Afghanistan",
-        branded: q.branded,
-        status: "untested",
-        reason: access.reason,
-        brandMention: null,
-        ranking: null,
-        websiteCitation: null,
-        accuracy: null,
-        competitors: null,
-        evidence: null
-      });
-      continue;
-    }
-
-    // When run in an environment with actual search access, this block
-    // would perform a real query and record observed results.
-    // The structure is preserved for future implementation.
+    const e = evidenceFor(q);
     results.push({
-      date: DATE,
-      timestamp: TIMESTAMP,
-      engine: q.engine,
-      query: q.query,
-      language: q.lang,
-      geoContext: "Kabul, Afghanistan",
-      branded: q.branded,
-      status: "tested",
-      brandMention: false,
-      ranking: null,
-      websiteCitation: false,
-      accuracy: null,
-      competitors: null,
-      evidence: null
+      date: e ? new Date(e.timestamp).toISOString().slice(0, 10) : DATE,
+      timestamp: e ? e.timestamp : TIMESTAMP,
+      engine: q.engine, query: q.query, language: q.lang,
+      geoContext: e ? e.geoContext : null, branded: q.branded,
+      status: e ? "tested" : "untested",
+      reason: e ? null : "No observed search evidence supplied for this query",
+      brandMention: e ? e.brandMention : null,
+      ranking: e ? e.ranking : null,
+      websiteCitation: e ? e.websiteCitation : null,
+      accuracy: e ? (e.accuracy ?? null) : null,
+      competitors: e ? (e.competitors ?? null) : null,
+      evidence: e ? e.evidence : null
     });
   }
 
@@ -144,8 +126,8 @@ async function benchmark() {
   console.log(JSON.stringify(summary, null, 2));
   console.log(`\nResults written to: ${outFile}`);
   console.log(`\nNote: ${summary.untested} of ${summary.totalQueries} queries are marked untested`);
-  console.log("because search engines and AI platforms are not reachable from this environment.");
-  console.log("Run this script in an environment with search access for actual benchmark data.");
+  console.log("because no observed evidence was supplied for those queries.");
+  console.log("Supply actual observations using --evidence=/path/to/evidence.json; report generation is not a search measurement.");
 
   return output;
 }
