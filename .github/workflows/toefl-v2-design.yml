@@ -26,6 +26,9 @@ jobs:
         run: node --check cloudflare/site-v2/dist/_worker.js
       - name: Verify locale, accessible headings, assets, CMS fallback
         run: |
+          echo "Node version: $(node --version)"
+          echo "Working directory: $(pwd)"
+          echo "Test files: $(ls cloudflare/site-v2/tests/*.test.mjs | wc -l)"
           node --test cloudflare/site-v2/tests/*.test.mjs > /tmp/test-output.txt 2>&1
           TEST_EXIT=$?
           cat /tmp/test-output.txt
