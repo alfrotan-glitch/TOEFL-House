@@ -1,0 +1,30 @@
+name: Weekly Search Visibility Benchmark
+
+on:
+  schedule:
+    - cron: '30 6 * * 1'  # Every Monday at 06:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visibility-benchmark:
+    name: Independent search visibility benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run visibility benchmark
+        run: |
+          node cloudflare/site-v2/visibility-benchmark.mjs
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visibility-benchmark-${{ github.run_number }}
+          path: cloudflare/site-v2/visibility-results/
+          retention-days: 90
