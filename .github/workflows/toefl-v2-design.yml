@@ -26,15 +26,14 @@ jobs:
         run: node --check cloudflare/site-v2/dist/_worker.js
       - name: Verify locale, accessible headings, assets, CMS fallback
         run: |
-          set -o pipefail
-          node --test cloudflare/site-v2/tests/*.test.mjs 2>&1 | tee /tmp/test-output.txt
-      - name: Upload test output for diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: toefl-house-v2-test-output
-          path: /tmp/test-output.txt
-          if-no-files-found: ignore
+          node --test cloudflare/site-v2/tests/*.test.mjs > /tmp/test-output.txt 2>&1
+          TEST_EXIT=$?
+          cat /tmp/test-output.txt
+          if [ $TEST_EXIT -ne 0 ]; then
+            echo "::error::Test suite failed with exit code $TEST_EXIT"
+            grep -B2 -A15 "^not ok" /tmp/test-output.txt | head -100 || true
+            exit 1
+          fi
       - name: Check server bundle and browser payload sizes
         run: |
           # The complete reviewed EN/FA/PS site includes server-rendered course and guide copy.
