@@ -5,6 +5,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { waitForPreview, waitForPreviewRoutes } from "./pages-preview-readiness.mjs";
+import { notifyChangedUrls } from "./indexnow-notify.mjs";
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const dist=path.join(here,"dist"), bundle=path.join(dist,"pages-direct-upload");
@@ -146,3 +147,16 @@ assert.equal(final.canonical_deployment?.id,published.id);
 assert.equal(metadata(final.canonical_deployment).commit_hash,sha);
 await writeFile(path.join(dist,"production-release-result.json"),JSON.stringify({sha,previewId:preview.id,productionId:published.id,previousId:previous.id,verifiedRoutes:81},null,2)+"\n");
 console.log("Production release verified: "+sha+" / "+published.id);
+// IndexNow: notify Bing/Yandex of the canonical URLs whose content changed
+// in this release, after the production deploy is verified. Set
+// TOEFL_INDEXNOW_URLS to a comma-separated list of exact live sitemap
+// entries (e.g. https://toeflhouse.com/,https://toeflhouse.com/fa/,https://toeflhouse.com/ps/).
+// Unset => SKIP (no notification). A notification failure never fails or
+// rolls back the release; it is logged for the release notes.
+const indexNowUrls=(process.env.TOEFL_INDEXNOW_URLS||"").split(",").map(s=>s.trim()).filter(Boolean);
+try{
+ const indexNowResult=await notifyChangedUrls(indexNowUrls);
+ console.log("IndexNow: "+JSON.stringify(indexNowResult));
+}catch(error){
+ console.error("IndexNow notification failed (release already verified): "+(error?.message||error));
+}
