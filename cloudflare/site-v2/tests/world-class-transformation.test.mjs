@@ -485,3 +485,21 @@ test("All 81 canonical trilingual routes, all 324 alias redirects, preview read-
   assert.match(engagementJs, /if\(location\.hostname!=="toeflhouse\.com"&&location\.hostname!=="toeflhouse\.pages\.dev"\)\s*return;/);
 });
 
+
+
+test("Beginner messaging is actionable, factual and does not imply a compulsory program sequence", async () => {
+ const origin="https://toeflhouse.com";
+ for(const [prefix,marker] of [["/","Before you enroll"],["/fa/","پیش از ثبت‌نام"],["/ps/","له نوم‌لیکنې مخکې"]]){
+  const home=await (await worker.fetch(new Request(origin+prefix),env())).text();
+  const course=await (await worker.fetch(new Request(origin+prefix+"courses/general-english/"),env())).text();
+  const guide=await (await worker.fetch(new Request(origin+prefix+"guides/english-for-beginners/"),env())).text();
+  assert.match(home,/Pre-Starter/);
+  assert.ok(course.includes(marker),prefix+" missing enrollment heading");
+  assert.doesNotMatch(course,/می‌آاموزید/);
+  assert.doesNotMatch(guide,/چند برابر می‌سازد|far better than cramming|WhatsApp placement check/);
+  assert.match(guide,/What is your name\?/);
+  assert.match(guide,/britishcouncil\.org/);
+ }
+ const full=await (await worker.fetch(new Request(origin+"/llms-full.txt"),env())).text();
+ assert.match(full,/Completing every program is not a prerequisite/);
+});
