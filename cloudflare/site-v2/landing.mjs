@@ -611,6 +611,7 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
  +v2HomeQuickPaths(locale)
  +v2Programs(c,content,locale,compareHtml)
  +v2Stats(c,content,locale)
+ +v2StudentAchievements(locale)
  +v2SemesterCampaign(locale)
  +v2Schedule(c,content,locale)
  +'<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span><svg viewBox="0 0 70 70" fill="none" aria-hidden="true"><circle cx="35" cy="35" r="31" stroke="currentColor" stroke-width="1.5"/><path d="M15 35h40M35 15v40" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale)+'</div></section>'
@@ -620,6 +621,87 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
  +v2Faq(c,content,locale)
  +'<section class="final-cta"><div class="shell final-inner"><div><p class="eyebrow">'+v2T(c.finalEyebrow)+'</p><h2>'+v2T(c.finalTitle)+'</h2><p>'+v2T(c.finalText)+'</p></div><a class="button button-white" href="'+prefix+'admissions/">'+v2T(c.finalCta)+' <span aria-hidden="true">↗</span></a></div></section>'
  +'</main>'+v2Footer(c,locale,content)+'</body></html>';
+}
+const V2_STUDENT_ACHIEVEMENTS={
+ "en": {
+  "label": "STUDENT ACHIEVEMENTS",
+  "title": "TOEFL iBT results from our learners",
+  "intro": "Explore selected 2026 results announced by The TOEFL House in Dasht-e-Barchi, Kabul. These individual outcomes illustrate what learners have achieved through study and practice.",
+  "cards": [
+   [
+    "110/120",
+    "5.5/6 · CEFR C1",
+    "July 2026 · Reading 4.5, Listening 5.0, Writing 5.5 (out of 6)."
+   ],
+   [
+    "90/120",
+    "4.5/6 · CEFR B2",
+    "September 2026 · Speaking 6.0/6, Reading 4.5, Listening 4.0, Writing 4.0."
+   ],
+   [
+    "90/120",
+    "4.5/6 · CEFR B2",
+    "2026 · Reading 4.0, Listening 3.5, Writing 5.0, Speaking 4.5 (out of 6)."
+   ]
+  ],
+  "note": "Source: score-report excerpts shared in the institute's achievement announcements. These are selected individual results, not an average, pass rate or guarantee. Scores have not been independently verified with ETS. Names and identifying report details are omitted for privacy.",
+  "social": "More announcements on Facebook",
+  "course": "Explore TOEFL iBT preparation"
+ },
+ "fa": {
+  "label": "دستاوردهای زبان‌آموزان",
+  "title": "نتایج آزمون TOEFL iBT شاگردان تافل هوس",
+  "intro": "نمونه‌هایی از نتایج سال ۲۰۲۶ را که تافل هوس در دشت برچی، کابل اعلام کرده است، مشاهده کنید. این نتایج فردی نشان‌دهندۀ دستاورد شاگردان در مسیر آموزش و تمرین است.",
+  "cards": [
+   [
+    "۱۱۰ از ۱۲۰",
+    "۵٫۵ از ۶ · سطح C1",
+    "جولای ۲۰۲۶ · خواندن ۴٫۵، شنیدن ۵، نوشتن ۵٫۵ (از ۶)."
+   ],
+   [
+    "۹۰ از ۱۲۰",
+    "۴٫۵ از ۶ · سطح B2",
+    "سپتامبر ۲۰۲۶ · مکالمه ۶ از ۶، خواندن ۴٫۵، شنیدن ۴، نوشتن ۴."
+   ],
+   [
+    "۹۰ از ۱۲۰",
+    "۴٫۵ از ۶ · سطح B2",
+    "۲۰۲۶ · خواندن ۴، شنیدن ۳٫۵، نوشتن ۵، مکالمه ۴٫۵ (از ۶)."
+   ]
+  ],
+  "note": "منبع: بخش‌هایی از نمره‌نامه‌های منتشرشده در اعلان‌های دستاورد مؤسسه. این‌ها نمونه‌های فردی‌اند، نه میانگین، نرخ موفقیت یا تضمین نمره. نمرات به‌صورت مستقل از ETS تأیید نشده‌اند. برای حفظ حریم خصوصی، نام و اطلاعات شناسایی نمره‌نامه‌ها درج نشده است.",
+  "social": "اعلان‌های بیشتر در فیسبوک",
+  "course": "آشنایی با دورۀ آمادگی TOEFL iBT"
+ },
+ "ps": {
+  "label": "د زده‌کوونکو لاسته راوړنې",
+  "title": "د تافل هوس د زده‌کوونکو د TOEFL iBT پایلې",
+  "intro": "د کابل په دشت برچي کې د تافل هوس له خوا د ۲۰۲۶ کال د اعلان شوو پایلو بېلګې وګورئ. دا انفرادي پایلې د زده‌کړې او تمرین له لارې د زده‌کوونکو لاسته راوړنې ښيي.",
+  "cards": [
+   [
+    "۱۱۰ له ۱۲۰",
+    "۵٫۵ له ۶ · C1 کچه",
+    "جولای ۲۰۲۶ · لوستل ۴٫۵، اورېدل ۵، لیکل ۵٫۵ (له ۶)."
+   ],
+   [
+    "۹۰ له ۱۲۰",
+    "۴٫۵ له ۶ · B2 کچه",
+    "سپتمبر ۲۰۲۶ · خبرې ۶ له ۶، لوستل ۴٫۵، اورېدل ۴، لیکل ۴."
+   ],
+   [
+    "۹۰ له ۱۲۰",
+    "۴٫۵ له ۶ · B2 کچه",
+    "۲۰۲۶ · لوستل ۴، اورېدل ۳٫۵، لیکل ۵، خبرې ۴٫۵ (له ۶)."
+   ]
+  ],
+  "note": "سرچینه: د ادارې د لاسته راوړنو په اعلانونو کې خپرې شوې د نمرو د راپورونو برخې. دا د انفرادي پایلو بېلګې دي، نه منځنۍ نمرې، د بریا کچه یا د نمرو تضمین. نمرې له ETS سره په خپلواکه توګه نه دي تایید شوې. د محرمیت لپاره نومونه او پېژندونکي معلومات نه دي خپاره شوي.",
+  "social": "په فېسبوک کې نور اعلانونه",
+  "course": "د TOEFL iBT چمتووالي پروګرام وګورئ"
+ }
+};
+function v2StudentAchievements(locale){
+ const c=V2_STUDENT_ACHIEVEMENTS[locale],prefix=v2Prefix(locale);
+ return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.note)+'</p><p><a href="'+V2_SOCIAL.facebook+'">'+v2T(c.social)+'</a> · <a href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+'</a></p></div></section>';
 }
 async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
