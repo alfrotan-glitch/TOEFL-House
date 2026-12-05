@@ -147,7 +147,24 @@ function staticResponse(request,content,type,revision){
     "X-Robots-Tag":"noindex, nofollow, noarchive"
   }});
 }
-export default {
+
+function thHarden(request,response){
+ if(response.status<200||response.webSocket||["opaque","opaqueredirect"].includes(response.type))return response;
+ const url=new URL(request.url),h=new Headers(response.headers);
+ let path;
+ try{path=decodeURIComponent(url.pathname).toLowerCase().replace(/\/+/g,"/").replace(/^\/(?:en|fa|ps)(?=\/|$)/,"")||"/"}catch{path="/api"}
+ const sensitive=/^\/(?:api|admin|cms|owner|login|logout|register|registration|admissions|placement-test|account|dashboard|students?|tools|media)(?:\/|$)/.test(path);
+ const versioned=/^\/__th\/v2\/(?:site\.css|site\.js|editorial\.css|mini-practice\.js|study-tools\.js|brand\.webp)$/.test(path)&&/^\?v=[a-f0-9]{12}$/.test(url.search);
+ if(!h.has("X-Content-Type-Options"))h.set("X-Content-Type-Options","nosniff");
+ if(!h.has("Referrer-Policy"))h.set("Referrer-Policy","strict-origin-when-cross-origin");
+ if(sensitive||!["GET","HEAD"].includes(request.method)||request.headers.has("Authorization")||request.headers.has("Cookie")||h.has("Set-Cookie")||response.status>=400||(url.search&&!versioned)){
+  const cc=h.get("Cache-Control")||"";
+  if(!/\bno-store\b/i.test(cc)||/\b(?:public|s-maxage)\b/i.test(cc))h.set("Cache-Control","private, no-store");
+  for(const n of ["CDN-Cache-Control","Cloudflare-CDN-Cache-Control","Surrogate-Control","Expires"])h.delete(n);
+ }
+ return new Response(response.body,{status:response.status,statusText:response.statusText,headers:h});
+}
+const thEdgeHandler = {
   async fetch(request,env,ctx){
     const url=new URL(request.url);
     const migration=publicMigrationRedirect(request,url);
@@ -212,3 +229,5 @@ export default {
     return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex","Content-Type":"text/plain; charset=utf-8"}});
   }
 };
+
+export default {async fetch(request,env,ctx){return thHarden(request,await thEdgeHandler.fetch(request,env,ctx));}};
