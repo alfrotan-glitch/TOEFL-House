@@ -105,6 +105,10 @@
           }));
           assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
         }
+        const catalogLayout=await page.evaluate(()=>{const cards=[...document.querySelectorAll(".courses-grid .course-card")];return cards.map(c=>({width:c.getBoundingClientRect().width,columns:getComputedStyle(c).gridTemplateColumns.split(" ").length,links:c.querySelectorAll(".course-bottom a[href]").length}));});
+        assert.equal(catalogLayout.length,6,root+" six program cards");
+        assert.ok(catalogLayout.every(c=>c.links===1&&c.width>0),root+" program links and geometry");
+        if(width>=1000){assert.ok(catalogLayout.slice(2).every(c=>c.columns===4&&c.width>catalogLayout[0].width*1.8),root+" V5 wide editorial rows @"+width);}
         assert.equal(domCheck.teamCards,2,root+" teaching model cards");
         assert.equal(domCheck.teamColumns,width<=760?1:2,root+" teaching grid @"+width);
         assert.ok(domCheck.teamTargetHeight>=44,root+" teaching CTA tap target");
