@@ -11,6 +11,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../dist/_worker.js";
+import {readFile} from "node:fs/promises";
+const revisions=JSON.parse(await readFile(new URL("../content/seo-revisions.json",import.meta.url),"utf8"));
 
 function makeEnv() {
   return {
@@ -63,13 +65,13 @@ test("sitemap is valid XML with correct namespaces and 81 canonical URLs", async
     for (const u of urls) {
       assert.ok(u.loc, "each url has loc");
       assert.ok(u.loc.startsWith(ORIGIN), "loc is canonical: " + u.loc);
-      assert.equal(u.lastmod, undefined, "unknown substantive revision dates must be omitted");
+      assert.equal(u.lastmod===undefined?undefined:String(u.lastmod), revisions[new URL(u.loc).pathname]?.date, "only reviewed revision dates");
     }
   } else {
     // Fallback: regex-based validation
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     assert.equal(locs.length, 81);
-    assert.doesNotMatch(xml, /<lastmod>/);
+    for(const [,loc,date] of xml.matchAll(/<loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g))assert.equal(date,revisions[new URL(loc).pathname]?.date);
     for (const loc of locs) assert.ok(loc.startsWith(ORIGIN), "loc is canonical: " + loc);
   }
 });
@@ -165,7 +167,7 @@ test("homepage has valid EducationalOrganization JSON-LD with institutional fiel
       const data = JSON.parse(block);
       const items = Array.isArray(data) ? data : [data];
       for (const item of items) {
-        if (item && item["@type"] === "EducationalOrganization") {
+        if (item && [item["@type"]].flat().includes("EducationalOrganization")) {
           orgFound = true;
           assert.equal(item.name, "The TOEFL House");
           assert.ok(Array.isArray(item.alternateName), "has alternateName");

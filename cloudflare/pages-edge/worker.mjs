@@ -48,19 +48,20 @@ function noindex(host){return !isProductionHost(host);}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
+const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
 // Only published, idempotent public URLs migrate. Legacy staff and API sessions
 // remain host-bound and operational; previews and lookalike hosts never redirect.
 function publicMigrationRedirect(request,url){
   if(!["GET","HEAD"].includes(request.method))return null;
-  if(![LEGACY_PUBLIC_HOST,"www.toeflhouse.com"].includes(url.hostname))return null;
+  if(![CANONICAL,LEGACY_PUBLIC_HOST,"www.toeflhouse.com"].includes(url.hostname))return null;
   const path=url.pathname;
   const normalized=path.endsWith("/")?path:path+"/";
-  const publicRoutes=["/","/admissions/","/guides/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
-  const isPublic=["","/fa","/ps"].some(prefix=>publicRoutes.some(route=>normalized===prefix+route));
+  const isPublic=["","/fa","/ps"].some(prefix=>V2_PUBLIC_ROUTES.some(route=>normalized===prefix+route));
+  if(url.hostname===CANONICAL&&(!isPublic||path===normalized))return null;
   const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
   if(!isPublic&&!isDiscovery)return null;
   // Concatenate only fixed trusted origin with an allowlisted path and its query.
-  return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+path+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
+  return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+(isPublic?normalized:path)+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
 }
 const CAMPUS_PUBLIC_PATHS=new Set(["/assets/campus/toefl-campus-640.webp","/assets/campus/toefl-campus-1536.webp"]);
 // Exact public assets only. Never forward credentials, arbitrary paths or request bodies.
@@ -88,7 +89,7 @@ async function campusPublicAsset(request,env){
 function v2PublicSitemap(request,format="xml"){
   // Use the same canonical locale URLs for every alternate, including self.
   // Do not claim a modification date merely because an unrelated build ran.
-  const routes=["/","/admissions/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),"/guides/",...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
+  const routes=V2_PUBLIC_ROUTES;
   const locales=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"]];
   // Alternate diagnostic format supported by Google. Both formats use exactly the same routes.
   if(format==="text"){
@@ -97,10 +98,10 @@ function v2PublicSitemap(request,format="xml"){
     const body=routes.flatMap(route=>locales.map(([,prefix])=>CANONICAL_ORIGIN+prefix+route)).join("\n")+"\n";
     return new Response(request.method==="HEAD"?null:body,{status:200,headers});
   }
-  // Omit lastmod until substantive per-route revision dates are available.
+  // Only editorially reviewed, route-specific substantive revision dates are emitted.
   const xml='<?xml version="1.0" encoding="UTF-8"?>'+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+routes.flatMap(route=>{
     const links=[...locales,["x-default",""]].map(([lang,prefix])=>'<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+CANONICAL_ORIGIN+prefix+route+'"/>').join("");
-    return locales.map(([,prefix])=>'<url><loc>'+CANONICAL_ORIGIN+prefix+route+'</loc>'+links+'</url>');
+    return locales.map(([,prefix])=>{const path=prefix+route,date=typeof V2_REVIEWED_DATES==="undefined"?null:V2_REVIEWED_DATES[path];return '<url><loc>'+CANONICAL_ORIGIN+path+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+links+'</url>';});
   }).join("")+'</urlset>';
   const headers={"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
   if(noindex(new URL(request.url).hostname))headers["X-Robots-Tag"]="noindex, nofollow, noarchive";

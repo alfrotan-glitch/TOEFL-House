@@ -45,7 +45,7 @@ function v2LlmsManifest(full=false){
   "- Learning Guides & Textbook Library: https://toeflhouse.com/guides/ | https://toeflhouse.com/fa/guides/ | https://toeflhouse.com/ps/guides/",
   "- Choosing English Courses in Kabul (EN / Dari / Pashto): https://toeflhouse.com/guides/english-courses-kabul/ | https://toeflhouse.com/fa/guides/english-courses-kabul/ | https://toeflhouse.com/ps/guides/english-courses-kabul/",
   "- Learning English from Zero (EN / Dari / Pashto): https://toeflhouse.com/guides/english-for-beginners/ | https://toeflhouse.com/fa/guides/english-for-beginners/ | https://toeflhouse.com/ps/guides/english-for-beginners/",
-  "- XML Sitemap (all 81 localized routes): https://toeflhouse.com/sitemap.xml",
+  "- XML Sitemap (all localized canonical routes): https://toeflhouse.com/sitemap.xml",
   "- Extended Machine-Readable Reference: https://toeflhouse.com/llms-full.txt"
  ];
  if(!full) return summary.join("\n")+"\n";
@@ -60,14 +60,8 @@ function v2LlmsManifest(full=false){
   "- Are men's and women's campus classes separate? Yes. In-person campus classes are scheduled in separate men's and women's shifts from Saturday through Thursday.",
   "- How does public website privacy work? The public website collects zero student PII on the server. Admissions form selections draft a WhatsApp message locally in the visitor's browser.",
   "",
-  "## Complete Canonical Route Directory (81 Trilingual Pages)"
+  "## Complete Canonical Route Directory"
  ];
- for(const prefix of ["/","/fa/","/ps/"]){
-  extra.push(`- https://toeflhouse.com${prefix}`);
-  extra.push(`- https://toeflhouse.com${prefix}admissions/`);
-  for(const id of V2_PUBLIC_COURSES) extra.push(`- https://toeflhouse.com${prefix}courses/${id}/`);
-  extra.push(`- https://toeflhouse.com${prefix}guides/`);
-  for(const slug of V2_PUBLIC_GUIDES) extra.push(`- https://toeflhouse.com${prefix}guides/${slug}/`);
- }
+ for(const prefix of ["","/fa","/ps"])for(const route of V2_PUBLIC_ROUTES)extra.push(`- ${V2_ORIGIN}${prefix}${route}`);
  return summary.concat(extra).join("\n")+"\n";
 }

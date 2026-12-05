@@ -19,7 +19,7 @@ export function selectChangedUrls(requested, xml) {
   for (const value of requested) {
     const u = new URL(value);
     if (u.origin !== ORIGIN || u.username || u.password || u.search || u.hash ||
-        u.href !== value || !sitemap.has(value)) throw Error("URL is not an exact live canonical sitemap entry");
+        u.href !== value || !u.pathname.endsWith("/") || !sitemap.has(value)) throw Error("URL is not an exact live canonical sitemap entry");
     selected.add(value);
   }
   return [...selected];
@@ -28,7 +28,7 @@ export function selectChangedUrls(requested, xml) {
 export function selectAllSitemapUrls(xml) {
   const sitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   if (!sitemap.length) throw Error("Empty live sitemap");
-  return [...new Set(sitemap)];
+  return selectChangedUrls(sitemap, xml);
 }
 
 async function fetchSitemap(fetchImpl) {
