@@ -528,3 +528,22 @@ test("Guide discovery metadata matches all 17 visible guide links in every local
   }
  }
 });
+
+test("Response boundary protects private responses while retaining versioned static cache",async()=>{
+ const origin="https://toeflhouse.com";
+ const cases=[["/fa/admissions/",{}],["/ps/admissions/?program=general-english",{}],["/api/content",{}],["/missing-path",{}],["/__th/v2/site.css",{headers:{Cookie:"synthetic=1"}}],["/__th/v2/site.css",{headers:{Authorization:"Bearer synthetic"}}],["/__th/v2/site.css?arbitrary=1",{}]];
+ for(const [path,init] of cases){
+  const r=await worker.fetch(new Request(origin+path,init),env());
+  assert.match(r.headers.get("Cache-Control")||"",/\bno-store\b/,path);
+  assert.doesNotMatch(r.headers.get("Cache-Control")||"",/\b(?:public|s-maxage)\b/,path);
+  assert.equal(r.headers.get("X-Content-Type-Options"),"nosniff");
+  for(const h of ["CDN-Cache-Control","Cloudflare-CDN-Cache-Control","Surrogate-Control","Expires"])assert.equal(r.headers.has(h),false,path);
+ }
+ const html=await (await worker.fetch(new Request(origin+"/"),env())).text();
+ const css=html.match(/href="(\/__th\/v2\/site\.css\?v=[a-f0-9]{12})"/)[1];
+ const r=await worker.fetch(new Request(origin+css),env());
+ assert.match(r.headers.get("Cache-Control"),/immutable/);
+ assert.doesNotMatch(r.headers.get("Cache-Control"),/no-store/);
+ const head=await worker.fetch(new Request(origin+css,{method:"HEAD"}),env());
+ assert.equal(head.body,null);
+});

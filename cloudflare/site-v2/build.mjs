@@ -65,7 +65,7 @@ const editionCssGz=gzipSync(Buffer.from(editionCssMin),{level:9}).toString("base
 const js=await readFile(join(here,"site.js"),"utf8");
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
 const buildDate=new Date().toISOString().slice(0,10);
-const entry="export default {\n  async fetch(request,env,ctx){";
+const entry="const thEdgeHandler = {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
 const render=[
 '    const publicRedirect=publicMigrationRedirect(request,url);',
