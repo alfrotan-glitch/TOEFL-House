@@ -6,6 +6,11 @@ on:
       - 'cloudflare/short-alias/**'
       - 'cloudflare/pages-edge/**'
       - '.github/workflows/toefl-house-short-alias.yml'
+  pull_request:
+    paths:
+      - 'cloudflare/short-alias/**'
+      - 'cloudflare/pages-edge/**'
+      - '.github/workflows/toefl-house-short-alias.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,5 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check dormant alias Worker syntax
+        run: node --check cloudflare/short-alias/toeflhouse-worker.mjs
       - name: Verify alias redirects and crawler directives
+        if: github.event_name != 'pull_request'
         run: node --test cloudflare/short-alias/tests/shortlink.test.mjs
