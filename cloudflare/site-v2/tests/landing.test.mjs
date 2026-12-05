@@ -804,7 +804,7 @@ test("Home publishes six genuine localized courses in valid search structured da
   assert.ok(match,prefix+" lacks structured data");
   const nodes=JSON.parse(match[1]);
   assert.ok(Array.isArray(nodes),prefix+" must expose Organization and ItemList");
-  assert.equal(nodes[0]["@type"],"EducationalOrganization");
+  assert.deepEqual(nodes[0]["@type"],["EducationalOrganization","LocalBusiness"]);
   const org=nodes[0],id="https://toeflhouse.com/#organization",maps="https://maps.google.com/maps?cid=13523662540834377854";
   assert.equal(org["@id"],id);
   assert.equal(org.location.hasMap,maps);
@@ -1341,7 +1341,7 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
 
 
 test("Academic identity is integrated into the existing hero and why-us sections; online mission is consolidated",async()=>{
- for(const [root,title,why] of [["/","From everyday English","An academic approach to learning."],["/fa/","از انگلیسی عمومی","آموزش با رویکرد آکادمیک."],["/ps/","له عمومي انګلیسي","د زده‌کړې اکاډمیکه تګلاره."]]){
+ for(const [root,title,why] of [["/","From everyday English","An academic approach to learning."],["/fa/","از انگلیسی عمومی","آموزش با رویکرد اکادمیک."],["/ps/","له عمومي انګلیسي","د زده‌کړې اکاډمیکه تګلاره."]]){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+root),env());assert.equal(r.status,200);
   const html=await r.text();assert.ok(html.includes(title),root);assert.ok(html.includes(why),root);
   assert.equal((html.match(/id="academic-identity"/g)||[]).length,1,root);
@@ -1360,7 +1360,7 @@ test("Academic identity is integrated into the existing hero and why-us sections
 
 
 test("Admissions copy is independent of the homepage and every course CTA retains program context",async()=>{
- for(const [root,heading,brand] of [["/","How to enroll","An academic approach to learning."],["/fa/","مراحل ثبت‌نام","آموزش با رویکرد آکادمیک."],["/ps/","د نوم‌لیکنې پړاوونه","د زده‌کړې اکاډمیکه تګلاره."]]){
+ for(const [root,heading,brand] of [["/","How to enroll","An academic approach to learning."],["/fa/","مراحل ثبت‌نام","آموزش با رویکرد اکادمیک."],["/ps/","د نوم‌لیکنې پړاوونه","د زده‌کړې اکاډمیکه تګلاره."]]){
   const admission=await worker.fetch(new Request("https://toeflhouse.com"+root+"admissions/"),env());assert.equal(admission.status,200);
   const html=await admission.text();const steps=html.match(/<section class="admission-steps section">([\s\S]*?)<\/section>/)?.[1];assert.ok(steps?.includes("<h2>"+heading+"</h2>"),root);assert.ok(!steps.includes(brand),root);
   for(const id of allIds){
@@ -1592,7 +1592,7 @@ test("all 81 canonical public pages have parseable linked data and stable instit
   }else if(route.includes("/guides/")&&!route.endsWith("/guides/")){
    const article=nodes.find(x=>x["@type"]==="Article");
    assert.equal(article["@id"],url+"#article");
-   assert.equal(article.mainEntityOfPage["@id"],url);
+   assert.equal(article.mainEntityOfPage["@id"],url+"#webpage");
    assert.equal(article.publisher["@id"],origin+"/#organization");
    assert.equal(article.isPartOf["@id"],origin+"/#website");
   }
@@ -1711,4 +1711,25 @@ test("Measurement indicators framework separates six distinct indicator categori
     const allUntested = framework[cat].every(i => i.status === "untested");
     assert.ok(allUntested, cat + " should be untested without external access");
   }
+});
+
+test("Editorial stylesheet remains exact suffix of bundled asset",async()=>{
+ const full=await (await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env())).text();
+ const edition=await (await worker.fetch(new Request("https://toeflhouse.com/__th/v2/editorial.css"),env())).text();
+ assert.ok(edition.length>1000);
+ assert.ok(full.endsWith(edition));
+});
+test("Localized writing, teacher training and online descriptions are distinct",async()=>{
+ for(const prefix of ["/fa/","/ps/"]){
+  const values=[];
+  for(const id of ["professional-writing","teacher-training","online-individual-zoom"]){
+   const response=await worker.fetch(new Request("https://toeflhouse.com"+prefix+"courses/"+id+"/"),env());
+   assert.equal(response.status,200);
+   const html=await response.text();
+   const meta=html.match(/<meta name="description" content="([^"]+)"/);
+   assert.ok(meta);
+   values.push(meta[1]);
+  }
+  assert.equal(new Set(values).size,3);
+ }
 });

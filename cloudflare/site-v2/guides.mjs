@@ -127,7 +127,7 @@ async function renderGuide(request,env,locale,slug){
  const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"}};
  record["@id"]=canon+(isArticle?"#article":"#webpage");
  record.isPartOf={"@id":V2_ORIGIN+"/#website"};
- if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon};if(V2_GUIDE_REFERENCES[slug])record.citation=V2_GUIDE_REFERENCES[slug].map(([,url])=>url);}
+ if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon+"#webpage"};if(V2_GUIDE_REFERENCES[slug])record.citation=V2_GUIDE_REFERENCES[slug].map(([,url])=>url);}
  if(isArticle){const count=v2GuideWordCount(item);if(count)record.wordCount=count;}
  else record.mainEntity=v2GuideCollectionSchema(locale,p,canon);
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};

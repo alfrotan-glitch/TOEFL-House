@@ -41,14 +41,14 @@ const V2_COPY={
   lang:"fa-AF",dir:"rtl",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"آموزش تخصصی زبان انگلیسی · کابل",
   navPrograms:"برنامه‌ها",navGuides:"رهنماهای درسی",navWhy:"چرا تافل هوس؟",navOnline:"صنف‌های آنلاین",navFaq:"پرسش‌ها",navContact:"تماس",navMenu:"فهرست",
   navApply:"تعیین سطح رایگان",badge:"ثبت‌نام جریان دارد · تعیین سطح رایگان",
-  lead:"از انگلیسی عمومی",leadAccent:"تا انگلیسی آکادمیک.",subtitle:"در دشت برچی کابل، یادگیری انگلیسی را از نخستین کلمات آغاز کنید یا مهارت‌های خود را برای مکالمه، تحصیلات دانشگاهی و آمادگی تافل تقویت نمایید. سطح Pre-Starter برای کسانی است که تا حالا انگلیسی نخوانده‌اند.",
+  lead:"از انگلیسی عمومی",leadAccent:"تا انگلیسی اکادمیک.",subtitle:"در دشت برچی کابل، یادگیری انگلیسی را از نخستین کلمات آغاز کنید یا مهارت‌های خود را برای مکالمه، تحصیلات دانشگاهی و آمادگی تافل تقویت نمایید. سطح Pre-Starter برای کسانی است که تا حالا انگلیسی نخوانده‌اند.",
   heroCta:"درخواست تعیین سطح رایگان",heroSecondary:"دیدن برنامه‌های آموزشی",heroBottom:"صنف‌های حضوری در کابل · آموزش آنلاین انفرادی با هماهنگی قبلی",
   photoBadge:"یادگیری در کنار هم",photoSub:"دشت برچی · کابل",micro:"تافل هوس • از سال ۲۰۱۳",
   trustTitle:"آموزش برای فرصت‌های بیشتر",trustSub:"نگاهی به جامعهٔ آموزشی تافل هوس",
   courseEyebrow:"برنامه‌های آموزشی",coursesTitle:"برنامه‌ای متناسب با",coursesAccent:"هدف شما.",coursesLead:"با شش برنامۀ حضوری، از جمله انگلیسی عمومی (ماهانه ۵۰۰ افغانی)، مکالمۀ ویژه، انگلیسی اکادمیک و آمادگی تافل آشنا شوید. بخش پذیرش برای انتخاب سطح و دریافت معلومات دربارۀ وقت صنف‌ها راهنمایی‌تان می‌کند.",
   courseDetail:"معرفی کامل برنامه",courseDuration:"مدت دوره",scheduleEyebrow:"تقسیم اوقات صنف‌ها",scheduleTitle:"هفت شیفت در روز، شش روز در هفته.",scheduleLead:"هر جلسه ۷۰ دقیقه، شنبه تا پنج‌شنبه. جمعه رخصت است.",scheduleShift:"شیفت",scheduleMen:"برادران",scheduleWomen:"خواهران",schedulePopular:"پرتقاضا",scheduleFull:"تکمیل ظرفیت",scheduleNote:"شیفت‌های صبح خواهران ۱۰ دقیقه دیرتر و شیفت‌های عصر ۱۰ دقیقه زودتر شروع می‌شوند.",onlineLabel:"صنف‌های آنلاین انفرادی",onlineTitle:"آموزش خصوصی انگلیسی، مطابق هدف و وقت شما.",onlineText:"صنف‌های زنده و انفرادی از طریق Google Meet برای علاقه‌مندان داخل و خارج از کابل، به‌شمول اروپا و کانادا، با هماهنگی قبلی برگزار می‌شوند. محتوای آموزشی، وقت صنف، دسترسی استاد و فیس پیش از ثبت‌نام تأیید می‌گردد.",onlineCta:"معلومات دربارهٔ صنف‌های آنلاین",
-  whyLabel:"چرا تافل هوس؟",whyTitle:"آموزش با رویکرد آکادمیک.",whyLead:"تافل هوس از سال ۲۰۱۳ در دشت برچی، کابل، زبان‌آموزان را از نخستین جمله‌های انگلیسی تا مهارت‌های دانشگاهی و آمادگی امتحانات بین‌المللی همراهی می‌کند.",
-  steps:[["۰۱","مسیر کامل از صفر تا انگلیسی آکادمیک","پنج سطح انگلیسی عمومی (از Pre-Starter تا Prep Three) پایهٔ لازم را برای مکالمهٔ ویژه، چهار سطح EAP و آمادگی TOEFL iBT ۲۰۲۶ می‌سازد."],["۰۲","تدریس چنداستاده و منابع هدفمند","در انگلیسی عمومی (ماهانه ۵۰۰ افغانی) دو استاد درس اصلی و چپتر مکالمه را تدریس می‌کنند و در EAP (ماهانه ۱٬۰۰۰ افغانی) سه استاد بخش‌های مکمل را پیش می‌برند."],["۰۳","تعیین سطح رایگان و تمرین فعال در صنف","از صفر مطلق یا هر سطح دیگر با ارزیابی رایگان آغاز کنید و با گفت‌وگوی منظم و بازخورد استاد پیش بروید."]],
+  whyLabel:"چرا تافل هوس؟",whyTitle:"آموزش با رویکرد اکادمیک.",whyLead:"تافل هوس از سال ۲۰۱۳ در دشت برچی، کابل، زبان‌آموزان را از نخستین جمله‌های انگلیسی تا مهارت‌های دانشگاهی و آمادگی امتحانات بین‌المللی همراهی می‌کند.",
+  steps:[["۰۱","مسیر کامل از صفر تا انگلیسی اکادمیک","پنج سطح انگلیسی عمومی (از Pre-Starter تا Prep Three) پایهٔ لازم را برای مکالمهٔ ویژه، چهار سطح EAP و آمادگی TOEFL iBT ۲۰۲۶ می‌سازد."],["۰۲","تدریس تیمی و منابع هدفمند","در انگلیسی عمومی (ماهانه ۵۰۰ افغانی) دو استاد درس اصلی و بخش اختصاصی مکالمه را تدریس می‌کنند و در EAP (ماهانه ۱٬۰۰۰ افغانی) سه استاد بخش‌های مکمل را پیش می‌برند."],["۰۳","تعیین سطح رایگان و تمرین فعال در صنف","از صفر مطلق یا هر سطح دیگر با ارزیابی رایگان آغاز کنید و با گفت‌وگوی منظم و بازخورد استاد پیش بروید."]],
   toolsLabel:"رهنمایی پذیرش",toolsTitle:"برای انتخاب گام بعدی راهنمایی بگیرید.",toolsText:"بخش پذیرش در انتخاب برنامهٔ مناسب انگلیسی و هماهنگی ارزیابی رایگان سطح شما کمک می‌کند.",toolsCta:"درخواست راهنمایی",
   faqLabel:"معلومات ضروری",faqTitle:"پرسش‌های مهم پیش از ثبت‌نام",faqLead:"معلومات روشن دربارهٔ تعیین سطح، فیس و شیوهٔ اشتراک در صنف‌ها.",faqMore:"پرسش دیگری دارید؟ در واتساپ پیام بدهید",
   visitLabel:"نشانی مرکز",visitTitle:"تافل هوس در کابل",visitText:"کابل، دشت برچی، ایستگاه مغازه، روبه‌روی مرکز جلیلی، افغانستان.",hours:"ساعات کاری پذیرش: شنبه تا پنج‌شنبه، ۶:۳۰ صبح تا ۵:۱۰ عصر · جمعه رخصت · وقت دقیق صنف را از پذیرش بپرسید",phone:"تماس با پذیرش",wa:"واتساپ پذیرش",map:"مسیریابی تا مرکز",
@@ -124,7 +124,7 @@ const V2_SEMESTER={
   "videoCaption": "معرفی سمستر جدید · ویدیوی ۳۶ ثانیه‌ای",
   "videoFallback": "تماشای ویدیوی سمستر",
   "geLabel": "انگلیسی عمومی · شروع از صفر",
-  "geTeaser": "۵ سطح (از Pre-Starter تا Prep Three) · ۲ استاد و چپتر مکالمه",
+  "geTeaser": "۵ سطح (از Pre-Starter تا Prep Three) · ۲ استاد و بخش اختصاصی مکالمه",
   "geDetail": "فیس ماهانه ۵۰۰ افغانی · هر سمستر دوماهه ۱٬۰۰۰ افغانی",
   "geLink": "معرفی کامل انگلیسی عمومی",
   "eapLabel": "انگلیسی اکادمیک · EAP",
@@ -179,7 +179,7 @@ function v2T(s,max=1000){const publicCopy=String(s??"").replace(/خانه موف
 // This also normalizes legacy, editable CMS copy at render time without
 // rewriting the database or altering Pashto's correct "پوهنتون".
 function v2DariEditorial(html,locale){
- return locale!=="fa"?html:html.replace(/پوهنتونی/g,"دانشگاهی").replace(/پوهنتون/g,"دانشگاه").replace(/روبروی/g,"روبه‌روی");
+ return locale!=="fa"?html:html.replace(/آکادمیک/g,"اکادمیک").replace(/سطح راحتی فعلی/g,"میزان آشنایی فعلی").replace(/پوهنتونی/g,"دانشگاهی").replace(/پوهنتون/g,"دانشگاه").replace(/روبروی/g,"روبه‌روی");
 }
 
 function v2Short(s,max=140){const text=String(s??"").replace(/\s+/g," ").trim();return v2T(text.length>max?text.slice(0,max-1).replace(/\s+\S*$/,"")+"…":text,max+3);}
@@ -274,7 +274,7 @@ const V2_REVIEWED_SUMMARIES={
   "toefl-preparation":"Four-month preparation for the updated 2026 TOEFL iBT: Reading, Listening, Writing and Speaking."
  },
  fa:{
-  "general-english":"شروع از صفر در Pre-Starter (یک‌ماهه، ۵۰۰ افغانی) و پنج سطح منظم با بخش‌های منتخب Got it!، چپتر مکالمه و دو استاد (ماهانه ۵۰۰ افغانی).",
+  "general-english":"شروع از صفر در Pre-Starter (یک‌ماهه، ۵۰۰ افغانی) و پنج سطح منظم با بخش‌های منتخب Got it!، بخش اختصاصی مکالمه و دو استاد (ماهانه ۵۰۰ افغانی).",
   "academic-english":"چهار سطح دوماههٔ EAP با سه استاد در بخش‌های خواندن، شنیداری، گفت‌وگو و نگارش؛ فیس ماهانه ۱٬۰۰۰ افغانی.",
   "special-speaking":"سمستر دوماهه با کتاب اختصاصی Master Speaking و گرامر مکالمه؛ فیس مجموعی ۲٬۰۰۰ افغانی.",
   "toefl-preparation":"آمادگی چهارماههٔ TOEFL iBT مطابق ساختار جدید سال ۲۰۲۶؛ چهار مهارت اصلی زبان."
@@ -406,9 +406,10 @@ function v2Footer(c,locale,content,inAdmissions=false,programId){
 function v2OrganizationSchema(description){
  const address={"@type":"PostalAddress","streetAddress":"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi","addressLocality":"Kabul","addressCountry":"AF"};
  const languages=["en","fa-AF","ps-AF"];
- const openingHours=[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"06:30","closes":"17:10"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"00:00","closes":"00:00"}];
- return {"@context":"https://schema.org","@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","alternateName":["TOEFL House","تافل هوس","تافل هاوس"],"url":V2_ORIGIN+"/","description":description,"foundingDate":"2013","address":address,"telephone":"+93794357509","contactPoint":[{"@type":"ContactPoint","contactType":"admissions","telephone":"+93794357509","availableLanguage":languages},{"@type":"ContactPoint","contactType":"admissions","telephone":"+93745651844","availableLanguage":languages}],"logo":V2_ORIGIN+V2_LOGO,"image":V2_ORIGIN+V2_IMG,"sameAs":[V2_MAP,V2_SOCIAL.facebook,V2_SOCIAL.instagram],"location":{"@type":"Place","@id":V2_ORIGIN+"/#campus","name":"The TOEFL House","address":address,"hasMap":V2_MAP},"openingHoursSpecification":openingHours,"availableLanguage":languages};
+ const openingHours=[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"06:30","closes":"17:10"}];
+ return {"@context":"https://schema.org","@id":V2_ORG_ID,"@type":["EducationalOrganization","LocalBusiness"],"name":"The TOEFL House","alternateName":["TOEFL House","تافل هوس","تافل هاوس"],"url":V2_ORIGIN+"/","description":description,"foundingDate":"2013","address":address,"telephone":"+93794357509","contactPoint":[{"@type":"ContactPoint","contactType":"admissions","telephone":"+93794357509","availableLanguage":languages},{"@type":"ContactPoint","contactType":"admissions","telephone":"+93745651844","availableLanguage":languages}],"logo":V2_ORIGIN+V2_LOGO,"image":V2_ORIGIN+V2_IMG,"sameAs":[V2_MAP,V2_SOCIAL.facebook,V2_SOCIAL.instagram],"location":{"@type":"Place","@id":V2_ORIGIN+"/#campus","name":"The TOEFL House","address":address,"hasMap":V2_MAP},"hasMap":V2_MAP,"openingHoursSpecification":openingHours,"availableLanguage":languages};
 }
+function v2WebsiteSchema(){return {"@context":"https://schema.org","@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"The TOEFL House","url":V2_ORIGIN+"/","inLanguage":["en","fa-AF","ps-AF"],"publisher":{"@id":V2_ORG_ID}};}
 function v2CourseListSchema(locale,content){
  const names=V2_COPY[locale].courseNames,root=v2Prefix(locale);
  const programs=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
@@ -419,7 +420,7 @@ function v2CourseListSchema(locale,content){
   const name=String(course.title||names[i]).trim().slice(0,180);
   const summary=String(V2_REVIEWED_SUMMARIES[locale]?.[id]||course.summary||course.details||"").replace(/\s+/g," ").trim();
   const description=(summary.length>=10?summary:name+" course at The TOEFL House in Kabul.").slice(0,280);
-  return {"@type":"ListItem","position":i+1,"url":url,"item":{"@type":"Course","name":name,"description":description,"url":url,"provider":provider}};
+  return {"@type":"ListItem","position":i+1,"url":url,"item":{"@type":"Course","@id":url+"#course","name":name,"description":description,"url":url,"provider":provider}};
  })};
 }
 // Original learner guidance. Links point only to existing localized public guides.
@@ -621,7 +622,7 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
   ps:["په دشت برچي، کابل کې د انګلیسي او TOEFL کورسونه | تافل هوس","په دشت برچي، کابل کې له صفره عمومي انګلیسي، خبرې، EAP او TOEFL iBT چمتووالی؛ میاشتنی فیس له ۵۰۰ افغانیو او د سویې د وړیا ارزونې فرصت."]
  }[locale];
  const language="<link rel=\"alternate\" hreflang=\"en\" href=\""+V2_ORIGIN+"/\"><link rel=\"alternate\" hreflang=\"fa-AF\" href=\""+V2_ORIGIN+"/fa/\"><link rel=\"alternate\" hreflang=\"ps-AF\" href=\""+V2_ORIGIN+"/ps/\"><link rel=\"alternate\" hreflang=\"x-default\" href=\""+V2_ORIGIN+"/\">";
- const webSiteSchema={"@context":"https://schema.org","@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"The TOEFL House","url":V2_ORIGIN+"/","inLanguage":["en","fa-AF","ps-AF"],"publisher":{"@id":V2_ORG_ID}};
+ const webSiteSchema=v2WebsiteSchema();
  const webPageSchema={"@context":"https://schema.org","@type":"WebPage","@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":c.lang,"isPartOf":{"@id":V2_ORIGIN+"/#website"},"about":{"@id":V2_ORG_ID}};
  const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),v2CourseListSchema(locale,content),webSiteSchema,webPageSchema,v2FaqSchema(v2FaqEntries(c,content,locale))]).replace(/</g,"\\u003c");
  return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><link rel="preload" media="(min-width: 761px)" href="'+V2_IMG_640+'" as="image" fetchpriority="high">'+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+'<link rel="icon" href="' + V2_LOGO + '"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
@@ -778,7 +779,7 @@ const V2_TEACHING_TEAM={
 };
 function v2TeachingTeam(locale){
  const c=V2_TEACHING_TEAM[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description])=>'<article class="journey-step"><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.policy)+'</p><p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p></div></section>';
+ return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description])=>'<article class="journey-step"><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><details class="team-policy"><summary>'+v2T({en:"Teaching standards and privacy",fa:"معیارهای آموزشی و حریم خصوصی",ps:"ښوونیز معیارونه او محرمیت"}[locale])+'</summary><p>'+v2T(c.policy)+'</p></details><p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p></div></section>';
 }
 async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});

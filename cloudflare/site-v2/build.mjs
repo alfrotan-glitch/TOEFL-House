@@ -3,6 +3,7 @@ import {fileURLToPath} from "node:url";
 import {dirname,join} from "node:path";
 import {gzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
+import {reviewedRevisions} from "./seo-revisions.mjs";
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
@@ -57,10 +58,14 @@ const minifyCss=src=>src.replace(/\/\*[\s\S]*?\*\//g,"").split("\n").map(line=>l
 const editionCssMin=minifyCss(editorialCss);
 const css=minifyCss(await readFile(join(here,"site.css"),"utf8"))+editionCssMin;
 const cssGz=gzipSync(Buffer.from(css),{level:9}).toString("base64");
-const editionCssGz=gzipSync(Buffer.from(editionCssMin),{level:9}).toString("base64");
+// The bundled CSS already ends with the exact editorial asset; avoid embedding it twice.
+const editionCssLength=editionCssMin.length;
 const js=await readFile(join(here,"site.js"),"utf8");
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
 const buildDate=new Date().toISOString().slice(0,10);
+const routeIds=name=>JSON.parse(main.split("\n").find(line=>line.startsWith("const "+name+"=")).slice(("const "+name+"=").length,-1).replace(",...V2_PUBLIC_BOOK_GUIDES",""));
+const revisionRoutes=["/","/admissions/","/guides/",...routeIds("V2_PUBLIC_COURSES").map(id=>"/courses/"+id+"/"),...[...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")].map(id=>"/guides/"+id+"/")].flatMap(route=>["","/fa","/ps"].map(prefix=>prefix+route));
+const reviewedDates=reviewedRevisions(JSON.parse(await readFile(join(here,"content/seo-revisions.json"),"utf8")),revisionRoutes,buildDate);
 const entry="const thEdgeHandler = {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
 const render=[
@@ -113,14 +118,14 @@ const render=[
 '    }',
 '    if(url.pathname==="/__th/v2/mini-practice.js") return staticResponse(request,V2_PRACTICE_JS,"application/javascript; charset=utf-8",V2_PRACTICE_REV);',
 '    if(url.pathname==="/__th/v2/study-tools.js") return staticResponse(request,V2_STUDY_JS,"application/javascript; charset=utf-8",V2_STUDY_REV);',
-'    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,_v2EditionCssMem??=await v2UnpackGzipText(V2_EDITION_CSS_GZ),"text/css; charset=utf-8",V2_EDITION_REV);',
+'    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,_v2EditionCssMem??=(_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ)).slice(-V2_EDITION_CSS_LENGTH),"text/css; charset=utf-8",V2_EDITION_REV);',
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ),"text/css; charset=utf-8",V2_REV);',
 '    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,V2_JS,"application/javascript; charset=utf-8",V2_REV);',
 '    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))',
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");
-main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_GZ="+JSON.stringify(editionCssGz)+";\nconst V2_JS="+JSON.stringify(js)+";\n"+entry);
+main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_JS="+JSON.stringify(js)+";\n"+entry);
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);

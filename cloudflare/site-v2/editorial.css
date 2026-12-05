@@ -168,3 +168,109 @@ html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
 .editorial-guides .growth-card:focus-visible{outline-offset:4px}
 
 #teaching-team .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px}#teaching-team .journey-step{border:0;border-inline-start:3px solid var(--red);background:var(--paper);border-radius:0}#teaching-team .journey-step p{font-size:16px;line-height:1.85}#teaching-team .section-head .section-intro{max-width:48ch}#teaching-team .text-link{min-height:44px;font-size:15px}@media(max-width:760px){#teaching-team .journey-grid{grid-template-columns:1fr}}
+
+/* Shared motion and surface tokens for the academic experience. */
+:root{--th-motion-fast:160ms;--th-motion-ui:240ms;--th-motion-entry:560ms;--th-motion-ease:cubic-bezier(.22,1,.36,1);--th-radius-card:10px;--th-shadow-lift:0 10px 24px #24242714}
+.home-editorial .course-card,.growth-card,.ge-fact{border-radius:var(--th-radius-card)}
+.home-editorial .hero h1,.detail-page h1,.editorial-guides h1{text-wrap:balance}
+html[dir=rtl] :is(h1,h2,h3){letter-spacing:normal}
+.home-editorial .section-intro,.guide-layout .growth-article{overflow-wrap:break-word}
+.guide-contents{border-inline-start:1px solid var(--line);border-radius:0 0 8px 8px}
+.growth-card h3,.growth-card h4{text-wrap:balance}
+#student-achievements .journey-step h3{font-variant-numeric:tabular-nums}
+@media(min-width:1000px){.guide-contents{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}}
+/* Excellence: restrained motion, editorial hierarchy, compact mobile layout.
+   Content remains readable before animation and with scripting disabled. */
+.home-editorial .section-head{align-items:start;gap:clamp(18px,4vw,64px)}
+.home-editorial .section-head h2{max-width:20ch;text-wrap:balance}
+.home-editorial .section-head .section-intro{max-width:48ch;font-size:clamp(15px,1.2vw,17px);line-height:1.8}
+html[dir=rtl] .home-editorial .section-head .section-intro{line-height:1.95}
+.home-editorial .hero-grid{border-radius:12px}
+.home-editorial .hero-copy{background:linear-gradient(145deg,var(--red-dark),#690912)}
+.home-editorial .hero h1{letter-spacing:-.045em}
+html[dir=rtl] .home-editorial .hero h1{letter-spacing:0}
+.home-editorial .hero-lead{max-width:54ch;text-wrap:pretty}
+.home-editorial .course-card{box-shadow:none;min-height:0}
+.home-editorial .course-foundation{background:#fff3f3}
+.home-editorial .course-top{margin-bottom:16px}
+.home-editorial .course-number{border-radius:8px}
+.home-editorial .course-card:focus-within{outline:2px solid var(--red-dark);outline-offset:3px}
+.home-editorial .course-copy{max-width:55ch}
+#student-achievements .journey-step{border-radius:4px;background:var(--paper);box-shadow:none}
+#student-achievements .journey-step h3{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.035em}
+html[dir=rtl] #student-achievements .journey-step h3{letter-spacing:0}
+#teaching-team .journey-step{border-inline-start:0;border-block-start:3px solid var(--red);border-radius:0;background:var(--paper)}
+#teaching-team .journey-step h3{color:var(--red-dark)}
+#why-us .journey-step{border:0;border-block-start:1px solid var(--line);border-radius:0;background:transparent;padding-inline:0}
+#why-us .step-line::before{display:none}
+.home-editorial .growth-card{box-shadow:none}
+.home-editorial .growth-card:focus-within{outline:2px solid var(--red-dark);outline-offset:3px}
+.home-editorial .text-link{min-height:44px}
+.hero-actions .button,.home-editorial .course-bottom a{min-height:44px}
+@media(max-width:760px){
+ .home-editorial .section{padding-block:36px}
+ .home-editorial .section-head{gap:12px;margin-bottom:20px}
+ .home-editorial .section-head h2{font-size:clamp(26px,6.5vw,36px);max-width:none}
+ .home-editorial .hero-grid{margin-block:14px 20px}
+ .home-editorial .hero-copy{min-height:0;padding-block:28px}
+ .home-editorial .hero h1{margin-bottom:16px}
+ .home-editorial .hero-lead{margin-bottom:18px}
+ .home-editorial .hero-fine{margin-top:16px}
+ .home-editorial .course-card{padding:18px 16px}
+ .home-editorial .course-copy{margin-bottom:12px}
+ .home-editorial .course-top{margin-bottom:10px}
+ .home-editorial .course-number{width:44px;height:44px}
+ .home-editorial .course-number svg{width:26px;height:26px}
+ .home-editorial .journey-grid{margin-top:20px;gap:12px}
+ .home-editorial .journey-step{padding:18px}
+ #why-us .journey-step{padding-inline:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes th-heading-in{from{transform:translateY(6px)}to{transform:translateY(0)}}
+ .home-editorial .hero h1{animation:th-heading-in var(--th-motion-entry) var(--th-motion-ease) both}
+ .home-editorial .button:active{transform:translateY(1px)}
+ .home-editorial .faq-plus::after{transition:transform var(--th-motion-fast) var(--th-motion-ease)}
+ @media(hover:hover) and (pointer:fine){
+  .home-editorial .course-card{transition:transform var(--th-motion-ui) var(--th-motion-ease),border-color var(--th-motion-fast),box-shadow var(--th-motion-ui)}
+  .home-editorial .course-card:hover{transform:translateY(-3px);box-shadow:var(--th-shadow-lift)}
+  .home-editorial .course-mark{transition:transform var(--th-motion-ui) var(--th-motion-ease),background var(--th-motion-fast)}
+  .home-editorial .text-link span{transition:transform var(--th-motion-fast) var(--th-motion-ease)}
+  .home-editorial .text-link:hover span{transform:translateY(-2px)}
+ }
+ .detail-page .detail-intro h1,.editorial-guides .guide-hero h1{animation:th-heading-in var(--th-motion-entry) var(--th-motion-ease) both}
+ @media(hover:hover) and (pointer:fine){.growth-card{transition:transform var(--th-motion-ui) var(--th-motion-ease),border-color var(--th-motion-fast),box-shadow var(--th-motion-ui)}.growth-card:hover{box-shadow:var(--th-shadow-lift)}}
+
+}
+@media(prefers-reduced-motion:reduce){
+ .home-editorial .button,.home-editorial .course-card,.home-editorial .course-mark,.home-editorial .section-head>div,.home-editorial .text-link span{animation:none!important;transform:none!important;transition:none!important}
+}
+@media(forced-colors:active){
+ .home-editorial .course-card:focus-within,.home-editorial .growth-card:focus-within{outline-color:Highlight}
+}
+
+.team-policy{max-width:70ch;color:var(--muted);border-block:1px solid var(--line);margin-block:12px}.team-policy summary{cursor:pointer;font-weight:650;padding-block:10px;min-height:44px;color:var(--red-dark)}.team-policy p{margin-block:0 14px;line-height:1.85}
+
+/* Shared academic page rhythm, without new fonts or third-party scripts. */
+.detail-page .detail-intro h1,.ge-heading h2,.eap-heading h2,.growth-article h1{text-wrap:balance}
+.detail-page .detail-intro>p,.growth-article p{max-width:70ch;line-height:1.85}
+html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-height:2}
+.growth-card small{font-variant-numeric:tabular-nums}
+.admissions-formbox{box-shadow:0 8px 28px #2424270d}
+.semester-card{border-radius:12px;box-shadow:none}
+@media(max-width:760px){
+ .detail-page .detail-hero{padding-block:28px 44px}
+ .detail-page .detail-intro h1{margin-bottom:18px}
+ .growth-card{min-height:0}
+ .growth-card p{margin-bottom:6px}
+ .semester-card{gap:20px;padding:24px 18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @media(hover:hover) and (pointer:fine){
+  .growth-card:hover{transform:translateY(-2px)}
+  .growth-card .growth-arrow{transition:color .2s}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .growth-card,.semester-hero-pill,.main-nav a::after,.faq-plus::after,.detail-page .detail-intro h1,.editorial-guides .guide-hero h1{animation:none!important;transition:none!important}
+ .growth-card:hover,.semester-hero-pill:hover{transform:none!important}
+}
