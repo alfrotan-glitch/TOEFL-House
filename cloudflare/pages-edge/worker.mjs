@@ -55,7 +55,7 @@ function publicMigrationRedirect(request,url){
   if(![LEGACY_PUBLIC_HOST,"www.toeflhouse.com"].includes(url.hostname))return null;
   const path=url.pathname;
   const normalized=path.endsWith("/")?path:path+"/";
-  const publicRoutes=["/","/admissions/","/guides/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
+  const publicRoutes=["/","/admissions/","/guides/","/media-kit/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
   const isPublic=["","/fa","/ps"].some(prefix=>publicRoutes.some(route=>normalized===prefix+route));
   const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
   if(!isPublic&&!isDiscovery)return null;
@@ -88,7 +88,7 @@ async function campusPublicAsset(request,env){
 function v2PublicSitemap(request,format="xml"){
   // Use the same canonical locale URLs for every alternate, including self.
   // Do not claim a modification date merely because an unrelated build ran.
-  const routes=["/","/admissions/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),"/guides/",...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
+  const routes=["/","/admissions/","/media-kit/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),"/guides/",...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
   const locales=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"]];
   // Alternate diagnostic format supported by Google. Both formats use exactly the same routes.
   if(format==="text"){

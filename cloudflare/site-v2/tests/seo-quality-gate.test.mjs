@@ -41,7 +41,7 @@ function fetchPage(path, host = ORIGIN) {
 
 // ─── Sitemap XML validity ────────────────────────────────────────────────────
 
-test("sitemap is valid XML with correct namespaces and 81 canonical URLs", async () => {
+test("sitemap is valid XML with correct namespaces and 84 canonical URLs", async () => {
   const r = await fetchPage("/sitemap.xml");
   assert.equal(r.status, 200);
   assert.match(r.headers.get("Content-Type"), /application\/xml/);
@@ -59,7 +59,7 @@ test("sitemap is valid XML with correct namespaces and 81 canonical URLs", async
     const urlset = doc.urlset;
     assert.ok(urlset, "urlset element present");
     const urls = Array.isArray(urlset.url) ? urlset.url : [urlset.url];
-    assert.equal(urls.length, 81);
+    assert.equal(urls.length, 84);
     for (const u of urls) {
       assert.ok(u.loc, "each url has loc");
       assert.ok(u.loc.startsWith(ORIGIN), "loc is canonical: " + u.loc);
@@ -68,7 +68,7 @@ test("sitemap is valid XML with correct namespaces and 81 canonical URLs", async
   } else {
     // Fallback: regex-based validation
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(locs.length, 81);
+    assert.equal(locs.length, 84);
     assert.doesNotMatch(xml, /<lastmod>/);
     for (const loc of locs) assert.ok(loc.startsWith(ORIGIN), "loc is canonical: " + loc);
   }

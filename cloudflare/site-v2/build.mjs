@@ -10,6 +10,7 @@ function compactStatic(source,name){
  const pattern=name==="V2_COPY"?/const V2_COPY=(\{[\s\S]*?\n\});/:
   name==="V2_SEMESTER"?/const V2_SEMESTER=(\{[\s\S]*?\n\});/:
   name==="V2_STUDY_DATA"?/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/:
+  name==="V2_MEDIA_KIT_COPY"?/const V2_MEDIA_KIT_COPY=Object\.freeze\((\{[\s\S]*?\n\})\);/:
   /const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/;
  if(!pattern.test(source))throw Error("Static source shape moved: "+name);
  return source.replace(pattern,(_,json)=>{
@@ -52,6 +53,7 @@ const practiceRev=createHash("sha256").update(practiceJs).digest("hex").slice(0,
 const studyRev=createHash("sha256").update(studyJs).digest("hex").slice(0,12);
 const editionRev=createHash("sha256").update(editorialCss).digest("hex").slice(0,12);
 const guides="const V2_PRACTICE_JS="+JSON.stringify(practiceJs)+";\nconst V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_STUDY_JS="+JSON.stringify(studyJs)+";\nconst V2_STUDY_REV="+JSON.stringify(studyRev)+";\nconst V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
+const mediaKit=gzipStaticJson(await readFile(join(here,"media-kit.mjs"),"utf8"),/const V2_MEDIA_KIT_COPY=Object\.freeze\((\{[\s\S]*?\n\})\);/,"V2_MEDIA_KIT_PAYLOAD","v2LoadMediaKit");
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
 const academicEnglish=gzipStaticJson(await readFile(join(here,"academic-english.mjs"),"utf8"),/^const V2_EAP=(\{[^\n]*\});$/m,"V2_EAP_PAYLOAD","v2LoadAcademicEnglish");
 const specialPrograms=gzipStaticJson(await readFile(join(here,"special-programs.mjs"),"utf8"),/^const V2_SPECIAL_COURSES=(\{[^\n]*\});$/m,"V2_SPECIAL_PAYLOAD","v2LoadSpecialCourses");
@@ -106,10 +108,14 @@ const render=[
 '      const page=await v2Guides(request,env,routeLocale,parts[1]||null);',
 '      if(page)return v2WebAnalytics(page);',
 '    }',
-'    if(parts[0]==="admissions"&&parts.length===1){',
-'      const page=await v2Detail(request,env,routeLocale,"admissions",null);',
-'      if(page)return v2WebAnalytics(page);',
-'    }',
+    '    if(parts[0]==="admissions"&&parts.length===1){',
+    '      const page=await v2Detail(request,env,routeLocale,"admissions",null);',
+    '      if(page)return v2WebAnalytics(page);',
+    '    }',
+    '    if(parts[0]==="media-kit"&&parts.length===1){',
+    '      const page=await v2MediaKitPage(request,env,routeLocale);',
+    '      if(page)return v2WebAnalytics(page);',
+    '    }',
 '    if(url.pathname==="/__th/v2/brand.webp"){',
 '      const image=staticResponse(request,Uint8Array.from(atob(V2_LOGO_DATA),c=>c.charCodeAt(0)),"image/webp",V2_LOGO_REV);',
 '      if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");',
@@ -124,11 +130,11 @@ const render=[
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");
-main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_GZ="+JSON.stringify(editionCssGz)+";\nconst V2_JS="+JSON.stringify(js)+";\n"+entry);
+main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+mediaKit+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_GZ="+JSON.stringify(editionCssGz)+";\nconst V2_JS="+JSON.stringify(js)+";\n"+entry);
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);
-if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2AcademicEnglishPage")||!main.includes("function v2SpecialProgramPage")||!main.includes("async function v2Home")||!main.includes("function v2NotFound")||!main.includes("const homeLocale=")||!main.includes("function v2Guides")||!main.includes("function v2PublicContent")||!main.includes("function v2PublicSitemap")||!main.includes("function v2LlmsManifest")||!main.includes("async function v2ServeLegacyTools")||!main.includes("env.LEGACY_CMS.fetch")||!main.includes("Never proxy to the retired Pages origin"))throw Error("Build missing new routes");
+if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2AcademicEnglishPage")||!main.includes("function v2SpecialProgramPage")||!main.includes("async function v2Home")||!main.includes("function v2NotFound")||!main.includes("const homeLocale=")||!main.includes("function v2Guides")||!main.includes("function v2MediaKitPage")||!main.includes("function v2PublicContent")||!main.includes("function v2PublicSitemap")||!main.includes("function v2LlmsManifest")||!main.includes("async function v2ServeLegacyTools")||!main.includes("env.LEGACY_CMS.fetch")||!main.includes("Never proxy to the retired Pages origin"))throw Error("Build missing new routes");
 await mkdir(join(here,"dist"),{recursive:true});
 await writeFile(join(here,"dist/_worker.js"),main);
 console.log(JSON.stringify({output:"dist/_worker.js",bytes:Buffer.byteLength(main),assetRevision,buildDate,cssBytes:Buffer.byteLength(css),clientBytes:Buffer.byteLength(js),retiredOriginProxy:false}));
