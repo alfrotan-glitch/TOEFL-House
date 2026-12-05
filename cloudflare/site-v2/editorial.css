@@ -262,7 +262,6 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
  .detail-page .detail-intro h1{margin-bottom:18px}
  .growth-card{min-height:0}
  .growth-card p{margin-bottom:6px}
- .admissions-formbox{min-height:0}
  .semester-card{gap:20px;padding:24px 18px}
 }
 @media(prefers-reduced-motion:no-preference){
