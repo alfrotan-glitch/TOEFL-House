@@ -1101,7 +1101,9 @@ test("Signature editorial hero preserves accessible actions, true photography an
  assert.match(css,/\.button-primary\{background:var\(--red\);color:#fff\}/);
  assert.match(css,/\.hero a:focus-visible\{outline-color:#fff\}/);
  assert.match(css,/\.hero-grid\{[^}]*background:var\(--red-dark\);border-radius:18px/);
- assert.match(css,/\.course-card\{border:1px solid var\(--line\);border-radius:14px/);
+ assert.match(css,/\.course-card\{border:1px solid var\(--line\);border-block-start:4px solid var\(--line\);border-radius:16px/);
+ assert.match(css,/\.course-foundation\{border-block-start-color:var\(--red\);background:var\(--paper\)\}/);
+ assert.doesNotMatch(css,/\.course-featured\{/);
  assert.match(css,/\.button-primary:active\{transform:translateY\(2px\)/);
  assert.doesNotMatch(css,/animation:hero-caption/);
  for(const root of ["/","/fa/","/ps/"]){
