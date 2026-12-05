@@ -35,35 +35,46 @@ test("wrong verification key stops notification before POST", async () => {
 });
 
 
-test("CLI with no args runs full-sitemap mode and fails gracefully without network", async () => {
-  const { execFileSync } = await import("node:child_process");
+// Inject a fetch implementation before the real CLI starts. CI must never
+// submit URLs or depend on the availability of the production website.
+async function runOfflineCli(fetchSource, args = []) {
+  const { spawnSync } = await import("node:child_process");
   const { fileURLToPath } = await import("node:url");
-  try {
-    // In a sandbox without network access, full-sitemap mode cannot fetch the live sitemap.
-    // The CLI must exit non-zero with a clear error rather than claiming success.
-    execFileSync(process.execPath, [fileURLToPath(new URL("../indexnow-notify.mjs", import.meta.url))], {encoding:"utf8"});
-    assert.fail("Expected CLI to fail when live sitemap is unreachable");
-  } catch (err) {
-    // execFileSync throws on non-zero exit — verify the error mentions the sitemap fetch failure.
-    const stderr = (err.stderr || "").toString();
-    assert.match(stderr, /Live sitemap HTTP|fetch failed|ENOTFOUND|ECONNREFUSED|unreachable|error/i);
-  }
+  const preload = "data:text/javascript," + encodeURIComponent(
+    "globalThis.fetch = " + fetchSource + ";"
+  );
+  const result = spawnSync(process.execPath, [
+    "--import", preload,
+    fileURLToPath(new URL("../indexnow-notify.mjs", import.meta.url)),
+    ...args
+  ], {encoding:"utf8", timeout:10000});
+  assert.ifError(result.error);
+  assert.equal(result.signal, null);
+  return result;
+}
+
+test("CLI full-sitemap mode reports a simulated network failure", async () => {
+  const result = await runOfflineCli(
+    'async () => { throw new Error("simulated offline"); }'
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /simulated offline/);
+  assert.equal(result.stdout.trim(), "");
 });
-test("CLI with explicit changed URLs validates against sitemap before submission", async () => {
-  const { execFileSync } = await import("node:child_process");
-  const { fileURLToPath } = await import("node:url");
-  // Passing an invalid URL (not on the live sitemap) must fail before any POST.
-  try {
-    execFileSync(process.execPath, [
-      fileURLToPath(new URL("../indexnow-notify.mjs", import.meta.url)),
-      "https://toeflhouse.com/nonexistent-page/"
-    ], {encoding:"utf8"});
-    assert.fail("Expected CLI to reject a URL not on the live sitemap");
-  } catch (err) {
-    const stderr = (err.stderr || "").toString();
-    assert.match(stderr, /not an exact live canonical sitemap entry|Live sitemap HTTP|fetch failed/i);
-  }
+
+test("CLI rejects noncanonical URLs without a submission", async () => {
+  const result = await runOfflineCli(
+    `async (url) => {
+      if (url.endsWith("/sitemap.xml")) return new Response(${JSON.stringify(xml)});
+      throw new Error("unexpected request");
+    }`,
+    [root + "nonexistent-page/"]
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /not an exact live canonical sitemap entry/);
+  assert.equal(result.stdout.trim(), "");
 });
+
 test("full-sitemap mode submits all canonical URLs after verified release", async () => {
   const requests = [];
   const fetchMock = async (url, opts) => {
