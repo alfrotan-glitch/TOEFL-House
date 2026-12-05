@@ -240,7 +240,11 @@ jobs:
         run: |
           node cloudflare/cms-readiness/public-auth-readonly.mjs
           node cloudflare/cms-readiness/legacy-dependency.mjs
-      # IndexNow requires an explicit reviewed changed-URL list after verified production release.
+      - name: Notify IndexNow of all canonical URLs after verified production release
+        if: needs.publish-production.result == 'success'
+        run: node cloudflare/site-v2/indexnow-notify.mjs
+        # Full-sitemap mode submits all 81 canonical sitemap URLs after the verified deploy.
+        # This records successful submission only — actual indexing is measured separately.
 
   accessibility:
     name: WCAG A and AA audit

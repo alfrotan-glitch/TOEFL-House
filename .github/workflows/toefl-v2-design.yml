@@ -25,7 +25,24 @@ jobs:
       - name: Check output syntax
         run: node --check cloudflare/site-v2/dist/_worker.js
       - name: Verify locale, accessible headings, assets, CMS fallback
-        run: node --test cloudflare/site-v2/tests/*.test.mjs
+        run: |
+          echo "Node version: $(node --version)"
+          FAIL=0
+          for f in cloudflare/site-v2/tests/*.test.mjs; do
+            echo "--- Running $f ---"
+            OUT=$(node --test "$f" 2>&1)
+            EXIT=$?
+            echo "$OUT" | grep -E "^(not ok|# fail|# pass)" || true
+            if [ $EXIT -ne 0 ]; then
+              echo "::error::FAILED: $f (exit $EXIT)"
+              echo "$OUT" | grep -B2 -A10 "^not ok" | head -30 || true
+              FAIL=1
+            fi
+          done
+          if [ $FAIL -ne 0 ]; then
+            echo "::error::One or more test files failed"
+            exit 1
+          fi
       - name: Check server bundle and browser payload sizes
         run: |
           # The complete reviewed EN/FA/PS site includes server-rendered course and guide copy.
