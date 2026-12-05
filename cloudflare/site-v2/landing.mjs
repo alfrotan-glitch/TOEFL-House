@@ -290,11 +290,7 @@ function v2HomeQuickPaths(locale){
  const c=V2_HOME_PATHS[locale],p=v2Prefix(locale),ids=["general-english","academic-english","toefl-preparation"];
  return '<div class="shell home-paths"><nav class="goal-finder" aria-label="'+v2T(c.label)+'"><div class="goal-finder-intro"><strong>'+v2T(c.label)+'</strong><span>'+v2T(c.hint)+'</span></div><div class="goal-finder-links">'+ids.map((id,i)=>'<a href="'+p+'courses/'+id+'/">'+'<span class="home-path-label"><small lang="en" dir="ltr">'+["GENERAL ENGLISH","EAP","TOEFL iBT"][i]+'</small><strong>'+v2T(c.links[i])+'</strong></span><span aria-hidden="true">↗</span></a>').join("")+'</div></nav></div>';
 }
-function v2Programs(c,content,locale,compareHtml=""){
- const prefix=v2Prefix(locale);
- const src=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
- const goal=V2_GOALS[locale],goalNav='<nav class="goal-finder" aria-label="'+v2T(goal.label)+'"><div class="goal-finder-intro"><strong>'+v2T(goal.title)+'</strong><span>'+v2T(goal.hint)+'</span></div><div class="goal-finder-links">'+goal.items.map(([id,label])=>'<a href="#course-'+id+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a>').join("")+'</div></nav>';
- const cards=V2_COURSE_IDS.map((id,i)=>{
+function v2RenderCourseCard(c,src,locale,prefix,id,i){
   const program=src.find(x=>x.id===id)||{};
   let duration=program.duration;
   const shortDurations={
@@ -307,7 +303,13 @@ function v2Programs(c,content,locale,compareHtml=""){
   // Owner-confirmed program facts take precedence over older CMS summaries.
   if(V2_REVIEWED_SUMMARIES[locale]?.[id])desc=V2_REVIEWED_SUMMARIES[locale][id];
   return '<article id="course-'+id+'" class="course-card '+(id==="general-english"?"course-foundation":"")+'"><div class="course-top"><span class="course-number">'+v2CourseGlyph(i)+'</span><span class="course-mark" aria-hidden="true">↗</span></div><h3>'+v2T(c.courseNames[i]||program.title||id)+'</h3>'+(id==="academic-english"?'<bdi class="course-full-name" lang="en" dir="ltr">EAP (English for Academic Purposes)</bdi>':"")+'<p class="course-copy">'+v2Short(desc,160)+'</p><div class="course-bottom"><span><small>'+v2T(c.courseDuration)+'</small><strong>'+v2Short(duration||"",85)+'</strong></span><a aria-label="'+v2T(c.courseDetail+' — '+(program.title||c.courseNames[i]))+'" href="'+prefix+'courses/'+id+'/">'+v2T(c.courseDetail)+' <span aria-hidden="true">↗</span></a></div></article>';
- }).join("");
+}
+
+function v2Programs(c,content,locale,compareHtml=""){
+ const prefix=v2Prefix(locale);
+ const src=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
+ const goal=V2_GOALS[locale],goalNav='<nav class="goal-finder" aria-label="'+v2T(goal.label)+'"><div class="goal-finder-intro"><strong>'+v2T(goal.title)+'</strong><span>'+v2T(goal.hint)+'</span></div><div class="goal-finder-links">'+goal.items.map(([id,label])=>'<a href="#course-'+id+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a>').join("")+'</div></nav>';
+ const cards=V2_COURSE_IDS.map((id,i)=>v2RenderCourseCard(c,src,locale,prefix,id,i)).join("");
  return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div>'+goalNav+'<div class="courses-grid">'+cards+'</div>'+compareHtml+'</div></section>';
 }
 // Owner-approved timetable (2026-12-04). Reconcile only exact legacy CMS rows;
@@ -594,6 +596,23 @@ function v2CampusDesign(locale){
  const [label,title,caption,alt]=V2_CAMPUS_DESIGN[locale];
  return '<section class="section campus-showcase" aria-labelledby="campus-design-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(label)+'</p><h2 id="campus-design-title">'+v2T(title)+'</h2></div></div><figure><img src="/assets/campus/toefl-campus-1536.webp" srcset="/assets/campus/toefl-campus-640.webp 640w, /assets/campus/toefl-campus-1536.webp 1536w" sizes="(max-width:760px) calc(100vw - 36px), 1180px" width="1536" height="864" loading="lazy" decoding="async" alt="'+v2T(alt)+'"><figcaption>'+v2T(caption)+'</figcaption></figure></div></section>';
 }
+// TH phase 3: homepage rendering components
+function v2HomeHero(c,locale,prefix){
+ return '<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="lazy" decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>';
+}
+
+function v2HomeOnline(c,locale,prefix){
+ return '<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale)+'</div></section>';
+}
+
+function v2HomeAcademicIdentity(c,locale){
+ return '<section class="journey-section section" id="why-us"><div class="shell"><div class="section-head" id="academic-identity"><div><p class="eyebrow">'+v2T(c.whyLabel)+'</p><h2>'+v2T(c.whyTitle)+'</h2></div><p class="section-intro">'+v2T(c.whyLead)+'</p></div><div class="journey-grid">'+c.steps.map(([n,h,p])=>'<article class="journey-step"><span class="step-no">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(p)+'</p></article>').join("")+'</div>'+v2AcademicArchive(locale)+'</div></section>';
+}
+
+function v2HomeFinalCta(c,prefix){
+ return '<section class="final-cta"><div class="shell final-inner"><div><p class="eyebrow">'+v2T(c.finalEyebrow)+'</p><h2>'+v2T(c.finalTitle)+'</h2><p>'+v2T(c.finalText)+'</p></div><a class="button button-white" href="'+prefix+'admissions/">'+v2T(c.finalCta)+' <span aria-hidden="true">↗</span></a></div></section>';
+}
+
 function v2Page(locale,content,campusDesign=false,compareHtml=""){
  const c=V2_COPY[locale],prefix=v2Prefix(locale),canonical=V2_ORIGIN+prefix;
  const [title,desc]={
@@ -607,7 +626,7 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
  const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),v2CourseListSchema(locale,content),webSiteSchema,webPageSchema,v2FaqSchema(v2FaqEntries(c,content,locale))]).replace(/</g,"\\u003c");
  return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><link rel="preload" media="(min-width: 761px)" href="'+V2_IMG_640+'" as="image" fetchpriority="high">'+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+'<link rel="icon" href="' + V2_LOGO + '"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
  +v2Header(c,locale)
- +'<main id="main"><section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="lazy" decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>'
+ +'<main id="main">'+v2HomeHero(c,locale,prefix)
  +v2Stats(c,content,locale)
  +v2HomeQuickPaths(locale)
  +v2Programs(c,content,locale,compareHtml)
@@ -615,12 +634,12 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
  +v2TeachingTeam(locale)
  +v2SemesterCampaign(locale)
  +v2Schedule(c,content,locale)
- +'<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale)+'</div></section>'
- +'<section class="journey-section section" id="why-us"><div class="shell"><div class="section-head" id="academic-identity"><div><p class="eyebrow">'+v2T(c.whyLabel)+'</p><h2>'+v2T(c.whyTitle)+'</h2></div><p class="section-intro">'+v2T(c.whyLead)+'</p></div><div class="journey-grid">'+c.steps.map(([n,h,p])=>'<article class="journey-step"><span class="step-no">'+v2T(n)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(p)+'</p></article>').join("")+'</div>'+v2AcademicArchive(locale)+'</div></section>'
+ +v2HomeOnline(c,locale,prefix)
+ +v2HomeAcademicIdentity(c,locale)
  +(campusDesign?v2CampusDesign(locale):'')
  +v2LearningHabits(locale)
  +v2Faq(c,content,locale)
- +'<section class="final-cta"><div class="shell final-inner"><div><p class="eyebrow">'+v2T(c.finalEyebrow)+'</p><h2>'+v2T(c.finalTitle)+'</h2><p>'+v2T(c.finalText)+'</p></div><a class="button button-white" href="'+prefix+'admissions/">'+v2T(c.finalCta)+' <span aria-hidden="true">↗</span></a></div></section>'
+ +v2HomeFinalCta(c,prefix)
  +'</main>'+v2Footer(c,locale,content)+'</body></html>';
 }
 const V2_STUDENT_ACHIEVEMENTS={
