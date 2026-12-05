@@ -688,3 +688,75 @@ html[dir=rtl] .notfound-section h1{line-height:1.55}
 .beyond-borders-card{max-width:900px;margin-inline:auto}
 .admissions-formbox{min-height:560px}
 @media(max-width:760px){.admissions-formbox{min-height:525px}.hero-copy{min-height:730px;display:flex;flex-direction:column;justify-content:center}.semester-hero-pill{align-self:flex-start}html[dir=rtl] .hero-copy{padding:40px 22px 44px}html[dir=rtl] .eyebrow-hero{margin-bottom:14px}html[dir=rtl] .semester-hero-pill{margin-bottom:20px}html[dir=rtl] .hero h1{line-height:1.7;margin-bottom:24px}html[dir=rtl] .hero-lead{font-size:17px;line-height:2.1;margin-bottom:26px}html[dir=rtl] .hero-actions{gap:12px}html[dir=rtl] .hero-fine{font-size:13.5px;line-height:1.95;margin-top:26px;padding-top:18px}}
+
+/* Premium refinement: student results, isolated from shared journey cards. */
+#student-achievements .journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  align-items: stretch;
+}
+#student-achievements .journey-step {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--red);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgb(36 36 39 / 5%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+#student-achievements .journey-step h3 {
+  color: var(--red-dark);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 850;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#student-achievements .journey-step .step-line {
+  width: 40px;
+  height: 2px;
+  margin: 0;
+  background: var(--red);
+}
+#student-achievements .journey-step .step-line::before {
+  content: none;
+}
+#student-achievements .journey-step p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#student-achievements .journey-step p strong {
+  display: inline-block;
+  color: var(--red-dark);
+  background: #f9e9eb;
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+#student-achievements .shell > .section-intro {
+  max-width: none;
+  margin-block: 20px 12px;
+  padding: 14px 18px;
+  border-inline-start: 3px solid var(--line);
+  background: var(--sage);
+  font-size: 14px;
+  line-height: 1.8;
+}
+#student-achievements .shell > p:last-child a {
+  color: var(--red-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  #student-achievements .journey-grid { grid-template-columns: minmax(0, 1fr); }
+  #student-achievements .journey-step h3 { font-size: clamp(30px, 8vw, 46px); }
+}
