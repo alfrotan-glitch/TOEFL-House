@@ -1,0 +1,64 @@
+{
+  "threshold": 950,
+  "criteria": [
+    {
+      "id": "visual",
+      "weight": 150,
+      "name": "Design and visual identity"
+    },
+    {
+      "id": "student",
+      "weight": 150,
+      "name": "Student journey"
+    },
+    {
+      "id": "academic",
+      "weight": 150,
+      "name": "Academic credibility and content"
+    },
+    {
+      "id": "engineering",
+      "weight": 100,
+      "name": "Engineering"
+    },
+    {
+      "id": "security",
+      "weight": 100,
+      "name": "Security/privacy"
+    },
+    {
+      "id": "performance",
+      "weight": 75,
+      "name": "Performance"
+    },
+    {
+      "id": "seo",
+      "weight": 75,
+      "name": "SEO"
+    },
+    {
+      "id": "languages",
+      "weight": 75,
+      "name": "Languages"
+    },
+    {
+      "id": "accessibility",
+      "weight": 75,
+      "name": "Accessibility"
+    },
+    {
+      "id": "release",
+      "weight": 50,
+      "name": "Reliability and release"
+    }
+  ],
+  "mandatory": [
+    "no_public_private_content",
+    "critical_security",
+    "admissions",
+    "full_ci",
+    "three_language_review",
+    "production_commit",
+    "rollback_verified"
+  ]
+}

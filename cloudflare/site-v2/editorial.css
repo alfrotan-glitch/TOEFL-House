@@ -166,3 +166,5 @@ html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
 .editorial-guides .th-guide-time{font-variant-numeric:tabular-nums}
 .editorial-guides .growth-card{min-width:0;overflow-wrap:anywhere}
 .editorial-guides .growth-card:focus-visible{outline-offset:4px}
+
+#teaching-team .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px}#teaching-team .journey-step{border:0;border-inline-start:3px solid var(--red);background:var(--paper);border-radius:0}#teaching-team .journey-step p{font-size:16px;line-height:1.85}#teaching-team .section-head .section-intro{max-width:48ch}#teaching-team .text-link{min-height:44px;font-size:15px}@media(max-width:760px){#teaching-team .journey-grid{grid-template-columns:1fr}}

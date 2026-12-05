@@ -1596,6 +1596,10 @@ test("all 81 canonical public pages have parseable linked data and stable instit
    assert.equal(article.publisher["@id"],origin+"/#organization");
    assert.equal(article.isPartOf["@id"],origin+"/#website");
   }
+  // Excellence X: targeted leak/known-copy smoke checks on rendered public routes.
+  assert.doesNotMatch(html,/دتیم آموزش|گاهندگان|چطوری با هم کار می‌کنند|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bghp_[A-Za-z0-9]{30,}\b/i,url+" known copy or credential marker");
+  const visible=html.replace(/<!--[\s\S]*?-->|<style\b[^>]*>[\s\S]*?<\/style>|<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<[^>]+>/g," ");
+  assert.doesNotMatch(visible,/\b(?:system prompt|developer message|as an ai language model|lorem ipsum|do not publish|internal use only)\b|پرامپت سیستم|دستورالعمل سیستم|برای انتشار نیست/i,url+" internal text marker");
   assert.ok(!JSON.stringify(nodes).includes("the-toefl-house.pages.dev"),url);
  }
 });
@@ -1621,9 +1625,9 @@ test("Upgraded trilingual educational guides show the same independent sources t
 
 test("Teaching team section renders in all three languages with privacy-safe content", async () => {
   const content = {
-    en: { label: "TEACHING TEAM", title: "A structured teaching team, documented and reviewed" },
-    fa: { label: "دتیم آموزش", title: "تیمی آموزشی منظم، مستند و بررسی‌شده" },
-    ps: { label: "د زدکړې ډله", title: "منظم، مستند او بیا کتلې زدکړې ډله" }
+    en: { label: "Teaching team", title: "Learn with a dedicated teaching team" },
+    fa: { label: "تیم آموزشی", title: "آموزش هدفمند با همکاری استادان" },
+    ps: { label: "ښوونیز ټیم", title: "د استادانو په همکارۍ هدفمنه زده‌کړه" }
   };
   for (const [locale, expected] of Object.entries(content)) {
     const prefix = locale === "en" ? "" : "/" + locale;
@@ -1637,11 +1641,11 @@ test("Teaching team section renders in all three languages with privacy-safe con
     assert.ok(html.includes(expected.title), url + " missing title");
     // Privacy-safe: no personal names or credentials published
     assert.ok(!/@[a-z0-9.-]+\.[a-z]{2,}/i.test(html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || ""), url + " teaching team section exposes email");
-    // Standard title present in all languages
-    const standardText = locale === "en" ? "Qualification and review standard"
-      : locale === "fa" ? "معیار سوابق و بررسی"
-      : "د وړتیاوو او بیاکتو معیار";
-    assert.ok(html.includes(standardText), url + " missing standard title");
+    const section = html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || "";
+    assert.equal((section.match(/<article class="journey-step">/g)||[]).length,2,url);
+    assert.equal((section.match(/class="journey-grid"/g)||[]).length,1,url);
+    assert.ok(section.includes('href="'+prefix+'/admissions/"'),url);
+    assert.doesNotMatch(section,/دتیم آموزش|گاهندگان|چطوری با هم کار می‌کنند|Qualification and review standard/,url);
   }
 });
 
@@ -1656,7 +1660,7 @@ test("Teaching team section does not fabricate individual faculty names or crede
     const section = html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || "";
     assert.ok(section, url + " no teaching team section");
     // Must mention consent for publishing personal details
-    const consent = section.match(/consent|رضایت|موافق/i);
+    const consent = section.match(/explicit written consent|رضایت کتبی|لیکلې موافقې/i);
     assert.ok(consent, url + " teaching team must mention consent for publishing personal details");
     // Must not contain fabricated degree claims like "PhD" or "Master's in" for specific people
     assert.doesNotMatch(section, /PhD|Ph\.D|Doctorate|Master's in [A-Z]/i, url + " fabricated individual credentials");

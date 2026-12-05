@@ -724,67 +724,61 @@ function v2StudentAchievements(locale){
  return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.note)+'</p><p><a href="'+V2_SOCIAL.facebook+'">'+v2T(c.social)+'</a> · <a href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+'</a></p></div></section>';
 }
 const V2_TEACHING_TEAM={
- "en":{
-  "label":"TEACHING TEAM",
-  "title":"A structured teaching team, documented and reviewed",
-  "intro":"The TOEFL House teaches with a team-taught model across every program. Instructors are assigned by program and subject area, and their qualifications and teaching assignments are reviewed by the institute before classes begin.",
-  "facts":[
-   ["2 instructors","General English core + speaking"],
-   ["3 instructors","Academic English reading, listening, writing"],
-   ["Reviewed","Qualifications confirmed before class"]
+ "en": {
+  "label": "Teaching team",
+  "title": "Learn with a dedicated teaching team",
+  "intro": "Our teaching model brings complementary language skills together in each program.",
+  "facts": [
+   [
+    "General English",
+    "Two instructors: core lessons and dedicated speaking practice."
+   ],
+   [
+    "Academic English",
+    "Three instructors covering reading, listening, speaking and writing."
+   ]
   ],
-  "standardTitle":"Qualification and review standard",
-  "standardBody":"Each instructor's qualifications, subject assignment and class schedule are confirmed by the institute before registration. The institute does not publish personal credentials, names or biographical details without the instructor's explicit written consent. This protects instructor privacy while keeping the teaching structure transparent for learners.",
-  "teamTitle":"How the team works together",
-  "teamPoints":[
-   "General English classes are co-taught by two instructors: one leads the core Got it! syllabus and the other leads the dedicated Speaking chapter.",
-   "Academic English levels are taught by three instructors covering reading, listening, speaking and writing.",
-   "Admissions confirms the current instructors, their availability and the class timetable before enrollment."
-  ],
-  "cta":"Confirm current instructors with admissions"
+  "policy": "The institute reviews qualifications before classes begin and publishes personal details only with explicit written consent.",
+  "cta": "Ask about your class"
  },
- "fa":{
-  "label":"دتیم آموزش",
-  "title":"تیمی آموزشی منظم، مستند و بررسی‌شده",
-  "intro":"تافل هوس در هر برنامه با مدل تدریس تیمی استفاده می‌کند. استادان بر اساس برنامه و حوزه درس تعیین می‌شوند و پیش از شروع کلاس، سوابق و تدریس آن‌ها توسط مؤسسه بررسی می‌شود.",
-  "facts":[
-   ["۲ استاد","انگلیسی عمومی و مکالمه"],
-   ["۳ استاد","خواندن، شنیداری، گفت‌وگو و نگارش انگلیسی اکادمیک"],
-   ["بررسی‌شده","سوابق پیش از کلاس تأیید می‌شود"]
+ "fa": {
+  "label": "تیم آموزشی",
+  "title": "آموزش هدفمند با همکاری استادان",
+  "intro": "در تافل هوس، استادان بخش‌های مکمل هر برنامۀ آموزشی را تدریس می‌کنند تا شاگردان مهارت‌های زبان انگلیسی را به‌صورت منظم تقویت کنند.",
+  "facts": [
+   [
+    "انگلیسی عمومی",
+    "دو استاد برای درس‌های اصلی و تمرین اختصاصی مکالمه."
+   ],
+   [
+    "انگلیسی اکادمیک",
+    "سه استاد برای تقویت مهارت‌های خواندن، شنیدن، مکالمه و نگارش."
+   ]
   ],
-  "standardTitle":"معیار سوابق و بررسی",
-  "standardBody":"سوابق، تخصیص درس و برنامه کلاس هر استاد پیش از ثبت‌نام توسط مؤسسه تأیید می‌شود. مؤسسه بدون رضایت کتبی استاد، اطلاعات شخصی، نام یا سوابق او را منتشر نمی‌کند. این حریم خصوصی استادان را حفظ می‌کند و هم‌زمان ساختار آموزش برای گاهندگان شفاف نگه می‌دارد.",
-  "teamTitle":"چطوری با هم کار می‌کنند",
-  "teamPoints":[
-   "کلاس‌های انگلیسی عمومی با دو استاد تدریس می‌شود: یکی برای بخش اصلی Got it! و دیگری برای بخش مکالمه.",
-   "سطوح انگلیسی اکادمیک با سه استاد در بخش‌های خواندن، شنیداری، گفت‌وگو و نگارش تدریس می‌شود.",
-   "قبل از ثبت‌نام، متصدی پذیرش استادان موجود، ظرفیت و برنامه کلاس را تأیید می‌کند."
-  ],
-  "cta":"استادان موجود را با متصدی پذیرش تأیید کنید"
+  "policy": "مؤسسه سوابق استادان را پیش از آغاز صنف‌ها بررسی می‌کند و اطلاعات شخصی آنان را تنها با رضایت کتبی منتشر می‌کند.",
+  "cta": "مشاوره دربارۀ صنف‌ها"
  },
- "ps":{
-  "label":"د زدکړې ډله",
-  "title":"منظم، مستند او بیا کتلې زدکړې ډله",
-  "intro":"تافل هوس په هر پروګرام کې د ډله‌ایزې زدکړې بڼه کاروي. استادان د پروګرام او د درس د برخې له مخې ټاکل کېږي او د کلاسي پیل دمخه، د هغوی وړتیاوې او تدریسي دندې د ادارې له خوا بیا کتلې کېږي.",
-  "facts":[
-   ["۲ استاد","عمومي انګلیسي او خبرې"],
-   ["۳ استاد","د اکاډمیکې انګلیسي لوستل، اورېدل، خبرې او لیکل"],
-   ["بیاکتل","وړتیاوې د کلاس دمخه تاییدېږي"]
+ "ps": {
+  "label": "ښوونیز ټیم",
+  "title": "د استادانو په همکارۍ هدفمنه زده‌کړه",
+  "intro": "په تافل هوس کې استادان د هر پروګرام بېلابېلې برخې تدریسوي، څو زده‌کوونکي د انګلیسي ژبې مهارتونه په منظم ډول پیاوړي کړي.",
+  "facts": [
+   [
+    "عمومي انګلیسي",
+    "دوه استادان: یو د اصلي درسونو او بل د خبرو اترو د تمرین لپاره."
+   ],
+   [
+    "اکاډمیکه انګلیسي",
+    "درې استادان د لوستلو، اورېدلو، خبرو او لیکلو مهارتونو لپاره."
+   ]
   ],
-  "standardTitle":"د وړتیاوو او بیاکتو معیار",
-  "standardBody":"د هر استاد وړتیاوې، د درس وراصولي او د کلاسي پروګرام د ادارې له خوا د نوم لیکنې دمخه تاییدېږي. اداره د استاد د لیکلي موافقې پرته، شخصي معلومات، نوم یا د هغه وړتیاوې نه خپروي. دا د استادانو د محرمیت ساتنه کوي او د زده‌کوونکو لپاره د زدکړې ساختار روښانه ساتي.",
-  "teamTitle":"څنګه کار کوي",
-  "teamPoints":[
-   "د عمومي انګلیسي کلاسي د دوو استادانو لخوا ډله‌ایزې زدکړې سره تدریسېږي: یو د Got it! برخو ته او بل د خبرو برخې ته.",
-   "د اکاډمیکې انګلیسي سطحه د دریو استادانو لخوا د لوستل، اورېدل، خبرې او لیکلو په برخو کې تدریسېږي.",
-   "د نوم لیکنې دمخه، د پذیرش متصدي د موجودو استادانو، ظرفیت او د کلاسي پروګرام تایید کوي."
-  ],
-  "cta":"د موجودو استادانو تایید د پذیرش له متصدي سره"
+  "policy": "موسسه د ټولګیو له پیل مخکې د استادانو وړتیاوې ارزوي او شخصي معلومات یې یوازې په لیکلې موافقې خپروي.",
+  "cta": "د ټولګیو په اړه مشوره"
  }
 };
 function v2TeachingTeam(locale){
  const c=V2_TEACHING_TEAM[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([n,t])=>'<article class="journey-step"><h3>'+v2T(n)+'</h3><div class="step-line"></div><p>'+v2T(t)+'</p></article>').join("")+'</div><div class="journey-grid"><article class="journey-step"><h3>'+v2T(c.standardTitle)+'</h3><div class="step-line"></div><p>'+v2T(c.standardBody)+'</p></article></div><div class="journey-grid">'+c.teamPoints.map((p,i)=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+v2T(String(i+1).padStart(2,"0"))+'</span><div class="step-line"></div><p>'+v2T(p)+'</p></article>').join("")+'</div><p><a href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p></div></section>';
+ return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description])=>'<article class="journey-step"><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.policy)+'</p><p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p></div></section>';
 }
 async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});

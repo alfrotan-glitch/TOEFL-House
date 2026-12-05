@@ -51,7 +51,7 @@
       ["/fa/", "fa-AF", "rtl"],
       ["/ps/", "ps-AF", "rtl"]
     ]) {
-      for (const width of [320, 390, 768, 1280]) {
+      for (const width of [320, 375, 390, 768, 1280, 1440]) {
         const ctx = await browser.newContext({ viewport: { width, height: 844 }, bypassCSP: true });
         const page = await ctx.newPage();
         const pageErrors = [];
@@ -72,6 +72,9 @@
           dir: document.documentElement.dir,
           stylesheets: document.querySelectorAll('link[rel="stylesheet"]').length,
           overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+          teamCards: document.querySelectorAll("#teaching-team .journey-step").length,
+          teamColumns: getComputedStyle(document.querySelector("#teaching-team .journey-grid")).gridTemplateColumns.split(" ").length,
+          teamTargetHeight: document.querySelector("#teaching-team .text-link").getBoundingClientRect().height,
           hasHeader: !!document.querySelector("header.site-header"),
           hasFooter: !!document.querySelector("footer.footer"),
           langLinksCount: document.querySelectorAll(".language-links a").length,
@@ -102,6 +105,9 @@
           }));
           assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
         }
+        assert.equal(domCheck.teamCards,2,root+" teaching model cards");
+        assert.equal(domCheck.teamColumns,width<=760?1:2,root+" teaching grid @"+width);
+        assert.ok(domCheck.teamTargetHeight>=44,root+" teaching CTA tap target");
         assert.equal(domCheck.hasHeader, true, root + " missing header");
         assert.equal(domCheck.hasFooter, true, root + " missing footer");
         assert.ok(domCheck.langLinksCount >= 3, root + " missing trilingual language switcher links");
