@@ -98,6 +98,8 @@ jobs:
           ln -sfn /tmp/toefl-accessibility /tmp/toefl-dari-browser
           npm install --prefix /tmp/toefl-lighthouse --no-save lighthouse@13.6.0 chrome-launcher@1.2.0 --silent
       - name: Compile candidate and baseline preview servers, verify 81 routes, browser UX, WCAG AA & Lighthouse
+        env:
+          TOEFL_BASELINE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'refs/heads/main' }}
         run: |
           run_gate() {
             local label="$1"
@@ -119,8 +121,8 @@ jobs:
           PORT=8788 node cloudflare/site-v2/preview-server.mjs > /tmp/cand-server.log 2>&1 &
           CAND_PID=$!
 
-          git fetch origin main:refs/remotes/origin/main --depth=1
-          git worktree add --detach /tmp/baseline-main refs/remotes/origin/main
+          git fetch --depth=1 origin "$TOEFL_BASELINE_REF"
+          git worktree add --detach /tmp/baseline-main FETCH_HEAD
           cp cloudflare/site-v2/preview-server.mjs /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs
           (cd /tmp/baseline-main && node cloudflare/site-v2/build.mjs)
           PORT=8789 node /tmp/baseline-main/cloudflare/site-v2/preview-server.mjs > /tmp/base-server.log 2>&1 &
