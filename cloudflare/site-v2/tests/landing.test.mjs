@@ -1596,6 +1596,10 @@ test("all 81 canonical public pages have parseable linked data and stable instit
    assert.equal(article.publisher["@id"],origin+"/#organization");
    assert.equal(article.isPartOf["@id"],origin+"/#website");
   }
+  // Excellence X: targeted leak/known-copy smoke checks on rendered public routes.
+  assert.doesNotMatch(html,/دتیم آموزش|گاهندگان|چطوری با هم کار می‌کنند|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bghp_[A-Za-z0-9]{30,}\b/i,url+" known copy or credential marker");
+  const visible=html.replace(/<!--[\s\S]*?-->|<style\b[^>]*>[\s\S]*?<\/style>|<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<[^>]+>/g," ");
+  assert.doesNotMatch(visible,/\b(?:system prompt|developer message|as an ai language model|lorem ipsum|do not publish|internal use only)\b|پرامپت سیستم|دستورالعمل سیستم|برای انتشار نیست/i,url+" internal text marker");
   assert.ok(!JSON.stringify(nodes).includes("the-toefl-house.pages.dev"),url);
  }
 });
