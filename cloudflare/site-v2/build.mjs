@@ -8,9 +8,7 @@ let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
 function compactStatic(source,name){
  const pattern=name==="V2_COPY"?/const V2_COPY=(\{[\s\S]*?\n\});/:
-  name==="V2_SEMESTER"?/const V2_SEMESTER=(\{[\s\S]*?\n\});/:
-  name==="V2_STUDY_DATA"?/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/:
-  /const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/;
+  /const V2_SEMESTER=(\{[\s\S]*?\n\});/;
  if(!pattern.test(source))throw Error("Static source shape moved: "+name);
  return source.replace(pattern,(_,json)=>{
   const normalized=name==="V2_COPY"?json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'):json;
@@ -37,10 +35,8 @@ let _v2CssMem,_v2EditionCssMem;
 `;
 const landing=compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
-const generalEnglishRaw=compactStatic(await readFile(join(here,"general-english.mjs"),"utf8"),"V2_GENERAL_ENGLISH");
-const generalEnglish=gzipStaticJson(generalEnglishRaw,/^const V2_GENERAL_ENGLISH=(\{[^\n]*\});$/m,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
-const studyToolsRaw=compactStatic(await readFile(join(here,"study-tools.mjs"),"utf8"),"V2_STUDY_DATA");
-const studyTools=gzipStaticJson(studyToolsRaw,/^const V2_STUDY_DATA=(\{[^\n]*\});$/m,"V2_STUDY_DATA_GZIP",null);
+const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
+const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
 const llmsManifest=await readFile(join(here,"llms-manifest.mjs"),"utf8");
 const guideSource=await readFile(join(here,"guides.mjs"),"utf8");
 const guideContent=JSON.parse(await readFile(join(here,"content/guides.json"),"utf8"));
