@@ -154,10 +154,11 @@ function thHarden(request,response){
  let path;
  try{path=decodeURIComponent(url.pathname).toLowerCase().replace(/\/+/g,"/").replace(/^\/(?:en|fa|ps)(?=\/|$)/,"")||"/"}catch{path="/api"}
  const sensitive=/^\/(?:api|admin|cms|owner|login|logout|register|registration|admissions|placement-test|account|dashboard|students?|tools|media)(?:\/|$)/.test(path);
- const versioned=/^\/__th\/v2\/(?:site\.css|site\.js|editorial\.css|mini-practice\.js|study-tools\.js|brand\.webp)$/.test(path)&&/^\?v=[a-f0-9]{12}$/.test(url.search);
+ const versioned=/^\/__th\/v2\/(?:site\.css|site\.js|editorial\.css|mini-practice\.js|study-tools\.js|brand\.webp)$/.test(path)&&/^\?v=[a-zA-Z0-9_-]{1,64}$/.test(url.search);
+ const publicCampus=CAMPUS_PUBLIC_PATHS.has(url.pathname)&&response.status===200&&/^image\/webp\b/i.test(h.get("Content-Type")||"");
  if(!h.has("X-Content-Type-Options"))h.set("X-Content-Type-Options","nosniff");
  if(!h.has("Referrer-Policy"))h.set("Referrer-Policy","strict-origin-when-cross-origin");
- if(sensitive||!["GET","HEAD"].includes(request.method)||request.headers.has("Authorization")||request.headers.has("Cookie")||h.has("Set-Cookie")||response.status>=400||(url.search&&!versioned)){
+ if(sensitive||!["GET","HEAD"].includes(request.method)||(!publicCampus&&(request.headers.has("Authorization")||request.headers.has("Cookie")))||h.has("Set-Cookie")||response.status>=400||(url.search&&!versioned&&!publicCampus)){
   const cc=h.get("Cache-Control")||"";
   if(!/\bno-store\b/i.test(cc)||/\b(?:public|s-maxage)\b/i.test(cc))h.set("Cache-Control","private, no-store");
   for(const n of ["CDN-Cache-Control","Cloudflare-CDN-Cache-Control","Surrogate-Control","Expires"])h.delete(n);
