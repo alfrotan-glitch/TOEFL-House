@@ -90,9 +90,31 @@ function v2LibraryPaths(locale,p){
  const sections=groups.map(([id,ids])=>'<div class="learning-path" id="learning-'+id+'"><h3>'+v2T(copy.groups[id][0])+'</h3><p>'+v2T(copy.groups[id][1])+'</p>'+v2GuideCards(ids,locale,p,'h4')+'</div>').join('');
  return '<section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2><p>'+v2T(copy.intro)+'</p>'+nav+sections+'</section>';
 }
+// Guide discovery metadata, shared by cards and article pages.
+const V2_GUIDE_TOPIC={
+ en:{start:"Getting started",skills:"Language skills",academic:"Academic & TOEFL",life:"Everyday & career",book:"Textbook guide",minutes:"min read",fallback:"Learning guide"},
+ fa:{start:"آغاز یادگیری",skills:"مهارت‌های زبانی",academic:"اکادمیک و تافل",life:"زندگی و کار",book:"رهنمود کتاب",minutes:"دقیقۀ مطالعه",fallback:"رهنمود آموزشی"},
+ ps:{start:"د زده‌کړې پیل",skills:"د ژبې مهارتونه",academic:"اکاډمیک او تافل",life:"ورځنی ژوند او کار",book:"د کتاب لارښود",minutes:"دقیقې لوستل",fallback:"ښوونیز لارښود"}
+};
+function v2GuideWordCount(item){
+ const strings=[String(item.intro??"").slice(0,900),...(item.sections||[]).flatMap(s=>[String(s.heading??"").slice(0,180),...(s.paragraphs||[]).map(x=>String(x).slice(0,900)),...(s.bullets||[]).map(x=>String(x).slice(0,360))])];
+ return (strings.join(" ").match(/[\p{L}\p{N}]+(?:[\u200c\u200d'’\-][\p{L}\p{N}]+)*/gu)||[]).length;
+}
+function v2GuideMeta(id,locale,item){
+ const labels=V2_GUIDE_TOPIC[locale]||V2_GUIDE_TOPIC.en;
+ const topic=V2_BOOK_SLUGS.includes(id)?"book":Object.keys(V2_LEARNING_PATHS).find(k=>V2_LEARNING_PATHS[k].includes(id));
+ const count=v2GuideWordCount(item),minutes=Math.max(1,Math.ceil(count/180));
+ const formatted=new Intl.NumberFormat(locale==="fa"?"fa-AF":locale==="ps"?"ps-AF":"en").format(minutes);
+ return '<span class="th-guide-meta"><span class="th-guide-topic">'+v2T(labels[topic]||labels.fallback)+'</span>'+(count?'<span class="th-guide-time">'+v2T("~"+formatted+" "+labels.minutes)+'</span>':'')+'</span>';
+}
+function v2GuideCollectionSchema(locale,p,canon){
+ const ids=[...Object.values(V2_LEARNING_PATHS).flat(),...V2_BOOK_SLUGS];
+ if(new Set(ids).size!==ids.length||ids.length!==V2_GUIDE_SLUGS.length||ids.some(id=>!V2_GUIDE_SLUGS.includes(id)||!V2_GUIDE_DATA[locale][id]))throw Error("Invalid guide collection");
+ return {"@type":"ItemList","@id":canon+"#guide-list","numberOfItems":ids.length,"itemListElement":ids.map((id,i)=>({"@type":"ListItem","position":i+1,"url":V2_ORIGIN+p+"guides/"+id+"/","name":V2_BOOK_NAMES[id]||V2_GUIDE_DATA[locale][id].title}))};
+}
 function v2GuideCards(ids,locale,p,heading='h3'){
  const ui=V2_GUIDE_UI[locale];
- return '<div class="growth-card-grid">'+ids.map(id=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?v2T(card.publisher):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small><'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
+ return '<div class="growth-card-grid">'+ids.map(id=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?v2T(card.publisher):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small>'+v2GuideMeta(id,locale,card)+'<'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
 }
 async function renderGuide(request,env,locale,slug){
  if(slug&&!V2_GUIDE_SLUGS.includes(slug))return null;
@@ -106,6 +128,8 @@ async function renderGuide(request,env,locale,slug){
  record["@id"]=canon+(isArticle?"#article":"#webpage");
  record.isPartOf={"@id":V2_ORIGIN+"/#website"};
  if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon};if(V2_GUIDE_REFERENCES[slug])record.citation=V2_GUIDE_REFERENCES[slug].map(([,url])=>url);}
+ if(isArticle){const count=v2GuideWordCount(item);if(count)record.wordCount=count;}
+ else record.mainEntity=v2GuideCollectionSchema(locale,p,canon);
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};
  if(isArticle)breadcrumbs.itemListElement.push({"@type":"ListItem","position":3,"name":title,"item":canon});
  const top=v2SubpageHead(locale,route,title+" | The TOEFL House",description,[record,breadcrumbs]).replace("</head>",v2EditorialStyles()+"</head>");
@@ -137,7 +161,7 @@ async function renderGuide(request,env,locale,slug){
   const advisorHtml=await v2PathwayAdvisor(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>';
   body=v2LibraryPaths(locale,p)+'<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section>'+advisorHtml;
  }
- const page=top+'<main id="main" class="editorial-guides"><section class="guide-hero"><div class="shell">'+crumb+'<p class="eyebrow">'+v2T(ui.section)+'</p><h1>'+v2GuideText(displayTitle,locale)+'</h1><p>'+v2GuideText(description,locale)+'</p></div></section><section class="guide-body"><div class="shell">'+body+'</div></section></main>'+v2Footer(site,locale,cms);
+ const page=top+'<main id="main" class="editorial-guides"><section class="guide-hero"><div class="shell">'+crumb+'<p class="eyebrow">'+v2T(ui.section)+'</p><h1>'+v2GuideText(displayTitle,locale)+'</h1>'+(isArticle?v2GuideMeta(slug,locale,item):'')+'<p>'+v2GuideText(description,locale)+'</p></div></section><section class="guide-body"><div class="shell">'+body+'</div></section></main>'+v2Footer(site,locale,cms);
  return v2SubpageResponse(request,page,locale);
 }
 

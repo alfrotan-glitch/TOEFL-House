@@ -159,3 +159,10 @@ html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
 .home-paths .goal-finder-links, .home-paths .goal-finder-links a { min-width: 0; max-width: 100%; }
 .home-paths .goal-finder-links a .home-path-label { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .home-paths .goal-finder-links a > [aria-hidden="true"] { flex: 0 0 auto; }
+
+/* Guide topic and estimated reading time; bundled with the existing stylesheet. */
+.editorial-guides .th-guide-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.85rem;line-height:1.65;margin-block:.25rem .65rem;color:var(--muted)}
+.editorial-guides .th-guide-topic{background:var(--sage);color:var(--red-dark);border-radius:6px;padding:3px 9px;font-weight:700}
+.editorial-guides .th-guide-time{font-variant-numeric:tabular-nums}
+.editorial-guides .growth-card{min-width:0;overflow-wrap:anywhere}
+.editorial-guides .growth-card:focus-visible{outline-offset:4px}
