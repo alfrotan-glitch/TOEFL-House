@@ -35,26 +35,26 @@ const V2_MEDIA_KIT_COPY=Object.freeze({
         "body":[
           "انگلیسی عمومی: Pre-Starter (۱ ماه، ۵۰۰ افغانی) تا پنج سطح، Oxford Got it!، دو استاد.",
           "انگلیسی آکادمیک (EAP): چهار سطح (هر سطح دو ماه)، ACTIVE Skills، Contemporary Topics، Longman Writing، سه استاد.",
-          "تافل iBT: چمتووالی چهار ماهه ساختار ETS ۲۰۲۶. مکالمه ویژه: سمستر دوماهه، مواد Master Speaking.",
+          "تافل iBT: آمادگی چهارماهه مطابق ساختار ۲۰۲۶. مکالمه ویژه: سمستر دوماهه، مواد Master Speaking.",
           "نگارش مسلکی: دوره دوماهه ایمیل، مقاله، رزومه، SOP. تربیهٔ استاد: دوره دوماهه روش‌شناسی، micro-teaching."
         ]}
     ]
   },
   "ps":{
-    "eyebrow":"اسناد بنسټیزه",
+    "eyebrow":"د موسسې معلومات",
     "title":"تافل هوس — د رسنیو اسناد",
-    "intro":"د خبریالانو او مرجع سیستمونو لپاره د تایید شوي بنسټیزه معلومات. د پذیرش سره تایید کړئ.",
+    "intro":"د خبریالانو لپاره د موسسې معلومات. د خپرولو مخکې یې له نوم‌لیکنې څانګې سره تایید کړئ.",
     "sections":[
       {"id":"identity","eyebrow":"پېژندنه","title":"د موسسې پېژندنه",
         "body":[
-          "تافل هوس (The TOEFL House) د انګلیسي ژبې د بشپړ زده‌کړې موسسه ده چې په کابل کې د دشت برچي په سیمه کې د ۲۰۱۳ کال په اوږدو کې جوړه شوي ده او پیل‌های انګلیسي، عمومي انګلیسي، ځانګړې خبرې، اکاډمیکې انګلیسي (EAP)، مسلکي لیکنې، د ښوونکو روزنه او د TOEFL iBT چمتووالي تدریس کوي."
+          "تافل هوس (The TOEFL House) د انګلیسي ژبې د بشپړ زده‌کړې موسسه ده چې په کابل کې د دشت برچي په سیمه کې په ۲۰۱۳ کال کې جوړه شوې او ابتدایي انګلیسي، عمومي انګلیسي، ځانګړې خبرې، اکاډمیکې انګلیسي (EAP)، مسلکي لیکنې، د ښوونکو روزنه او د TOEFL iBT چمتووالي تدریس کوي."
         ]},
       {"id":"programs","eyebrow":"پروګرامونه","title":"د انګلیسي زده‌کړې لاروچارو",
         "body":[
           "عمومي انګلیسي: Pre-Starter (۱ میاشتې، ۵۰۰ افغانۍ) تر پنځو کچو، Oxford Got it!، د دوه ښوونکو لخوا.",
           "اکاډمیکې انګلیسي (EAP): څلور کچې (هره کچه دوه میاشتې)، ACTIVE Skills، Contemporary Topics، Longman Writing، د دریو ښوونکو لخوا.",
           "TOEFL iBT: د څلورو میاشتو چمتووالی د ETS ۲۰۲۶ سره سم. ځانګړې خبرې: دوه میاشتنی سمستر، مواد Master Speaking.",
-          "مسلکي لیکنه: دوه میاشتنی ایمیل، مقاله، ریزومه، SOP. د ښوونکو روزنه: دوه میاشتنی Methode، micro-teaching."
+          "مسلکي لیکنه: دوه میاشتنی ایمیل، مقاله، ریزومه، SOP. د ښوونکو روزنه: دوه میاشتنی د تدریس میتودونه او عملي تمرین."
         ]}
     ]
   }
@@ -74,7 +74,7 @@ async function v2MediaKit(locale){
   ]}
  ];
  const head=v2SubpageHead(locale,route,v2T(data.title,200)+" | The TOEFL House",v2T(data.intro,400),schema);
- return head+'<main id="main" class="media-kit-page"><section class="media-kit-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+prefix+'">'+v2T(c2.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(data.eyebrow)+'</span></nav><p class="eyebrow">'+v2T(data.eyebrow)+'</p><h1>'+v2T(data.title)+'</h1><p class="media-kit-intro">'+v2T(data.intro)+'</p><div class="detail-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(V2_DETAIL_LABELS[locale].start)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(V2_DETAIL_LABELS[locale].whatsapp)+'</a></div></div></section>'+sectionsHtml+'<section class="final-cta"><div class="shell final-inner"><div><p class="eyebrow">'+v2T(c2.finalEyebrow)+'</p><h2>'+v2T(c2.finalTitle)+'</h2><p>'+v2T(c2.finalText)+'</p></div><a class="button button-white" href="'+prefix+'admissions/">'+v2T(c2.finalCta)+' <span aria-hidden="true">↗</span></a></div></section></main>'+v2Footer(c2,locale,undefined);
+ return head+'<main id="main" class="media-kit-page"><section class="media-kit-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+prefix+'">'+v2T(c2.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(data.eyebrow)+'</span></nav><p class="eyebrow">'+v2T(data.eyebrow)+'</p><h1>'+v2T(data.title)+'</h1><p class="media-kit-intro">'+v2T(data.intro)+'</p><div class="detail-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(V2_DETAIL_LABELS[locale].start)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(V2_DETAIL_LABELS[locale].whatsapp)+'</a></div></div></section>'+sectionsHtml+'</main>'+v2Footer(c2,locale,undefined);
 }
 
 async function v2MediaKitPage(request,env,locale){
