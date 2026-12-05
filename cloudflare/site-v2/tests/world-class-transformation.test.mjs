@@ -503,3 +503,28 @@ test("Beginner messaging is actionable, factual and does not imply a compulsory 
  const full=await (await worker.fetch(new Request(origin+"/llms-full.txt"),env())).text();
  assert.match(full,/Completing every program is not a prerequisite/);
 });
+
+test("Guide discovery metadata matches all 17 visible guide links in every locale",async()=>{
+ const ids=["english-for-beginners","english-courses-kabul","daily-english-study-plan","learn-english-online","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","academic-reading-writing","toefl-ibt-2026","everyday-english-conversation","english-job-interview","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
+ const origin="https://toeflhouse.com";
+ const records=html=>[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>[JSON.parse(m[1])].flat());
+ for(const prefix of ["/","/fa/","/ps/"]){
+  const hub=await worker.fetch(new Request(origin+prefix+"guides/"),env());
+  assert.equal(hub.status,200);
+  const html=await hub.text(),record=records(html).find(x=>x["@type"]==="CollectionPage");
+  assert.equal(record.mainEntity["@type"],"ItemList");
+  assert.equal(record.mainEntity.numberOfItems,ids.length);
+  assert.deepEqual(record.mainEntity.itemListElement.map(x=>x.url),ids.map(id=>origin+prefix+"guides/"+id+"/"));
+  assert.deepEqual(record.mainEntity.itemListElement.map(x=>x.position),ids.map((_,i)=>i+1));
+  assert.equal((html.match(/class="th-guide-time"/g)||[]).length,ids.length);
+  for(const id of ids){
+   assert.ok(html.includes('href="'+prefix+'guides/'+id+'/"'));
+   const res=await worker.fetch(new Request(origin+prefix+"guides/"+id+"/"),env());
+   assert.equal(res.status,200);
+   const page=await res.text(),article=records(page).find(x=>x["@type"]==="Article");
+   assert.ok(Number.isInteger(article.wordCount)&&article.wordCount>0,id);
+   assert.match(page,/<h1>[\s\S]*?<\/h1><span class="th-guide-meta">/);
+   assert.ok(records(page).some(x=>x["@type"]==="BreadcrumbList"));
+  }
+ }
+});
