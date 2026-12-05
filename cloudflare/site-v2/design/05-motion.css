@@ -1,0 +1,21 @@
+@media(prefers-reduced-motion:no-preference){
+ @keyframes th-v3-rise{from{transform:translateY(12px)}to{transform:translateY(0)}}
+ @keyframes th-v3-frame{from{transform:scale(1.025)}to{transform:scale(1)}}
+ .home-editorial .hero h1,.detail-page .detail-intro h1,.editorial-guides .guide-hero h1{animation:th-v3-rise var(--th-motion-entry) var(--th-motion-ease) both}
+ .home-editorial .hero h1 span{animation:th-v3-rise 740ms var(--th-motion-ease) both}
+ .home-editorial .photo-frame>img{animation:th-v3-frame 900ms var(--th-motion-ease) both}
+ .home-editorial .button:active{transform:translateY(1px)}
+ @media(hover:hover) and (pointer:fine){
+  .home-editorial .course-card,.growth-card{transition:transform var(--th-motion-ui) var(--th-motion-ease),border-color var(--th-motion-fast),box-shadow var(--th-motion-ui)}
+  .home-editorial .course-card:hover,.growth-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #69091212}
+  .home-editorial .course-mark,.home-editorial .text-link span{transition:transform var(--th-motion-ui) var(--th-motion-ease)}
+  .home-editorial .text-link:hover span{transform:translateY(-2px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .home-editorial :is(.hero h1,.hero h1 span,.photo-frame>img,.button,.course-card,.course-mark,.text-link span,.semester-hero-pill),.growth-card,.detail-page .detail-intro h1,.editorial-guides .guide-hero h1{animation:none!important;transition:none!important;transform:none!important}
+}
+@media(forced-colors:active){
+ .home-editorial .course-card:focus-within,.home-editorial .growth-card:focus-within{outline-color:Highlight}
+}
+@media(min-width:1000px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.home-editorial .course-card:not(#course-general-english,#course-academic-english):hover{transform:none;box-shadow:none;background:#fff}}

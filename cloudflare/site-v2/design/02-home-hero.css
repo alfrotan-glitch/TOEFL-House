@@ -1,0 +1,26 @@
+.home-editorial .hero{background:#fff}
+.home-editorial .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:clamp(24px,4.5vw,72px);align-items:stretch;background:transparent;border-radius:0;overflow:visible;margin-block:clamp(20px,3vw,44px)}
+.home-editorial .hero-copy{background:transparent;color:var(--th-ink);border:0;min-height:0;padding:clamp(18px,2vw,30px) 0;align-self:center}
+.home-editorial .hero-copy .eyebrow-hero{color:var(--red-dark);margin-block-end:22px}
+.home-editorial .hero h1{font-size:clamp(42px,5vw,74px);font-weight:850;line-height:1.04;letter-spacing:-.052em;text-wrap:balance;margin-block:0 22px;color:var(--th-ink)}
+.home-editorial .hero h1 span{color:var(--red-dark);display:block}
+html[dir=rtl] .home-editorial .hero h1{font-size:clamp(36px,4.8vw,70px);letter-spacing:0;line-height:1.4}
+.home-editorial .hero-lead{color:#424247;max-width:55ch;font-size:clamp(15px,1.3vw,18px);line-height:1.85;margin-block-end:24px}
+.home-editorial .hero-actions{gap:10px}
+.home-editorial .hero-actions .button-primary{background:var(--red-dark);color:#fff;box-shadow:none}
+.home-editorial .hero-actions .button-quiet{background:transparent;color:var(--red-dark);border:1px solid var(--red-dark)}
+.home-editorial .hero-actions .button-primary:hover{background:var(--ink);color:#fff}
+.home-editorial .hero-actions .button-quiet:hover{background:#fff;color:var(--red-dark)}
+.home-editorial .hero-actions .button{border-radius:8px;min-height:52px}
+.home-editorial .hero a:focus-visible{outline-color:var(--red-dark)}
+.home-editorial .semester-hero-pill{margin:20px 0 0;border-color:var(--th-border);background:#fff;color:var(--red-dark);min-height:44px}
+.home-editorial .hero-fine{color:#55555b;border-color:var(--th-border);margin-top:16px;padding-top:12px}
+.home-editorial .hero-fine span{color:var(--red-dark)}
+.home-editorial .hero-art{position:relative;background:var(--red-dark);border-radius:var(--th-card-radius);overflow:hidden;min-width:0;min-height:clamp(340px,36vw,520px)}
+.home-editorial .photo-frame{min-height:0;flex:1;background:#f4f2f1}
+.home-editorial .photo-frame>img{object-position:center}
+.home-editorial .photo-label{background:#242427;color:#fff;padding:18px 22px}
+.home-editorial .photo-side{background:var(--red-dark);color:#fff;padding:12px 22px;min-height:42px}
+.home-editorial .stats-wrap{border-block:1px solid var(--th-border)}
+.home-editorial .stats-wrap>.shell{min-height:132px;gap:clamp(18px,4vw,54px)}
+.home-editorial .stat-item strong{color:var(--red-dark);font-size:clamp(28px,3vw,46px);font-variant-numeric:tabular-nums}

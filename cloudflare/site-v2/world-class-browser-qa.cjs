@@ -105,6 +105,10 @@
           }));
           assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
         }
+        const catalogLayout=await page.evaluate(()=>{const cards=[...document.querySelectorAll(".courses-grid .course-card")];return cards.map(c=>({width:c.getBoundingClientRect().width,columns:getComputedStyle(c).gridTemplateColumns.split(" ").length,links:c.querySelectorAll(".course-bottom a[href]").length}));});
+        assert.equal(catalogLayout.length,6,root+" six program cards");
+        assert.ok(catalogLayout.every(c=>c.links===1&&c.width>0),root+" program links and geometry");
+        if(width>=1000){assert.ok(catalogLayout.slice(2).every(c=>c.columns===4&&c.width>catalogLayout[0].width*1.8),root+" V5 wide editorial rows @"+width);}
         assert.equal(domCheck.teamCards,2,root+" teaching model cards");
         assert.equal(domCheck.teamColumns,width<=760?1:2,root+" teaching grid @"+width);
         assert.ok(domCheck.teamTargetHeight>=44,root+" teaching CTA tap target");
@@ -351,6 +355,66 @@
       summary.pageTemplatesChecked++;
       summary.axeAuditsPassed++;
       await ctx.close();
+    }
+
+    // V3: exercise every canonical route at each required device width with scripts enabled.
+    if (!isCanonicalLive) {
+      const sitemap = await fetch(base + "/sitemap.xml", {signal: AbortSignal.timeout(15000)});
+      assert.equal(sitemap.status,200);
+      const routes=[...new Set([...((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g))].map(m=>new URL(m[1]).pathname))];
+      assert.equal(routes.length,81,"canonical route inventory");
+      const failures=[];
+      let checked=0;
+      for(const width of [320,375,768,1440]){
+        const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+        // Reuse browser/cache across public pages, without submitting forms.
+        const page=await ctx.newPage();
+        let errors=[];
+        page.on("pageerror",e=>errors.push(String(e)));
+        try{
+          for(const route of routes){
+            errors=[];
+            try{
+              const r=await page.goto(base+route,{waitUntil:"domcontentloaded",timeout:20000});
+              await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+              const data=await page.evaluate(()=>{
+                const h=document.querySelector("h1"),style=h&&getComputedStyle(h);
+                return {overflow:document.documentElement.scrollWidth>innerWidth+2,
+                  scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll("h1").length,
+                  dir:document.documentElement.dir,stylesheets:document.querySelectorAll('link[rel="stylesheet"]').length,
+                  animation:style?.animationName,header:!!document.querySelector("header.site-header"),
+                  footer:!!document.querySelector("footer.footer")};
+              });
+              assert.equal(r.status(),200);
+              assert.equal(data.h1,1);
+              assert.equal(data.stylesheets,1);
+              assert.equal(data.dir,/^\/(?:fa|ps)\//.test(route)?"rtl":"ltr");
+              assert.ok(data.header&&data.footer);
+              assert.equal(data.overflow,false,"horizontal overflow: "+data.scrollWidth);
+              assert.equal(data.animation,"none","reduced-motion H1 animation");
+              assert.deepEqual(errors,[]);
+              checked++;
+            }catch(e){failures.push({route,width,error:String(e).slice(0,350)});}
+          }
+        }finally{await ctx.close();}
+      }
+      console.log(JSON.stringify({v3AllRoutes:checked,v3Failures:failures}));
+      assert.deepEqual(failures,[],"V3 all-route browser matrix");
+      assert.equal(checked,324);
+      summary.v3RouteViewportChecks=checked;
+      // Observe the actual animated homepage in each locale, then reduce motion.
+      const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+      try{
+        const page=await ctx.newPage();
+        for(const route of ["/","/fa/","/ps/"]){
+          await page.emulateMedia({reducedMotion:"no-preference"});
+          await page.goto(base+route,{waitUntil:"domcontentloaded"});
+          const motion=()=>page.evaluate(()=>({title:getComputedStyle(document.querySelector(".hero h1")).animationName,photo:getComputedStyle(document.querySelector(".photo-frame>img")).animationName}));
+          assert.deepEqual(await motion(),{title:"th-v3-rise",photo:"th-v3-frame"});
+          await page.emulateMedia({reducedMotion:"reduce"});
+          assert.deepEqual(await motion(),{title:"none",photo:"none"});
+        }
+      }finally{await ctx.close();}
     }
 
     if (!isCanonicalLive) {

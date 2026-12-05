@@ -1,0 +1,37 @@
+.home-editorial .home-paths{padding-block-start:24px}
+.home-editorial .home-paths .goal-finder{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin-block-end:28px}
+.home-editorial .home-paths .goal-finder-links a{border-color:var(--th-border);border-radius:8px;min-height:72px}
+.home-editorial .programs-section{background:var(--th-ivory)}
+.home-editorial .programs-section .goal-finder{border:0;border-block:1px solid var(--th-border);border-radius:0;background:transparent;padding:14px 0;box-shadow:none}
+.home-editorial .courses-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.home-editorial .course-card{grid-column:span 6;min-height:0;min-width:0;padding:clamp(16px,2vw,28px);border:1px solid var(--th-border);border-radius:var(--th-card-radius);box-shadow:none;overflow-wrap:anywhere}
+.home-editorial #course-general-english,.home-editorial #course-academic-english{grid-column:span 6;min-height:248px;padding:clamp(24px,3vw,40px)}
+.home-editorial #course-general-english{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+.home-editorial #course-general-english :is(h3,.course-copy,.course-bottom small,.course-bottom strong,.course-bottom a){color:#fff}
+.home-editorial #course-general-english .course-bottom{border-color:#ffffff50}
+.home-editorial #course-general-english .course-number{background:#fff;color:var(--red-dark)}
+.home-editorial #course-general-english .course-mark{color:#fff;border-color:#ffffff80;background:transparent}
+.home-editorial #course-general-english:focus-within{outline-offset:4px}
+.home-editorial #course-academic-english{background:#fff;border-block-start:3px solid var(--red-dark)}
+.home-editorial #course-toefl-preparation{border-color:var(--red-dark)}
+.home-editorial .course-top{margin-block-end:18px}
+.home-editorial .course-number{width:48px;height:48px;border-radius:9px}
+.home-editorial .course-card h3{font-size:clamp(20px,2vw,27px);line-height:1.35;letter-spacing:-.02em}
+html[dir=rtl] .home-editorial .course-card h3{letter-spacing:0;line-height:1.55}
+.home-editorial :is(#course-general-english,#course-academic-english) h3{font-size:clamp(28px,3.2vw,42px)}
+.home-editorial .course-copy{max-width:52ch;margin-block-end:18px}
+.home-editorial .course-bottom{gap:10px;padding-top:10px;align-items:center;flex-wrap:wrap}
+.home-editorial .course-bottom a,.home-editorial .text-link{min-height:44px}
+.home-editorial .course-card:focus-within,.home-editorial .growth-card:focus-within{outline:3px solid var(--red-dark);outline-offset:3px}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-content:start;border-radius:8px}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) .course-top{grid-column:1;grid-row:1 / span 2;display:block;margin:0}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) .course-mark{display:none}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) :is(h3,.course-copy,.course-bottom){grid-column:2}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) .course-bottom{align-self:end}
+@media(min-width:1000px){
+.home-editorial .course-card:not(#course-general-english,#course-academic-english){grid-column:1/-1;grid-template-columns:48px minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:24px;border:0;border-block-end:1px solid var(--line);border-radius:0;padding:20px 8px;background:transparent}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) .course-top{grid-column:1;grid-row:1}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) h3{grid-column:2;margin:0}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) .course-copy{grid-column:3;margin:0}
+.home-editorial .course-card:not(#course-general-english,#course-academic-english) .course-bottom{grid-column:4;border:0;padding:0;margin:0;align-self:center}
+}
