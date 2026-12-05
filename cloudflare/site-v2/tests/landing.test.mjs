@@ -399,7 +399,10 @@ test("Homepage renders the published seven-shift timetable from CMS in all langu
   const html=await r.text();
   assert.equal((html.match(/id="schedule"/g)||[]).length,1,path+" needs exactly one timetable section");
   assert.equal((html.match(/class="schedule-row/g)||[]).length,7,path+" needs seven shifts");
-  assert.equal((html.match(/class="schedule-popular"/g)||[]).length,4,path+" needs four popular badges (closed shift 7 shows full instead)");
+  assert.equal((html.match(/class="schedule-popular"/g)||[]).length,0,path+" must not display unverified demand badges");
+  assert.equal((html.match(/<bdi dir="auto">/g)||[]).length>=14,true,path+" needs isolated schedule times");
+  assert.match(html,/id="course-general-english" class="course-card course-foundation"/);
+  assert.ok(html.indexOf('class="stats-wrap"')<html.indexOf('id="programs"'),path+" trust section should precede programs");
   assert.equal((html.match(/class="schedule-full"/g)||[]).length,1,path+" needs one closed shift");
   for(const term of terms)assert.ok(html.includes(term),path+" missing "+term);
  }
@@ -1098,7 +1101,9 @@ test("Signature editorial hero preserves accessible actions, true photography an
  assert.match(css,/\.button-primary\{background:var\(--red\);color:#fff\}/);
  assert.match(css,/\.hero a:focus-visible\{outline-color:#fff\}/);
  assert.match(css,/\.hero-grid\{[^}]*background:var\(--red-dark\);border-radius:18px/);
- assert.match(css,/\.course-card\{border:1px solid var\(--line\);border-radius:14px/);
+ assert.match(css,/\.course-card\{border:1px solid var\(--line\);border-block-start:4px solid var\(--line\);border-radius:16px/);
+ assert.match(css,/\.course-foundation\{border-block-start-color:var\(--red\);background:var\(--paper\)\}/);
+ assert.doesNotMatch(css,/\.course-featured\{/);
  assert.match(css,/\.button-primary:active\{transform:translateY\(2px\)/);
  assert.doesNotMatch(css,/animation:hero-caption/);
  for(const root of ["/","/fa/","/ps/"]){
