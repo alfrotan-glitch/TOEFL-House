@@ -682,6 +682,5 @@ html[dir=rtl] .notfound-section h1{line-height:1.55}
 #student-achievements .shell>.section-intro{max-width:none;margin-block:20px;padding:14px;background:var(--sage)}
 #student-achievements .shell>p:last-child a{text-decoration:underline;color:var(--red-dark)}
 @media(max-width:760px){.journey-grid{grid-template-columns:1fr}.online-symbol{width:60px;height:60px}.online-symbol span{font-size:24px}.schedule-table{table-layout:fixed}.schedule-full{white-space:normal}}
-#teaching-team .journey-step:only-child{grid-column:1/-1;border-inline-start:4px solid var(--red)}
 #programs .course-bottom a,#teaching-team .shell>p:last-child a,#learning-habits .shell>.text-link{text-decoration:underline;text-underline-offset:3px}
 html[dir=rtl] .journey-step h3{letter-spacing:0;line-height:1.65}
