@@ -34,7 +34,8 @@ function v2UnpackGzipJson(b64){
 }
 let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
 `;
-const landing=gzipStaticJson(compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY"),/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
+let landing=gzipStaticJson(compactStatic(landingSource,"V2_COPY"),/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
+for(const [name,payload,loader] of [["V2_SEMESTER","V2_SEMESTER_PAYLOAD","v2LoadSemester"],["V2_BORDERS","V2_BORDERS_PAYLOAD","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","V2_ACHIEVEMENT_PAYLOAD","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","V2_TEAM_PAYLOAD","v2LoadTeachingTeam"],["V2_HUB_COPY","V2_HUB_PAYLOAD","v2LoadHubCopy"]])landing=gzipStaticJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),payload,loader);
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
 const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
 const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
@@ -64,7 +65,7 @@ const js=await readFile(join(here,"site.js"),"utf8");
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
 const buildDate=new Date().toISOString().slice(0,10);
 const routeIds=name=>JSON.parse(main.split("\n").find(line=>line.startsWith("const "+name+"=")).slice(("const "+name+"=").length,-1).replace(",...V2_PUBLIC_BOOK_GUIDES",""));
-const revisionRoutes=["/","/admissions/","/guides/",...routeIds("V2_PUBLIC_COURSES").map(id=>"/courses/"+id+"/"),...[...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")].map(id=>"/guides/"+id+"/")].flatMap(route=>["","/fa","/ps"].map(prefix=>prefix+route));
+const revisionRoutes=["/","/admissions/","/guides/","/faculty/","/students/",...routeIds("V2_PUBLIC_COURSES").map(id=>"/courses/"+id+"/"),...[...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")].map(id=>"/guides/"+id+"/")].flatMap(route=>["","/fa","/ps"].map(prefix=>prefix+route));
 const reviewedDates=reviewedRevisions(JSON.parse(await readFile(join(here,"content/seo-revisions.json"),"utf8")),revisionRoutes,buildDate);
 const entry="const thEdgeHandler = {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
@@ -106,6 +107,9 @@ const render=[
 '    if(parts[0]==="guides"&&(parts.length===1||(parts.length===2&&V2_GUIDE_SLUGS.includes(parts[1])))){',
 '      const page=await v2Guides(request,env,routeLocale,parts[1]||null);',
 '      if(page)return v2WebAnalytics(page);',
+'    }',
+'    if(["faculty","students"].includes(parts[0])&&parts.length===1){',
+'      return v2WebAnalytics(await v2InstitutionHub(request,env,routeLocale,parts[0]));',
 '    }',
 '    if(parts[0]==="admissions"&&parts.length===1){',
 '      const page=await v2Detail(request,env,routeLocale,"admissions",null);',

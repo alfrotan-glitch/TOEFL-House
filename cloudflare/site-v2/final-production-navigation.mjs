@@ -23,7 +23,7 @@ const sitemap=await fetch(base+"/sitemap.xml");const xml=await sitemap.text();
 const count=(xml.match(/<loc>/g)||[]).length;
 assert.equal(sitemap.status,200);
 const recovery=new URL(base).hostname==="recovery-final-preview-20261.toeflhouse.pages.dev";
-const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(recovery?39:81));
+const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(recovery?39:87));
 assert.equal(count,expectedCount);
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(urls).size,count);

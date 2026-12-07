@@ -327,3 +327,5 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 .library-search p[role=status]{margin-block:14px 0;color:var(--muted);font-size:.9rem}
 .library-search[hidden],.editorial-guides .growth-card[hidden],.editorial-guides .learning-path[hidden],.editorial-guides .book-library[hidden]{display:none!important}
 @media(max-width:760px){.library-search-fields{grid-template-columns:minmax(0,1fr)}}
+
+.institution-hub .hub-next{background:var(--paper)}.institution-hub .hub-next .student-path-grid{margin-block:20px 28px}.institution-hub .hub-next article{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}.institution-hub .hub-next article h3{margin:0 0 8px}.institution-hub .hub-next article p{margin:0;color:var(--muted)}

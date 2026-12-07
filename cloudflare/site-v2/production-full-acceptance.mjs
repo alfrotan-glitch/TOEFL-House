@@ -25,8 +25,11 @@ const guideIds=["english-courses-kabul","toefl-ibt-2026","speaking-practice",...
 const expectedPaths=["/","/fa/","/ps/","/admissions/","/fa/admissions/","/ps/admissions/"];
 for(const lang of ["","fa/","ps/"]){for(const id of ids)expectedPaths.push("/"+lang+"courses/"+id+"/");}
 for(const lang of ["","fa/","ps/"]){expectedPaths.push("/"+lang+"guides/");for(const id of guideIds)expectedPaths.push("/"+lang+"guides/"+id+"/");}
+const requireHubs=process.env.TOEFL_QA_REQUIRE_HUBS==="1"||paths.some(path=>/\/(faculty|students)\/$/.test(path));
+if(requireHubs)for(const lang of ["","fa/","ps/"])for(const hub of ["faculty","students"])expectedPaths.push("/"+lang+hub+"/");
 const check=new Set(paths),failures=[],rows=[];
-if(process.env.TOEFL_QA_REQUIRE_PRACTICAL_GUIDES==="1"&&urls.length!==81)failures.push("Expected exactly 81 sitemap URLs");
+if(requireHubs&&urls.length!==87)failures.push("Expected exactly 87 sitemap URLs");
+else if(!requireHubs&&process.env.TOEFL_QA_REQUIRE_PRACTICAL_GUIDES==="1"&&urls.length!==81)failures.push("Expected exactly 81 sitemap URLs");
 for(const path of expectedPaths)if(!check.has(path))failures.push("missing sitemap entry "+path);
 for(const path of paths){
  try{
@@ -35,7 +38,7 @@ for(const path of paths){
   const title=body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"";
   const canonical=body.match(/<link rel="canonical" href="([^"]+)"/i)?.[1]||null;
   const lang=body.match(/<html[^>]*lang="([^"]+)"/i)?.[1]||"";
-  const isV2=(path==="/"||path==="/fa/"||path==="/ps/"||path.includes("/courses/")||path.includes("/admissions/")||path.includes("/guides/"));
+  const isV2=(path==="/"||path==="/fa/"||path==="/ps/"||path.includes("/courses/")||path.includes("/admissions/")||path.includes("/guides/")||/\/(faculty|students)\/$/.test(path));
   const noindex=response.headers.get("X-Robots-Tag")?.includes("noindex")||false;
   rows.push({path,status:response.status,lang,title:title.slice(0,100),canonical,robots:response.headers.get("X-Robots-Tag"),h1:(body.match(/<h1(?:\s|>)/gi)||[]).length});
   if(response.status!==200)failures.push("HTTP "+response.status+" "+path);

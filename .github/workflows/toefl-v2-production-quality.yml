@@ -83,7 +83,7 @@ jobs:
           retention-days: 14
 
   isolated-preview-release-gate:
-    name: Isolated Preview — 81 Routes, Trilingual Browser, WCAG AA & Lighthouse
+    name: Isolated Preview — 87 Routes, Trilingual Browser, WCAG AA & Lighthouse
     needs: build-and-unit
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -97,7 +97,7 @@ jobs:
           npm install --prefix /tmp/toefl-accessibility --no-save playwright-core@1.56.0 axe-core@4.10.3 --silent
           ln -sfn /tmp/toefl-accessibility /tmp/toefl-dari-browser
           npm install --prefix /tmp/toefl-lighthouse --no-save lighthouse@13.6.0 chrome-launcher@1.2.0 --silent
-      - name: Compile candidate and baseline preview servers, verify 81 routes, browser UX, WCAG AA & Lighthouse
+      - name: Compile candidate and baseline preview servers, verify 87 routes, browser UX, WCAG AA & Lighthouse
         env:
           TOEFL_BASELINE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'refs/heads/main' }}
         run: |
@@ -146,7 +146,7 @@ jobs:
             fi
           done
 
-          run_gate "81-Route Full Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 node cloudflare/site-v2/production-full-acceptance.mjs
+          run_gate "87-Route Full Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com TOEFL_QA_REQUIRE_PRACTICAL_GUIDES=1 TOEFL_QA_REQUIRE_HUBS=1 node cloudflare/site-v2/production-full-acceptance.mjs
           run_gate "Trilingual Navigation" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/final-production-navigation.mjs
           run_gate "General English Trilingual Acceptance" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_QA_CANONICAL=https://toeflhouse.com node cloudflare/site-v2/general-english-live-acceptance.mjs
           run_gate "WCAG 2.1 A/AA Axe Audit" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/accessibility-audit.cjs
@@ -245,7 +245,7 @@ jobs:
       - name: Notify IndexNow of all canonical URLs after verified production release
         if: needs.publish-production.result == 'success'
         run: node cloudflare/site-v2/indexnow-notify.mjs
-        # Full-sitemap mode submits all 81 canonical sitemap URLs after the verified deploy.
+        # Full-sitemap mode submits all 87 canonical sitemap URLs after the verified deploy.
         # This records successful submission only — actual indexing is measured separately.
 
   accessibility:
