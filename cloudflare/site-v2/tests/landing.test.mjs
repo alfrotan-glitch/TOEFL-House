@@ -1758,3 +1758,23 @@ test("Expanded trilingual practice renders and compressed site.js preserves exac
   assert.equal(await res.text(),source);
  }
 });
+
+test("Faculty is reachable from every localized home and guide navigation",async()=>{
+ for(const [prefix,label] of [["","Faculty"],["/fa","استادان"],["/ps","استادان"]]){
+  const origin="https://toeflhouse.com";
+  const home=await (await worker.fetch(new Request(origin+prefix+"/"),env())).text();
+  const guide=await (await worker.fetch(new Request(origin+prefix+"/guides/"),env())).text();
+  for(const [html,href] of [[home,"#teaching-team"],[guide,prefix+"/#teaching-team"]]){
+   const nav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
+   assert.ok(nav.includes('href="'+href+'">'+label+'</a>'),href);
+   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/details>/)?.[1]||"";
+   assert.ok(mobile.includes('href="'+href+'">'+label+'</a>'),href);
+  }
+  assert.ok(home.includes('id="teaching-team"'));
+  assert.ok(home.includes('class="faculty-course" href="'+prefix+'/courses/general-english/"'));
+  assert.ok(home.includes('class="faculty-course" href="'+prefix+'/courses/academic-english/"'));
+  assert.ok(guide.includes('href="'+prefix+'/#faq"'));
+ }
+ const css=await (await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env())).text();
+ assert.match(css,/@media\(min-width:761px\) and \(max-width:1020px\)\s*\{\s*\.mobile-menu\{display:block/);
+});

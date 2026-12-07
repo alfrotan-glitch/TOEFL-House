@@ -274,3 +274,25 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
  .growth-card,.semester-hero-pill,.main-nav a::after,.faq-plus::after,.detail-page .detail-intro h1,.editorial-guides .guide-hero h1{animation:none!important;transition:none!important}
  .growth-card:hover,.semester-hero-pill:hover{transform:none!important}
 }
+
+/* Faculty: a factual teaching-model directory, not unverified profile cards. */
+#teaching-team{scroll-margin-top:112px;background:var(--white)}
+#teaching-team .journey-grid{gap:clamp(16px,2.5vw,28px)}
+#teaching-team .journey-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(22px,3vw,36px);border:1px solid var(--line);border-block-start:4px solid var(--red);border-radius:14px;background:var(--paper)}
+.faculty-mark{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#fde8e9;color:var(--red-dark);font:800 30px/1 var(--ui);font-variant-numeric:tabular-nums}
+#teaching-team .journey-step h3{margin:0}
+.faculty-course{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block-start:auto;color:var(--red-dark);font-weight:750;text-decoration:underline;text-underline-offset:4px}
+#teaching-team .journey-step:focus-within{border-color:var(--red-dark)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#teaching-team .journey-step{transition:transform .22s var(--ease),border-color .22s ease}#teaching-team .journey-step:hover{transform:translateY(-3px);border-color:var(--red-dark)}}
+@media(max-width:760px){#teaching-team .journey-step{padding:22px}.faculty-mark{width:50px;height:50px;font-size:26px}}
+/* Tablet: desktop navigation is hidden here, so retain a keyboard-operable disclosure. */
+@media(min-width:761px) and (max-width:1020px){
+ .mobile-menu{display:block;position:relative;flex:none}
+ .mobile-menu summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+ .mobile-menu summary::-webkit-details-marker{display:none}
+ .mobile-menu summary span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px}
+ .mobile-menu nav{position:absolute;inset-inline-end:0;inset-block-start:56px;width:min(320px,calc(100vw - 40px));max-height:min(76dvh,650px);overflow-y:auto;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;box-shadow:0 20px 48px #24242720;z-index:100}
+ .mobile-menu nav>a{min-height:44px;display:flex;align-items:center;padding:10px;border-block-end:1px solid var(--line);font-weight:700}
+ .mobile-menu .mobile-language{display:none}
+ .mobile-menu .mobile-apply{background:var(--red);color:#fff;border-radius:9px;justify-content:center;margin-block-start:8px}
+}
