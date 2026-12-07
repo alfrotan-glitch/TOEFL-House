@@ -286,8 +286,9 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#teaching-team .journey-step{transition:transform .22s var(--ease),border-color .22s ease}#teaching-team .journey-step:hover{transform:translateY(-3px);border-color:var(--red-dark)}}
 @media(max-width:760px){#teaching-team .journey-step{padding:22px}.faculty-mark{width:50px;height:50px;font-size:26px}}
 /* Tablet: desktop navigation is hidden here, so retain a keyboard-operable disclosure. */
-@media(min-width:761px) and (max-width:1020px){
+@media(min-width:761px) and (max-width:1199px){
  .mobile-menu{display:block;position:relative;flex:none}
+ .main-nav{display:none}.header-actions{margin-inline-start:auto}
  .mobile-menu summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:9px;background:var(--white)}
  .mobile-menu summary::-webkit-details-marker{display:none}
  .mobile-menu summary span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px}
@@ -329,3 +330,28 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 @media(max-width:760px){.library-search-fields{grid-template-columns:minmax(0,1fr)}}
 
 .institution-hub .hub-next{background:var(--paper)}.institution-hub .hub-next .student-path-grid{margin-block:20px 28px}.institution-hub .hub-next article{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}.institution-hub .hub-next article h3{margin:0 0 8px}.institution-hub .hub-next article p{margin:0;color:var(--muted)}
+
+/* Signature visual language: shared editorial rhythm, real campus imagery and restrained motion. */
+:root{--th-section-space:clamp(48px,7vw,96px);--th-surface-radius:16px}
+.home-editorial .section,.institution-hub .section{padding-block:var(--th-section-space)}
+.home-editorial .hero-grid{border-radius:var(--th-surface-radius);box-shadow:0 12px 36px #24242714}
+.home-editorial .hero-copy{position:relative;isolation:isolate}
+.home-editorial .hero-copy::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 100% 0%,#ffffff14,transparent 65%)}
+.home-editorial .photo-frame .photo-label{padding:clamp(16px,2vw,25px);background:linear-gradient(0deg,#242427,#242427e6)}
+.home-editorial .stat-item strong{font-variant-numeric:tabular-nums}
+.home-editorial .section-head h2,.institution-hub h2{letter-spacing:-.035em}
+html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2{letter-spacing:0}
+#student-achievements .journey-step,#teaching-team .journey-step,.student-path-grid>a,.growth-card{border-radius:var(--th-surface-radius)}
+#student-achievements .journey-step{background:var(--white)}
+.institution-hub .guide-hero{position:relative;background:linear-gradient(125deg,var(--paper),#fde8e9);border-block-end:1px solid var(--line)}
+.institution-hub .guide-hero .shell{border-inline-start:4px solid var(--red);padding-inline-start:clamp(16px,3vw,36px)}
+.institution-hub .hub-next .student-path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.institution-hub .hub-next article{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){:root{--th-section-space:40px}.institution-hub .hub-next .student-path-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes th-campus-settle{from{transform:scale(1.025)}to{transform:scale(1)}}
+ .home-editorial .photo-frame>img{animation:th-campus-settle 850ms var(--th-motion-ease) both}
+ .home-editorial .hero-lead,.home-editorial .hero-actions{animation:th-heading-in var(--th-motion-entry) var(--th-motion-ease) both}
+ @media(hover:hover) and (pointer:fine){.institution-hub .hub-next article{transition:border-color var(--th-motion-fast) ease}.institution-hub .hub-next article:hover{border-color:var(--red)}}
+}
+@media(prefers-reduced-motion:reduce){.home-editorial .photo-frame>img,.home-editorial .hero-lead,.home-editorial .hero-actions{animation:none!important;transform:none!important}}

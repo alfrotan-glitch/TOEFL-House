@@ -1776,7 +1776,7 @@ test("Faculty is reachable from every localized home and guide navigation",async
   assert.ok(guide.includes('href="'+prefix+'/#faq"'));
  }
  const css=await (await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env())).text();
- assert.match(css,/@media\(min-width:761px\) and \(max-width:1020px\)\s*\{\s*\.mobile-menu\{display:block/);
+ assert.match(css,/@media\(min-width:761px\) and \(max-width:1199px\)\s*\{\s*\.mobile-menu\{display:block/);
 });
 
 test("Student and article navigation is localized and resources lead to existing content",async()=>{

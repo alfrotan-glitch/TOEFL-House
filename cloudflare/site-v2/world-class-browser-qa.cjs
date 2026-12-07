@@ -51,7 +51,7 @@
       ["/fa/", "fa-AF", "rtl"],
       ["/ps/", "ps-AF", "rtl"]
     ]) {
-      for (const width of [320, 375, 390, 768, 1280, 1440]) {
+      for (const width of [320, 375, 390, 768, 1024, 1280, 1440]) {
         const ctx = await browser.newContext({ viewport: { width, height: 844 }, bypassCSP: true });
         const page = await ctx.newPage();
         const pageErrors = [];
@@ -226,6 +226,18 @@
         assert.ok(geometry.scrollWidth<=width+3,guidesRoute+" overflow "+JSON.stringify(geometry));
       }
 
+      // Verify actual library interactions, not only server markup.
+      const search=page.locator("#library-query");
+      await search.fill("toefl-ibt-2026");
+      assert.ok(await page.locator(".growth-card:visible").count()>=1,guidesRoute+" search returned no match");
+      await search.fill("zzzz-no-such-resource-12345");
+      assert.equal(await page.locator(".growth-card:visible").count(),0,guidesRoute+" no-match state");
+      await page.locator("[data-library-clear]").click();
+      assert.equal(await page.locator(".growth-card:visible").count(),17,guidesRoute+" reset");
+      await page.locator("#library-topic").selectOption("book-library-title");
+      assert.equal(await page.locator(".growth-card:visible").count(),4,guidesRoute+" textbook filter");
+      await page.locator("[data-library-clear]").click();
+
       // Beginner -> TOEFL guided to General English first
       await page.locator("[data-advisor-comfort]").selectOption("beginner");
       await page.locator("[data-advisor-goal]").selectOption("toefl-preparation");
@@ -315,6 +327,8 @@
       ["/guides/english-courses-kabul/", 200],
       ["/fa/guides/got-it-series/", 200],
       ["/ps/guides/academic-reading-writing/", 200],
+      ["/faculty/", 200],["/fa/faculty/", 200],["/ps/faculty/", 200],
+      ["/students/", 200],["/fa/students/", 200],["/ps/students/", 200],
       ["/missing-page-check-404/", 404]
     ]) {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true });
