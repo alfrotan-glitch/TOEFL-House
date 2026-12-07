@@ -32,7 +32,7 @@ function v2UnpackGzipJson(b64){
  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 }
-let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem;
+let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
 `;
 const landing=compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
@@ -48,7 +48,7 @@ const studyJs=await readFile(join(here,"study-tools.js"),"utf8");
 const practiceRev=createHash("sha256").update(practiceJs).digest("hex").slice(0,12);
 const studyRev=createHash("sha256").update(studyJs).digest("hex").slice(0,12);
 const editionRev=createHash("sha256").update(editorialCss).digest("hex").slice(0,12);
-const guides="const V2_PRACTICE_JS="+JSON.stringify(practiceJs)+";\nconst V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_STUDY_JS="+JSON.stringify(studyJs)+";\nconst V2_STUDY_REV="+JSON.stringify(studyRev)+";\nconst V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
+const guides="const V2_PRACTICE_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(practiceJs),{level:9}).toString("base64"))+";\nconst V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_STUDY_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(studyJs),{level:9}).toString("base64"))+";\nconst V2_STUDY_REV="+JSON.stringify(studyRev)+";\nconst V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
 const academicEnglish=gzipStaticJson(await readFile(join(here,"academic-english.mjs"),"utf8"),/^const V2_EAP=(\{[^\n]*\});$/m,"V2_EAP_PAYLOAD","v2LoadAcademicEnglish");
 const specialPrograms=gzipStaticJson(await readFile(join(here,"special-programs.mjs"),"utf8"),/^const V2_SPECIAL_COURSES=(\{[^\n]*\});$/m,"V2_SPECIAL_PAYLOAD","v2LoadSpecialCourses");
@@ -116,8 +116,8 @@ const render=[
 '      if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");',
 '      return image;',
 '    }',
-'    if(url.pathname==="/__th/v2/mini-practice.js") return staticResponse(request,V2_PRACTICE_JS,"application/javascript; charset=utf-8",V2_PRACTICE_REV);',
-'    if(url.pathname==="/__th/v2/study-tools.js") return staticResponse(request,V2_STUDY_JS,"application/javascript; charset=utf-8",V2_STUDY_REV);',
+'    if(url.pathname==="/__th/v2/mini-practice.js") return staticResponse(request,_v2PracticeJsMem??=await v2UnpackGzipText(V2_PRACTICE_JS_GZ),"application/javascript; charset=utf-8",V2_PRACTICE_REV);',
+'    if(url.pathname==="/__th/v2/study-tools.js") return staticResponse(request,_v2StudyJsMem??=await v2UnpackGzipText(V2_STUDY_JS_GZ),"application/javascript; charset=utf-8",V2_STUDY_REV);',
 '    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,_v2EditionCssMem??=(_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ)).slice(-V2_EDITION_CSS_LENGTH),"text/css; charset=utf-8",V2_EDITION_REV);',
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ),"text/css; charset=utf-8",V2_REV);',
 '    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,_v2SiteJsMem??=await v2UnpackGzipText(V2_JS_GZ),"application/javascript; charset=utf-8",V2_REV);',

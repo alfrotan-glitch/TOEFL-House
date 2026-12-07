@@ -296,3 +296,22 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
  .mobile-menu .mobile-language{display:none}
  .mobile-menu .mobile-apply{background:var(--red);color:#fff;border-radius:9px;justify-content:center;margin-block-start:8px}
 }
+
+/* Student success and article discovery: one accessible, responsive editorial system. */
+#student-achievements,#learning-habits,.learning-path,#book-library-title{scroll-margin-top:112px}
+.student-pathways{margin-block-start:clamp(26px,5vw,54px);border-block-start:1px solid var(--line);padding-block-start:26px}
+.student-pathways h3{font-size:clamp(21px,2.6vw,29px);margin:0}
+.student-pathways>p{color:var(--muted);margin-block:5px 18px}
+.student-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.student-path-grid>a{position:relative;display:flex;flex-direction:column;gap:5px;padding:22px 46px 22px 22px;padding-inline:22px 46px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--white);overflow-wrap:anywhere}
+.student-path-grid strong{color:var(--ink);font-size:1.05rem}
+.student-path-grid>a>span:not(.student-path-arrow){color:var(--muted);font-size:.9rem}
+.student-path-arrow{position:absolute;inset-inline-end:18px;inset-block-start:20px;color:var(--red-dark)}
+.student-path-grid>a:focus-visible{border-color:var(--red-dark)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.student-path-grid>a{transition:transform .22s var(--ease),border-color .22s ease}.student-path-grid>a:hover{transform:translateY(-2px);border-color:var(--red-dark)}}
+@media(max-width:600px){.student-path-grid{grid-template-columns:minmax(0,1fr)}.student-path-grid>a{padding-block:18px}}
+.editorial-guides .guide-index-nav{border-block:1px solid var(--line);padding-block:16px}
+.editorial-guides .guide-index-nav a{border-color:var(--line);background:var(--white);color:var(--ink)}
+.editorial-guides .guide-index-nav a:hover,.editorial-guides .guide-index-nav a:focus-visible{color:var(--red-dark);border-color:var(--red-dark)}
+.editorial-guides .learning-path{border-block-start:1px solid var(--line);padding-block-start:24px}
+.editorial-guides .learning-path:target>h3{color:var(--red-dark)}

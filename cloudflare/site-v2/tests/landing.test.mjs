@@ -1778,3 +1778,28 @@ test("Faculty is reachable from every localized home and guide navigation",async
  const css=await (await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env())).text();
  assert.match(css,/@media\(min-width:761px\) and \(max-width:1020px\)\s*\{\s*\.mobile-menu\{display:block/);
 });
+
+test("Student and article navigation is localized and resources lead to existing content",async()=>{
+ const origin="https://toeflhouse.com";
+ for(const [p,students,articles] of [["/","Students","Articles &amp; guides"],["/fa/","شاگردان","مقالات و رهنماها"],["/ps/","زده‌کوونکي","مقالې او لارښودونه"]]){
+  const html=await (await worker.fetch(new Request(origin+p),env())).text();
+  const nav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
+  assert.ok(nav.includes('href="#student-achievements">'+students+'</a>'),p);
+  assert.ok(nav.includes('href="'+p+'guides/">'+articles+'</a>'),p);
+  const resources=html.match(/<div class="student-pathways"[^>]*>([\s\S]*?)<\/div><\/div>/)?.[1]||"";
+  for(const target of [html.includes('id="schedule"')?"#schedule":"admissions/","guides/daily-english-study-plan/","guides/toefl-ibt-2026/","#online"]){
+   assert.ok(resources.includes('href="'+p+target+'"'),p+target);
+   if(target.startsWith("#"))assert.ok(html.includes('id="'+target.slice(1)+'"'),target);
+   else assert.equal((await worker.fetch(new Request(origin+p+target),env())).status,200);
+  }
+  const guide=await (await worker.fetch(new Request(origin+p+"guides/"),env())).text();
+  assert.ok(guide.includes('href="'+p+'#student-achievements">'+students+'</a>'),p);
+ }
+ const {readFile}=await import("node:fs/promises");
+ for(const file of ["mini-practice.js","study-tools.js"]){
+  const source=await readFile(new URL("../"+file,import.meta.url),"utf8");
+  const r=await worker.fetch(new Request(origin+"/__th/v2/"+file),env());
+  assert.equal(r.status,200);
+  assert.equal(await r.text(),source,file);
+ }
+});
