@@ -82,13 +82,21 @@ const V2_LEARNING_PATHS={
  academic:['academic-reading-writing','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };
+function v2LibrarySearch(locale,groups,copy){
+ const words={
+ en:["Find a guide or book","Search by title, skill or topic","All topics","Clear","Matching resources","No matching resources. Try another word or clear your filters."],
+ fa:["جست‌وجوی مقاله و کتاب","عنوان، مهارت یا موضوع را بنویسید","همه موضوعات","پاک‌کردن","منابع یافت‌شده","موردی پیدا نشد. کلمۀ دیگری بنویسید یا فیلتر را پاک کنید."],
+ ps:["د مقالې او کتاب لټون","سرلیک، مهارت یا موضوع ولیکئ","ټولې موضوعګانې","پاکول","موندل شوې سرچینې","سرچینه ونه موندل شوه. بله کلمه ولیکئ یا فلټر پاک کړئ."]
+ }[locale];
+ return '<div class="library-search" data-library-search hidden data-count-label="'+v2T(words[4])+'" data-empty-label="'+v2T(words[5])+'"><div class="library-search-fields"><div><label for="library-query">'+v2T(words[0])+'</label><input id="library-query" type="search" autocomplete="off" maxlength="100" placeholder="'+v2T(words[1])+'"></div><div><label for="library-topic">'+v2T(copy.nav)+'</label><select id="library-topic"><option value="">'+v2T(words[2])+'</option>'+groups.map(([id])=>'<option value="learning-'+id+'">'+v2T(copy.groups[id][0])+'</option>').join("")+'<option value="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</option></select></div><button type="button" data-library-clear>'+v2T(words[3])+'</button></div><p role="status" aria-live="polite" data-library-status></p></div>';
+}
 function v2LibraryPaths(locale,p){
  const copy=content.library[locale],groups=Object.entries(V2_LEARNING_PATHS);
  const expected=V2_GUIDE_SLUGS.filter(id=>!V2_BOOK_SLUGS.includes(id)),actual=groups.flatMap(([,ids])=>ids);
  if(new Set(actual).size!==actual.length||actual.length!==expected.length||expected.some(id=>!actual.includes(id)))throw Error('Incomplete learning pathways');
  const nav='<nav class="guide-index-nav" aria-label="'+v2T(copy.nav)+'"><ul>'+groups.map(([id])=>'<li><a href="#learning-'+id+'">'+v2T(copy.groups[id][0])+'</a></li>').join('')+'<li><a href="#book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</a></li></ul></nav>';
  const sections=groups.map(([id,ids])=>'<div class="learning-path" id="learning-'+id+'"><h3>'+v2T(copy.groups[id][0])+'</h3><p>'+v2T(copy.groups[id][1])+'</p>'+v2GuideCards(ids,locale,p,'h4')+'</div>').join('');
- return '<section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2><p>'+v2T(copy.intro)+'</p>'+nav+sections+'</section>';
+ return '<section aria-labelledby="practical-guides-title"><h2 id="practical-guides-title">'+v2T(V2_BOOK_UI[locale].other)+'</h2><p>'+v2T(copy.intro)+'</p>'+v2LibrarySearch(locale,groups,copy)+nav+sections+'</section>';
 }
 // Guide discovery metadata, shared by cards and article pages.
 const V2_GUIDE_TOPIC={
