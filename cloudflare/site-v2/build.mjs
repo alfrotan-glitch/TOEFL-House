@@ -32,7 +32,7 @@ function v2UnpackGzipJson(b64){
  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 }
-let _v2CssMem,_v2EditionCssMem;
+let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem;
 `;
 const landing=compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
@@ -120,12 +120,12 @@ const render=[
 '    if(url.pathname==="/__th/v2/study-tools.js") return staticResponse(request,V2_STUDY_JS,"application/javascript; charset=utf-8",V2_STUDY_REV);',
 '    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,_v2EditionCssMem??=(_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ)).slice(-V2_EDITION_CSS_LENGTH),"text/css; charset=utf-8",V2_EDITION_REV);',
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ),"text/css; charset=utf-8",V2_REV);',
-'    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,V2_JS,"application/javascript; charset=utf-8",V2_REV);',
+'    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,_v2SiteJsMem??=await v2UnpackGzipText(V2_JS_GZ),"application/javascript; charset=utf-8",V2_REV);',
 '    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))',
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");
-main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_JS="+JSON.stringify(js)+";\n"+entry);
+main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(js),{level:9}).toString("base64"))+";\n"+entry);
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);
