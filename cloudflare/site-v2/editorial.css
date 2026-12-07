@@ -355,3 +355,19 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
  @media(hover:hover) and (pointer:fine){.institution-hub .hub-next article{transition:border-color var(--th-motion-fast) ease}.institution-hub .hub-next article:hover{border-color:var(--red)}}
 }
 @media(prefers-reduced-motion:reduce){.home-editorial .photo-frame>img,.home-editorial .hero-lead,.home-editorial .hero-actions{animation:none!important;transform:none!important}}
+
+/* Editorial navigation and reading experience: hierarchy over decoration. */
+.main-nav a[aria-current="page"],.main-nav a.nav-section-active{color:var(--red-dark)}
+.main-nav a[aria-current="page"]::after,.main-nav a.nav-section-active::after{transform:scaleX(1)}
+.mobile-menu nav a[aria-current="page"],.mobile-menu nav a.nav-section-active{background:#fff3f3;color:var(--red-dark);border-inline-start:3px solid var(--red)}
+.editorial-guides .growth-card{border-block-start:3px solid var(--line);gap:10px}
+.editorial-guides .growth-card:hover,.editorial-guides .growth-card:focus-visible{border-block-start-color:var(--red)}
+.editorial-guides .growth-card :is(h3,h4){font-size:clamp(19px,1.75vw,23px);line-height:1.5}
+.editorial-guides .growth-card p{font-size:15px;line-height:1.85}
+.editorial-guides .book-library .growth-card{border-inline-start:5px solid var(--red-dark)}
+.editorial-guides .learning-path>h3{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+.editorial-guides .guide-contents{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.editorial-guides .growth-article h2{margin-block-start:2em;border-block-start:1px solid var(--line);padding-block-start:.75em;text-wrap:balance}
+.editorial-guides .growth-article a:not(.growth-cta a){text-underline-offset:3px}
+@media(max-width:760px){.editorial-guides .growth-card{padding:22px;min-height:0}.editorial-guides .growth-card :is(h3,h4){font-size:20px}}
+@media(forced-colors:active){.main-nav a[aria-current="page"],.main-nav a.nav-section-active{outline:1px solid LinkText}}
