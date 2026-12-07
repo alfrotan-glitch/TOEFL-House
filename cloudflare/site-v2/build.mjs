@@ -34,7 +34,7 @@ function v2UnpackGzipJson(b64){
 }
 let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
 `;
-const landing=compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY");
+const landing=gzipStaticJson(compactStatic(compactStatic(landingSource,"V2_SEMESTER"),"V2_COPY"),/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
 const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
 const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
