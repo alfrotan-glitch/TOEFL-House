@@ -971,7 +971,11 @@ test("Sitemap lists canonical URLs, reciprocal language alternates without inven
  assert.match(r.headers.get("Content-Type"),/application\/xml/);
  const xml=await r.text();
  assert.match(xml,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
- assert.doesNotMatch(xml, /<lastmod>/);
+ const {readFile}=await import("node:fs/promises");
+ const revisions=JSON.parse(await readFile(new URL("../content/seo-revisions.json",import.meta.url),"utf8"));
+ const actualDates=Object.fromEntries([...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,loc,date])=>[new URL(loc).pathname,date]));
+ assert.deepEqual(actualDates,Object.fromEntries(Object.entries(revisions).map(([path,record])=>[path,record.date])),"Only reviewed editorial dates may appear");
+ assert.equal([...xml.matchAll(/<lastmod>/g)].length,Object.keys(revisions).length,"No extra or duplicate lastmod tags");
  assert.doesNotMatch(xml,/<changefreq>/);
  const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
  assert.equal(entries.length,81);
