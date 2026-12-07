@@ -1453,7 +1453,7 @@ test("Learning intent guides are indexable, useful and interconnected in all thr
    const html=await r.text();
    assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),path);
    assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,path);
-   assert.equal((html.match(/<section id="guide-section-\d+"/g)||[]).length,3,path);
+   assert.equal((html.match(/<section id="guide-section-\d+"/g)||[]).length,["daily-english-study-plan","academic-reading-writing"].includes(slug)?4:3,path);
    assert.ok(html.includes('href="'+root+'admissions/'),path);
    assert.ok(html.includes('id="guide-related-title"'),path);
    for(const alternate of ["/","/fa/","/ps/"])assert.ok(html.includes('href="'+origin+alternate+'guides/'+slug+'/"'),path);
@@ -1735,5 +1735,26 @@ test("Localized writing, teacher training and online descriptions are distinct",
    values.push(meta[1]);
   }
   assert.equal(new Set(values).size,3);
+ }
+});
+
+
+test("Expanded trilingual practice renders and compressed site.js preserves exact source",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const source=await readFile(new URL("../site.js",import.meta.url),"utf8");
+ const content=JSON.parse(await readFile(new URL("../content/guides.json",import.meta.url),"utf8"));
+ const origin="https://toeflhouse.com";
+ for(const [locale,prefix] of [["en",""],["fa","/fa"],["ps","/ps"]])for(const slug of ["speaking-practice","academic-reading-writing","daily-english-study-plan"]){
+  const path=prefix+"/guides/"+slug+"/",res=await worker.fetch(new Request(origin+path),env());
+  assert.equal(res.status,200,path);
+  const html=await res.text();
+  assert.equal((html.match(/<section id="guide-section-\d+"/g)||[]).length,4,path);
+  assert.ok(html.includes('href="#guide-section-4"'),path);
+  assert.ok(html.includes(content.data[locale][slug].sections[3].heading),path);
+ }
+ for(let i=0;i<2;i++){
+  const res=await worker.fetch(new Request(origin+"/__th/v2/site.js"),env());
+  assert.equal(res.status,200);
+  assert.equal(await res.text(),source);
  }
 });
