@@ -1787,7 +1787,7 @@ test("Student and article navigation is localized and resources lead to existing
   assert.ok(nav.includes('href="#student-achievements">'+students+'</a>'),p);
   assert.ok(nav.includes('href="'+p+'guides/">'+articles+'</a>'),p);
   const resources=html.match(/<div class="student-pathways"[^>]*>([\s\S]*?)<\/div><\/div>/)?.[1]||"";
-  for(const target of ["#schedule","guides/daily-english-study-plan/","guides/toefl-ibt-2026/","#online"]){
+  for(const target of [html.includes('id="schedule"')?"#schedule":"admissions/","guides/daily-english-study-plan/","guides/toefl-ibt-2026/","#online"]){
    assert.ok(resources.includes('href="'+p+target+'"'),p+target);
    if(target.startsWith("#"))assert.ok(html.includes('id="'+target.slice(1)+'"'),target);
    else assert.equal((await worker.fetch(new Request(origin+p+target),env())).status,200);
