@@ -160,8 +160,8 @@ const V2_SEMESTER={
   "eapLink": "د EAP بشپړ معلومات"
  }
 };
-function v2SemesterCampaign(locale){
- const p=v2Prefix(locale),c=V2_SEMESTER[locale];
+function v2SemesterCampaign(locale,semester){
+ const p=v2Prefix(locale),c=semester[locale];
  const signup=p+"admissions/?utm_source=website&amp;utm_campaign=qaws_1405_semester";
  return '<section class="semester-section" id="semester-qaws-1405" aria-labelledby="semester-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.eyebrow)+'</p><h2 id="semester-heading" class="semester-title">'+v2T(c.title)+' <span>'+v2T(c.accent)+'</span></h2><p class="semester-lead">'+v2T(c.lead)+'</p><ul class="semester-chips">'+c.chips.map(x=>'<li>'+v2T(x)+'</li>').join("")+'</ul><div class="semester-actions"><a class="button semester-primary" href="'+signup+'">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="#programs">'+v2T(c.secondary)+'</a></div></div><div class="semester-media"><div class="semester-video-frame"><video class="semester-video" controls playsinline preload="none" poster="'+V2_IMG_640+'" width="720" height="1280" aria-label="'+v2T(c.videoLabel)+'"><source src="'+V2_SEMESTER_VIDEO+'" type="video/mp4">'+v2T(c.videoFallback)+'</video><button class="semester-video-cover" type="button" hidden aria-label="'+v2T(c.playText)+' — '+v2T(c.play)+'"><img src="'+V2_IMG_640+'" width="640" height="820" loading="lazy" decoding="async" alt=""><span class="semester-cover-shade" aria-hidden="true"></span><span class="semester-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.6c0-.8.9-1.3 1.6-.9L20 11.2c.6.4.6 1.2 0 1.6L9.6 19.3C8.9 19.7 8 19.2 8 18.4V5.6z"/></svg></span><span class="semester-play-caption" aria-hidden="true">'+v2T(c.playText)+'</span></button><span class="semester-filmmark" aria-hidden="true">THE TOEFL HOUSE · 00:36</span></div><p class="semester-video-caption">'+v2T(c.videoCaption)+'</p></div></div><div class="semester-spotlights"><a class="semester-eap-spotlight semester-ge-spotlight" href="'+p+'courses/general-english/"><span class="semester-eap-mark" dir="ltr">GE</span><span class="semester-eap-copy"><small>'+v2T(c.geLabel)+'</small><strong>'+v2T(c.geTeaser)+'</strong><span>'+v2T(c.geDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.geLink)+' <span aria-hidden="true">↗</span></span></a><a class="semester-eap-spotlight" href="'+p+'courses/academic-english/"><span class="semester-eap-mark" dir="ltr">EAP</span><span class="semester-eap-copy"><small>'+v2T(c.eapLabel)+'</small><strong>'+v2T(c.eapTeaser)+'</strong><span>'+v2T(c.eapDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.eapLink)+' <span aria-hidden="true">↗</span></span></a></div></div></section>';
 }
@@ -599,12 +599,12 @@ function v2CampusDesign(locale){
  return '<section class="section campus-showcase" aria-labelledby="campus-design-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(label)+'</p><h2 id="campus-design-title">'+v2T(title)+'</h2></div></div><figure><img src="/assets/campus/toefl-campus-1536.webp" srcset="/assets/campus/toefl-campus-640.webp 640w, /assets/campus/toefl-campus-1536.webp 1536w" sizes="(max-width:760px) calc(100vw - 36px), 1180px" width="1536" height="864" loading="lazy" decoding="async" alt="'+v2T(alt)+'"><figcaption>'+v2T(caption)+'</figcaption></figure></div></section>';
 }
 // TH phase 3: homepage rendering components
-function v2HomeHero(c,locale,prefix){
- return '<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(V2_SEMESTER[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="lazy" decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>';
+function v2HomeHero(c,locale,prefix,semester){
+ return '<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(semester[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_IMG_640+'" width="680" height="820" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="lazy" decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>';
 }
 
-function v2HomeOnline(c,locale,prefix){
- return '<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale)+'</div></section>';
+function v2HomeOnline(c,locale,prefix,borders){
+ return '<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale,borders)+'</div></section>';
 }
 
 function v2HomeAcademicIdentity(c,locale){
@@ -616,6 +616,7 @@ function v2HomeFinalCta(c,prefix){
 }
 
 async function v2Page(locale,content,campusDesign=false,compareHtml=""){
+ const [semester,borders]=await Promise.all([v2LoadSemester(),v2LoadBorders()]);
  const c=V2_COPY[locale],prefix=v2Prefix(locale),canonical=V2_ORIGIN+prefix;
  const [title,desc]={
   en:["English and TOEFL in Dasht-e-Barchi, Kabul | The TOEFL House","Learn General English from zero, speaking, EAP and 2026 TOEFL iBT in Dasht-e-Barchi, Kabul. AFN 500/mo beginner path & free placement assessment."],
@@ -628,15 +629,15 @@ async function v2Page(locale,content,campusDesign=false,compareHtml=""){
  const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),v2CourseListSchema(locale,content),webSiteSchema,webPageSchema,v2FaqSchema(v2FaqEntries(c,content,locale))]).replace(/</g,"\\u003c");
  return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><link rel="preload" media="(min-width: 761px)" href="'+V2_IMG_640+'" as="image" fetchpriority="high">'+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+'<link rel="icon" href="' + V2_LOGO + '"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
  +v2Header(c,locale)
- +'<main id="main">'+v2HomeHero(c,locale,prefix)
+ +'<main id="main">'+v2HomeHero(c,locale,prefix,semester)
  +v2Stats(c,content,locale)
  +v2HomeQuickPaths(locale)
  +v2Programs(c,content,locale,compareHtml)
  +(await v2StudentAchievements(locale,content))
  +(await v2TeachingTeam(locale))
- +v2SemesterCampaign(locale)
+ +v2SemesterCampaign(locale,semester)
  +v2Schedule(c,content,locale)
- +v2HomeOnline(c,locale,prefix)
+ +v2HomeOnline(c,locale,prefix,borders)
  +v2HomeAcademicIdentity(c,locale)
  +(campusDesign?v2CampusDesign(locale):'')
  +(await v2LearningHabits(locale))
@@ -867,8 +868,8 @@ const V2_BORDERS={
     "apply": "د نوم‌لیکنې غوښتنه"
   }
 };
-function v2BeyondBorders(locale){
- const c=V2_BORDERS[locale];
+function v2BeyondBorders(locale,borders){
+ const c=borders[locale];
  return '<details class="beyond-borders-card"><summary>'+v2T(c.title)+'</summary><p class="beyond-borders-lead">'+v2T(c.lead)+'</p>'+c.paragraphs.map(p=>'<p>'+v2T(p,1000)+'</p>').join("")+'<p class="beyond-borders-signature"><strong>'+v2T(c.signature)+'</strong></p></details>';
 }
 
