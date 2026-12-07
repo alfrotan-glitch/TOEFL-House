@@ -632,7 +632,7 @@ function v2Page(locale,content,campusDesign=false,compareHtml=""){
  +v2Stats(c,content,locale)
  +v2HomeQuickPaths(locale)
  +v2Programs(c,content,locale,compareHtml)
- +v2StudentAchievements(locale)
+ +v2StudentAchievements(locale,content)
  +v2TeachingTeam(locale)
  +v2SemesterCampaign(locale)
  +v2Schedule(c,content,locale)
@@ -721,17 +721,18 @@ const V2_STUDENT_ACHIEVEMENTS={
   "course": "د TOEFL iBT چمتووالي پروګرام وګورئ"
  }
 };
-function v2StudentAchievements(locale){
+function v2StudentAchievements(locale,content){
  const c=V2_STUDENT_ACHIEVEMENTS[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.note)+'</p><p><a href="'+V2_SOCIAL.facebook+'">'+v2T(c.social)+'</a> · <a href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+'</a></p>'+v2StudentPathways(locale)+'</div></section>';
+ return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.note)+'</p><p><a href="'+V2_SOCIAL.facebook+'">'+v2T(c.social)+'</a> · <a href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+'</a></p>'+v2StudentPathways(locale,content)+'</div></section>';
 }
-function v2StudentPathways(locale){
+function v2StudentPathways(locale,content){
+ const shifts=v2ReviewedTimetable(content?.main?.timetable),hasSchedule=Array.isArray(shifts)&&shifts.length>0;
  const p=v2Prefix(locale),copy={
  en:["Student resources","Find practical support for your next step.",[["Class schedules","Check the teaching times before visiting.","#schedule"],["Study between classes","Build a repeatable routine and practise independently.","guides/daily-english-study-plan/"],["Prepare for TOEFL","Explore the current test format and preparation guidance.","guides/toefl-ibt-2026/"],["Online learning","Ask about live individual classes.","#online"]]],
  fa:["راهنمای شاگردان","برای گام بعدی خود، منابع و معلومات کاربردی را پیدا کنید.",[["تقسیم اوقات صنف‌ها","پیش از مراجعه، شیفت‌های درسی را بررسی کنید.","#schedule"],["تمرین بیرون از صنف","پلان منظم مطالعه و تمرین مستقل بسازید.","guides/daily-english-study-plan/"],["آمادگی آزمون تافل","با ساختار فعلی امتحان و رهنمای آمادگی آشنا شوید.","guides/toefl-ibt-2026/"],["آموزش آنلاین","دربارۀ صنف‌های زنده و انفرادی معلومات بگیرید.","#online"]]],
  ps:["د زده‌کوونکو سرچینې","د خپل راتلونکي ګام لپاره عملي معلومات او سرچینې ومومئ.",[["د ټولګیو مهالوېش","تر ورتګ مخکې درسي وختونه وګورئ.","#schedule"],["له ټولګي بهر تمرین","منظم مطالعاتي پلان او خپلواک تمرین جوړ کړئ.","guides/daily-english-study-plan/"],["د TOEFL چمتووالی","د اوسنۍ ازموینې بڼه او د چمتووالي لارښود وګورئ.","guides/toefl-ibt-2026/"],["آنلاین زده‌کړه","د ژوندیو انفرادي ټولګیو په اړه معلومات ترلاسه کړئ.","#online"]]]
  }[locale];
- return '<div class="student-pathways" aria-labelledby="student-pathways-title"><h3 id="student-pathways-title">'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><div class="student-path-grid">'+copy[2].map(([title,description,path])=>'<a href="'+p+path+'"><strong>'+v2T(title)+'</strong><span>'+v2T(description)+'</span><span class="student-path-arrow" aria-hidden="true">↗</span></a>').join("")+'</div></div>';
+ return '<div class="student-pathways" aria-labelledby="student-pathways-title"><h3 id="student-pathways-title">'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><div class="student-path-grid">'+copy[2].map(([title,description,path])=>'<a href="'+p+(path==="#schedule"&&!hasSchedule?"admissions/":path)+'"><strong>'+v2T(title)+'</strong><span>'+v2T(description)+'</span><span class="student-path-arrow" aria-hidden="true">↗</span></a>').join("")+'</div></div>';
 }
 const V2_TEACHING_TEAM={
  "en": {
