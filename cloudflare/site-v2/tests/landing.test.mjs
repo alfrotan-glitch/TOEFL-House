@@ -978,8 +978,8 @@ test("Sitemap lists canonical URLs, reciprocal language alternates without inven
  assert.equal([...xml.matchAll(/<lastmod>/g)].length,Object.keys(revisions).length,"No extra or duplicate lastmod tags");
  assert.doesNotMatch(xml,/<changefreq>/);
  const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
- assert.equal(entries.length,81);
- assert.equal(new Set(entries.map(m=>m[1])).size,81);
+ assert.equal(entries.length,87);
+ assert.equal(new Set(entries.map(m=>m[1])).size,87);
  for(const [,loc,links] of entries){
   const path=new URL(loc).pathname.replace(/^\/(?:fa|ps)(?=\/)/,"");
   const expected=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"],["x-default",""]];
@@ -1322,7 +1322,7 @@ test("Editorial search snippets are unique, localized and review access is volun
  const r=await worker.fetch(new Request("https://toeflhouse.com/sitemap.xml"),env());
  assert.equal(r.status,200);
  const xml=await r.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,81);
+ assert.equal(urls.length,87);
  const seen=new Set();
  for(const url of urls){
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
@@ -1338,7 +1338,7 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
  const origin="https://toeflhouse.com";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,81);
+ const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,87);
  const h=await worker.fetch(new Request(origin+"/sitemap.txt",{method:"HEAD"}),env());assert.equal(h.status,200);assert.equal(await h.text(),"");assert.equal(h.headers.get("Content-Type"),r.headers.get("Content-Type"));
  const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/sitemap.txt"),env());assert.equal(preview.status,200);assert.match(preview.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await preview.text(),body);
 });
@@ -1494,12 +1494,12 @@ test("Learning library offers complete, distinct goal pathways without JavaScrip
 });
 
 
-test("Domain migration: all 81 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
+test("Domain migration: all 87 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
  const origin="https://toeflhouse.com",legacy="https://toeflhouse.pages.dev",www="https://www.toeflhouse.com";
  const sitemap=await worker.fetch(new Request(origin+"/sitemap.xml"),env());
  assert.equal(sitemap.status,200);
  const xml=await sitemap.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,81);assert.equal(new Set(urls).size,81);
+ assert.equal(urls.length,87);assert.equal(new Set(urls).size,87);
  assert.ok(urls.every(url=>new URL(url).origin===origin));
  for(const url of urls){
   const path=new URL(url).pathname;
@@ -1576,11 +1576,11 @@ test("redundant admissions defaults redirect to each canonical locale, preservin
  }
 });
 
-test("all 81 canonical public pages have parseable linked data and stable institution identity",async()=>{
+test("all 87 canonical public pages have parseable linked data and stable institution identity",async()=>{
  const origin="https://toeflhouse.com";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,81);
+ assert.equal(urls.length,87);
  for(const url of urls){
   const response=await worker.fetch(new Request(url),env());assert.equal(response.status,200,url);
   const html=await response.text();
@@ -1764,7 +1764,7 @@ test("Faculty is reachable from every localized home and guide navigation",async
   const origin="https://toeflhouse.com";
   const home=await (await worker.fetch(new Request(origin+prefix+"/"),env())).text();
   const guide=await (await worker.fetch(new Request(origin+prefix+"/guides/"),env())).text();
-  for(const [html,href] of [[home,"#teaching-team"],[guide,prefix+"/#teaching-team"]]){
+  for(const [html,href] of [[home,prefix+"/faculty/"],[guide,prefix+"/faculty/"]]){
    const nav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
    assert.ok(nav.includes('href="'+href+'">'+label+'</a>'),href);
    const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/details>/)?.[1]||"";
@@ -1784,7 +1784,7 @@ test("Student and article navigation is localized and resources lead to existing
  for(const [p,students,articles] of [["/","Students","Articles &amp; guides"],["/fa/","شاگردان","مقالات و رهنماها"],["/ps/","زده‌کوونکي","مقالې او لارښودونه"]]){
   const html=await (await worker.fetch(new Request(origin+p),env())).text();
   const nav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
-  assert.ok(nav.includes('href="#student-achievements">'+students+'</a>'),p);
+  assert.ok(nav.includes('href="'+p+'students/">'+students+'</a>'),p);
   assert.ok(nav.includes('href="'+p+'guides/">'+articles+'</a>'),p);
   const resources=html.match(/<div class="student-pathways"[^>]*>([\s\S]*?)<\/div><\/div>/)?.[1]||"";
   for(const target of [html.includes('id="schedule"')?"#schedule":"admissions/","guides/daily-english-study-plan/","guides/toefl-ibt-2026/","#online"]){
@@ -1793,7 +1793,7 @@ test("Student and article navigation is localized and resources lead to existing
    else assert.equal((await worker.fetch(new Request(origin+p+target),env())).status,200);
   }
   const guide=await (await worker.fetch(new Request(origin+p+"guides/"),env())).text();
-  assert.ok(guide.includes('href="'+p+'#student-achievements">'+students+'</a>'),p);
+  assert.ok(guide.includes('href="'+p+'students/">'+students+'</a>'),p);
  }
  const {readFile}=await import("node:fs/promises");
  for(const file of ["mini-practice.js","study-tools.js"]){
@@ -1837,4 +1837,21 @@ test("Library search filters localized text, categories and resets without netwo
  query.value="no-match";query.events.input();assert.equal(status.textContent,library.dataset.emptyLabel);
  clear.events.click();assert.equal(query.value,"");assert.equal(query.focused,true);assert.equal(book.hidden,false);
  topic.value="book-library-title";topic.events.change();assert.equal(book.hidden,false);assert.equal(speaking.hidden,true);
+});
+
+test("Faculty and student hubs are distinct canonical pages in every language",async()=>{
+ const origin="https://toeflhouse.com";
+ const sitemap=await(await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
+ for(const prefix of ["/","/fa/","/ps/"])for(const kind of ["faculty","students"]){
+  const path=prefix+kind+"/",url=origin+path;
+  assert.ok(sitemap.includes("<loc>"+url+"</loc>"),path);
+  const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,path);
+  const html=await r.text();assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,path);
+  assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),path);
+  assert.ok(html.includes('id="'+(kind==="faculty"?"teaching-team":"student-achievements")+'"'),path);
+  assert.ok(html.includes('class="section hub-next"'),path);
+  assert.ok(html.includes('href="'+prefix+'admissions/"'),path);
+  for(const alt of ["/","/fa/","/ps/"])assert.ok(html.includes('href="'+origin+alt+kind+'/"'),path);
+  const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev"+path),env());assert.match(preview.headers.get("X-Robots-Tag")||"",/noindex/);
+ }
 });
