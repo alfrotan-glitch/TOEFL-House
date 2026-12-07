@@ -119,4 +119,33 @@ if(advisor){
  }
  renderAdvisor();
 }
+
+/* Search is local to the library. No requests, storage or tracking. */
+var library=document.querySelector("[data-library-search]");
+if(library){
+ var query=library.querySelector("#library-query"),topic=library.querySelector("#library-topic"),status=library.querySelector("[data-library-status]");
+ var groups=Array.from(document.querySelectorAll(".learning-path,.book-library"));
+ var entries=groups.flatMap(function(group){
+  var key=group.id||group.querySelector("h2").id;
+  return Array.from(group.querySelectorAll(".growth-card")).map(function(card){return {group:group,key:key,card:card,text:normalizeLibraryText(card.textContent+" "+card.getAttribute("href")+" "+(group.querySelector("h2,h3")||group).textContent)};});
+ });
+ function normalizeLibraryText(s){return s.normalize("NFKC").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u064b-\u065f\u0670\u0640]/g,"").replace(/[\u200c\u200d]/g," ").trim();}
+ function renderLibrary(){
+  var tokens=normalizeLibraryText(query.value).split(/\s+/).filter(Boolean),count=0;
+  var visible=new Set();
+  entries.forEach(function(e){
+   var match=(!topic.value||e.key===topic.value)&&tokens.every(function(t){return e.text.includes(t);});
+   e.card.hidden=!match;
+   if(match){visible.add(e.group);count++;}
+  });
+  groups.forEach(function(g){g.hidden=!visible.has(g);});
+  status.textContent=count?library.dataset.countLabel+": "+new Intl.NumberFormat(document.documentElement.lang).format(count):library.dataset.emptyLabel;
+ }
+ query.addEventListener("input",renderLibrary);
+ topic.addEventListener("change",renderLibrary);
+ library.querySelector("[data-library-clear]").addEventListener("click",function(){query.value="";topic.value="";renderLibrary();query.focus();});
+ document.querySelectorAll(".guide-index-nav a").forEach(function(a){a.addEventListener("click",function(){query.value="";topic.value=a.hash.slice(1);renderLibrary();});});
+ library.hidden=false;
+ renderLibrary();
+}
 })();

@@ -315,3 +315,15 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 .editorial-guides .guide-index-nav a:hover,.editorial-guides .guide-index-nav a:focus-visible{color:var(--red-dark);border-color:var(--red-dark)}
 .editorial-guides .learning-path{border-block-start:1px solid var(--line);padding-block-start:24px}
 .editorial-guides .learning-path:target>h3{color:var(--red-dark)}
+
+/* Search controls enhance the already-crawlable resource directory. */
+.library-search{margin-block:1.5rem 0;padding:clamp(16px,2.7vw,28px);border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.library-search-fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.library-search-fields>div{min-width:0}
+.library-search label{display:block;font-size:.9rem;font-weight:750;margin-block-end:7px;color:var(--ink)}
+.library-search input,.library-search select,.library-search button{width:100%;min-height:48px;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:10px 12px;font:inherit}
+.library-search button{cursor:pointer;font-weight:700;color:var(--red-dark)}
+.library-search input:focus-visible,.library-search select:focus-visible,.library-search button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.library-search p[role=status]{margin-block:14px 0;color:var(--muted);font-size:.9rem}
+.library-search[hidden],.editorial-guides .growth-card[hidden],.editorial-guides .learning-path[hidden],.editorial-guides .book-library[hidden]{display:none!important}
+@media(max-width:760px){.library-search-fields{grid-template-columns:minmax(0,1fr)}}

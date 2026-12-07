@@ -1803,3 +1803,38 @@ test("Student and article navigation is localized and resources lead to existing
   assert.equal(await r.text(),source,file);
  }
 });
+
+test("Localized library search is progressive and preserves all 17 resource links",async()=>{
+ const origin="https://toeflhouse.com";
+ for(const p of ["/","/fa/","/ps/"]){
+  const html=await (await worker.fetch(new Request(origin+p+"guides/"),env())).text();
+  assert.match(html,/data-library-search hidden/);
+  assert.match(html,/<label for="library-query">/);
+  assert.match(html,/<label for="library-topic">/);
+  assert.match(html,/role="status" aria-live="polite" data-library-status/);
+  assert.equal((html.match(/class="growth-card" href=/g)||[]).length,17,p);
+  for(const group of ["learning-start","learning-skills","learning-academic","learning-life","book-library-title"])assert.ok(html.includes('value="'+group+'"'),group);
+  const article=await (await worker.fetch(new Request(origin+p+"guides/speaking-practice/"),env())).text();
+  assert.doesNotMatch(article,/data-library-search/);
+ }
+});
+test("Library search filters localized text, categories and resets without network",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const {runInNewContext}=await import("node:vm");
+ const source=await readFile(new URL("../study-tools.js",import.meta.url),"utf8");
+ function control(extra={}){return {...extra,events:{},addEventListener(k,fn){this.events[k]=fn},focus(){this.focused=true}}}
+ const query=control({value:""}),topic=control({value:""}),clear=control(),status={};
+ const card=(label,href)=>({textContent:label,getAttribute(){return href},hidden:false});
+ const speaking=card("مکالمه انگلیسی","/fa/guides/speaking-practice/"),writing=card("نگارش اکادمیک","/fa/guides/academic-reading-writing/"),book=card("کتاب Longman","/fa/guides/longman-academic-writing/");
+ function group(id,title,cards){return {id,hidden:false,querySelector(){return {id:id||"book-library-title",textContent:title}},querySelectorAll(){return cards}}}
+ const groups=[group("learning-skills","مهارت‌ها",[speaking]),group("learning-academic","اکادمیک",[writing]),group("","کتاب‌ها",[book])];
+ const library={hidden:true,dataset:{countLabel:"منابع",emptyLabel:"موردی پیدا نشد"},querySelector(sel){return {"#library-query":query,"#library-topic":topic,"[data-library-clear]":clear,"[data-library-status]":status}[sel]}};
+ const document={documentElement:{lang:"fa-AF"},querySelector(sel){return sel==="[data-library-search]"?library:null},querySelectorAll(sel){return sel===".learning-path,.book-library"?groups:[]}};
+ runInNewContext(source,{document});
+ assert.equal(library.hidden,false);
+ assert.equal(speaking.hidden,false);assert.equal(book.hidden,false);
+ query.value="مكالمه";query.events.input();assert.equal(speaking.hidden,false);assert.equal(writing.hidden,true);assert.equal(groups[2].hidden,true);
+ query.value="no-match";query.events.input();assert.equal(status.textContent,library.dataset.emptyLabel);
+ clear.events.click();assert.equal(query.value,"");assert.equal(query.focused,true);assert.equal(book.hidden,false);
+ topic.value="book-library-title";topic.events.change();assert.equal(book.hidden,false);assert.equal(speaking.hidden,true);
+});
