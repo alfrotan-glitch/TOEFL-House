@@ -745,26 +745,20 @@ test("Premium header uses CSS sticky layout and maintains usable mobile touch ta
  assert.ok(css.includes('@media(forced-colors:active)'),"respect Windows high-contrast users");
 });
 
-test("Goal-first discovery is localized and routes visitors to actual program cards",async()=>{
- const cases=[
-  ["/","Explore English programs by goal",["Start with the foundations","Speak with confidence","Prepare for university","Prepare for TOEFL"]],
-  ["/fa/","انتخاب برنامه بر اساس هدف آموزشی",["از پایه شروع کنم","با اطمینان صحبت کنم","برای دانشگاه آماده شوم","برای TOEFL آماده شوم"]],
-  ["/ps/","د زده‌کړې د موخې له مخې د پروګرام ټاکنه",["له بنسټ څخه پیل کوم","په ډاډه زړه خبرې کوم","پوهنتون ته چمتو کېږم","TOEFL ته چمتو کېږم"]]
- ];
+test("One localized goal finder links four direct academic pathways without duplicate menus",async()=>{
  const goals=["general-english","special-speaking","academic-english","toefl-preparation"];
- for(const [root,label,phrases] of cases){
+ for(const root of ["/","/fa/","/ps/"]){
   const response=await worker.fetch(new Request("https://toeflhouse.com"+root),env());
   assert.equal(response.status,200,root);
   const html=await response.text();
-  assert.ok(html.includes('class="goal-finder" aria-label="'+label+'"'),root+" missing accessible localized discoverability");
-  for(let i=0;i<goals.length;i++){
-   assert.ok(html.includes('href="#course-'+goals[i]+'"'),root+" unlinked course goal "+goals[i]);
-   assert.ok(html.includes('id="course-'+goals[i]+'" class="course-card '),root+" missing goal anchor");
-   assert.ok(html.includes(phrases[i]),root+" missing native language goal label");
+  const nav=html.match(/<div class="shell home-paths">([\s\S]*?)<\/nav><\/div>/)?.[1]||"";
+  assert.equal((html.match(/class="goal-finder" aria-label=/g)||[]).length,1,root);
+  for(const id of goals){
+   assert.ok(nav.includes('href="'+root+'courses/'+id+'/"'),root+id);
+   assert.ok(html.includes('id="course-'+id+'" class="course-card '),root+id);
   }
-  const goalMatches=[...html.matchAll(/href="#course-(general-english|special-speaking|academic-english|toefl-preparation)"/g)];
-  assert.equal(goalMatches.length,4,root+" should contain exactly four goal pathways");
-  assert.equal((html.match(/class="course-card /g)||[]).length,6,root+" must retain all six programs");
+  assert.equal((nav.match(/<a href=/g)||[]).length,4,root);
+  assert.equal((html.match(/class="course-card /g)||[]).length,6,root);
  }
 });
 
@@ -1201,13 +1195,13 @@ test("homepage learner habits and original localized learning guides are discove
 });
 
 
-test("Editorial homepage exposes three localized course paths immediately after the hero",async()=>{
+test("Editorial homepage exposes four localized course paths immediately after the hero",async()=>{
  for(const prefix of ["/","/fa/","/ps/"]){
   const res=await worker.fetch(new Request("https://toeflhouse.com"+prefix),env());assert.equal(res.status,200);
   const html=await res.text();assert.match(html,/<body class="home-editorial">/);
   const paths=html.match(/<div class="shell home-paths">([\s\S]*?)<\/nav><\/div>/)?.[1];assert.ok(paths,prefix);
-  assert.equal((paths.match(/<a href=/g)||[]).length,3);
-  for(const id of ["general-english","academic-english","toefl-preparation"])assert.ok(paths.includes('href="'+prefix+'courses/'+id+'/"'),prefix+id);
+  assert.equal((paths.match(/<a href=/g)||[]).length,4);
+  for(const id of ["general-english","special-speaking","academic-english","toefl-preparation"])assert.ok(paths.includes('href="'+prefix+'courses/'+id+'/"'),prefix+id);
   assert.ok(html.indexOf('class="shell home-paths"')>html.indexOf('class="hero"'));
  }
 });
@@ -1227,12 +1221,12 @@ test("Homepage prioritizes course discovery over campaign and shares guide card 
 });
 
 
-test("Signature course entry cards identify three academic pathways without modifying the approved palette",async()=>{
+test("Signature course entry cards identify four academic pathways without modifying the approved palette",async()=>{
  for(const prefix of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+prefix),env())).text();
   const nav=html.match(/<div class="shell home-paths">([\s\S]*?)<\/nav><\/div>/)?.[1];assert.ok(nav,prefix);
-  for(const code of ["GENERAL ENGLISH","EAP","TOEFL iBT"])assert.ok(nav.includes('lang="en" dir="ltr">'+code+'</small>'),prefix+code);
-  assert.equal((nav.match(/class="home-path-label"/g)||[]).length,3);
+  for(const code of ["GENERAL ENGLISH","SPEAKING","EAP","TOEFL iBT"])assert.ok(nav.includes('lang="en" dir="ltr">'+code+'</small>'),prefix+code);
+  assert.equal((nav.match(/class="home-path-label"/g)||[]).length,4);
  }
 });
 
