@@ -1945,3 +1945,53 @@ test("Programs and About are first-class localized destinations; homepage avoids
   }
  }
 });
+
+test("Document titles carry the localized brand suffix on every Dari and Pashto page",async()=>{
+ const origin="https://toeflhouse.com";
+ const sitemap=await(await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
+ const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>/\/(fa|ps)\//.test(new URL(u).pathname));
+ assert.equal(urls.length,62,"expected 62 Dari/Pashto sitemap URLs");
+ for(const url of urls){
+  const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
+  const html=await r.text(),title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.ok(title,url);
+  assert.doesNotMatch(title,/\| The TOEFL House/,"English brand suffix leaked into localized title: "+url+" => "+title);
+  assert.doesNotMatch(title,/· Kabul/,"English locale suffix leaked into localized title: "+url+" => "+title);
+ }
+  const exact={
+   "/programs/":"<title>English programs | The TOEFL House</title>",
+   "/about/":"<title>About The TOEFL House</title>",
+  "/fa/about/":"<title>دربارۀ تافل هوس</title>",
+  "/ps/about/":"<title>د تافل هوس په اړه</title>",
+  "/fa/programs/":"<title>برنامه‌های آموزشی | تافل هوس</title>",
+  "/ps/programs/":"<title>ښوونیز پروګرامونه | تافل هوس</title>",
+  "/fa/faculty/":"<title>استادان و تیم آموزشی تافل هوس</title>",
+  "/ps/faculty/":"<title>د تافل هوس استادان او ښوونیز ټیم</title>",
+  "/fa/students/":"<title>دستاوردها و منابع شاگردان | تافل هوس</title>",
+  "/ps/students/":"<title>د زده‌کوونکو لاسته راوړنې او سرچینې | تافل هوس</title>",
+  "/fa/courses/professional-writing/":"<title>نگارش مسلکی | تافل هوس</title>",
+  "/ps/courses/teacher-training/":"<title>د ښوونکو روزنه | تافل هوس</title>",
+  "/fa/guides/english-grammar-practice/":"<title>آموزش و تمرین گرامر زبان انگلیسی | تافل هوس</title>",
+  "/ps/guides/everyday-english-conversation/":"<title>د سفر او ورځني ژوند لپاره انګلیسي خبرې | تافل هوس</title>"
+ };
+ for(const [path,expected] of Object.entries(exact)){
+  const html=await(await worker.fetch(new Request(origin+path),env())).text();
+  assert.ok(html.includes(expected),path+" expected "+expected);
+ }
+});
+
+test("About hub publishes AboutPage structured data without a duplicate generic WebPage node",async()=>{
+ const origin="https://toeflhouse.com";
+ const records=html=>[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>[JSON.parse(m[1])].flat());
+ for(const root of ["/","/fa/","/ps/"]){
+  const about=await(await worker.fetch(new Request(origin+root+"about/"),env())).text();
+  const types=records(about).map(x=>x["@type"]);
+  assert.ok(types.includes("AboutPage"),root+" missing AboutPage");
+  assert.ok(!types.includes("WebPage"),root+" duplicate generic WebPage node");
+  const node=records(about).find(x=>x["@type"]==="AboutPage");
+  assert.equal(node.url,origin+root+"about/");
+  assert.equal(node.about["@id"],origin+"/#organization");
+  const programs=await(await worker.fetch(new Request(origin+root+"programs/"),env())).text();
+  assert.ok(records(programs).some(x=>x["@type"]==="CollectionPage"),root+" programs hub schema");
+ }
+});

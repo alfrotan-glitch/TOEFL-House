@@ -2,7 +2,20 @@
 
 All notable changes to **Project A — The TOEFL House Public Website** (`https://toeflhouse.com/`) are documented in this file. **Project B — Institutional ERP** (independent Frappe Framework / ERPNext project) is maintained separately outside this public website runtime.
 
-## [Unreleased] — 2026-11-30
+## [Unreleased] — 2026-12-08
+
+### Fixed
+- **Trilingual document-title register (`cloudflare/site-v2/landing.mjs`, `guides.mjs`, `detail.mjs`):** Replaced the hardcoded English `| The TOEFL House` title suffix with a localized `v2BrandTitle()` helper across institution hubs, guide pages and course fallbacks. All **62 Dari/Pashto** sitemap titles are now free of English brand/locale suffix leakage (30 pages previously leaked `| The TOEFL House` or `· Kabul`), and the English About hub no longer renders the duplicated title `About The TOEFL House | The TOEFL House`. Enforced by a full-sitemap sweep test in `landing.test.mjs`.
+- **About hub structured data (`cloudflare/site-v2/landing.mjs`, `detail.mjs`):** `/about/` now publishes schema.org `AboutPage` (with `@id`, `about` and `isPartOf` enrichment) instead of a generic `CollectionPage`, without emitting a duplicate `WebPage` node; other hubs remain `CollectionPage`.
+- **Measurement integrity (`cloudflare/site-v2/measurement-indicators.mjs`):** Removed stale hardcoded values reported as "measured" (`workerBytes: 387717`, `cssBytes: 86303`, "All 81 public routes"). Performance budgets now read live file sizes, and server-rendered HTML is verified by sweeping every served sitemap URL against the `PUBLIC_COUNT` route contract.
+
+### Added
+- **AI manifest institutional hubs (`cloudflare/site-v2/llms-manifest.mjs`):** `/llms.txt` Key Canonical Pages now lists the Programs, About, Faculty and Students hubs with locale-prefix guidance, and entity disambiguation additionally separates **My TOEFL House (Rawalpindi, Pakistan)** from The TOEFL House.
+- **Sitemap lastmod for institutional hubs (`cloudflare/site-v2/content/seo-revisions.json`):** Editorial `2026-12-08` revision dates with evidence for `/programs/` and `/about/` in all three locales.
+- **Compiled-worker comment stripping (`cloudflare/site-v2/build.mjs`):** Full-line comments are stripped from `dist/_worker.js` only after every build marker assertion passes, restoring ~4.8 KB of headroom under the hard `< 400,000` byte guard (395,185 B at release) without changing runtime behavior; validated by `node --check` and the full test suite.
+- **Brand-search baseline & authority documentation:** `docs/COMPETITIVE_POSITIONING_AND_GROWTH_MEASUREMENT.md` §6 records the 2026-12-08 brand-SERP audit (official domain absent from brand results; Facebook #1 with legacy NAP; ConnectUB "Founded in 2014" discrepancy) plus new KPI rows; `docs/DIGITAL_AUTHORITY_NAP_PLAYBOOK.md` adds the *My TOEFL House* lookalike and directory discrepancy updates.
+
+## [2026-11-30]
 
 ### Added
 - **Interactive Trilingual Study Tools (`cloudflare/site-v2/study-tools.mjs`, `cloudflare/site-v2/study-tools.js`):**

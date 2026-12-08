@@ -1066,13 +1066,18 @@ function v2HubNavigation(locale,kind){
  const links=kind==="faculty"?[["teaching-team",labels[1]],...(V2_FACULTY_PROFILES.length?[["faculty-directory",{en:"Instructors",fa:"فهرست استادان",ps:"د استادانو لړلیک"}[locale]]]:[]),["hub-next",labels[2]]]:[["student-achievements",labels[3]],["student-pathways-title",labels[4]],["hub-next",labels[5]]];
  return '<div class="shell hub-nav-wrap"><nav class="hub-nav" aria-label="'+v2T(labels[0])+'">'+links.map(([id,label])=>'<a href="#'+id+'">'+v2T(label)+'</a>').join("")+'</nav></div>';
 }
+// Localized "| brand" title suffix; never duplicates a title that already contains the brand.
+function v2BrandTitle(locale,title){
+ const brand=locale==="en"?"The TOEFL House":V2_COPY[locale].localName;
+ return title.includes(brand)?title:title+" | "+brand;
+}
 async function v2InstitutionHub(request,env,locale,kind){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
  const copy=(await v2LoadHubCopy())[locale][kind],site=V2_COPY[locale],p=v2Prefix(locale),route=p+kind+"/",url=V2_ORIGIN+route;
  const cms=await v2Cms(env).catch(()=>null);
- const schema={"@context":"https://schema.org","@type":"CollectionPage","name":copy.title,"description":copy.desc,"url":url,"inLanguage":site.lang};
+ const schema={"@context":"https://schema.org","@type":kind==="about"?"AboutPage":"CollectionPage","name":copy.title,"description":copy.desc,"url":url,"inLanguage":site.lang};
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":copy.title,"item":url}]};
- const head=v2SubpageHead(locale,route,copy.title+" | The TOEFL House",copy.desc,[schema,breadcrumbs]);
+ const head=v2SubpageHead(locale,route,v2BrandTitle(locale,copy.title),copy.desc,[schema,breadcrumbs]);
  const content=kind==="programs"?await v2Programs(site,cms||v2FallbackCms(),locale,await v2ProgramComparison(locale)):kind==="about"?v2HomeAcademicIdentity(site,locale,true)+(await v2CampusDesignAvailable(request,env)?v2CampusDesign(locale):""):kind==="faculty"?await v2TeachingTeam(locale,true):await v2StudentAchievements(locale,cms,true);
  const hero='<section class="guide-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(copy.title)+'</span></nav><p class="eyebrow">THE TOEFL HOUSE</p><h1>'+v2T(copy.title)+'</h1><p>'+v2T(copy.lead)+'</p></div></section>';
  const more=copy.items?'<section class="section hub-next" id="hub-next"><div class="shell"><h2>'+v2T(copy.heading)+'</h2><div class="student-path-grid">'+copy.items.map(([title,description])=>'<article><h3>'+v2T(title)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><a class="button button-primary button-xl" href="'+p+'admissions/">'+v2T(copy.cta)+' <span aria-hidden="true">↗</span></a></div></section>':v2HomeFinalCta(site,p);

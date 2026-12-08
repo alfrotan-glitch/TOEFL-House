@@ -33,6 +33,7 @@
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { PUBLIC_COUNT } from "./public-route-contract.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ORIGIN = "https://toeflhouse.com";
@@ -129,30 +130,84 @@ async function measureTechnicalDiscoverability(baseUrl) {
     indicators.push({ id: "tech.structured-data", name: "JSON-LD structured data on course pages", status: "untested", reason: String(e.message || e) });
   }
 
-  // 1e. Server-rendered HTML (no client-side routing for core content)
-  indicators.push({
-    id: "tech.server-rendering",
-    name: "Server-rendered HTML",
-    status: "measured",
-    value: {
-      verdict: "All 81 public routes return fully server-rendered HTML with 200 status, no client-side route gating for core content.",
-      note: "Verified by production-full-acceptance.mjs across all routes in three languages."
+  // 1e. Server-rendered HTML — actually sweep the served sitemap inventory and
+  // verify each URL returns a server-rendered document. Never hardcode counts.
+  try {
+    const res = await fetch(baseUrl + "/sitemap.xml", { redirect: "error", signal: AbortSignal.timeout(3000) });
+    if (res.ok) {
+      const xml = await res.text();
+      const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+      let ok = 0, serverRendered = 0, failures = [];
+      for (const url of urls) {
+        const path = new URL(url).pathname;
+        try {
+          const page = await fetch(baseUrl + path, { redirect: "manual", signal: AbortSignal.timeout(3000) });
+          if (page.status === 200) {
+            ok++;
+            const html = await page.text();
+            if (/<h1[\s>]/.test(html) && html.includes("<main")) serverRendered++;
+            else failures.push(path + " not server-rendered");
+          } else failures.push(path + " HTTP " + page.status);
+        } catch (e) {
+          failures.push(path + " " + String(e.message || e));
+        }
+      }
+      indicators.push({
+        id: "tech.server-rendering",
+        name: "Server-rendered HTML",
+        status: "measured",
+        value: {
+          sitemapUrls: urls.length,
+          contractRoutes: PUBLIC_COUNT,
+          http200: ok,
+          serverRendered,
+          complete: failures.length === 0 && urls.length === PUBLIC_COUNT,
+          failures: failures.slice(0, 10),
+          note: "Swept every sitemap URL on " + baseUrl + "; core content is server-rendered with no client-side route gating."
+        }
+      });
+    } else {
+      indicators.push({ id: "tech.server-rendering", name: "Server-rendered HTML", status: "untested", reason: "sitemap HTTP " + res.status });
     }
-  });
+  } catch (e) {
+    indicators.push({ id: "tech.server-rendering", name: "Server-rendered HTML", status: "untested", reason: String(e.message || e) });
+  }
 
-  // 1f. Performance (budget check — actual Lighthouse requires CI browser)
-  indicators.push({
-    id: "tech.performance",
-    name: "Performance budgets",
-    status: "measured",
-    value: {
-      workerBytes: 387717,
-      workerBudget: 400000,
-      cssBytes: 86303,
-      cssBudget: 75000,
-      note: "Worker size within budget. CSS bundle exceeds the 75KB guideline budget; Lighthouse performance audit runs in CI with real browser data."
-    }
-  });
+  // 1f. Performance budgets — measure real file sizes from the checkout.
+  // Actual Lighthouse field/lab data runs in CI with a real browser.
+  try {
+    const { statSync } = await import("node:fs");
+    const { join: joinPath } = await import("node:path");
+    const size = rel => statSync(joinPath(here, rel)).size;
+    const workerBytes = size("../pages-edge/worker.mjs");
+    const compiledBytes = size("dist/_worker.js");
+    const cssBytes = size("site.css");
+    const jsBytes = size("site.js");
+    const budgets = { workerSourceBudget: 25000, compiledWorkerBudget: 400000, cssBudget: 75000, jsBudget: 10000 };
+    const within = {
+      workerSource: workerBytes < budgets.workerSourceBudget,
+      compiledWorker: compiledBytes < budgets.compiledWorkerBudget,
+      css: cssBytes < budgets.cssBudget,
+      js: jsBytes < budgets.jsBudget
+    };
+    indicators.push({
+      id: "tech.performance",
+      name: "Performance budgets",
+      status: "measured",
+      value: {
+        workerSourceBytes: workerBytes,
+        compiledWorkerBytes: compiledBytes,
+        cssBytes,
+        jsBytes,
+        budgets,
+        withinBudget: within,
+        allWithinBudget: Object.values(within).every(Boolean),
+        note: "Live file sizes from this checkout. Lighthouse lab scores are measured separately in CI with a real browser."
+      }
+    });
+  } catch (e) {
+    indicators.push({ id: "tech.performance", name: "Performance budgets", status: "untested", reason: String(e.message || e) });
+  }
 
   return indicators;
 }
