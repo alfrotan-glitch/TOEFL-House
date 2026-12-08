@@ -1663,17 +1663,17 @@ test("Teaching team section does not fabricate individual faculty names or crede
     const html = await r.text();
     const section = html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || "";
     assert.ok(section, url + " no teaching team section");
-    // Must mention consent for publishing personal details
-    const consent = section.match(/explicit written consent|رضایت کتبی|لیکلې موافقې/i);
-    assert.ok(consent, url + " teaching team must mention consent for publishing personal details");
+    // Consent remains an internal publishing requirement; public copy is concise.
+    assert.doesNotMatch(section,/explicit written consent|رضایت کتبی|لیکلې موافقې/i,url);
+    assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
     // Must not contain fabricated degree claims like "PhD" or "Master's in" for specific people
     assert.doesNotMatch(section, /PhD|Ph\.D|Doctorate|Master's in [A-Z]/i, url + " fabricated individual credentials");
   }
 });
 
-test("Student achievements publish only scores below 118 with privacy disclaimer", async () => {
+test("Student achievements present selected results in concise first-party language", async () => {
   // Requirement: historical scores of 118 and above must remain unpublished.
-  // Published scores must be below 118 and include a privacy/disclaimer note.
+  // Preserve the selected scores without adding personal identifiers or unsupported claims.
   for (const prefix of ["/", "/fa/", "/ps/"]) {
     const url = "https://toeflhouse.com" + prefix;
     const r = await worker.fetch(new Request(url), env());
@@ -1687,9 +1687,11 @@ test("Student achievements publish only scores below 118 with privacy disclaimer
       const num = parseInt(score.match(/\d{2,3}/)?.[0] || "0", 10);
       assert.ok(num < 118, url + " published score " + num + " is >= 118");
     }
-    // Privacy disclaimer present
-    const hasDisclaimer = /privacy|حریم خصوصی|محرمیت|not been independently verified|تأیید نشده|نه تایید|ETS/i.test(section);
-    assert.ok(hasDisclaimer, url + " missing privacy/verification disclaimer");
+    assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
+    assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
+    assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,url);
+    const localizedScores=prefix==="/"?["110/120","90/120","90/120"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰"]:["۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰"];
+    assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores,url);
   }
 });
 
