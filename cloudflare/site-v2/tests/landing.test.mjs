@@ -1538,11 +1538,16 @@ test("Domain migration: all 87 public pages redirect only from exact aliases and
 });
 
 
-test("Campus design showcase uses full responsive owner-supplied images only when both assets exist",async()=>{
+test("Actual campus showcase uses responsive owner-supplied AI-enhanced images only when both assets exist",async()=>{
  for(const prefix of ["/","/fa/","/ps/"]){
   const missing=await worker.fetch(new Request("https://toeflhouse.com"+prefix),env());assert.doesNotMatch(await missing.text(),/id="campus-design-title"/);
   const withAssets=env();const requested=[];withAssets.ASSETS={async fetch(req){requested.push(new URL(req.url).pathname);assert.equal(req.method,"HEAD");return new Response(null,{status:200,headers:{"Content-Type":"image/webp"}});}};
   const res=await worker.fetch(new Request("https://toeflhouse.com"+prefix),withAssets);const html=await res.text();assert.match(html,/id="campus-design-title"/);assert.match(html,/srcset="\/assets\/campus\/toefl-campus-640.webp 640w, \/assets\/campus\/toefl-campus-1536.webp 1536w"/);assert.match(html,/width="1536" height="864" loading="lazy"/);assert.equal(requested.length,2);
+  const showcase=html.match(/<section class="section campus-showcase"[^>]*>[\s\S]*?<\/section>/)?.[0]||"";
+  const title={"/":"Our campus","/fa/":"ساختمان تافل هوس","/ps/":"زموږ ودانۍ"}[prefix];
+  const enhanced={"/":"AI-enhanced image","/fa/":"تصویر بهسازی‌شده با هوش مصنوعی","/ps/":"په مصنوعي ځیرکتیا ښه شوی انځور"}[prefix];
+  assert.ok(showcase.includes(title),prefix);assert.ok(showcase.includes(enhanced),prefix);
+  assert.doesNotMatch(showcase,/proposed|پیشنهادی|وړاندیز شوې/i,prefix);
  }
 });
 
@@ -1663,17 +1668,17 @@ test("Teaching team section does not fabricate individual faculty names or crede
     const html = await r.text();
     const section = html.match(/id="teaching-team"[^]*?<\/section>/)?.[0] || "";
     assert.ok(section, url + " no teaching team section");
-    // Must mention consent for publishing personal details
-    const consent = section.match(/explicit written consent|رضایت کتبی|لیکلې موافقې/i);
-    assert.ok(consent, url + " teaching team must mention consent for publishing personal details");
+    // Consent remains an internal publishing requirement; public copy is concise.
+    assert.doesNotMatch(section,/explicit written consent|رضایت کتبی|لیکلې موافقې/i,url);
+    assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
     // Must not contain fabricated degree claims like "PhD" or "Master's in" for specific people
     assert.doesNotMatch(section, /PhD|Ph\.D|Doctorate|Master's in [A-Z]/i, url + " fabricated individual credentials");
   }
 });
 
-test("Student achievements publish only scores below 118 with privacy disclaimer", async () => {
+test("Student achievements present selected results in concise first-party language", async () => {
   // Requirement: historical scores of 118 and above must remain unpublished.
-  // Published scores must be below 118 and include a privacy/disclaimer note.
+  // Preserve the selected scores without adding personal identifiers or unsupported claims.
   for (const prefix of ["/", "/fa/", "/ps/"]) {
     const url = "https://toeflhouse.com" + prefix;
     const r = await worker.fetch(new Request(url), env());
@@ -1687,9 +1692,11 @@ test("Student achievements publish only scores below 118 with privacy disclaimer
       const num = parseInt(score.match(/\d{2,3}/)?.[0] || "0", 10);
       assert.ok(num < 118, url + " published score " + num + " is >= 118");
     }
-    // Privacy disclaimer present
-    const hasDisclaimer = /privacy|حریم خصوصی|محرمیت|not been independently verified|تأیید نشده|نه تایید|ETS/i.test(section);
-    assert.ok(hasDisclaimer, url + " missing privacy/verification disclaimer");
+    assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
+    assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
+    assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,url);
+    const localizedScores=prefix==="/"?["110/120","90/120","90/120"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰"]:["۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰"];
+    assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores,url);
   }
 });
 
@@ -1871,5 +1878,20 @@ test("Institutional navigation distinguishes current page from active category",
    const html=await r.text();
    assert.ok(html.includes('href="'+href+'" class="nav-section-active"'),p+path);
   }
+ }
+});
+
+test("Public institution hubs use first-party copy without unnecessary audit language",async()=>{
+ for(const [prefix,approach] of [["/","Our approach to teaching"],["/fa/","شیوۀ تدریس ما"],["/ps/","زموږ د تدریس تګلاره"]]){
+  const faculty=await worker.fetch(new Request("https://toeflhouse.com"+prefix+"faculty/"),env());
+  const students=await worker.fetch(new Request("https://toeflhouse.com"+prefix+"students/"),env());
+  assert.equal(faculty.status,200);assert.equal(students.status,200);
+  const team=await faculty.text(),learners=await students.text();
+  assert.ok(team.includes(approach),prefix);
+  assert.doesNotMatch(team,/Questions to ask before choosing a class|پیش از انتخاب صنف چه بپرسیم|د ټولګي له ټاکلو مخکې څه وپوښتئ|explicit written consent/i,prefix);
+  assert.doesNotMatch(learners,/score-report excerpts|not been independently verified|منبع:|سرچینه:/i,prefix);
+  const section=learners.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
+  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,prefix);
+  assert.doesNotMatch(section,/Reading 4\.0|Listening 3\.5|خواندن ۴، شنیدن|لوستل ۴، اورېدل/i,prefix);
  }
 });

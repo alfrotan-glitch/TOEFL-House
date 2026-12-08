@@ -371,3 +371,17 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .editorial-guides .growth-article a:not(.growth-cta a){text-underline-offset:3px}
 @media(max-width:760px){.editorial-guides .growth-card{padding:22px;min-height:0}.editorial-guides .growth-card :is(h3,h4){font-size:20px}}
 @media(forced-colors:active){.main-nav a[aria-current="page"],.main-nav a.nav-section-active{outline:1px solid LinkText}}
+
+/* Student results: score, proficiency and date only. Compact, readable on mobile. */
+#student-achievements .journey-grid{gap:12px}
+#student-achievements .journey-step{min-height:0;padding:clamp(16px,2.2vw,26px);border-block-start-width:3px}
+#student-achievements .journey-step h3{margin:0;font-size:clamp(25px,3.4vw,44px);line-height:1.3}
+#student-achievements .journey-step .step-line{margin-block:10px}
+#student-achievements .journey-step p{margin:5px 0;line-height:1.6}
+#student-achievements .journey-step p:last-child{font-size:.85rem;color:var(--muted);margin-block-end:0}
+@media(min-width:360px) and (max-width:760px){
+ #student-achievements .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #student-achievements .journey-step{padding:14px}
+ #student-achievements .journey-step h3{font-size:clamp(21px,5.4vw,30px)}
+ #student-achievements .journey-step p{font-size:.85rem}
+}
