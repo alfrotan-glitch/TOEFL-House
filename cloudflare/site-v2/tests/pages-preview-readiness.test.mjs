@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {waitForPreview,previewRobotsDenyAll,waitForPreviewRoutes} from "../pages-preview-readiness.mjs";
+import {waitForPreview,previewRobotsDenyAll,waitForPreviewRoutes,waitForProductionRoutes} from "../pages-preview-readiness.mjs";
+import {PUBLIC_PATHS} from "../public-route-contract.mjs";
 const base="https://abcd1234.toeflhouse.pages.dev";
 const sitemap="<urlset>"+Array.from({length:93},(_,i)=>
  "<url><loc>https://toeflhouse.com/route-"+i+"/</loc></url>").join("")+"</urlset>";
@@ -117,4 +118,33 @@ test("robots becomes unsafe between clean route sweeps",async()=>{
   html++;return routeResponse(url);
  }),attempts:4});
  assert.equal(scans,4);assert.equal(html,279);
+});
+
+const production="https://toeflhouse.com",revision="abcdef123456";
+const prodSitemap="<urlset>"+PUBLIC_PATHS.map(path=>"<url><loc>"+production+path+"</loc></url>").join("")+"</urlset>";
+const prodXml=()=>new Response(prodSitemap,{headers:{"content-type":"application/xml"}});
+const prodRobots=()=>new Response("User-agent: *\nAllow: /\nDisallow: /admin/\n");
+function prodRoute(url,{status=200,stale=false,noindex=false}={}){
+ if(status!==200)return new Response(null,{status});
+ return new Response('<link rel="canonical" href="'+url+'"><link href="/__th/v2/site.css?v='+(stale?"old":revision)+'">',{headers:{"content-type":"text/html","x-robots-tag":noindex?"noindex":""}});
+}
+test("Production waits for two clean exact-inventory sweeps after temporary new-route 404",async()=>{
+ const visits=new Map();
+ await waitForProductionRoutes(production,revision,opts(async(url,init)=>{
+  assert.equal(new URL(url).origin,production);assert.equal(init.redirect,"manual");
+  if(url.endsWith("/sitemap.xml"))return prodXml();
+  if(url.endsWith("/robots.txt"))return prodRobots();
+  const n=(visits.get(url)||0)+1;visits.set(url,n);
+  return prodRoute(url,{status:url.endsWith("/programs/")&&n===1?404:200});
+ }));
+ assert.equal(visits.size,PUBLIC_PATHS.length);assert.ok([...visits.values()].every(n=>n===3));
+});
+test("Persistent public 404, stale revision and noindex cannot pass production readiness",async()=>{
+ for(const bad of [{status:404},{stale:true},{noindex:true}]){
+  await assert.rejects(waitForProductionRoutes(production,revision,opts(async url=>url.endsWith("/sitemap.xml")?prodXml():url.endsWith("/robots.txt")?prodRobots():prodRoute(url,url.endsWith("/programs/")?bad:{}))),/not consistently ready/);
+ }
+});
+test("Production readiness rejects foreign origins and malformed revision",async()=>{
+ await assert.rejects(waitForProductionRoutes(base,revision,opts(async()=>{throw Error("must not fetch")})),/Invalid production/);
+ await assert.rejects(waitForProductionRoutes(production,"old",opts(async()=>{throw Error("must not fetch")})),/Invalid production asset revision/);
 });
