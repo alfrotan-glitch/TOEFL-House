@@ -722,7 +722,7 @@ const V2_STUDENT_ACHIEVEMENTS={
 };
 async function v2StudentAchievements(locale,content,hub=false){
  const c=(await v2LoadStudentAchievements())[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+' <span aria-hidden="true">↗</span></a></p>'+v2StudentPathways(locale,content)+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Explore student resources",fa:"دستاوردها و منابع شاگردان",ps:"د زده‌کوونکو سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
+ return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+(hub?c.cards:c.cards.slice(0,1)).map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+' <span aria-hidden="true">↗</span></a></p>'+(hub?v2StudentPathways(locale,content):"")+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Explore student resources",fa:"دستاوردها و منابع شاگردان",ps:"د زده‌کوونکو سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
 }
 function v2StudentPathways(locale,content){
  const shifts=v2ReviewedTimetable(content?.main?.timetable),hasSchedule=Array.isArray(shifts)&&shifts.length>0;
@@ -786,9 +786,24 @@ const V2_TEACHING_TEAM={
   "cta": "د ټولګیو په اړه مشوره"
  }
 };
+// Only owner-approved public records are compiled from content/faculty.json.
+const V2_FACULTY_PROFILES=[];
+function v2FacultyDirectory(locale){
+ const groups=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"];
+ const labels={en:"Our instructors",fa:"استادان ما",ps:"زموږ استادان"}[locale];
+ const sections=groups.map((id,i)=>{
+  const people=V2_FACULTY_PROFILES.filter(p=>p.program===id);
+  if(!people.length)return "";
+  return '<section class="faculty-group"><h3>'+v2T(V2_COPY[locale].courseNames[i])+'</h3><div class="faculty-directory">'+people.map(p=>{
+   const info=p.locales[locale];
+   return '<article class="faculty-profile"><h4>'+v2T(info.name)+'</h4><p class="faculty-role">'+v2T(info.role)+'</p>'+(info.bio?'<p>'+v2T(info.bio)+'</p>':"")+'</article>';
+  }).join("")+'</div></section>';
+ }).join("");
+ return sections?'<section id="faculty-directory" class="faculty-directory-section" aria-labelledby="faculty-directory-title"><h2 id="faculty-directory-title">'+v2T(labels)+'</h2>'+sections+'</section>':"";
+}
 async function v2TeachingTeam(locale,hub=false){
  const c=(await v2LoadTeachingTeam())[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description],i)=>'<article class="journey-step"><div class="faculty-mark" aria-hidden="true">'+(i+2)+'</div><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p><a class="faculty-course" href="'+prefix+'courses/'+["general-english","academic-english"][i]+'/">'+v2T(V2_COPY[locale].courseDetail)+' <span aria-hidden="true">↗</span></a></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p>'+(hub?"":'<p><a class="text-link" href="'+prefix+'faculty/">'+v2T({en:"Explore our teaching team",fa:"با تیم آموزشی آشنا شوید",ps:"زموږ ښوونیز ټیم وپېژنئ"}[locale])+' ↗</a></p>')+'</div></section>';
+ return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description],i)=>'<article class="journey-step"><div class="faculty-mark" aria-hidden="true">'+(i+2)+'</div><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p><a class="faculty-course" href="'+prefix+'courses/'+["general-english","academic-english"][i]+'/">'+v2T(V2_COPY[locale].courseDetail)+' <span aria-hidden="true">↗</span></a></article>').join("")+'</div>'+(hub?v2FacultyDirectory(locale):"")+'<p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p>'+(hub?"":'<p><a class="text-link" href="'+prefix+'faculty/">'+v2T({en:"Explore our teaching team",fa:"با تیم آموزشی آشنا شوید",ps:"زموږ ښوونیز ټیم وپېژنئ"}[locale])+' ↗</a></p>')+'</div></section>';
 }
 async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
@@ -1009,6 +1024,15 @@ const V2_HUB_COPY={
     }
   }
 };
+function v2HubNavigation(locale,kind){
+ const labels={
+  en:["On this page","Teaching teams","Our teaching approach","Results","Student resources","Study habits"],
+  fa:["در این صفحه","تیم‌های آموزشی","شیوۀ تدریس","دستاوردها","منابع شاگردان","عادت‌های یادگیری"],
+  ps:["په دې پاڼه کې","ښوونیز ټیمونه","د تدریس تګلاره","لاسته راوړنې","د زده‌کوونکو سرچینې","د زده‌کړې عادتونه"]
+ }[locale];
+ const links=kind==="faculty"?[["teaching-team",labels[1]],...(V2_FACULTY_PROFILES.length?[["faculty-directory",{en:"Instructors",fa:"فهرست استادان",ps:"د استادانو لړلیک"}[locale]]]:[]),["hub-next",labels[2]]]:[["student-achievements",labels[3]],["student-pathways-title",labels[4]],["hub-next",labels[5]]];
+ return '<div class="shell hub-nav-wrap"><nav class="hub-nav" aria-label="'+v2T(labels[0])+'">'+links.map(([id,label])=>'<a href="#'+id+'">'+v2T(label)+'</a>').join("")+'</nav></div>';
+}
 async function v2InstitutionHub(request,env,locale,kind){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
  const copy=(await v2LoadHubCopy())[locale][kind],site=V2_COPY[locale],p=v2Prefix(locale),route=p+kind+"/",url=V2_ORIGIN+route;
@@ -1018,6 +1042,6 @@ async function v2InstitutionHub(request,env,locale,kind){
  const head=v2SubpageHead(locale,route,copy.title+" | The TOEFL House",copy.desc,[schema,breadcrumbs]);
  const content=kind==="faculty"?await v2TeachingTeam(locale,true):await v2StudentAchievements(locale,cms,true);
  const hero='<section class="guide-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(copy.title)+'</span></nav><p class="eyebrow">THE TOEFL HOUSE</p><h1>'+v2T(copy.title)+'</h1><p>'+v2T(copy.lead)+'</p></div></section>';
- const more='<section class="section hub-next"><div class="shell"><h2>'+v2T(copy.heading)+'</h2><div class="student-path-grid">'+copy.items.map(([title,description])=>'<article><h3>'+v2T(title)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><a class="button button-primary button-xl" href="'+p+'admissions/">'+v2T(copy.cta)+' <span aria-hidden="true">↗</span></a></div></section>';
- return v2SubpageResponse(request,head+'<main id="main" class="institution-hub editorial-guides">'+hero+content+more+'</main>'+v2Footer(site,locale,cms)+'</body></html>',locale);
+ const more='<section class="section hub-next" id="hub-next"><div class="shell"><h2>'+v2T(copy.heading)+'</h2><div class="student-path-grid">'+copy.items.map(([title,description])=>'<article><h3>'+v2T(title)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><a class="button button-primary button-xl" href="'+p+'admissions/">'+v2T(copy.cta)+' <span aria-hidden="true">↗</span></a></div></section>';
+ return v2SubpageResponse(request,head+'<main id="main" class="institution-hub editorial-guides">'+hero+v2HubNavigation(locale,kind)+content+more+'</main>'+v2Footer(site,locale,cms)+'</body></html>',locale);
 }

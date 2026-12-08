@@ -1694,9 +1694,13 @@ test("Student achievements present selected results in concise first-party langu
     }
     assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
     assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
-    assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,url);
+    assert.equal((section.match(/<article class="journey-step">/g)||[]).length,1,url);
     const localizedScores=prefix==="/"?["110/120","90/120","90/120"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰"]:["۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰"];
-    assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores,url);
+    assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores.slice(0,1),url);
+    const hub=await (await worker.fetch(new Request(url+"students/"),env())).text();
+    const full=hub.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
+    assert.deepEqual([...full.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores,url);
+    assert.doesNotMatch(section,/class="student-pathways"/,url);
   }
 });
 
@@ -1793,7 +1797,9 @@ test("Student and article navigation is localized and resources lead to existing
   const nav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
   assert.ok(nav.includes('href="'+p+'students/">'+students+'</a>'),p);
   assert.ok(nav.includes('href="'+p+'guides/">'+articles+'</a>'),p);
-  const resources=html.match(/<div class="student-pathways"[^>]*>([\s\S]*?)<\/div><\/div>/)?.[1]||"";
+  const hub=await (await worker.fetch(new Request(origin+p+"students/"),env())).text();
+  assert.doesNotMatch(html,/class="student-pathways"/,p);
+  const resources=hub.match(/<div class="student-pathways"[^>]*>([\s\S]*?)<\/div><\/div>/)?.[1]||"";
   for(const target of [html.includes('id="schedule"')?"#schedule":"admissions/","guides/daily-english-study-plan/","guides/toefl-ibt-2026/","#online"]){
    assert.ok(resources.includes('href="'+p+target+'"'),p+target);
    if(target.startsWith("#"))assert.ok(html.includes('id="'+target.slice(1)+'"'),target);
@@ -1893,5 +1899,16 @@ test("Public institution hubs use first-party copy without unnecessary audit lan
   const section=learners.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
   assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,prefix);
   assert.doesNotMatch(section,/Reading 4\.0|Listening 3\.5|خواندن ۴، شنیدن|لوستل ۴، اورېدل/i,prefix);
+ }
+});
+
+test("Institution hubs have real local navigation with unique destinations and no fabricated profiles",async()=>{
+ for(const prefix of ["/","/fa/","/ps/"])for(const kind of ["faculty","students"]){
+  const html=await (await worker.fetch(new Request("https://toeflhouse.com"+prefix+kind+"/"),env())).text();
+  const nav=html.match(/<nav class="hub-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
+  const links=[...nav.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(links.length>=2,prefix+kind);
+  assert.equal(new Set(links).size,links.length);
+  for(const id of links)assert.equal(html.split('id="'+id+'"').length,2,id);
  }
 });
