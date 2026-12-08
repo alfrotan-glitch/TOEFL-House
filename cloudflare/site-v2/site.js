@@ -46,6 +46,23 @@ if(menu){
   });
   document.addEventListener("click",function(event){if(menu.open&&!menu.contains(event.target))menu.open=false;});
 }
+// Keep native disclosure navigation accessible and predictable; no JS required to open.
+var catalogs=Array.from(document.querySelectorAll?.(".nav-disclosure")||[]);
+catalogs.forEach(function(catalog){
+ catalog.addEventListener("toggle",function(){
+  if(catalog.open)catalogs.forEach(function(other){if(other!==catalog&&other.closest("nav")===catalog.closest("nav"))other.open=false;});
+ });
+ catalog.addEventListener("keydown",function(event){
+  if(event.key==="Escape"&&catalog.open){
+   event.stopPropagation();
+   catalog.open=false;
+   catalog.querySelector("summary")?.focus();
+  }
+ });
+});
+if(catalogs.length)document.addEventListener("click",function(event){
+ catalogs.forEach(function(catalog){if(catalog.open&&!catalog.contains(event.target))catalog.open=false;});
+});
 var enquiry=document.getElementById("v2-enquiry-form");
 if(enquiry){
  var selectedProgram=new URLSearchParams(location.search).get("program");
