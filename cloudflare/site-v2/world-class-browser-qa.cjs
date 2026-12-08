@@ -72,6 +72,8 @@
           dir: document.documentElement.dir,
           stylesheets: document.querySelectorAll('link[rel="stylesheet"]').length,
           overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+          goalFinders: document.querySelectorAll(".goal-finder").length,
+          pathLinks: document.querySelectorAll(".home-paths .goal-finder-links a").length,
           teamCards: document.querySelectorAll("#teaching-team .journey-step").length,
           teamColumns: getComputedStyle(document.querySelector("#teaching-team .journey-grid")).gridTemplateColumns.split(" ").length,
           teamTargetHeight: document.querySelector("#teaching-team .text-link").getBoundingClientRect().height,
@@ -105,6 +107,8 @@
           }));
           assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
         }
+        assert.equal(domCheck.goalFinders,1,root+" redundant goal finder");
+        assert.equal(domCheck.pathLinks,4,root+" direct academic pathways");
         assert.equal(domCheck.teamCards,2,root+" teaching model cards");
         assert.equal(domCheck.teamColumns,width<=760?1:2,root+" teaching grid @"+width);
         assert.ok(domCheck.teamTargetHeight>=44,root+" teaching CTA tap target");
