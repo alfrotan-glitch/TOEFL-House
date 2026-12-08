@@ -865,7 +865,7 @@ test("Course cards use concise localized headings, whole-card native hit areas, 
   assert.equal(response.status,200);
   const page=await response.text();
   assert.ok(page.includes('<meta property="og:locale" content="'+ogLocale+'">'),root+" missing correct OpenGraph locale");
-  assert.ok(page.includes('alt="'+photoAlt+'" loading="lazy"'),root+" campus image requires meaningful native language alt");
+  assert.ok(page.includes('alt="'+photoAlt+'" loading="eager" fetchpriority="high"'),root+" campus image requires meaningful native language alt");
   const card=page.match(/<article id="course-special-speaking" class="course-card [^"]*">([\s\S]*?)<\/article>/);
   assert.ok(card,root+" missing Special Speaking card");
   assert.ok(card[1].includes("<h3>"+speakingTitle+"</h3>"),root+" course card title too verbose");
@@ -1027,10 +1027,10 @@ test("Google Meet copy across three languages preserves legacy online routes and
  }
 });
 
-test("Desktop-only image preload and revision-qualified cache lifetime",async()=>{
+test("Hero image preload and revision-qualified cache lifetime",async()=>{
  const root=await worker.fetch(new Request("https://toeflhouse.com/"),env());
  const html=await root.text();
- assert.match(html,/<link rel="preload" media="\(min-width: 761px\)"[^>]+as="image"/);
+ assert.match(html,/<link rel="preload" href="[^"]+" as="image" fetchpriority="high"/);
  const rev=html.match(/site\.css\?v=([a-f0-9]{12})/)[1];
  for(const path of ["site.css","site.js"]){
   const versioned=await worker.fetch(new Request("https://toeflhouse.com/__th/v2/"+path+"?v="+rev),env());
@@ -1141,15 +1141,15 @@ test("Dari and Pashto homepages discover their pinned font early without preload
  }
 });
 
-test("All three homepages scope the hero JPEG preload to desktop while prioritizing CSS and RTL font discovery on mobile",async()=>{
+test("All three homepages eagerly discover the now-visible LCP campus image",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
   const hero=html.match(/<div class="photo-frame">(<img[^>]+>)/)?.[1];
   assert.ok(hero);
-  assert.match(hero,/loading="lazy"/);
+  assert.match(hero,/loading="eager" fetchpriority="high"/);
   const imagePreload=html.match(/<link rel="preload"[^>]*as="image"[^>]*>/)?.[0];
   assert.ok(imagePreload);
-  assert.match(imagePreload,/media="\(min-width: 761px\)"/);
+  assert.match(imagePreload,/fetchpriority="high"/);assert.doesNotMatch(imagePreload,/\bmedia=/);
   assert.ok(html.indexOf('rel="stylesheet"')<html.indexOf(imagePreload));
  }
 });
@@ -1165,7 +1165,7 @@ test("Campus photo describes only a real asset in responsive image markup",async
   assert.doesNotMatch(image[0],/\bsrcset=|\bsizes=/,"Do not claim nonexistent derivative images");
   const preloads=[...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)];
   for(const preload of preloads)assert.doesNotMatch(preload[0],/\bimagesrcset=|\bimagesizes=/);
-  assert.match(image[0],/loading="lazy"/);
+  assert.match(image[0],/loading="eager" fetchpriority="high"/);
  }
 });
 
