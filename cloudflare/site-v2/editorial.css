@@ -227,7 +227,7 @@ html[dir=rtl] #student-achievements .journey-step h3{letter-spacing:0}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes th-heading-in{from{transform:translateY(6px)}to{transform:translateY(0)}}
- .home-editorial .hero h1{animation:th-heading-in var(--th-motion-entry) var(--th-motion-ease) both}
+
  .home-editorial .button:active{transform:translateY(1px)}
  .home-editorial .faq-plus::after{transition:transform var(--th-motion-fast) var(--th-motion-ease)}
  @media(hover:hover) and (pointer:fine){
@@ -349,9 +349,9 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .institution-hub .hub-next article{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){:root{--th-section-space:40px}.institution-hub .hub-next .student-path-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){
- @keyframes th-campus-settle{from{transform:scale(1.025)}to{transform:scale(1)}}
- .home-editorial .photo-frame>img{animation:th-campus-settle 850ms var(--th-motion-ease) both}
- .home-editorial .hero-lead,.home-editorial .hero-actions{animation:th-heading-in var(--th-motion-entry) var(--th-motion-ease) both}
+
+
+
  @media(hover:hover) and (pointer:fine){.institution-hub .hub-next article{transition:border-color var(--th-motion-fast) ease}.institution-hub .hub-next article:hover{border-color:var(--red)}}
 }
 @media(prefers-reduced-motion:reduce){.home-editorial .photo-frame>img,.home-editorial .hero-lead,.home-editorial .hero-actions{animation:none!important;transform:none!important}}
