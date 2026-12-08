@@ -385,3 +385,19 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
  #student-achievements .journey-step h3{font-size:clamp(21px,5.4vw,30px)}
  #student-achievements .journey-step p{font-size:.85rem}
 }
+
+/* Institutional navigation: accessible page links, not hidden tab panels. */
+.hub-nav-wrap{padding-block:16px;border-block-end:1px solid var(--line)}
+.hub-nav{display:flex;flex-wrap:wrap;gap:8px}
+.hub-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:700}
+.hub-nav a:hover,.hub-nav a:focus-visible{border-color:var(--red);color:var(--red-dark)}
+.institution-hub :is(#teaching-team,#faculty-directory,#student-achievements,#student-pathways-title,#hub-next){scroll-margin-top:112px}
+.faculty-directory-section{margin-block:32px}
+.faculty-group{margin-block:20px}
+.faculty-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.faculty-profile{min-width:0;padding:20px;border:1px solid var(--line);border-block-start:3px solid var(--red);border-radius:12px;overflow-wrap:anywhere}
+.faculty-profile h4,.faculty-profile p{margin-block:0 8px}
+.faculty-role{font-weight:700;color:var(--red-dark)}
+.home-editorial #student-achievements .journey-grid{grid-template-columns:minmax(0,1fr)}
+.home-editorial #student-achievements .journey-step{max-width:520px}
+@media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.hub-nav a{padding-inline:12px;font-size:.9rem}}
