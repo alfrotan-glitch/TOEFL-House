@@ -79,6 +79,8 @@
           teamTargetHeight: document.querySelector("#teaching-team .text-link").getBoundingClientRect().height,
           heroPrimaryBottom: document.querySelector(".hero-actions .button-primary").getBoundingClientRect().bottom,
           heroImageTop: document.querySelector(".hero-art").getBoundingClientRect().top,
+          heroSource: document.querySelector(".photo-frame > img").currentSrc,
+          heroNaturalWidth: document.querySelector(".photo-frame > img").naturalWidth,
           heroBackground: getComputedStyle(document.querySelector(".hero-copy")).backgroundColor,
           hasHeader: !!document.querySelector("header.site-header"),
           hasFooter: !!document.querySelector("footer.footer"),
@@ -113,6 +115,8 @@
         assert.equal(domCheck.heroBackground,"rgb(255, 255, 255)",root+" editorial hero surface");
         assert.ok(domCheck.heroPrimaryBottom<=844,root+" primary admission action below initial viewport @"+width+" bottom="+domCheck.heroPrimaryBottom);
         if(width>=1280)assert.ok(domCheck.heroImageTop<240,root+" campus image not prominent");
+        assert.match(domCheck.heroSource,/\/assets\/aistudio\/campus-(640_c222a08a|960_85648e8f)\.webp$/);
+        assert.ok(domCheck.heroNaturalWidth>=640,root+" campus image failed to decode");
         assert.equal(domCheck.goalFinders,1,root+" redundant goal finder");
         assert.equal(domCheck.pathLinks,4,root+" direct academic pathways");
         assert.equal(domCheck.teamCards,2,root+" teaching model cards");

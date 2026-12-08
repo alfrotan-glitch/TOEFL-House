@@ -24,6 +24,7 @@ assert.equal(report.commitSha,sha,"Artifact source SHA differs from workflow");
 assert.equal(report.deployed,false,"Staging job must never deploy");
 assert.equal(report.totalStaticAssetsStaged,21);
 assert.equal(report.stagedAssets.length,21);
+for(const p of ["/assets/aistudio/campus-640_c222a08a.webp","/assets/aistudio/campus-960_85648e8f.webp"])assert.ok(report.stagedAssets.some(a=>a.path===p&&a.bytes>4096),"Missing responsive campus asset: "+p);
 function digest(bytes){return createHash("sha256").update(bytes).digest("hex")}
 const expected=new Map([["_worker.js",report.workerSha256]]);
 for(const asset of report.stagedAssets){

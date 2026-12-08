@@ -155,7 +155,9 @@ async function tryHydrateUpstreamAssets() {
     }
     for (const assetPath of [
       "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg",
-      "/assets/aistudio/teacher-training-poster.webp"
+      "/assets/aistudio/teacher-training-poster.webp",
+      "/assets/aistudio/campus-640_c222a08a.webp",
+      "/assets/aistudio/campus-960_85648e8f.webp"
     ]) {
       const a = await fetch("https://toeflhouse.com" + assetPath, { signal: AbortSignal.timeout(5000) });
       if (a.ok) {
@@ -171,6 +173,10 @@ async function tryHydrateUpstreamAssets() {
 }
 
 await tryHydrateUpstreamAssets();
+// Qualification must measure the actual public derivatives, never a tiny offline placeholder.
+if(process.env.CI==="true"&&process.env.TOEFL_PREVIEW_OFFLINE!=="1")for(const p of ["/assets/aistudio/campus-640_c222a08a.webp","/assets/aistudio/campus-960_85648e8f.webp"]){
+ const asset=upstreamAssetCache.get(p);if(!asset||asset.type.split(";")[0]!=="image/webp"||asset.bytes.length<4096||asset.bytes.toString("ascii",0,4)!=="RIFF"||asset.bytes.toString("ascii",8,12)!=="WEBP")throw Error("Missing real campus qualification asset: "+p);
+}
 
 const campusWorker = createCampusAssetWorker({
   "/assets/campus/toefl-campus-640.webp": campus640,
