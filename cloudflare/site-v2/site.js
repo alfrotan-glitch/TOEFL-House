@@ -46,23 +46,11 @@ if(menu){
   });
   document.addEventListener("click",function(event){if(menu.open&&!menu.contains(event.target))menu.open=false;});
 }
-// Keep native disclosure navigation accessible and predictable; no JS required to open.
-var catalogs=Array.from(document.querySelectorAll?.(".nav-disclosure")||[]);
-catalogs.forEach(function(catalog){
- catalog.addEventListener("toggle",function(){
-  if(catalog.open)catalogs.forEach(function(other){if(other!==catalog&&other.closest("nav")===catalog.closest("nav"))other.open=false;});
- });
- catalog.addEventListener("keydown",function(event){
-  if(event.key==="Escape"&&catalog.open){
-   event.stopPropagation();
-   catalog.open=false;
-   catalog.querySelector("summary")?.focus();
-  }
- });
-});
-if(catalogs.length)document.addEventListener("click",function(event){
- catalogs.forEach(function(catalog){if(catalog.open&&!catalog.contains(event.target))catalog.open=false;});
-});
+if(document.querySelector(".nav-disclosure")){
+ var catalogs=document.querySelectorAll(".nav-disclosure");
+ document.addEventListener("click",e=>catalogs.forEach(c=>{if(c.open&&!c.contains(e.target))c.open=false;}));
+ document.addEventListener("keydown",e=>{var c=e.target.closest(".nav-disclosure[open]");if(c&&e.key==="Escape"){c.open=false;c.querySelector("summary").focus();}});
+}
 var enquiry=document.getElementById("v2-enquiry-form");
 if(enquiry){
  var selectedProgram=new URLSearchParams(location.search).get("program");
