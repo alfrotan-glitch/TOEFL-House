@@ -152,7 +152,7 @@ test("Admissions language switcher retains admissions context",async()=>{
  assert.match(html,/href="\/admissions\/"/);
  assert.match(html,/href="\/fa\/admissions\/"/);
  assert.match(html,/href="\/ps\/admissions\/"/);
- assert.match(html,/href="\/ps\/#programs"/);
+ assert.match(html,/href="\/ps\/programs\/"/);
 });
 
 test("Public editor changes to address and hours appear in V2 footer without source rebuild",async()=>{
