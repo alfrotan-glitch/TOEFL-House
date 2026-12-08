@@ -575,9 +575,9 @@ function v2AcademicArchive(locale){
  return '<article class="journey-step" id="academic-archive"><h3>'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><p><a href="'+archive+'">'+v2T(copy[2])+'</a> · <a href="'+v2Prefix(locale)+'courses/academic-english/">'+v2T(copy[3])+'</a></p></article>';
 }
 const V2_CAMPUS_DESIGN={
- en:["Our learning environment","Campus design showcase","Proposed campus design.","Proposed red-and-white campus facade and landscaped courtyard"],
- fa:["محیط آموزشی ما","نمای پیشنهادی ساختمان تافل هوس","طرح پیشنهادی ساختمان و محوطۀ تافل هوس.","نمای پیشنهادی سرخ و سفید ساختمان تافل هوس و محوطهٔ سبز"],
- ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د تافل هوس د ودانۍ او انګړ وړاندیز شوې طرحه.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
+ en:["Our learning environment","Our campus","Our campus in Dasht-e-Barchi, Kabul · AI-enhanced image.","Exterior of The TOEFL House campus"],
+ fa:["محیط آموزشی ما","ساختمان تافل هوس","ساختمان ما در دشت برچی کابل · تصویر بهسازی‌شده با هوش مصنوعی.","نمای ساختمان تافل هوس"],
+ ps:["زموږ د زده‌کړې چاپېریال","زموږ ودانۍ","په کابل، دشت برچي کې زموږ ودانۍ · په مصنوعي ځیرکتیا ښه شوی انځور.","د تافل هوس د ودانۍ بهرنۍ بڼه"]
 };
 const V2_CAMPUS_CACHE_TTL_MS=60000;
 const v2CampusBindingCache=new WeakMap();
