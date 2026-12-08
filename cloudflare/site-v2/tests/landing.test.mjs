@@ -1855,3 +1855,21 @@ test("Faculty and student hubs are distinct canonical pages in every language",a
   const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev"+path),env());assert.match(preview.headers.get("X-Robots-Tag")||"",/noindex/);
  }
 });
+
+test("Institutional navigation distinguishes current page from active category",async()=>{
+ const origin="https://toeflhouse.com";
+ for(const p of ["/","/fa/","/ps/"]){
+  for(const kind of ["faculty/","students/","guides/"]){
+   const r=await worker.fetch(new Request(origin+p+kind),env());assert.equal(r.status,200);
+   const html=await r.text();
+   const mainNav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
+   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/details>/)?.[1]||"";
+   for(const nav of [mainNav,mobile.split('<div class="mobile-language">')[0]])assert.equal((nav.match(new RegExp('<a href="'+p+kind+'" aria-current="page"','g'))||[]).length,1,p+kind);
+  }
+  for(const [path,href] of [["guides/speaking-practice/",p+"guides/"],["courses/general-english/",p+"#programs"]]){
+   const r=await worker.fetch(new Request(origin+p+path),env());assert.equal(r.status,200);
+   const html=await r.text();
+   assert.ok(html.includes('href="'+href+'" class="nav-section-active"'),p+path);
+  }
+ }
+});
