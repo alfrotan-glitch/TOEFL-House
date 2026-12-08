@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { waitForPreview, waitForPreviewRoutes } from "./pages-preview-readiness.mjs";
+import { waitForPreview, waitForPreviewRoutes, waitForProductionRoutes } from "./pages-preview-readiness.mjs";
 import {PUBLIC_COUNT} from "./public-route-contract.mjs";
 import { notifyChangedUrls } from "./indexnow-notify.mjs";
 
@@ -24,6 +24,7 @@ assert.equal(report.commitSha,sha,"Artifact source SHA differs from workflow");
 assert.equal(report.deployed,false,"Staging job must never deploy");
 assert.equal(report.totalStaticAssetsStaged,21);
 assert.equal(report.stagedAssets.length,21);
+for(const p of ["/assets/aistudio/campus-640_c222a08a.webp","/assets/aistudio/campus-960_85648e8f.webp"])assert.ok(report.stagedAssets.some(a=>a.path===p&&a.bytes>4096),"Missing responsive campus asset: "+p);
 function digest(bytes){return createHash("sha256").update(bytes).digest("hex")}
 const expected=new Map([["_worker.js",report.workerSha256]]);
 for(const asset of report.stagedAssets){
@@ -108,9 +109,12 @@ async function qa(base,production){
  }
 }
 await verifyBundle();currentMain();
+const revision=(await readFile(path.join(bundle,"_worker.js"),"utf8")).match(/const V2_REV="([a-f0-9]{12})";/)?.[1];
+assert.match(revision||"",/^[a-f0-9]{12}$/,"Missing immutable asset revision");
 const before=await api();verifyProject(before);
 const previous=before.canonical_deployment;assert.ok(previous?.id,"No rollback deployment");
 if(metadata(previous).commit_hash===sha){
+ await waitForProductionRoutes(origin,revision);
  await qa(origin,true);
  console.log("Exact main is already live and verified; no duplicate deployment");
  process.exit(0);
@@ -132,6 +136,7 @@ assert.equal(live.canonical_deployment?.id,published.id,"Canonical deployment mi
 assert.equal(metadata(live.canonical_deployment).commit_hash,sha,"Live SHA mismatch");
 try{
  assert.equal(stableConfig(live),stableConfig(before),"Unexpected Pages configuration change");
+ await waitForProductionRoutes(origin,revision);
  await qa(origin,true);
 }catch(error){
  const now=await api();

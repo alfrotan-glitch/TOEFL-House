@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import {PUBLIC_COUNT} from "./public-route-contract.mjs";
+import {PUBLIC_COUNT,PUBLIC_PATHS} from "./public-route-contract.mjs";
 
 // Deployment success alone does not establish HTTP readiness. Never fall
 // back to live production or relax the existing complete acceptance suite.
@@ -86,14 +86,15 @@ export async function waitForPreview(base,{attempts=24,intervalMs=5000,
 // A passing sitemap/robots probe does not prove that every page is being
 // served by the new Worker. Require two complete consecutive clean sweeps
 // before the unchanged full QA, using only the immutable candidate origin.
-export async function waitForPreviewRoutes(base,{
+async function waitForRoutes(base,production,revision,{
  fetchImpl=fetch,sleep=delay,report=message=>console.log(message),
  now=()=>Date.now(),budgetMs=180000,intervalMs=5000,attempts=12
 }={}){
  const parsed=new URL(base);
  if(parsed.origin!==base||parsed.protocol!=="https:"||parsed.port||
-    !/^[a-f0-9]{8}\.toeflhouse\.pages\.dev$/.test(parsed.hostname)||
-    parsed.username||parsed.password)throw Error("Invalid immutable Pages preview origin");
+    (production?base!=="https://toeflhouse.com":!/^[a-f0-9]{8}\.toeflhouse\.pages\.dev$/.test(parsed.hostname))||
+    parsed.username||parsed.password)throw Error("Invalid "+(production?"production":"immutable Pages preview")+" origin");
+ if(production&&!/^[a-f0-9]{12}$/.test(revision||""))throw Error("Invalid production asset revision");
  if(!Number.isInteger(budgetMs)||budgetMs<1||budgetMs>180000||
     !Number.isInteger(attempts)||attempts<2||attempts>12||
     !Number.isInteger(intervalMs)||intervalMs<0||intervalMs>5000)
@@ -125,17 +126,21 @@ export async function waitForPreviewRoutes(base,{
    if(response.status!==200)throw Error("Route readiness refused: "+route+" HTTP "+response.status);
    if(route==="/sitemap.xml"){
     urls=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
+    if(production&&urls.length!==PUBLIC_COUNT){failures.push("Production sitemap count "+urls.length+" != "+PUBLIC_COUNT);break;}
     if(!/xml/i.test(response.headers.get("content-type")||"")||
        urls.length!==PUBLIC_COUNT||new Set(urls.map(u=>u.href)).size!==PUBLIC_COUNT||
        urls.some(u=>u.origin!=="https://toeflhouse.com"||u.search||u.hash||
         u.username||u.password||!/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)))
      throw Error("Invalid route readiness sitemap");
+    if(production&&PUBLIC_PATHS.some(path=>!urls.some(u=>u.pathname===path))){
+     failures.push("Production sitemap has not reached the exact current inventory");break;
+    }
     const inventory=urls.map(u=>u.href).sort().join("\n");
     if(previousInventory!==null&&previousInventory!==inventory)
-     throw Error("Immutable preview sitemap changed between sweeps");
+     throw Error("Release sitemap changed between sweeps");
     previousInventory=inventory;
-   }else if(!previewRobotsDenyAll(body)){
-    failures.push("Preview indexing is not disabled: "+robotsDiagnostic(response,body));break;
+   }else if(production?(!body.includes("Disallow: /admin/")||/^Disallow:\s*\/\s*$/m.test(body)):!previewRobotsDenyAll(body)){
+    failures.push("Release robots policy mismatch: "+robotsDiagnostic(response,body));break;
    }
   }
   if(failures.length)urls=[];
@@ -152,8 +157,9 @@ export async function waitForPreviewRoutes(base,{
     if(response.status!==200)return u.pathname+" HTTP "+response.status;
     const canonical=html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
     if(!/text\/html/i.test(response.headers.get("content-type")||"")||
-       !/\bnoindex\b/i.test(response.headers.get("x-robots-tag")||"")||
-       canonical!==u.href||!html.includes("/__th/v2/site.css"))
+       /\bnoindex\b/i.test(response.headers.get("x-robots-tag")||"")===production||
+       canonical!==u.href||!html.includes("/__th/v2/site.css")||
+       (production&&!html.includes("/__th/v2/site.css?v="+revision)))
      return u.pathname+" candidate identity mismatch";
     return null;
    }));
@@ -161,7 +167,7 @@ export async function waitForPreviewRoutes(base,{
    if(offset+batch.length<urls.length&&now()>=deadline)
     failures.push("incomplete sweep: deadline exceeded");
   }
-  report("Preview routes sweep "+attempt+": "+failures.length+" failures"+
+  report((production?"Production":"Preview")+" routes sweep "+attempt+": "+failures.length+" failures"+
    (failures.length?" — "+failures.slice(0,12).join("; "):""));
   if(!failures.length&&now()<deadline){
    consecutive++;
@@ -169,5 +175,8 @@ export async function waitForPreviewRoutes(base,{
   }else consecutive=0;
   if(attempt<attempts&&now()<deadline)await sleep(Math.min(intervalMs,deadline-now()));
  }
- throw Error("Immutable preview routes not consistently ready; production unchanged");
+ throw Error((production?"Production":"Immutable preview")+" routes not consistently ready");
 }
+
+export function waitForPreviewRoutes(base,options){return waitForRoutes(base,false,null,options);}
+export function waitForProductionRoutes(base,revision,options){return waitForRoutes(base,true,revision,options);}
