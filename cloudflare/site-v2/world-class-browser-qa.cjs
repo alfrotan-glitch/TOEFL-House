@@ -72,6 +72,8 @@
           dir: document.documentElement.dir,
           stylesheets: document.querySelectorAll('link[rel="stylesheet"]').length,
           overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+          goalFinders: document.querySelectorAll(".goal-finder").length,
+          pathLinks: document.querySelectorAll(".home-paths .goal-finder-links a").length,
           teamCards: document.querySelectorAll("#teaching-team .journey-step").length,
           teamColumns: getComputedStyle(document.querySelector("#teaching-team .journey-grid")).gridTemplateColumns.split(" ").length,
           teamTargetHeight: document.querySelector("#teaching-team .text-link").getBoundingClientRect().height,
@@ -105,6 +107,8 @@
           }));
           assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
         }
+        assert.equal(domCheck.goalFinders,1,root+" redundant goal finder");
+        assert.equal(domCheck.pathLinks,4,root+" direct academic pathways");
         assert.equal(domCheck.teamCards,2,root+" teaching model cards");
         assert.equal(domCheck.teamColumns,width<=760?1:2,root+" teaching grid @"+width);
         assert.ok(domCheck.teamTargetHeight>=44,root+" teaching CTA tap target");
@@ -115,6 +119,24 @@
         assert.equal(domCheck.campusShowcase, true, root + " missing verified campus showcase");
         if (!isCanonicalLive) {
           assert.equal(domCheck.hasCfBeacon, false, root + " preview must omit production analytics beacon");
+        }
+
+        if(width===390||width===1440){
+          const scope=width===390?".mobile-menu":".main-nav";
+          if(width===390)await page.locator(".mobile-menu > summary").click();
+          const catalogs=page.locator(scope+" .nav-disclosure");
+          assert.equal(await catalogs.count(),2,root+" catalog count");
+          for(let index=0;index<2;index++){
+            const catalog=catalogs.nth(index),trigger=catalog.locator("summary");
+            await trigger.click();
+            assert.equal(await catalog.evaluate(el=>el.open),true,root+" catalog opens");
+            assert.equal(await catalog.locator(".nav-panel a").count(),index===0?8:6);
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,root+" catalog overflow");
+            await trigger.press("Escape");
+            assert.equal(await catalog.evaluate(el=>el.open),false,root+" Escape closes catalog");
+            assert.equal(await trigger.evaluate(el=>document.activeElement===el),true,root+" restores focus");
+          }
+          if(width===390)await page.locator(".mobile-menu > summary").click();
         }
 
         // Expand Program Comparison Matrix and verify zero viewport overflow + WCAG AA

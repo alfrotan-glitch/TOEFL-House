@@ -226,10 +226,14 @@ function v2Header(c,locale,suffix=""){
  const compactLabel=locale==="fa"?"تعیین سطح":locale==="ps"?"وړیا ارزونه":"Free assessment";
  const facultyLabel={en:"Faculty",fa:"استادان",ps:"استادان"}[locale];
  const nav=[[anchorBase+"#programs",c.navPrograms],[prefix+"faculty/",facultyLabel],[prefix+"students/",{en:"Students",fa:"شاگردان",ps:"زده‌کوونکي"}[locale]],[prefix+"guides/",{en:"Articles & guides",fa:"مقالات و رهنماها",ps:"مقالې او لارښودونه"}[locale]],[anchorBase+"#why-us",{en:"About us",fa:"دربارۀ ما",ps:"زموږ په اړه"}[locale]],[anchorBase+"#contact",c.navContact]];
- const links=nav.map(([href,label])=>{
+ const links=nav.map(([href,label],index)=>{
   const exact=Boolean(suffix)&&href===prefix+suffix;
   const section=!exact&&Boolean(suffix)&&((href===prefix+"guides/"&&suffix.startsWith("guides/"))||(href===prefix+"#programs"&&suffix.startsWith("courses/")));
-  return '<a href="'+href+'"'+(exact?' aria-current="page"':section?' class="nav-section-active"':'')+'>'+v2T(label)+'</a>';
+  const overview='<a href="'+href+'"'+(exact?' aria-current="page"':section?' class="nav-section-active"':'')+'>'+v2T(label)+'</a>';
+  if(index!==0&&index!==3)return overview;
+  const topics={en:["Getting started","Language skills","Academic English & TOEFL","Work & daily life","Textbooks"],fa:["شروع یادگیری","مهارت‌های زبان","انگلیسی اکادمیک و تافل","کار و زندگی روزمره","کتاب‌های درسی"],ps:["د زده‌کړې پیل","د ژبې مهارتونه","اکاډمیکه انګلیسي او TOEFL","کار او ورځنی ژوند","درسي کتابونه"]}[locale];
+  const children=index===0?[...V2_COURSE_IDS,"online-individual-zoom"].map((id,i)=>[prefix+"courses/"+id+"/",c.courseNames[i]||c.onlineLabel]):["learning-start","learning-skills","learning-academic","learning-life","book-library-title"].map((id,i)=>[prefix+"guides/#"+id,topics[i]]);
+  return '<details class="nav-disclosure"><summary'+(exact||section?' class="nav-section-active"':'')+'>'+v2T(label)+'</summary><div class="nav-panel">'+overview+children.map(([url,name])=>'<a href="'+url+'">'+v2T(name)+'</a>').join("")+'</div></details>';
  }).join("");
  return '<a class="skip" href="#main">'+(locale==="en"?"Skip to content":locale==="fa"?"رفتن به محتوا":"منځپانګې ته لاړ شئ")+'</a>'
   +'<div class="topline"><div class="shell topline-inner"><span class="top-dots"></span><span>'+v2T(c.badge)+'</span><a class="toplink" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+' <span aria-hidden="true">↗</span></a></div></div>'
@@ -251,11 +255,7 @@ function v2Stats(c,content,locale){
  +'<div class="stat-head"><h2>'+v2T(c.trustTitle)+'</h2><p>'+v2T(c.trustSub)+'</p></div>'
  +'<div class="stat-grid">'+values.map(([n,t],i)=>'<div class="stat-item"><strong dir="ltr">'+v2T(n||fallback[i][0])+'</strong><span>'+v2T(t||fallback[i][1])+'</span></div>').join("")+'</div></div></section>';
 }
-const V2_GOALS={
- en:{title:"What do you want to achieve?",hint:"Choose your goal to find a suitable learning path.",label:"Explore English programs by goal",items:[["general-english","Start with the foundations"],["special-speaking","Speak with confidence"],["academic-english","Prepare for university"],["toefl-preparation","Prepare for TOEFL"]]},
- fa:{title:"هدف شما از یادگیری انگلیسی چیست؟",hint:"هدف خود را انتخاب کنید و برنامهٔ مناسب را بشناسید.",label:"انتخاب برنامه بر اساس هدف آموزشی",items:[["general-english","از پایه شروع کنم"],["special-speaking","با اطمینان صحبت کنم"],["academic-english","برای دانشگاه آماده شوم"],["toefl-preparation","برای TOEFL آماده شوم"]]},
- ps:{title:"له انګلیسي زده‌کړې موخه مو څه ده؟",hint:"خپله موخه وټاکئ او مناسب پروګرام ومومئ.",label:"د زده‌کړې د موخې له مخې د پروګرام ټاکنه",items:[["general-english","له بنسټ څخه پیل کوم"],["special-speaking","په ډاډه زړه خبرې کوم"],["academic-english","پوهنتون ته چمتو کېږم"],["toefl-preparation","TOEFL ته چمتو کېږم"]]}
-};
+
 // Original, decorative program illustrations. Shared stroke geometry, no third-party assets.
 const V2_COURSE_GLYPHS=[
  '<path d="M3 4h7a5 5 0 0 1 5 5v15a5 5 0 0 0-5-5H3zM27 4h-7a5 5 0 0 0-5 5v15a5 5 0 0 1 5-5h7z"/><path d="M6 8h4m10 0h4M6 12h4m10 0h4"/>',
@@ -267,9 +267,9 @@ const V2_COURSE_GLYPHS=[
 ];
 function v2CourseGlyph(i){return '<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+V2_COURSE_GLYPHS[i]+'</svg>';}
 const V2_HOME_PATHS={
- en:{label:"Start with your goal",hint:"From zero-English foundations to academic and exam tracks",links:["Start from zero or build foundations","Academic English for university","4-month 2026 exam preparation"]},
- fa:{label:"از هدف خود آغاز کنید",hint:"از شروع از صفر تا مهارت‌های دانشگاهی و آمادگی تافل",links:["شروع از صفر و انگلیسی عمومی","انگلیسی اکادمیک برای دانشگاه","آمادگی چهارماههٔ آزمون ۲۰۲۶"]},
- ps:{label:"له خپل هدف څخه پیل وکړئ",hint:"له صفره پیل تر پوهنتوني او ازموینې چمتووالي پورې",links:["له صفره پیل او عمومي انګلیسي","د پوهنتون لپاره اکاډمیکه انګلیسي","د ۲۰۲۶ ازموینې څلور میاشتنی چمتووالی"]}
+ en:{label:"Start with your goal",hint:"From zero-English foundations to academic and exam tracks",links:["Start from zero or build foundations","Speak with confidence","Academic English for university","4-month TOEFL preparation"]},
+ fa:{label:"از هدف خود آغاز کنید",hint:"از شروع از صفر تا مهارت‌های دانشگاهی و آمادگی تافل",links:["شروع از صفر و انگلیسی عمومی","مکالمه با اعتماد به نفس","انگلیسی اکادمیک برای دانشگاه","آمادگی چهارماههٔ تافل"]},
+ ps:{label:"له خپل هدف څخه پیل وکړئ",hint:"له صفره پیل تر پوهنتوني او ازموینې چمتووالي پورې",links:["له صفره پیل او عمومي انګلیسي","په ډاډه زړه خبرې","د پوهنتون لپاره اکاډمیکه انګلیسي","د TOEFL څلور میاشتنی چمتووالی"]}
 };
 const V2_REVIEWED_SUMMARIES={
  en:{
@@ -292,8 +292,8 @@ const V2_REVIEWED_SUMMARIES={
  }
 };
 function v2HomeQuickPaths(locale){
- const c=V2_HOME_PATHS[locale],p=v2Prefix(locale),ids=["general-english","academic-english","toefl-preparation"];
- return '<div class="shell home-paths"><nav class="goal-finder" aria-label="'+v2T(c.label)+'"><div class="goal-finder-intro"><strong>'+v2T(c.label)+'</strong><span>'+v2T(c.hint)+'</span></div><div class="goal-finder-links">'+ids.map((id,i)=>'<a href="'+p+'courses/'+id+'/">'+'<span class="home-path-label"><small lang="en" dir="ltr">'+["GENERAL ENGLISH","EAP","TOEFL iBT"][i]+'</small><strong>'+v2T(c.links[i])+'</strong></span><span aria-hidden="true">↗</span></a>').join("")+'</div></nav></div>';
+ const c=V2_HOME_PATHS[locale],p=v2Prefix(locale),ids=["general-english","special-speaking","academic-english","toefl-preparation"];
+ return '<div class="shell home-paths"><nav class="goal-finder" aria-label="'+v2T(c.label)+'"><div class="goal-finder-intro"><strong>'+v2T(c.label)+'</strong><span>'+v2T(c.hint)+'</span></div><div class="goal-finder-links">'+ids.map((id,i)=>'<a href="'+p+'courses/'+id+'/">'+'<span class="home-path-label"><small lang="en" dir="ltr">'+["GENERAL ENGLISH","SPEAKING","EAP","TOEFL iBT"][i]+'</small><strong>'+v2T(c.links[i])+'</strong></span><span aria-hidden="true">↗</span></a>').join("")+'</div></nav></div>';
 }
 function v2RenderCourseCard(c,src,locale,prefix,id,i){
   const program=src.find(x=>x.id===id)||{};
@@ -313,9 +313,8 @@ function v2RenderCourseCard(c,src,locale,prefix,id,i){
 function v2Programs(c,content,locale,compareHtml=""){
  const prefix=v2Prefix(locale);
  const src=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
- const goal=V2_GOALS[locale],goalNav='<nav class="goal-finder" aria-label="'+v2T(goal.label)+'"><div class="goal-finder-intro"><strong>'+v2T(goal.title)+'</strong><span>'+v2T(goal.hint)+'</span></div><div class="goal-finder-links">'+goal.items.map(([id,label])=>'<a href="#course-'+id+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a>').join("")+'</div></nav>';
  const cards=V2_COURSE_IDS.map((id,i)=>v2RenderCourseCard(c,src,locale,prefix,id,i)).join("");
- return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div>'+goalNav+'<div class="courses-grid">'+cards+'</div>'+compareHtml+'</div></section>';
+ return '<section class="programs-section section" id="programs"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.courseEyebrow)+'</p><h2>'+v2T(c.coursesTitle)+' <em>'+v2T(c.coursesAccent)+'</em></h2></div><p class="section-intro">'+v2T(c.coursesLead)+'</p></div><div class="courses-grid">'+cards+'</div>'+compareHtml+'</div></section>';
 }
 // Owner-approved timetable (2026-12-04). Reconcile only exact legacy CMS rows;
 // preserve capacity flags and all subsequent editorial changes. No database writes.

@@ -401,3 +401,28 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .home-editorial #student-achievements .journey-grid{grid-template-columns:minmax(0,1fr)}
 .home-editorial #student-achievements .journey-step{max-width:520px}
 @media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.hub-nav a{padding-inline:12px;font-size:.9rem}}
+
+/* One coherent course entry surface: four paths, equally accessible. */
+.home-paths .goal-finder{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 24px}
+.home-paths .goal-finder-intro{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px}
+.home-paths .goal-finder-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-paths .goal-finder-links a{min-height:76px;padding:12px 14px}
+@media(max-width:960px){.home-paths .goal-finder-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.home-paths .goal-finder{padding:16px}.home-paths .goal-finder-links{grid-template-columns:1fr}.home-paths .goal-finder-links a{min-height:60px}}
+
+/* Native catalog disclosures: ordinary links, keyboard usable without JS. */
+.nav-disclosure{position:relative;min-width:0}
+.nav-disclosure>summary{cursor:pointer;list-style:none;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:4px;min-height:44px;font-size:13px}
+.nav-disclosure>summary::-webkit-details-marker{display:none}
+.nav-disclosure>summary::after{content:"";width:6px;height:6px;border-inline-end:1.5px solid currentColor;border-block-end:1.5px solid currentColor;transform:rotate(45deg);margin-inline-start:3px}
+.nav-disclosure[open]>summary::after{transform:rotate(225deg)}
+.nav-disclosure>summary.nav-section-active{color:var(--red-dark)}
+.main-nav .nav-panel{position:absolute;inset-inline-start:0;inset-block-start:100%;min-width:250px;max-width:320px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px #24242720;padding:8px;z-index:120}
+.main-nav .nav-panel a{display:flex;white-space:normal;min-height:44px;padding:8px 12px;border-radius:6px}
+.main-nav .nav-panel a:hover,.main-nav .nav-panel a:focus-visible{background:var(--paper)}
+.main-nav .nav-panel a::after{display:none}
+.main-nav .nav-panel a:first-child{color:var(--red-dark);border-block-end:1px solid var(--line)}
+.mobile-menu .nav-disclosure>summary{width:100%;height:auto;min-height:44px;flex-direction:row;justify-content:space-between;border:0;border-block-end:1px solid var(--line);border-radius:0;padding:10px;background:var(--white)}
+.mobile-menu .nav-panel{padding-inline-start:12px}
+.mobile-menu .nav-panel a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-block-end:1px solid var(--line);font-size:13px}
+@media(min-width:1200px){.main-nav{gap:clamp(10px,1.2vw,18px)}.header-inner{gap:16px}}

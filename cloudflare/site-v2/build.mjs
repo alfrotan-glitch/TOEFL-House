@@ -48,7 +48,7 @@ for(const person of faculty){
  }
 }
 if(!landing.includes("const V2_FACULTY_PROFILES=[];"))throw Error("Faculty roster marker moved");
-landing=landing.replace("const V2_FACULTY_PROFILES=[];","const V2_FACULTY_PROFILES="+JSON.stringify(faculty.map(({id,program,locales})=>({id,program,locales})))+";");
+landing=landing.replace("const V2_FACULTY_PROFILES=[];","const V2_FACULTY_PROFILES="+JSON.stringify(faculty.map(({id,program,locales})=>({id,program,locales:Object.fromEntries(["en","fa","ps"].map(locale=>{const {name,role,bio}=locales[locale];return [locale,{name:name.trim(),role:role.trim(),bio:bio.trim()}];}))})))+";");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
 const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
 const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
