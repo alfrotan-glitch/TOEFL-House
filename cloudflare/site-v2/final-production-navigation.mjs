@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {PUBLIC_COUNT} from "./public-route-contract.mjs";
 const base=(process.env.TOEFL_QA_BASE||"https://toeflhouse.com").replace(/\/$/,"");
 const production=["https://toeflhouse.pages.dev","https://toeflhouse.com"].includes(base);
 const expectedOrigin=process.env.TOEFL_QA_CANONICAL||(base==="https://toeflhouse.com"?base:"https://toeflhouse.pages.dev");
@@ -14,7 +15,7 @@ const results=[];
 for(const item of cases){
  const r=await fetch(base+item.path,{signal:AbortSignal.timeout(20000)}); const s=await r.text();
  assert.equal(r.status,200,item.path);assert.ok(s.includes('<html lang="'+item.lang+'"'),item.path);
- for(const href of item.paths)assert.ok(s.includes('href="'+href+'"'),item.path+" missing "+href);
+ for(const href of item.paths){const catalog=href.replace(/#programs$/,"programs/");assert.ok(s.includes('href="'+href+'"')||s.includes('href="'+catalog+'"'),item.path+" missing "+href);}
  const noindex=r.headers.get("x-robots-tag")?.includes("noindex")||false;
  if(production)assert.ok(!noindex,"Public route noindexed");else assert.ok(noindex,"Preview route indexable");
  results.push({path:item.path,status:r.status,linksChecked:item.paths.length});
@@ -23,7 +24,7 @@ const sitemap=await fetch(base+"/sitemap.xml");const xml=await sitemap.text();
 const count=(xml.match(/<loc>/g)||[]).length;
 assert.equal(sitemap.status,200);
 const recovery=new URL(base).hostname==="recovery-final-preview-20261.toeflhouse.pages.dev";
-const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(recovery?39:87));
+const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(recovery?39:PUBLIC_COUNT));
 assert.equal(count,expectedCount);
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(urls).size,count);

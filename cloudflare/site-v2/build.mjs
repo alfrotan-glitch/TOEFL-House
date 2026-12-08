@@ -4,6 +4,7 @@ import {dirname,join} from "node:path";
 import {gzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {reviewedRevisions} from "./seo-revisions.mjs";
+import {PUBLIC_ROOTS,PUBLIC_COURSES,PUBLIC_GUIDES,PUBLIC_PATHS} from "./public-route-contract.mjs";
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
@@ -36,6 +37,8 @@ let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
 `;
 let landing=gzipStaticJson(compactStatic(landingSource,"V2_COPY"),/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
 for(const [name,payload,loader] of [["V2_SEMESTER","V2_SEMESTER_PAYLOAD","v2LoadSemester"],["V2_BORDERS","V2_BORDERS_PAYLOAD","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","V2_ACHIEVEMENT_PAYLOAD","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","V2_TEAM_PAYLOAD","v2LoadTeachingTeam"],["V2_HUB_COPY","V2_HUB_PAYLOAD","v2LoadHubCopy"]])landing=gzipStaticJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),payload,loader);
+landing=gzipStaticJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"V2_SUMMARY_PAYLOAD","v2LoadReviewedSummaries");
+landing=gzipStaticJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"V2_TIMETABLE_PAYLOAD","v2LoadTimetableCorrections");
 const faculty=JSON.parse(await readFile(join(here,"content/faculty.json"),"utf8"));
 const facultyIds=new Set();
 if(!Array.isArray(faculty))throw Error("Faculty roster must be an array");
@@ -78,7 +81,10 @@ const js=await readFile(join(here,"site.js"),"utf8");
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
 const buildDate=new Date().toISOString().slice(0,10);
 const routeIds=name=>JSON.parse(main.split("\n").find(line=>line.startsWith("const "+name+"=")).slice(("const "+name+"=").length,-1).replace(",...V2_PUBLIC_BOOK_GUIDES",""));
-const revisionRoutes=["/","/admissions/","/guides/","/faculty/","/students/",...routeIds("V2_PUBLIC_COURSES").map(id=>"/courses/"+id+"/"),...[...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")].map(id=>"/guides/"+id+"/")].flatMap(route=>["","/fa","/ps"].map(prefix=>prefix+route));
+const edgeRoots=JSON.parse(main.match(/const V2_PUBLIC_ROUTES=(\[.*?)(?=,\.\.\.V2_PUBLIC_COURSES)/)?.[1]+"]");
+const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
+if(!same(edgeRoots,PUBLIC_ROOTS)||!same(routeIds("V2_PUBLIC_COURSES"),PUBLIC_COURSES)||!same([...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")],PUBLIC_GUIDES))throw Error("Public route contract differs from edge inventory");
+const revisionRoutes=PUBLIC_PATHS;
 const reviewedDates=reviewedRevisions(JSON.parse(await readFile(join(here,"content/seo-revisions.json"),"utf8")),revisionRoutes,buildDate);
 const entry="const thEdgeHandler = {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
@@ -121,7 +127,7 @@ const render=[
 '      const page=await v2Guides(request,env,routeLocale,parts[1]||null);',
 '      if(page)return v2WebAnalytics(page);',
 '    }',
-'    if(["faculty","students"].includes(parts[0])&&parts.length===1){',
+'    if(["faculty","students","programs","about"].includes(parts[0])&&parts.length===1){',
 '      return v2WebAnalytics(await v2InstitutionHub(request,env,routeLocale,parts[0]));',
 '    }',
 '    if(parts[0]==="admissions"&&parts.length===1){',

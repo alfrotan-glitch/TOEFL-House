@@ -5,6 +5,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { waitForPreview, waitForPreviewRoutes } from "./pages-preview-readiness.mjs";
+import {PUBLIC_COUNT} from "./public-route-contract.mjs";
 import { notifyChangedUrls } from "./indexnow-notify.mjs";
 
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -78,14 +79,14 @@ async function deploy(branch){
  return d;
 }
 async function qa(base,production){
- const env={...cleanEnv,TOEFL_QA_BASE:base,TOEFL_QA_CANONICAL:origin,TOEFL_QA_REQUIRE_PRACTICAL_GUIDES:"1",TOEFL_QA_REQUIRE_HUBS:"1",TOEFL_QA_EXPECTED_SITEMAP_COUNT:"87"};
+ const env={...cleanEnv,TOEFL_QA_BASE:base,TOEFL_QA_CANONICAL:origin,TOEFL_QA_REQUIRE_PRACTICAL_GUIDES:"1",TOEFL_QA_REQUIRE_HUBS:"1",TOEFL_QA_EXPECT_INSTITUTION:"1",TOEFL_QA_EXPECTED_SITEMAP_COUNT:String(PUBLIC_COUNT)};
  for(const file of ["production-full-acceptance.mjs","final-production-navigation.mjs","general-english-live-acceptance.mjs"]){
   execFileSync(process.execPath,[path.join(here,file)],{env,stdio:"inherit",timeout:240000});
  }
  const sitemap=await fetch(base+"/sitemap.xml",{signal:AbortSignal.timeout(20000)});
  assert.equal(sitemap.status,200);
  const urls=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,87);assert.equal(new Set(urls).size,87);
+ assert.equal(urls.length,PUBLIC_COUNT);assert.equal(new Set(urls).size,PUBLIC_COUNT);
  for(const u of urls){
   const loc=new URL(u), suffix=loc.pathname.replace(/^\/(fa|ps)\//,"/");
   const response=await fetch(base+loc.pathname,{redirect:"manual",signal:AbortSignal.timeout(20000)});
@@ -145,7 +146,7 @@ try{
 const final=await api();
 assert.equal(final.canonical_deployment?.id,published.id);
 assert.equal(metadata(final.canonical_deployment).commit_hash,sha);
-await writeFile(path.join(dist,"production-release-result.json"),JSON.stringify({sha,previewId:preview.id,productionId:published.id,previousId:previous.id,verifiedRoutes:87},null,2)+"\n");
+await writeFile(path.join(dist,"production-release-result.json"),JSON.stringify({sha,previewId:preview.id,productionId:published.id,previousId:previous.id,verifiedRoutes:PUBLIC_COUNT},null,2)+"\n");
 console.log("Production release verified: "+sha+" / "+published.id);
 // IndexNow: notify Bing/Yandex of the canonical URLs whose content changed
 // in this release, after the production deploy is verified. Set
