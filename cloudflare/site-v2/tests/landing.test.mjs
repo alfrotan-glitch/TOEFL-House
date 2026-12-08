@@ -1772,7 +1772,7 @@ test("Faculty is reachable from every localized home and guide navigation",async
   for(const [html,href] of [[home,prefix+"/faculty/"],[guide,prefix+"/faculty/"]]){
    const nav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
    assert.ok(nav.includes('href="'+href+'">'+label+'</a>'),href);
-   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/details>/)?.[1]||"";
+   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/header>/)?.[1]||"";
    assert.ok(mobile.includes('href="'+href+'">'+label+'</a>'),href);
   }
   assert.ok(home.includes('id="teaching-team"'));
@@ -1870,7 +1870,7 @@ test("Institutional navigation distinguishes current page from active category",
    const r=await worker.fetch(new Request(origin+p+kind),env());assert.equal(r.status,200);
    const html=await r.text();
    const mainNav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
-   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/details>/)?.[1]||"";
+   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/header>/)?.[1]||"";
    for(const nav of [mainNav,mobile.split('<div class="mobile-language">')[0]])assert.equal((nav.match(new RegExp('<a href="'+p+kind+'" aria-current="page"','g'))||[]).length,1,p+kind);
   }
   for(const [path,href] of [["guides/speaking-practice/",p+"guides/"],["courses/general-english/",p+"#programs"]]){
@@ -1904,5 +1904,22 @@ test("Institution hubs have real local navigation with unique destinations and n
   assert.ok(links.length>=2,prefix+kind);
   assert.equal(new Set(links).size,links.length);
   for(const id of links)assert.equal(html.split('id="'+id+'"').length,2,id);
+ }
+});
+
+test("Trilingual navigation exposes all course destinations and knowledge categories without JavaScript",async()=>{
+ for(const root of ["/","/fa/","/ps/"]){
+  const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
+  const desktop=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
+  const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/header>/)?.[1]||"";
+  for(const nav of [desktop,mobile]){
+   assert.equal((nav.match(/<details class="nav-disclosure">/g)||[]).length,2,root);
+   for(const id of ["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"])assert.ok(nav.includes('href="'+root+'courses/'+id+'/"'),root+id);
+   const guide=await (await worker.fetch(new Request("https://toeflhouse.com"+root+"guides/"),env())).text();
+   for(const id of ["learning-start","learning-skills","learning-academic","learning-life","book-library-title"]){
+    assert.ok(nav.includes('href="'+root+'guides/#'+id+'"'),root+id);
+    assert.ok(guide.includes('id="'+id+'"'),root+id);
+   }
+  }
  }
 });
