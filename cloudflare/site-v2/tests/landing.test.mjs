@@ -1862,7 +1862,9 @@ test("Institutional navigation distinguishes current page from active category",
   for(const kind of ["faculty/","students/","guides/"]){
    const r=await worker.fetch(new Request(origin+p+kind),env());assert.equal(r.status,200);
    const html=await r.text();
-   assert.equal((html.match(new RegExp('href="'+p+kind+'" aria-current="page"','g'))||[]).length,2,p+kind);
+   const mainNav=html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
+   const mobile=html.match(/<details class="mobile-menu">([\s\S]*?)<\/details>/)?.[1]||"";
+   for(const nav of [mainNav,mobile])assert.equal((nav.match(new RegExp('href="'+p+kind+'" aria-current="page"','g'))||[]).length,1,p+kind);
   }
   for(const [path,href] of [["guides/speaking-practice/",p+"guides/"],["courses/general-english/",p+"#programs"]]){
    const r=await worker.fetch(new Request(origin+p+path),env());assert.equal(r.status,200);
