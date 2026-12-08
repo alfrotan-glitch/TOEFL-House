@@ -1875,3 +1875,18 @@ test("Institutional navigation distinguishes current page from active category",
   }
  }
 });
+
+test("Public institution hubs use first-party copy without unnecessary audit language",async()=>{
+ for(const [prefix,approach] of [["/","Our approach to teaching"],["/fa/","شیوۀ تدریس ما"],["/ps/","زموږ د تدریس تګلاره"]]){
+  const faculty=await worker.fetch(new Request("https://toeflhouse.com"+prefix+"faculty/"),env());
+  const students=await worker.fetch(new Request("https://toeflhouse.com"+prefix+"students/"),env());
+  assert.equal(faculty.status,200);assert.equal(students.status,200);
+  const team=await faculty.text(),learners=await students.text();
+  assert.ok(team.includes(approach),prefix);
+  assert.doesNotMatch(team,/Questions to ask before choosing a class|پیش از انتخاب صنف چه بپرسیم|د ټولګي له ټاکلو مخکې څه وپوښتئ|explicit written consent/i,prefix);
+  assert.doesNotMatch(learners,/score-report excerpts|not been independently verified|منبع:|سرچینه:/i,prefix);
+  const section=learners.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
+  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,prefix);
+  assert.doesNotMatch(section,/Reading 4\.0|Listening 3\.5|خواندن ۴، شنیدن|لوستل ۴، اورېدل/i,prefix);
+ }
+});
