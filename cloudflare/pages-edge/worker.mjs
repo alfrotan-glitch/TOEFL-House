@@ -48,7 +48,7 @@ function noindex(host){return !isProductionHost(host);}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const V2_PUBLIC_GUIDES=["english-courses-kabul","toefl-ibt-2026","speaking-practice","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
-const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/","/faculty/","/students/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
+const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/","/faculty/","/students/","/programs/","/about/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/")];
 // Only published, idempotent public URLs migrate. Legacy staff and API sessions
 // remain host-bound and operational; previews and lookalike hosts never redirect.
 function publicMigrationRedirect(request,url){

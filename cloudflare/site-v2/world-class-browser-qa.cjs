@@ -115,7 +115,7 @@
         assert.equal(domCheck.hasHeader, true, root + " missing header");
         assert.equal(domCheck.hasFooter, true, root + " missing footer");
         assert.ok(domCheck.langLinksCount >= 3, root + " missing trilingual language switcher links");
-        assert.equal(domCheck.hasCompare, true, root + " missing Program Comparison Matrix");
+        assert.equal(domCheck.hasCompare, false, root + " homepage repeats Program Comparison Matrix");
         assert.equal(domCheck.campusShowcase, true, root + " missing verified campus showcase");
         if (!isCanonicalLive) {
           assert.equal(domCheck.hasCfBeacon, false, root + " preview must omit production analytics beacon");
@@ -139,7 +139,9 @@
           if(width===390)await page.locator(".mobile-menu > summary").click();
         }
 
-        // Expand Program Comparison Matrix and verify zero viewport overflow + WCAG AA
+        // Dedicated program catalog: comparison stays fully available without homepage duplication.
+        const catalogRes=await page.goto(base+root+"programs/",{waitUntil:"networkidle",timeout:30000});
+        assert.equal(catalogRes.status(),200,root+" catalog");
         await page.locator("details.program-compare-details > summary").click();
         assert.equal(await page.locator("details.program-compare-details").evaluate((el) => el.open), true);
         assert.equal(

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {PUBLIC_COUNT} from "../site-v2/public-route-contract.mjs";
 /**
  * Read-only proof that the canonical site no longer depends on the deleted
  * Pages origin. The CMS service is a first-party Worker bound to the existing
@@ -44,12 +45,13 @@ const courses=["general-english","academic-english","toefl-preparation","special
 const guideBaseline=["english-courses-kabul","toefl-ibt-2026","speaking-practice"];
 const textbooks=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const expanded=["english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation"];
-const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(frozenRecovery?39:87));
-assert.ok([39,51,81,87].includes(expectedCount),"Unsupported historical sitemap fixture");
+const expectedCount=Number(process.env.TOEFL_QA_EXPECTED_SITEMAP_COUNT||(frozenRecovery?39:PUBLIC_COUNT));
+assert.ok([39,51,81,87,PUBLIC_COUNT].includes(expectedCount),"Unsupported historical sitemap fixture");
 const guides=[...guideBaseline,...(expectedCount>=51?textbooks:[]),...(expectedCount>=81?expanded:[])];
 for(const prefix of ["","fa/","ps/"]){
  for(const id of courses)expected.push("/"+prefix+"courses/"+id+"/");
- if(expectedCount===87)expected.push("/"+prefix+"faculty/","/"+prefix+"students/");
+ if(expectedCount>=87)expected.push("/"+prefix+"faculty/","/"+prefix+"students/");
+ if(expectedCount===PUBLIC_COUNT)expected.push("/"+prefix+"programs/","/"+prefix+"about/");
  expected.push("/"+prefix+"guides/");
  for(const id of guides)expected.push("/"+prefix+"guides/"+id+"/");
 }

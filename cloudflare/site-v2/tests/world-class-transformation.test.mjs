@@ -210,7 +210,9 @@ test("General English beginner-entry positioning surfaces zero-English Pre-Start
   // 3. Program comparison row + Pathway Advisor beginner comfort across all three languages.
   for (const prefix of ["/", "/fa/", "/ps/"]) {
     const homeHtml = await (await worker.fetch(new Request(origin + prefix), env())).text();
-    assert.match(homeHtml, /program-compare-table/, `Missing compare table on ${prefix}`);
+    const catalog=await (await worker.fetch(new Request(origin+prefix+"programs/"),env())).text();
+    assert.doesNotMatch(homeHtml,/program-compare-table/);
+    assert.match(catalog,/program-compare-table/,`Missing catalog compare table on ${prefix}`);
     // Pathway advisor appears on guides and admissions pages.
     for (const page of [prefix + "guides/", prefix + "admissions/"]) {
       const pageHtml = await (await worker.fetch(new Request(origin + page), env())).text();
@@ -287,7 +289,8 @@ test("Interactive study tools, comparison matrix, and academic course supplement
   for (const prefix of ["/", "/fa/", "/ps/"]) {
     // 1. Homepage program comparison matrix + WebSite & FAQPage JSON-LD
     const homeHtml = await (await worker.fetch(new Request("https://toeflhouse.com" + prefix), env())).text();
-    assert.match(homeHtml, /class="program-compare-table"/, `Missing comparison matrix on ${prefix}`);
+    const catalog=await (await worker.fetch(new Request("https://toeflhouse.com"+prefix+"programs/"),env())).text();
+    assert.match(catalog,/class="program-compare-table"/,`Missing comparison matrix on ${prefix}`);
     assert.match(homeHtml, /"@type":"WebSite"/, `Missing WebSite schema on ${prefix}`);
     assert.match(homeHtml, /"@type":"FAQPage"/, `Missing FAQPage schema on ${prefix}`);
     if (prefix === "/fa/") assert.doesNotMatch(homeHtml, /پوهنتون/, "No Pashto university term in Dari home");
@@ -409,7 +412,7 @@ test("Campus asset binding cache invalidates immediately on upstream failure and
   assert.match(fallbackHome, /\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg/);
 });
 
-test("All 87 canonical trilingual routes, all 348 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
+test("All 93 canonical trilingual routes, all 372 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
   const courses = [
     "general-english",
     "academic-english",
@@ -440,13 +443,13 @@ test("All 87 canonical trilingual routes, all 348 alias redirects, preview read-
   ];
   const routes = [];
   for (const prefix of ["/", "/fa/", "/ps/"]) {
-    routes.push(prefix, `${prefix}admissions/`, `${prefix}guides/`, `${prefix}faculty/`, `${prefix}students/`);
+    routes.push(prefix, `${prefix}admissions/`, `${prefix}guides/`, `${prefix}faculty/`, `${prefix}students/`, `${prefix}programs/`, `${prefix}about/`);
     for (const c of courses) routes.push(`${prefix}courses/${c}/`);
     for (const g of guides) routes.push(`${prefix}guides/${g}/`);
   }
-  assert.equal(routes.length, 87, "Expected 87 canonical trilingual routes");
+  assert.equal(routes.length, 93, "Expected 93 canonical trilingual routes");
 
-  // Verify all 87 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
+  // Verify all 93 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
   for (const route of routes) {
     const res = await worker.fetch(new Request("https://toeflhouse.com" + route), env());
     assert.equal(res.status, 200, `Canonical route failed: ${route}`);
@@ -460,7 +463,7 @@ test("All 87 canonical trilingual routes, all 348 alias redirects, preview read-
     }
   }
 
-  // Verify all 348 exact alias redirects (2 hosts x 87 routes x 2 methods = 348)
+  // Verify all 372 exact alias redirects (2 hosts x 93 routes x 2 methods = 372)
   let redirectCount = 0;
   for (const host of ["toeflhouse.pages.dev", "www.toeflhouse.com"]) {
     for (const route of routes) {
@@ -472,7 +475,7 @@ test("All 87 canonical trilingual routes, all 348 alias redirects, preview read-
       }
     }
   }
-  assert.equal(redirectCount, 348);
+  assert.equal(redirectCount, 372);
 
   // Verify preview host read-only mutation guard (403) and host-gated conversion script
   for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
