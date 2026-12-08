@@ -36,6 +36,19 @@ let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
 `;
 let landing=gzipStaticJson(compactStatic(landingSource,"V2_COPY"),/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
 for(const [name,payload,loader] of [["V2_SEMESTER","V2_SEMESTER_PAYLOAD","v2LoadSemester"],["V2_BORDERS","V2_BORDERS_PAYLOAD","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","V2_ACHIEVEMENT_PAYLOAD","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","V2_TEAM_PAYLOAD","v2LoadTeachingTeam"],["V2_HUB_COPY","V2_HUB_PAYLOAD","v2LoadHubCopy"]])landing=gzipStaticJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),payload,loader);
+const faculty=JSON.parse(await readFile(join(here,"content/faculty.json"),"utf8"));
+const facultyIds=new Set();
+if(!Array.isArray(faculty))throw Error("Faculty roster must be an array");
+for(const person of faculty){
+ if(!person||person.approved!==true||!/^[-a-z0-9]{1,64}$/.test(person.id||"")||facultyIds.has(person.id)||!["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"].includes(person.program))throw Error("Invalid approved faculty record");
+ facultyIds.add(person.id);
+ for(const locale of ["en","fa","ps"]){
+  const p=person.locales?.[locale];
+  if(!p||typeof p.name!=="string"||!p.name.trim()||p.name.length>100||typeof p.role!=="string"||!p.role.trim()||p.role.length>150||typeof p.bio!=="string"||p.bio.length>400||/@/.test(p.name+p.role+p.bio))throw Error("Invalid public faculty profile: "+person.id);
+ }
+}
+if(!landing.includes("const V2_FACULTY_PROFILES=[];"))throw Error("Faculty roster marker moved");
+landing=landing.replace("const V2_FACULTY_PROFILES=[];","const V2_FACULTY_PROFILES="+JSON.stringify(faculty.map(({id,program,locales})=>({id,program,locales})))+";");
 const detail=await readFile(join(here,"detail.mjs"),"utf8");
 const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
 const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
