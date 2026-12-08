@@ -426,3 +426,41 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .mobile-menu .nav-panel{padding-inline-start:12px}
 .mobile-menu .nav-panel a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-block-end:1px solid var(--line);font-size:13px}
 @media(min-width:1200px){.main-nav{gap:clamp(10px,1.2vw,18px)}.header-inner{gap:16px}}
+
+/* Applicant-first editorial composition. Preserve the photograph, reduce visual
+   mass, and make the admissions action discoverable at ordinary viewport sizes. */
+.home-editorial .hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);background:var(--white);border:1px solid var(--line);box-shadow:none}
+.home-editorial .hero-copy{background:var(--white);color:var(--ink);border-block-start:4px solid var(--red);padding:clamp(24px,3.3vw,46px)}
+.home-editorial .hero-copy::after{display:none}
+.home-editorial .eyebrow-hero{color:var(--red-dark);font-size:12px;margin-block-end:12px}
+.home-editorial .semester-hero-pill{margin-block-end:14px;min-height:44px;background:var(--paper);border-color:var(--line)}
+.home-editorial .hero h1{font-size:clamp(36px,4.1vw,60px);line-height:1.09;letter-spacing:-.045em;max-width:22ch;text-wrap:wrap;margin-block-end:18px}
+.home-editorial .hero h1 span{color:var(--red-dark)}
+html[dir=rtl] .home-editorial .hero h1{font-size:clamp(32px,3.8vw,54px);line-height:1.42;letter-spacing:0;max-width:none}
+.home-editorial .hero-lead{color:var(--muted);font-size:17px;line-height:1.7;margin-block-end:20px;max-width:52ch}
+.home-editorial .hero-actions{gap:10px}
+.home-editorial .hero-actions .button-primary{color:var(--white);background:var(--red-dark);border-color:var(--red-dark)}
+.home-editorial .hero-actions .button-quiet{color:var(--ink);background:var(--white);border-color:var(--line)}
+.home-editorial .hero-actions .button-primary:hover{background:var(--red);color:var(--white)}
+.home-editorial .hero-actions .button-quiet:hover{background:var(--paper);color:var(--red-dark);border-color:var(--red-dark)}
+.home-editorial .hero a:focus-visible{outline-color:var(--red-dark)}
+.home-editorial .hero-fine{color:var(--muted);border-color:var(--line);margin-block-start:18px;padding-block-start:12px;font-weight:600}
+.home-editorial .hero-fine span{color:var(--red-dark)}
+.home-editorial .hero-art{background:var(--paper)}
+.home-editorial .photo-frame{min-height:360px}
+.home-editorial .photo-frame .photo-label{background:#242427;padding:14px 20px}
+.home-editorial .photo-side{background:var(--paper);border-block-start:1px solid var(--line)}
+.home-editorial .stats-wrap>.shell{min-height:124px;gap:clamp(18px,4vw,48px)}
+@media(max-width:1020px) and (min-width:761px){.home-editorial .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.home-editorial .hero h1{font-size:clamp(34px,4.5vw,47px)}html[dir=rtl] .home-editorial .hero h1{font-size:clamp(30px,4vw,42px)}.home-editorial .hero-actions .button{width:100%}}
+@media(max-width:760px){
+ .home-editorial .hero-copy,html[dir=rtl] .home-editorial .hero-copy{padding:22px 20px 20px}
+ .home-editorial .hero h1{font-size:clamp(31px,8vw,43px);line-height:1.12;margin-block-end:14px}
+ html[dir=rtl] .home-editorial .hero h1{font-size:clamp(28px,7.8vw,38px);line-height:1.45;margin-block-end:14px}
+ .home-editorial .hero-lead,html[dir=rtl] .home-editorial .hero-lead{font-size:15px;line-height:1.8;margin-block-end:16px}
+ .home-editorial .hero-fine,html[dir=rtl] .home-editorial .hero-fine{margin-block-start:14px;padding-block-start:10px;font-size:12px;line-height:1.65}
+ .home-editorial .hero-actions .button{min-height:44px;padding:12px 14px}
+ .home-editorial .photo-frame{min-height:200px;height:clamp(200px,58vw,320px)}
+ .home-editorial .photo-frame .photo-label{padding:10px 16px}
+ .home-editorial .photo-label strong{font-size:16px}
+ .home-editorial .stats-wrap>.shell{min-height:0;gap:14px}
+}
