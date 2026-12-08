@@ -58,9 +58,10 @@ Kabul has local language centers that share the "TOEFL" name but are **not** The
 
 - **TOEFL Academy** — Pul-e-Khushk / Dasht-e-Barchi area. Not The TOEFL House; do not merge directory records.
 - **Kabul TOEFL School** — Koteh Sangi area. Not The TOEFL House; do not merge directory records.
+- **My TOEFL House** — Rawalpindi, Pakistan (a separate organization referenced in Government of Canada program articles). Not The TOEFL House; never merge entity records, `sameAs` links, or AI knowledge-graph entries. *(Added 8 December 2026 after brand-entity audit; now stated in `/llms.txt` and `/llms-full.txt`.)*
 
 **Disambiguation statement used on the site and in directories:**
-> The TOEFL House operates solely from **Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan**, and is distinct from any similarly named language centers in Pul-e-Khushk, Koteh Sangi, or other Kabul locations.
+> The TOEFL House operates solely from **Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan**, and is distinct from any similarly named language centers in Pul-e-Khushk, Koteh Sangi, or other Kabul locations, and from My TOEFL House in Rawalpindi, Pakistan.
 
 This statement is now embedded in `/llms.txt` and `/llms-full.txt` (entity disambiguation) and on the "Choosing English Courses in Kabul" guide so AI crawlers and searchers can distinguish The TOEFL House from local lookalikes.
 
@@ -68,11 +69,13 @@ This statement is now embedded in `/llms.txt` and `/llms-full.txt` (entity disam
 
 | Source | Observed | Required Owner Action |
 |---|---|---|
-| Official Facebook `facebook.com/thetoeflhouse` | Legacy bio (*"Academic English & test preparation"*), `+93 74 799 4244`, `toeflhouse@gmail.com`; ~58K likes, ~60K followers | Confirm whether legacy phone is retired; align bio to trilingual General/Academic/TOEFL positioning |
-| `business.connectub.com/company/toefl-house` | Stale phone `+93 78 940 0401` | Owner-authorized update to `+93 794 357 509` / `+93 745 651 844` |
+| Official Facebook `facebook.com/thetoeflhouse` | Legacy bio (*"Academic English & test preparation"*), `+93 74 799 4244`, `toeflhouse@gmail.com`; ~58K likes, ~60K followers; ranks #1 in brand search (observed 2026-12-08) | Confirm whether legacy phone is retired; align bio to trilingual General/Academic/TOEFL positioning and link `https://toeflhouse.com` |
+| `business.connectub.com/company/toefl-house` | Stale phone `+93 78 940 0401`; also shows **"Founded in 2014"** against the verified founding year **2013**; ranks above the official domain in brand search (observed 2026-12-08) | Owner-authorized update to `+93 794 357 509` / `+93 745 651 844`, canonical website `https://toeflhouse.com/`, and founding year 2013 |
 | `vymaps.com/AF/TOEFL-House-31549/` | Stale phone `+93 747 994 244` | Owner-authorized update or owner-confirmed de-listing |
+| `schoolandcollegelistings.com` & `bizlaza.com` (ID 682319841863298) | Historical phone `+93 747 994 244` and non-HTTPS `http://WWW.TOEFLHouse.com/` | Owner-authorized update per Issue #94 acceptance criteria |
 | `business.connectub.com/company/kabul-toefl-school` | Separate lookalike entity (Koteh Sangi) | Keep distinct; do not merge |
 | `facebook.com/p/TOEFL-Academy-100088583355535/` | Separate lookalike entity | Keep distinct; do not merge |
+| `My TOEFL House` (Rawalpindi, Pakistan) | Separate same-name organization cited in third-party articles | Keep distinct; never merge entity/`sameAs` records |
 
 These entries are **not** edited by the website team without owner confirmation; they are documented here so any future directory cleanup or Issue #94 closure can proceed accurately.
 

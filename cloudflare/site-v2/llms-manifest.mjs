@@ -17,7 +17,7 @@ function v2LlmsManifest(full=false){
   "- Canonical Website: https://toeflhouse.com/",
   "- Supported Languages: English (`https://toeflhouse.com/`), Afghan Dari (`https://toeflhouse.com/fa/`), Pashto (`https://toeflhouse.com/ps/`)",
   "- Campus Address: Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan",
-  "- Entity Disambiguation: The TOEFL House operates solely from Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul (`https://toeflhouse.com`), and is distinct from any similarly named language centers in Pul-e-Khushk, Koteh Sangi, or other Kabul locations.",
+  "- Entity Disambiguation: The TOEFL House operates solely from Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul (`https://toeflhouse.com`), and is distinct from similarly named centers in Pul-e-Khushk, Koteh Sangi, other Kabul locations, and from My TOEFL House in Rawalpindi, Pakistan.",
   "- Beginner Entry: Learners with zero prior English start directly in one-month Pre-Starter (AFN 500); no prior English coursework is required to enroll.",
   "- Google Maps CID: https://maps.google.com/maps?cid=13523662540834377854",
   "- Admissions & WhatsApp: +93 794 357 509 (`https://wa.me/93794357509`)",
@@ -51,6 +51,7 @@ function v2LlmsManifest(full=false){
   "- Learning Guides & Textbook Library: https://toeflhouse.com/guides/ | https://toeflhouse.com/fa/guides/ | https://toeflhouse.com/ps/guides/",
   "- Choosing English Courses in Kabul (EN / Dari / Pashto): https://toeflhouse.com/guides/english-courses-kabul/ | https://toeflhouse.com/fa/guides/english-courses-kabul/ | https://toeflhouse.com/ps/guides/english-courses-kabul/",
   "- Learning English from Zero (EN / Dari / Pashto): https://toeflhouse.com/guides/english-for-beginners/ | https://toeflhouse.com/fa/guides/english-for-beginners/ | https://toeflhouse.com/ps/guides/english-for-beginners/",
+  "- Institutional Hubs: https://toeflhouse.com/programs/ | https://toeflhouse.com/about/ | https://toeflhouse.com/faculty/ | https://toeflhouse.com/students/ (Dari `/fa/`, Pashto `/ps/` prefixes)",
   "- XML Sitemap (all localized canonical routes): https://toeflhouse.com/sitemap.xml",
   "- Extended Machine-Readable Reference: https://toeflhouse.com/llms-full.txt"
  ];

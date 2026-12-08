@@ -268,7 +268,17 @@ test("llms.txt / llms-full.txt carry exact NAP, lookalike disambiguation and zer
   // Lookalike disambiguation.
   assert.match(full, /Pul-e-Khushk/, "Must disambiguate TOEFL Academy lookalike");
   assert.match(full, /Koteh Sangi/, "Must disambiguate Kabul TOEFL School lookalike");
+  assert.match(full, /Rawalpindi/, "Must disambiguate My TOEFL House (Pakistan) lookalike");
   assert.match(summary, /Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan/);
+
+  // Institutional hubs are discoverable from the short summary manifest,
+  // and every locale variant appears in the full route directory.
+  for (const hub of ["/programs/", "/about/", "/faculty/", "/students/"]) {
+    assert.ok(summary.includes("https://toeflhouse.com" + hub), "llms.txt missing hub " + hub);
+    for (const prefix of ["/fa", "/ps"]) {
+      assert.ok(full.includes("https://toeflhouse.com" + prefix + hub), "llms-full.txt missing " + prefix + hub);
+    }
+  }
 
   // Zero-English Pre-Starter FAQ + program pathway.
   assert.match(full, /zero prior English/i, "Must include zero-prior-English FAQ");

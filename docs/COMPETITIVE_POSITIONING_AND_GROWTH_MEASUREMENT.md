@@ -52,7 +52,8 @@ The following scope decisions are now live across the website and are the basis 
 Before closing Issue #94 and publishing any third-party directory claim, the owner must verify each item below:
 
 - [ ] Confirm whether historical phone `+93 747 994 244` is retired or remains a secondary line.
-- [ ] Confirm Google Business Profile ownership and the exact map pin for **Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi**.
+- [ ] Confirm Google Business Profile ownership and the exact map pin for **Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi**, and set the GBP website field to `https://toeflhouse.com`.
+- [ ] Verify the Google Search Console property for `toeflhouse.com` (owner action; required to measure Google indexation — see §6).
 - [ ] Confirm official Facebook (`facebook.com/thetoeflhouse`) bio alignment to the trilingual General/Academic/TOEFL positioning and whether legacy phone `+93 74 799 4244` is retired.
 - [ ] Confirm official Instagram (`the_toefl_house_`) bio links point to `toeflhouse.com`.
 - [ ] Authorize (or decline) updates to each third-party directory in `docs/DIGITAL_AUTHORITY_NAP_PLAYBOOK.md` §5.
@@ -81,24 +82,41 @@ The following terms are locked in the site copy and must remain consistent:
 
 > **Note:** `پوهنتون` is Pashto; `دانشگاه` is Dari. Cross-language leakage is a regression and must be caught by tests.
 
-## 6. Repeatable KPI Baseline-vs-Target Measurement
+## 6. Brand Search Baseline (8 December 2026)
+
+An independent brand-entity search audit on 2026-12-08 established the first hard discoverability baseline:
+
+| Observation | Evidence | Implication |
+|---|---|---|
+| The official domain `toeflhouse.com` did **not** surface in the top results for brand queries (*"The TOEFL House Kabul English institute"*, *"toeflhouse.com official website Kabul"*) | Search-tool result sets returned only Facebook, ConnectUB, GitHub issue #94, and third-party articles | Brand SERP ownership is the #1 off-site priority: Google Search Console verification, GBP website link, and authoritative backlinks are owner/platform actions (see §7) |
+| The official Facebook page ranks **#1** for the brand and still displays the legacy phone `+93 74 799 4244` and `toeflhouse@gmail.com` | Facebook page snippet, 2026-12-08 | Highest-traffic brand surface carries stale NAP; owner bio alignment (Playbook §5) has direct SEO/UX payoff |
+| ConnectUB directory ranks above the official domain and states **"Founded in 2014"** against the verified **2013** founding year | ConnectUB company snippet, 2026-12-08 | Directory correction required (Playbook §5); founding-year consistency is an entity-resolution signal |
+| No Wikipedia or Wikidata entity exists for The TOEFL House | Wikipedia/Wikidata searches returned no matching item | Not actionable by the website team: Wikipedia requires independent reliable secondary sources; never create self-authored entries |
+| IndexNow covers Bing/Yandex only; Google indexing requires Search Console | Platform documentation | `/sitemap.xml` + IndexNow are wired; GSC property verification remains an owner action |
+
+**On-site foundations verified same day:** 93/93 canonical routes served with unique localized titles, canonical + `hreflang` (en, fa-AF, ps-AF, x-default), JSON-LD on every template, `/llms.txt` + `/llms-full.txt` with entity disambiguation (including *My TOEFL House*, Rawalpindi), and all four byte budgets within limits.
+
+## 7. Repeatable KPI Baseline-vs-Target Measurement
 
 The following KPIs are measured on a **baseline vs. target** basis. Baselines are captured from the live production site before a release; targets are set per release cycle. Results are recorded in `docs/WORLD_CLASS_COMPLETION_TRACKER.md`.
 
 | KPI | Measurement Method | Baseline | Target |
 |---|---|---|---|
 | Mobile Lighthouse Performance (all 6 core routes) | Lighthouse 13.6.0, `390×844`, simulate throttling | `100 / 100 / 99 / 100 / 100 / 100` | `>= 95` on all, `LCP <= 2.5 s` |
-| Route coverage | `production-full-acceptance.mjs` — all 81 canonical routes return 200 | 81 / 81 | 81 / 81 |
-| Unit/edge/analytics tests | `node --test` across all test suites | 126 / 127 (1 network-gated live test) | 100% (network test passes in CI with full egress) |
+| Route coverage | `production-full-acceptance.mjs` — all canonical routes return 200 | 93 / 93 (2026-12-08) | 93 / 93 |
+| Unit/edge/analytics tests | `node --test` across all test suites | 227 pass / 0 fail, 1 skipped (network-gated) (2026-12-08) | 100% (network test passes in CI with full egress) |
 | Accessibility (WCAG A/AA) | `accessibility-audit.cjs` + Axe in real Chrome | 31/31, 0 critical/serious | 0 critical/serious violations |
 | General English beginner-entry mention | Live HTML contains `Pre-Starter` + `AFN 500` on GE, homepage, guides, llms | Present | Present in all 3 languages |
 | NAP consistency | Exact string match of master NAP across site, JSON-LD, llms | Matched | Matched |
-| IndexNow submission | `indexnow-notify.mjs` submits canonical sitemap URLs once post-deploy | 81 URLs | 81 URLs, submitted once per push to `main` |
+| IndexNow submission | `indexnow-notify.mjs` submits canonical sitemap URLs once post-deploy | 93 URLs (derived from live sitemap) | Submitted once per push to `main` |
 | Dari register compliance | Scan for `پوهنتون`, `پروگرام`, `خانه موفقیت` in `/fa/` served HTML | Absent | Absent |
 | Pashto register compliance | Scan for Dari-only `دانشگاه` leakage in `/ps/` served HTML | Absent | Absent |
+| Localized title compliance | Sweep all 62 Dari/Pashto sitemap titles for English `\| The TOEFL House` / `· Kabul` leakage | 62 / 62 clean (2026-12-08; was 30 leaking before the fix) | 62 / 62, enforced by `landing.test.mjs` |
+| Compiled worker byte budget | `wc -c dist/_worker.js` vs hard `< 400,000` guard | 395,185 B with ~4.8 KB headroom (2026-12-08; was 38 B headroom) | `< 400,000` with headroom for reviewed content |
+| Brand SERP official-domain presence | Neutral-session search for brand queries (see §6) | Official domain not observed in top results (2026-12-08) | Top 3 for `TOEFL House Kabul` once GSC/GBP/backlinks are in place (owner actions) |
 
 **Measurement cadence:** every production push (`toefl-v2-production-quality.yml`), with the live acceptance and IndexNow steps gated on `main` push after `publish-production` success.
 
-## 7. Release Scope
+## 8. Release Scope
 
 This document describes the competitive and growth-measurement strategy only. It does not modify production data, ERP records, or any third-party directory. All changes ship through the verified PR → `main` Cloudflare Pages release workflow described in `docs/WORLD_CLASS_COMPLETION_TRACKER.md`.
