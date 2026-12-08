@@ -185,11 +185,11 @@ html[dir=rtl] :is(h1,h2,h3){letter-spacing:normal}
 .home-editorial .section-head h2{max-width:20ch;text-wrap:balance}
 .home-editorial .section-head .section-intro{max-width:48ch;font-size:clamp(15px,1.2vw,17px);line-height:1.8}
 html[dir=rtl] .home-editorial .section-head .section-intro{line-height:1.95}
-.home-editorial .hero-grid{border-radius:12px}
-.home-editorial .hero-copy{background:linear-gradient(145deg,var(--red-dark),#690912)}
-.home-editorial .hero h1{letter-spacing:-.045em}
-html[dir=rtl] .home-editorial .hero h1{letter-spacing:0}
-.home-editorial .hero-lead{max-width:54ch;text-wrap:pretty}
+
+
+
+
+
 .home-editorial .course-card{box-shadow:none;min-height:0}
 .home-editorial .course-foundation{background:#fff3f3}
 .home-editorial .course-top{margin-bottom:16px}
@@ -334,10 +334,10 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 /* Signature visual language: shared editorial rhythm, real campus imagery and restrained motion. */
 :root{--th-section-space:clamp(48px,7vw,96px);--th-surface-radius:16px}
 .home-editorial .section,.institution-hub .section{padding-block:var(--th-section-space)}
-.home-editorial .hero-grid{border-radius:var(--th-surface-radius);box-shadow:0 12px 36px #24242714}
-.home-editorial .hero-copy{position:relative;isolation:isolate}
-.home-editorial .hero-copy::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 100% 0%,#ffffff14,transparent 65%)}
-.home-editorial .photo-frame .photo-label{padding:clamp(16px,2vw,25px);background:linear-gradient(0deg,#242427,#242427e6)}
+
+
+
+
 .home-editorial .stat-item strong{font-variant-numeric:tabular-nums}
 .home-editorial .section-head h2,.institution-hub h2{letter-spacing:-.035em}
 html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2{letter-spacing:0}
@@ -429,9 +429,9 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 
 /* Applicant-first editorial composition. Preserve the photograph, reduce visual
    mass, and make the admissions action discoverable at ordinary viewport sizes. */
-.home-editorial .hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);background:var(--white);border:1px solid var(--line);box-shadow:none}
+.home-editorial .hero-grid{border-radius:var(--th-surface-radius);grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);background:var(--white);border:1px solid var(--line);box-shadow:none}
 .home-editorial .hero-copy{background:var(--white);color:var(--ink);border-block-start:4px solid var(--red);padding:clamp(24px,3.3vw,46px)}
-.home-editorial .hero-copy::after{display:none}
+
 .home-editorial .eyebrow-hero{color:var(--red-dark);font-size:12px;margin-block-end:12px}
 .home-editorial .semester-hero-pill{margin-block-end:14px;min-height:44px;background:var(--paper);border-color:var(--line)}
 .home-editorial .hero h1{font-size:clamp(36px,4.1vw,60px);line-height:1.09;letter-spacing:-.045em;max-width:22ch;text-wrap:wrap;margin-block-end:18px}
