@@ -401,3 +401,11 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .home-editorial #student-achievements .journey-grid{grid-template-columns:minmax(0,1fr)}
 .home-editorial #student-achievements .journey-step{max-width:520px}
 @media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.hub-nav a{padding-inline:12px;font-size:.9rem}}
+
+/* One coherent course entry surface: four paths, equally accessible. */
+.home-paths .goal-finder{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 24px}
+.home-paths .goal-finder-intro{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px}
+.home-paths .goal-finder-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-paths .goal-finder-links a{min-height:76px;padding:12px 14px}
+@media(max-width:960px){.home-paths .goal-finder-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.home-paths .goal-finder{padding:16px}.home-paths .goal-finder-links{grid-template-columns:1fr}.home-paths .goal-finder-links a{min-height:60px}}
