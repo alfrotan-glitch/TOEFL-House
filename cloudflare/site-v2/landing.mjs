@@ -23,7 +23,7 @@ const V2_COPY={
   lang:"en",dir:"ltr",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"ENGLISH LANGUAGE EDUCATION · KABUL",
   navPrograms:"Programs",navGuides:"Learning guides",navWhy:"Why The TOEFL House",navOnline:"Online classes",navFaq:"FAQ",navContact:"Contact",navMenu:"Menu",
   navApply:"Free assessment",badge:"Admissions are open · Placement assessment is free",
-  lead:"From everyday English",leadAccent:"to Academic English.",subtitle:"Learn English in Dasht-e-Barchi, Kabul, from your first words to academic study. Begin with General English in Pre-Starter, or choose speaking, academic English or TOEFL iBT preparation at the level that suits you.",
+  lead:"From everyday English",leadAccent:"to Academic English.",subtitle:"Learn English from your first words to academic study in Dasht-e-Barchi, Kabul. Choose General English, speaking, EAP or TOEFL iBT preparation.",
   heroCta:"Request a free placement assessment",heroSecondary:"Explore our programs",heroBottom:"In-person classes in Kabul · Private online lessons by arrangement",
   photoBadge:"Learning together",photoSub:"Dasht-e-Barchi · Kabul",micro:"THE TOEFL HOUSE • EST. 2013",
   trustTitle:"Learning that opens doors",trustSub:"The TOEFL House community at a glance",
@@ -42,7 +42,7 @@ const V2_COPY={
   lang:"fa-AF",dir:"rtl",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"آموزش تخصصی زبان انگلیسی · کابل",
   navPrograms:"برنامه‌ها",navGuides:"رهنماهای درسی",navWhy:"چرا تافل هوس؟",navOnline:"صنف‌های آنلاین",navFaq:"پرسش‌ها",navContact:"تماس",navMenu:"فهرست",
   navApply:"تعیین سطح رایگان",badge:"ثبت‌نام جریان دارد · تعیین سطح رایگان",
-  lead:"از انگلیسی عمومی",leadAccent:"تا انگلیسی اکادمیک.",subtitle:"در دشت برچی کابل، یادگیری انگلیسی را از نخستین کلمات آغاز کنید یا مهارت‌های خود را برای مکالمه، تحصیلات دانشگاهی و آمادگی تافل تقویت نمایید. سطح Pre-Starter برای کسانی است که تا حالا انگلیسی نخوانده‌اند.",
+  lead:"از انگلیسی عمومی",leadAccent:"تا انگلیسی اکادمیک.",subtitle:"در دشت برچی کابل، انگلیسی را از صفر آغاز کنید یا برای مکالمه، تحصیلات دانشگاهی و آمادگی تافل مهارت‌های خود را تقویت کنید.",
   heroCta:"درخواست تعیین سطح رایگان",heroSecondary:"دیدن برنامه‌های آموزشی",heroBottom:"صنف‌های حضوری در کابل · آموزش آنلاین انفرادی با هماهنگی قبلی",
   photoBadge:"یادگیری در کنار هم",photoSub:"دشت برچی · کابل",micro:"تافل هوس • از سال ۲۰۱۳",
   trustTitle:"آموزش برای فرصت‌های بیشتر",trustSub:"نگاهی به جامعهٔ آموزشی تافل هوس",
@@ -61,7 +61,7 @@ const V2_COPY={
   lang:"ps-AF",dir:"rtl",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"د انګلیسي ژبې مسلکي زده‌کړه · کابل",
   navPrograms:"پروګرامونه",navGuides:"د زده‌کړې لارښود",navWhy:"ولې تافل هوس؟",navOnline:"آنلاین ټولګي",navFaq:"پوښتنې",navContact:"اړیکه",navMenu:"لړلیک",
   navApply:"د سویې وړیا ارزونه",badge:"نوم‌لیکنه روانه ده · د سویې ارزونه وړیا ده",
-  lead:"له عمومي انګلیسي",leadAccent:"تر اکاډمیکې انګلیسي.",subtitle:"په کابل، دشت برچي کې انګلیسي له لومړنیو کلمو پیل کړئ، یا د خبرو، پوهنتوني زده‌کړو او تافل ازموینې لپاره خپلې وړتیاوې پیاوړې کړئ. Pre-Starter د هغو کسانو لپاره دی چې مخکې یې انګلیسي نه ده لوستې.",
+  lead:"له عمومي انګلیسي",leadAccent:"تر اکاډمیکې انګلیسي.",subtitle:"د کابل په دشت برچي کې انګلیسي له صفره پیل کړئ، یا د خبرو، پوهنتوني زده‌کړو او TOEFL لپاره خپلې وړتیاوې پیاوړې کړئ.",
   heroCta:"د سویې د وړیا ارزونې غوښتنه",heroSecondary:"زموږ پروګرامونه وګورئ",heroBottom:"په کابل کې حضوري ټولګي · د همغږۍ له مخې انفرادي آنلاین درسونه",
   photoBadge:"په ګډه زده کړه",photoSub:"دشت برچي · کابل",micro:"تافل هوس • له ۲۰۱۳ کال راهیسې",
   trustTitle:"د لا ډېرو فرصتونو لپاره زده‌کړه",trustSub:"د تافل هوس د زده‌کړې ټولنې پېژندنه",
@@ -607,8 +607,7 @@ function v2CampusDesign(locale){
 }
 // TH phase 3: homepage rendering components
 function v2HomeHero(c,locale,prefix,semester){
- const intro={en:"Learn English from your first words to academic study in Dasht-e-Barchi, Kabul. Choose General English, speaking, EAP or TOEFL iBT preparation.",fa:"در دشت برچی کابل، انگلیسی را از صفر آغاز کنید یا برای مکالمه، تحصیلات دانشگاهی و آمادگی تافل مهارت‌های خود را تقویت کنید.",ps:"د کابل په دشت برچي کې انګلیسي له صفره پیل کړئ، یا د خبرو، پوهنتوني زده‌کړو او TOEFL لپاره خپلې وړتیاوې پیاوړې کړئ."}[locale];
- return '<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(semester[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(intro)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_HERO_IMAGE+'" srcset="'+V2_HERO_SRCSET+'" sizes="'+V2_HERO_SIZES+'" width="640" height="480" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="eager" fetchpriority="high" decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>';
+ return '<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="eyebrow eyebrow-hero"><span class="eyebrow-rule"></span>'+v2T(c.tag)+'</span><a class="semester-hero-pill" href="#semester-qaws-1405"><span class="semester-mini-dot" aria-hidden="true"></span>'+v2T(semester[locale].heroTeaser)+' <span aria-hidden="true">↗</span></a><h1>'+v2T(c.lead)+' <span>'+v2T(c.leadAccent)+'</span></h1><p class="hero-lead">'+v2T(c.subtitle)+'</p><div class="hero-actions"><a class="button button-primary button-xl" href="'+prefix+'admissions/">'+v2T(c.heroCta)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#programs">'+v2T(c.heroSecondary)+'</a></div><div class="hero-fine"><span aria-hidden="true">✦</span>'+v2T(c.heroBottom)+'</div></div><div class="hero-art"><div class="photo-frame"><img src="'+V2_HERO_IMAGE+'" srcset="'+V2_HERO_SRCSET+'" sizes="'+V2_HERO_SIZES+'" width="640" height="480" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="eager" fetchpriority="high" decoding="async"><div class="photo-shade"></div><div class="photo-label"><strong>'+v2T(c.photoBadge)+'</strong><small>'+v2T(c.photoSub)+'</small></div></div><div class="photo-side"><span>'+v2T(c.micro)+'</span></div></div></div></section>';
 }
 
 function v2HomeOnline(c,locale,prefix,borders){
