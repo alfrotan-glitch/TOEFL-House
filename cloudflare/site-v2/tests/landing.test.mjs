@@ -1538,11 +1538,16 @@ test("Domain migration: all 87 public pages redirect only from exact aliases and
 });
 
 
-test("Campus design showcase uses full responsive owner-supplied images only when both assets exist",async()=>{
+test("Actual campus showcase uses responsive owner-supplied AI-enhanced images only when both assets exist",async()=>{
  for(const prefix of ["/","/fa/","/ps/"]){
   const missing=await worker.fetch(new Request("https://toeflhouse.com"+prefix),env());assert.doesNotMatch(await missing.text(),/id="campus-design-title"/);
   const withAssets=env();const requested=[];withAssets.ASSETS={async fetch(req){requested.push(new URL(req.url).pathname);assert.equal(req.method,"HEAD");return new Response(null,{status:200,headers:{"Content-Type":"image/webp"}});}};
   const res=await worker.fetch(new Request("https://toeflhouse.com"+prefix),withAssets);const html=await res.text();assert.match(html,/id="campus-design-title"/);assert.match(html,/srcset="\/assets\/campus\/toefl-campus-640.webp 640w, \/assets\/campus\/toefl-campus-1536.webp 1536w"/);assert.match(html,/width="1536" height="864" loading="lazy"/);assert.equal(requested.length,2);
+  const showcase=html.match(/<section class="section campus-showcase"[^>]*>[\s\S]*?<\/section>/)?.[0]||"";
+  const title={"/":"Our campus","/fa/":"ساختمان تافل هوس","/ps/":"زموږ ودانۍ"}[prefix];
+  const enhanced={"/":"AI-enhanced image","/fa/":"تصویر بهسازی‌شده با هوش مصنوعی","/ps/":"په مصنوعي ځیرکتیا ښه شوی انځور"}[prefix];
+  assert.ok(showcase.includes(title),prefix);assert.ok(showcase.includes(enhanced),prefix);
+  assert.doesNotMatch(showcase,/proposed|پیشنهادی|وړاندیز شوې/i,prefix);
  }
 });
 
