@@ -35,7 +35,7 @@ var menu=document.querySelector(".mobile-menu");
 if(menu){
   menu.querySelectorAll('nav a').forEach(function(a){a.addEventListener("click",function(){menu.open=false;});});
   document.addEventListener("keydown",function(event){
-   if(event.key==="Escape"&&menu.open){
+   if(event.key==="Escape"&&menu.open&&!event.target?.closest?.(".nav-disclosure[open]")){
     var focusWasInside=menu.contains(document.activeElement);
     menu.open=false;
     if(focusWasInside){
