@@ -63,7 +63,7 @@ export async function waitForPreview(base,{attempts=24,intervalMs=5000,
    if(path==="/sitemap.xml"){
     const locs=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
     if(!/xml/i.test(response.headers.get("content-type")||"")||
-       locs.length!==81||new Set(locs).size!==81||
+       locs.length!==87||new Set(locs).size!==87||
        locs.some(loc=>new URL(loc).origin!=="https://toeflhouse.com"))
      throw Error("Preview sitemap identity or route count invalid");
    }else if(!previewRobotsDenyAll(body)){
@@ -125,7 +125,7 @@ export async function waitForPreviewRoutes(base,{
    if(route==="/sitemap.xml"){
     urls=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
     if(!/xml/i.test(response.headers.get("content-type")||"")||
-       urls.length!==81||new Set(urls.map(u=>u.href)).size!==81||
+       urls.length!==87||new Set(urls.map(u=>u.href)).size!==87||
        urls.some(u=>u.origin!=="https://toeflhouse.com"||u.search||u.hash||
         u.username||u.password||!/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)))
      throw Error("Invalid route readiness sitemap");
