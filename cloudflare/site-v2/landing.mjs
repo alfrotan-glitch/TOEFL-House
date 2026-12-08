@@ -568,9 +568,9 @@ async function v2LearningHabits(locale){
 function v2AcademicArchive(locale){
  const archive="https://www.etilaatroz.com/wp-content/uploads/2019/02/1679.pdf";
  const copy={
-  en:["Academic English in our public record","A February 2019 advertisement in Etilaat Roz documents The TOEFL House offering EAP and TOEFL preparation. This is a historical advertisement, not an independent assessment or a current course listing.","Read the 2019 newspaper archive (PDF)","Explore today's EAP program"],
-  fa:["پیشینۀ مستند انگلیسی اکادمیک","آگهی تافل هوس در شمارۀ ۱۶۷۹ روزنامۀ اطلاعات روز (دلو ۱۳۹۷)، معرفی برنامه‌های EAP و آمادگی تافل را مستند می‌سازد. این سند یک آگهی تاریخی است، نه ارزیابی مستقل یا فهرست برنامه‌های فعلی.","مشاهدۀ آرشیف روزنامه (PDF)","معلومات برنامهٔ فعلی EAP"],
-  ps:["د اکاډمیکې انګلیسي مستند مخینه","د اطلاعات روز ورځپاڼې د ۱۶۷۹ ګڼې (د ۲۰۱۹ کال فبروري) اعلان ښيي چې تافل هوس د EAP او TOEFL چمتووالي پروګرامونه معرفي کړي وو. دا تاریخي اعلان دی، نه خپلواکه ارزونه یا د اوسنیو کورسونو لړلیک.","د ورځپاڼې ارشیف (PDF)","د اوسني EAP پروګرام معلومات"]
+  en:["Academic English in our public record","In 2019, we were already offering Academic English (EAP) and TOEFL preparation.","Read the 2019 newspaper archive (PDF)","Explore today's EAP program"],
+  fa:["پیشینۀ مستند انگلیسی اکادمیک","در سال ۱۳۹۷، برنامه‌های انگلیسی اکادمیک (EAP) و آمادگی تافل را ارائه می‌کردیم.","مشاهدۀ آرشیف روزنامه (PDF)","معلومات برنامهٔ فعلی EAP"],
+  ps:["د اکاډمیکې انګلیسي مستند مخینه","په ۲۰۱۹ کال کې مو د اکاډمیکې انګلیسي (EAP) او TOEFL چمتووالي پروګرامونه وړاندې کول.","د ورځپاڼې ارشیف (PDF)","د اوسني EAP پروګرام معلومات"]
  }[locale];
  return '<article class="journey-step" id="academic-archive"><h3>'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><p><a href="'+archive+'">'+v2T(copy[2])+'</a> · <a href="'+v2Prefix(locale)+'courses/academic-english/">'+v2T(copy[3])+'</a></p></article>';
 }
@@ -653,82 +653,76 @@ const V2_STUDENT_ACHIEVEMENTS={
  "en": {
   "label": "STUDENT ACHIEVEMENTS",
   "title": "TOEFL iBT results from our learners",
-  "intro": "Explore selected 2026 results announced by The TOEFL House in Dasht-e-Barchi, Kabul. These individual outcomes illustrate what learners have achieved through study and practice.",
+  "intro": "Celebrating the achievements of our students in the 2026 TOEFL iBT.",
   "cards": [
    [
     "110/120",
     "5.5/6 · CEFR C1",
-    "July 2026 · Reading 4.5, Listening 5.0, Writing 5.5 (out of 6)."
+    "July 2026"
    ],
    [
     "90/120",
     "4.5/6 · CEFR B2",
-    "September 2026 · Speaking 6.0/6, Reading 4.5, Listening 4.0, Writing 4.0."
+    "September 2026"
    ],
    [
     "90/120",
     "4.5/6 · CEFR B2",
-    "2026 · Reading 4.0, Listening 3.5, Writing 5.0, Speaking 4.5 (out of 6)."
+    "2026"
    ]
   ],
-  "note": "Source: score-report excerpts shared in the institute's achievement announcements. These are selected individual results, not an average, pass rate or guarantee. Scores have not been independently verified with ETS. Names and identifying report details are omitted for privacy.",
-  "social": "More announcements on Facebook",
-  "course": "Explore TOEFL iBT preparation"
+  "course": "TOEFL iBT preparation"
  },
  "fa": {
   "label": "دستاوردهای زبان‌آموزان",
   "title": "نتایج آزمون TOEFL iBT شاگردان تافل هوس",
-  "intro": "نمونه‌هایی از نتایج سال ۲۰۲۶ را که تافل هوس در دشت برچی، کابل اعلام کرده است، مشاهده کنید. این نتایج فردی نشان‌دهندۀ دستاورد شاگردان در مسیر آموزش و تمرین است.",
+  "intro": "به دستاوردهای شاگردان خود در آزمون تافل سال ۲۰۲۶ افتخار می‌کنیم.",
   "cards": [
    [
     "۱۱۰ از ۱۲۰",
     "۵٫۵ از ۶ · سطح C1",
-    "جولای ۲۰۲۶ · خواندن ۴٫۵، شنیدن ۵، نوشتن ۵٫۵ (از ۶)."
+    "جولای ۲۰۲۶"
    ],
    [
     "۹۰ از ۱۲۰",
     "۴٫۵ از ۶ · سطح B2",
-    "سپتامبر ۲۰۲۶ · مکالمه ۶ از ۶، خواندن ۴٫۵، شنیدن ۴، نوشتن ۴."
+    "سپتامبر ۲۰۲۶"
    ],
    [
     "۹۰ از ۱۲۰",
     "۴٫۵ از ۶ · سطح B2",
-    "۲۰۲۶ · خواندن ۴، شنیدن ۳٫۵، نوشتن ۵، مکالمه ۴٫۵ (از ۶)."
+    "۲۰۲۶"
    ]
   ],
-  "note": "منبع: بخش‌هایی از نمره‌نامه‌های منتشرشده در اعلان‌های دستاورد مؤسسه. این‌ها نمونه‌های فردی‌اند، نه میانگین، نرخ موفقیت یا تضمین نمره. نمرات به‌صورت مستقل از ETS تأیید نشده‌اند. برای حفظ حریم خصوصی، نام و اطلاعات شناسایی نمره‌نامه‌ها درج نشده است.",
-  "social": "اعلان‌های بیشتر در فیسبوک",
-  "course": "آشنایی با دورۀ آمادگی TOEFL iBT"
+  "course": "دورۀ آمادگی تافل"
  },
  "ps": {
   "label": "د زده‌کوونکو لاسته راوړنې",
   "title": "د تافل هوس د زده‌کوونکو د TOEFL iBT پایلې",
-  "intro": "د کابل په دشت برچي کې د تافل هوس له خوا د ۲۰۲۶ کال د اعلان شوو پایلو بېلګې وګورئ. دا انفرادي پایلې د زده‌کړې او تمرین له لارې د زده‌کوونکو لاسته راوړنې ښيي.",
+  "intro": "د ۲۰۲۶ کال د TOEFL iBT په ازموینه کې د خپلو زده‌کوونکو پر لاسته راوړنو ویاړو.",
   "cards": [
    [
     "۱۱۰ له ۱۲۰",
     "۵٫۵ له ۶ · C1 کچه",
-    "جولای ۲۰۲۶ · لوستل ۴٫۵، اورېدل ۵، لیکل ۵٫۵ (له ۶)."
+    "جولای ۲۰۲۶"
    ],
    [
     "۹۰ له ۱۲۰",
     "۴٫۵ له ۶ · B2 کچه",
-    "سپتمبر ۲۰۲۶ · خبرې ۶ له ۶، لوستل ۴٫۵، اورېدل ۴، لیکل ۴."
+    "سپتمبر ۲۰۲۶"
    ],
    [
     "۹۰ له ۱۲۰",
     "۴٫۵ له ۶ · B2 کچه",
-    "۲۰۲۶ · لوستل ۴، اورېدل ۳٫۵، لیکل ۵، خبرې ۴٫۵ (له ۶)."
+    "۲۰۲۶"
    ]
   ],
-  "note": "سرچینه: د ادارې د لاسته راوړنو په اعلانونو کې خپرې شوې د نمرو د راپورونو برخې. دا د انفرادي پایلو بېلګې دي، نه منځنۍ نمرې، د بریا کچه یا د نمرو تضمین. نمرې له ETS سره په خپلواکه توګه نه دي تایید شوې. د محرمیت لپاره نومونه او پېژندونکي معلومات نه دي خپاره شوي.",
-  "social": "په فېسبوک کې نور اعلانونه",
-  "course": "د TOEFL iBT چمتووالي پروګرام وګورئ"
+  "course": "د TOEFL iBT چمتووالی"
  }
 };
 async function v2StudentAchievements(locale,content,hub=false){
  const c=(await v2LoadStudentAchievements())[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p class="section-intro">'+v2T(c.note)+'</p><p><a href="'+V2_SOCIAL.facebook+'">'+v2T(c.social)+'</a> · <a href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+'</a></p>'+v2StudentPathways(locale,content)+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Explore student resources",fa:"دستاوردها و منابع شاگردان",ps:"د زده‌کوونکو سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
+ return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.cards.map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+' <span aria-hidden="true">↗</span></a></p>'+v2StudentPathways(locale,content)+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Explore student resources",fa:"دستاوردها و منابع شاگردان",ps:"د زده‌کوونکو سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
 }
 function v2StudentPathways(locale,content){
  const shifts=v2ReviewedTimetable(content?.main?.timetable),hasSchedule=Array.isArray(shifts)&&shifts.length>0;
@@ -794,7 +788,7 @@ const V2_TEACHING_TEAM={
 };
 async function v2TeachingTeam(locale,hub=false){
  const c=(await v2LoadTeachingTeam())[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description],i)=>'<article class="journey-step"><div class="faculty-mark" aria-hidden="true">'+(i+2)+'</div><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p><a class="faculty-course" href="'+prefix+'courses/'+["general-english","academic-english"][i]+'/">'+v2T(V2_COPY[locale].courseDetail)+' <span aria-hidden="true">↗</span></a></article>').join("")+'</div><details class="team-policy"><summary>'+v2T({en:"Teaching standards and privacy",fa:"معیارهای آموزشی و حریم خصوصی",ps:"ښوونیز معیارونه او محرمیت"}[locale])+'</summary><p>'+v2T(c.policy)+'</p></details><p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p>'+(hub?"":'<p><a class="text-link" href="'+prefix+'faculty/">'+v2T({en:"Explore our teaching team",fa:"با تیم آموزشی آشنا شوید",ps:"زموږ ښوونیز ټیم وپېژنئ"}[locale])+' ↗</a></p>')+'</div></section>';
+ return '<section class="journey-section section" id="teaching-team" aria-labelledby="teaching-team-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="teaching-team-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+c.facts.map(([heading,description],i)=>'<article class="journey-step"><div class="faculty-mark" aria-hidden="true">'+(i+2)+'</div><h3>'+v2T(heading)+'</h3><p>'+v2T(description)+'</p><a class="faculty-course" href="'+prefix+'courses/'+["general-english","academic-english"][i]+'/">'+v2T(V2_COPY[locale].courseDetail)+' <span aria-hidden="true">↗</span></a></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'admissions/">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a></p>'+(hub?"":'<p><a class="text-link" href="'+prefix+'faculty/">'+v2T({en:"Explore our teaching team",fa:"با تیم آموزشی آشنا شوید",ps:"زموږ ښوونیز ټیم وپېژنئ"}[locale])+' ↗</a></p>')+'</div></section>';
 }
 async function v2Home(request,env,locale){
  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
@@ -920,7 +914,7 @@ const V2_HUB_COPY={
         ],
         [
           "Share your experience",
-          "Contact admissions if you wish to share a documented achievement. Individual stories require consent before publication."
+          "Share your achievements with our admissions team."
         ]
       ],
       "cta": "Contact admissions"
@@ -964,7 +958,7 @@ const V2_HUB_COPY={
         ],
         [
           "تجربۀ خود را شریک سازید",
-          "برای شریک‌ساختن دستاورد مستند با پذیرش تماس بگیرید. نشر داستان فردی نیازمند رضایت است."
+          "دستاوردهای خود را با تیم پذیرش ما شریک سازید."
         ]
       ],
       "cta": "تماس با بخش پذیرش"
@@ -1008,7 +1002,7 @@ const V2_HUB_COPY={
         ],
         [
           "خپله تجربه شریکه کړئ",
-          "د مستندو لاسته راوړنو لپاره له ادارې سره اړیکه ونیسئ. د شخصي کیسو خپرول رضایت غواړي."
+          "خپلې لاسته راوړنې زموږ د نوم‌لیکنې له ټیم سره شریکې کړئ."
         ]
       ],
       "cta": "د نوم‌لیکنې له څانګې سره اړیکه"
