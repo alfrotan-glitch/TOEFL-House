@@ -575,9 +575,9 @@ function v2AcademicArchive(locale){
  return '<article class="journey-step" id="academic-archive"><h3>'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><p><a href="'+archive+'">'+v2T(copy[2])+'</a> · <a href="'+v2Prefix(locale)+'courses/academic-english/">'+v2T(copy[3])+'</a></p></article>';
 }
 const V2_CAMPUS_DESIGN={
- en:["Our learning environment","Campus design showcase","An architectural visualization of the proposed campus appearance; not a photograph of the current building.","Proposed red-and-white campus facade and landscaped courtyard"],
- fa:["محیط آموزشی ما","نمای پیشنهادی ساختمان تافل هوس","تصویر طرح پیشنهادی نمای ساختمان و محوطه؛ عکس وضعیت فعلی ساختمان نیست.","نمای پیشنهادی سرخ و سفید ساختمان تافل هوس و محوطهٔ سبز"],
- ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د ودانۍ او انګړ وړاندیز شوې طرحه؛ د اوسني حالت عکس نه دی.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
+ en:["Our learning environment","Campus design showcase","Proposed campus design.","Proposed red-and-white campus facade and landscaped courtyard"],
+ fa:["محیط آموزشی ما","نمای پیشنهادی ساختمان تافل هوس","طرح پیشنهادی ساختمان و محوطۀ تافل هوس.","نمای پیشنهادی سرخ و سفید ساختمان تافل هوس و محوطهٔ سبز"],
+ ps:["زموږ د زده‌کړې چاپېریال","د تافل هوس د ودانۍ وړاندیز شوې بڼه","د تافل هوس د ودانۍ او انګړ وړاندیز شوې طرحه.","د تافل هوس د ودانۍ وړاندیز شوې سره او سپینه بڼه او شین انګړ"]
 };
 const V2_CAMPUS_CACHE_TTL_MS=60000;
 const v2CampusBindingCache=new WeakMap();
@@ -653,7 +653,7 @@ const V2_STUDENT_ACHIEVEMENTS={
  "en": {
   "label": "STUDENT ACHIEVEMENTS",
   "title": "TOEFL iBT results from our learners",
-  "intro": "Celebrating the achievements of our students in the 2026 TOEFL iBT.",
+  "intro": "Selected TOEFL iBT results from our students in 2026.",
   "cards": [
    [
     "110/120",
@@ -676,7 +676,7 @@ const V2_STUDENT_ACHIEVEMENTS={
  "fa": {
   "label": "دستاوردهای زبان‌آموزان",
   "title": "نتایج آزمون TOEFL iBT شاگردان تافل هوس",
-  "intro": "به دستاوردهای شاگردان خود در آزمون تافل سال ۲۰۲۶ افتخار می‌کنیم.",
+  "intro": "نمونه‌هایی از نتایج آزمون تافل شاگردان ما در سال ۲۰۲۶.",
   "cards": [
    [
     "۱۱۰ از ۱۲۰",
@@ -699,7 +699,7 @@ const V2_STUDENT_ACHIEVEMENTS={
  "ps": {
   "label": "د زده‌کوونکو لاسته راوړنې",
   "title": "د تافل هوس د زده‌کوونکو د TOEFL iBT پایلې",
-  "intro": "د ۲۰۲۶ کال د TOEFL iBT په ازموینه کې د خپلو زده‌کوونکو پر لاسته راوړنو ویاړو.",
+  "intro": "د ۲۰۲۶ کال د TOEFL iBT په ازموینه کې زموږ د زده‌کوونکو د پایلو بېلګې.",
   "cards": [
    [
     "۱۱۰ له ۱۲۰",
@@ -879,133 +879,133 @@ const V2_HUB_COPY={
   "en": {
     "faculty": {
       "title": "Our teaching team",
-      "desc": "Explore the teaching model and complementary instructor roles at The TOEFL House in Dasht-e-Barchi, Kabul.",
-      "lead": "Meet the academic structure behind your learning.",
-      "heading": "Questions to ask before choosing a class",
+      "desc": "Meet our teaching team and discover how we organize General English and Academic English instruction in Dasht-e-Barchi, Kabul.",
+      "lead": "A coordinated team of instructors, with a clear focus on each stage of your learning.",
+      "heading": "Our approach to teaching",
       "items": [
         [
-          "Instruction",
-          "Ask which instructor covers the core curriculum and which covers speaking practice."
+          "Structured lessons",
+          "We organize lessons around the curriculum and the level of each class."
         ],
         [
-          "Feedback",
-          "Ask how classroom progress is evaluated and how to use feedback between classes."
+          "Speaking practice",
+          "Dedicated speaking practice helps students use what they learn."
         ],
         [
-          "Qualifications",
-          "Request relevant teaching experience and verified qualifications for your proposed class."
+          "Academic skills",
+          "Our EAP program develops reading, listening, speaking and writing together."
         ]
       ],
-      "cta": "Discuss your learning goals"
+      "cta": "Find your class"
     },
     "students": {
       "title": "Student success and resources",
       "desc": "Explore learner achievements, practical study resources, class schedules and TOEFL preparation at The TOEFL House in Kabul.",
-      "lead": "Find your next step, from independent practice to academic preparation.",
-      "heading": "Make the most of your learning",
+      "lead": "Celebrate our students’ achievements and explore resources for your next step.",
+      "heading": "Keep learning",
       "items": [
         [
-          "Set a goal",
-          "Choose one skill to improve each week and discuss your needs with your teacher."
+          "Set a weekly goal",
+          "Choose one skill to develop and discuss it with your teacher."
         ],
         [
-          "Review progress",
-          "Use the free study guides and bring specific practice questions to class."
+          "Practise regularly",
+          "Use our study guides to reinforce your classroom learning."
         ],
         [
-          "Share your experience",
-          "Share your achievements with our admissions team."
+          "Share your success",
+          "Tell our team about your achievements."
         ]
       ],
-      "cta": "Contact admissions"
+      "cta": "Start your learning journey"
     }
   },
   "fa": {
     "faculty": {
       "title": "استادان و تیم آموزشی تافل هوس",
-      "desc": "با ساختار تدریس و نقش‌های مکمل استادان تافل هوس در دشت برچی کابل آشنا شوید.",
-      "lead": "ساختار علمی پشت برنامه‌های یادگیری خود را بشناسید.",
-      "heading": "پیش از انتخاب صنف چه بپرسیم؟",
+      "desc": "با تیم آموزشی و شیوۀ تدریس انگلیسی عمومی و اکادمیک ما در دشت برچی کابل آشنا شوید.",
+      "lead": "تیم هماهنگ استادان ما، با تمرکز بر هر مرحله از یادگیری شما.",
+      "heading": "شیوۀ تدریس ما",
       "items": [
         [
-          "تدریس",
-          "بپرسید کدام استاد نصاب اصلی و کدام استاد تمرین مکالمه را تدریس می‌کند."
+          "درس‌های منظم",
+          "درس‌ها را متناسب با نصاب و سطح هر صنف تنظیم می‌کنیم."
         ],
         [
-          "بازخورد",
-          "بپرسید پیشرفت چگونه ارزیابی می‌شود و چگونه از بازخورد استفاده کنید."
+          "تمرین مکالمه",
+          "تمرین اختصاصی مکالمه به شاگردان کمک می‌کند آموخته‌های خود را به کار ببرند."
         ],
         [
-          "سوابق آموزشی",
-          "سوابق مرتبط و مدارک تأییدشدۀ استاد صنف مورد نظر را جویا شوید."
+          "مهارت‌های اکادمیک",
+          "در برنامۀ EAP، چهار مهارت خواندن، شنیدن، مکالمه و نگارش را تقویت می‌کنیم."
         ]
       ],
-      "cta": "مشاوره دربارۀ اهداف آموزشی"
+      "cta": "صنف مناسب خود را بیابید"
     },
     "students": {
       "title": "دستاوردها و منابع شاگردان",
       "desc": "دستاوردهای شاگردان، منابع تمرین، تقسیم اوقات و رهنمای آمادگی تافل در تافل هوس کابل.",
-      "lead": "از تمرین مستقل تا آمادگی اکادمیک، گام بعدی خود را پیدا کنید.",
-      "heading": "از یادگیری خود بهتر استفاده کنید",
+      "lead": "به دستاوردهای شاگردان ما افتخار کنید و از منابع آموزشی برای گام بعدی بهره ببرید.",
+      "heading": "یادگیری را ادامه دهید",
       "items": [
         [
-          "هدف تعیین کنید",
-          "هر هفته یک مهارت را برای پیشرفت انتخاب کنید و با استاد در میان بگذارید."
+          "هدف هفتگی",
+          "یک مهارت را برای تقویت انتخاب کنید و با استاد در میان بگذارید."
         ],
         [
-          "پیشرفت را مرور کنید",
-          "از رهنماهای رایگان استفاده کنید و سوال‌های تمرین را به صنف بیاورید."
+          "تمرین منظم",
+          "با رهنماهای درسی ما آموخته‌های صنف را تقویت کنید."
         ],
         [
-          "تجربۀ خود را شریک سازید",
-          "دستاوردهای خود را با تیم پذیرش ما شریک سازید."
+          "دستاوردهای شما",
+          "موفقیت‌های خود را با تیم ما شریک سازید."
         ]
       ],
-      "cta": "تماس با بخش پذیرش"
+      "cta": "یادگیری را آغاز کنید"
     }
   },
   "ps": {
     "faculty": {
       "title": "د تافل هوس استادان او ښوونیز ټیم",
-      "desc": "د کابل په دشت برچي کې د تافل هوس د تدریس له جوړښت او د استادانو له رولونو سره اشنا شئ.",
-      "lead": "د خپلې زده‌کړې تر شا اکاډمیک جوړښت وپېژنئ.",
-      "heading": "د ټولګي له ټاکلو مخکې څه وپوښتئ؟",
+      "desc": "د کابل په دشت برچي کې زموږ له ښوونیز ټیم او د عمومي او اکاډمیکې انګلیسي د تدریس له طریقې سره اشنا شئ.",
+      "lead": "زموږ همغږی ښوونیز ټیم ستاسو د زده‌کړې پر هر پړاو تمرکز کوي.",
+      "heading": "زموږ د تدریس تګلاره",
       "items": [
         [
-          "تدریس",
-          "وپوښتئ چې کوم استاد اصلي درسونه او کوم استاد د خبرو تمرین تدریسوي."
+          "منظم درسونه",
+          "درسونه د نصاب او د هر ټولګي د کچې له مخې تنظیموو."
         ],
         [
-          "ارزونه",
-          "وپوښتئ چې پرمختګ څنګه ارزول کېږي او له لارښوونو څنګه ګټه واخلئ."
+          "د خبرو تمرین",
+          "ځانګړی تمرین له زده‌کوونکو سره مرسته کوي چې خپلې زده‌کړې وکاروي."
         ],
         [
-          "ښوونیزه تجربه",
-          "د خپل ټاکلي ټولګي لپاره د استاد تجربه او تایید شوي اسناد وپوښتئ."
+          "اکاډمیک مهارتونه",
+          "په EAP پروګرام کې لوستل، اورېدل، خبرې او لیکل یو ځای پیاوړي کوو."
         ]
       ],
-      "cta": "د زده‌کړې موخو په اړه مشوره"
+      "cta": "مناسب ټولګی ومومئ"
     },
     "students": {
       "title": "د زده‌کوونکو لاسته راوړنې او سرچینې",
       "desc": "په کابل کې د تافل هوس د زده‌کوونکو لاسته راوړنې، د تمرین سرچینې، مهالویش او د TOEFL چمتووالی وګورئ.",
-      "lead": "له خپلواک تمرین څخه تر اکاډمیک چمتووالي پورې خپل راتلونکی ګام ومومئ.",
-      "heading": "له خپلې زده‌کړې ښه ګټه واخلئ",
+      "lead": "د خپلو زده‌کوونکو لاسته راوړنې لمانځو او د راتلونکي ګام لپاره درسي سرچینې وړاندې کوو.",
+      "heading": "زده‌کړې ته دوام ورکړئ",
       "items": [
         [
-          "موخه وټاکئ",
-          "هره اوونۍ یو مهارت وټاکئ او خپلې اړتیاوې له استاد سره شریکې کړئ."
+          "اوونیزه موخه",
+          "یو مهارت وټاکئ او له استاد سره یې شریک کړئ."
         ],
         [
-          "پرمختګ وڅېړئ",
-          "وړیا لارښودونه وکاروئ او د تمرین پوښتنې ټولګي ته راوړئ."
+          "منظم تمرین",
+          "زموږ لارښودونه وکاروئ او د ټولګي زده‌کړې پیاوړې کړئ."
         ],
         [
-          "خپله تجربه شریکه کړئ",
-          "خپلې لاسته راوړنې زموږ د نوم‌لیکنې له ټیم سره شریکې کړئ."
+          "ستاسو بریاوې",
+          "خپلې لاسته راوړنې زموږ له ټیم سره شریکې کړئ."
         ]
       ],
-      "cta": "د نوم‌لیکنې له څانګې سره اړیکه"
+      "cta": "خپلې زده‌کړې پیل کړئ"
     }
   }
 };
