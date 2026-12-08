@@ -226,10 +226,14 @@ function v2Header(c,locale,suffix=""){
  const compactLabel=locale==="fa"?"تعیین سطح":locale==="ps"?"وړیا ارزونه":"Free assessment";
  const facultyLabel={en:"Faculty",fa:"استادان",ps:"استادان"}[locale];
  const nav=[[anchorBase+"#programs",c.navPrograms],[prefix+"faculty/",facultyLabel],[prefix+"students/",{en:"Students",fa:"شاگردان",ps:"زده‌کوونکي"}[locale]],[prefix+"guides/",{en:"Articles & guides",fa:"مقالات و رهنماها",ps:"مقالې او لارښودونه"}[locale]],[anchorBase+"#why-us",{en:"About us",fa:"دربارۀ ما",ps:"زموږ په اړه"}[locale]],[anchorBase+"#contact",c.navContact]];
- const links=nav.map(([href,label])=>{
+ const links=nav.map(([href,label],index)=>{
   const exact=Boolean(suffix)&&href===prefix+suffix;
   const section=!exact&&Boolean(suffix)&&((href===prefix+"guides/"&&suffix.startsWith("guides/"))||(href===prefix+"#programs"&&suffix.startsWith("courses/")));
-  return '<a href="'+href+'"'+(exact?' aria-current="page"':section?' class="nav-section-active"':'')+'>'+v2T(label)+'</a>';
+  const overview='<a href="'+href+'"'+(exact?' aria-current="page"':section?' class="nav-section-active"':'')+'>'+v2T(label)+'</a>';
+  if(index!==0&&index!==3)return overview;
+  const topics={en:["Getting started","Language skills","Academic English & TOEFL","Work & daily life","Textbooks"],fa:["شروع یادگیری","مهارت‌های زبان","انگلیسی اکادمیک و تافل","کار و زندگی روزمره","کتاب‌های درسی"],ps:["د زده‌کړې پیل","د ژبې مهارتونه","اکاډمیکه انګلیسي او TOEFL","کار او ورځنی ژوند","درسي کتابونه"]}[locale];
+  const children=index===0?[...V2_COURSE_IDS,"online-individual-zoom"].map((id,i)=>[prefix+"courses/"+id+"/",c.courseNames[i]||c.onlineLabel]):["learning-start","learning-skills","learning-academic","learning-life","book-library-title"].map((id,i)=>[prefix+"guides/#"+id,topics[i]]);
+  return '<details class="nav-disclosure"><summary'+(exact||section?' class="nav-section-active"':'')+'>'+v2T(label)+'</summary><div class="nav-panel">'+overview+children.map(([url,name])=>'<a href="'+url+'">'+v2T(name)+'</a>').join("")+'</div></details>';
  }).join("");
  return '<a class="skip" href="#main">'+(locale==="en"?"Skip to content":locale==="fa"?"رفتن به محتوا":"منځپانګې ته لاړ شئ")+'</a>'
   +'<div class="topline"><div class="shell topline-inner"><span class="top-dots"></span><span>'+v2T(c.badge)+'</span><a class="toplink" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+' <span aria-hidden="true">↗</span></a></div></div>'
