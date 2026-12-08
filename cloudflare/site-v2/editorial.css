@@ -391,7 +391,7 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .hub-nav{display:flex;flex-wrap:wrap;gap:8px}
 .hub-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:700}
 .hub-nav a:hover,.hub-nav a:focus-visible{border-color:var(--red);color:var(--red-dark)}
-.institution-hub :is(#teaching-team,#faculty-directory,#student-achievements,#student-pathways-title,#hub-next){scroll-margin-top:112px}
+.institution-hub :is(#teaching-team,[id="faculty-directory"],#student-achievements,#student-pathways-title,#hub-next){scroll-margin-top:112px}
 .faculty-directory-section{margin-block:32px}
 .faculty-group{margin-block:20px}
 .faculty-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
