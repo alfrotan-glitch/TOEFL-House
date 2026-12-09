@@ -1340,9 +1340,9 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
 
 
 test("Academic identity is integrated into the existing hero and why-us sections; online mission is consolidated",async()=>{
- for(const [root,title,why] of [["/","From everyday English","An academic approach to learning."],["/fa/","از انگلیسی عمومی","آموزش با رویکرد اکادمیک."],["/ps/","له عمومي انګلیسي","د زده‌کړې اکاډمیکه تګلاره."]]){
+ for(const [root,title,accent,why] of [["/","The TOEFL House —","Where ability begins","Academic English. The heart of our mission."],["/fa/","تافل هاوس؛","آغاز توانایی","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","تافل هوس؛","د وړتیا پیل","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+root),env());assert.equal(r.status,200);
-  const html=await r.text();assert.ok(html.includes(title),root);assert.ok(html.includes(why),root);
+  const html=await r.text();assert.ok(html.includes("<h1>"+title+" <span>"+accent+"</span></h1>"),root+" brand slogan");assert.ok(html.includes(title+" "+accent+" · "),root+" footer slogan");assert.ok(html.includes(why),root);
   assert.equal((html.match(/id="academic-identity"/g)||[]).length,1,root);
   assert.doesNotMatch(html,/<section[^>]*id="academic-identity"/);
   assert.equal((html.match(/id="why-us"/g)||[]).length,1,root);
@@ -1359,7 +1359,7 @@ test("Academic identity is integrated into the existing hero and why-us sections
 
 
 test("Admissions copy is independent of the homepage and every course CTA retains program context",async()=>{
- for(const [root,heading,brand] of [["/","How to enroll","An academic approach to learning."],["/fa/","مراحل ثبت‌نام","آموزش با رویکرد اکادمیک."],["/ps/","د نوم‌لیکنې پړاوونه","د زده‌کړې اکاډمیکه تګلاره."]]){
+ for(const [root,heading,brand] of [["/","How to enroll","Academic English. The heart of our mission."],["/fa/","مراحل ثبت‌نام","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","د نوم‌لیکنې پړاوونه","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
   const admission=await worker.fetch(new Request("https://toeflhouse.com"+root+"admissions/"),env());assert.equal(admission.status,200);
   const html=await admission.text();const steps=html.match(/<section class="admission-steps section">([\s\S]*?)<\/section>/)?.[1];assert.ok(steps?.includes("<h2>"+heading+"</h2>"),root);assert.ok(!steps.includes(brand),root);
   for(const id of allIds){
