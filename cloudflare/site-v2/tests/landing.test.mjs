@@ -427,7 +427,7 @@ test("Semester Qaws 1405 video announcement is visible, accessible and localised
   assert.equal(r.status,200,path);
   assert.equal((html.match(/id="semester-qaws-1405"/g)||[]).length,1,path);
   assert.ok(html.includes(teaser),path+" does not show new semester offer");
-  assert.match(html,/class="semester-video" controls playsinline preload="none" poster="\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg/);
+  assert.match(html,/class="semester-video" controls playsinline preload="none" poster="\/assets\/aistudio\/campus-640_c222a08a\.webp/);
   assert.match(html,/type="video\/mp4"/);
   assert.match(html,/src="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/user_[^"]+\.mp4"/);
   assert.match(html,/href="\/(?:fa\/|ps\/)?admissions\/\?utm_source=website&amp;utm_campaign=qaws_1405_semester"/);
@@ -1162,10 +1162,12 @@ test("Campus photo describes only a real asset in responsive image markup",async
   const image=html.match(/<div class="photo-frame"><img\b[^>]*>/);
   assert.ok(image,"Campus hero image missing: "+prefix);
   assert.match(image[0],/src="\/assets\/aistudio\/campus-640_c222a08a\.webp"/);
-  assert.match(image[0],/srcset="\/assets\/aistudio\/campus-640_c222a08a\.webp 640w, \/assets\/aistudio\/campus-960_85648e8f\.webp 960w"/);
+  assert.match(image[0],/srcset="\/assets\/aistudio\/campus-640_c222a08a\.webp 640w"/);
   const srcset=image[0].match(/srcset="([^"]+)"/)[1],sizes=image[0].match(/sizes="([^"]+)"/)[1];
   assert.ok(html.includes('imagesrcset="'+srcset+'" imagesizes="'+sizes+'"'),"preload and rendered candidates must match");
   assert.match(image[0],/width="640" height="480"/);
+  assert.ok(html.includes('poster="/assets/aistudio/campus-640_c222a08a.webp"'),"Semester poster must reuse the preloaded campus image");
+  assert.match(html,/<img src="\/assets\/aistudio\/campus-640_c222a08a\.webp" width="640" height="480" loading="lazy" fetchpriority="low"/);
   assert.match(image[0],/loading="eager" fetchpriority="high"/);
  }
 });
