@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../dist/_worker.js";
-import {selectAllSitemapUrls} from "../indexnow-notify.mjs";
+import {selectChangedUrls} from "../indexnow-notify.mjs";
 const origin="https://toeflhouse.com";
 const env={CAMPUS_ASSETS:{async fetch(){return new Response(null,{status:404})}}};
 const get=(url,method="GET")=>worker.fetch(new Request(url,{method}),env);
@@ -51,9 +51,12 @@ test("sitemap and machine reference directory use identical URL inventory",async
  const urls=text.trim().split("\n").map(x=>x.replace(/^- /,""));
  assert.deepEqual(urls.sort(),sitemap.sort());
 });
-test("IndexNow full mode rejects off-origin and noncanonical entries",()=>{
- for(const bad of ["https://example.com/","https://toeflhouse.com/?foo=1","https://toeflhouse.com/#hash"]){
-  assert.throws(()=>selectAllSitemapUrls(`<urlset><url><loc>${bad}</loc></url></urlset>`));
+test("IndexNow accepts only explicit canonical URLs already present in the live sitemap",()=>{
+ const changed=origin+"/fa/guides/english-for-beginners/";
+ const xml=`<urlset><url><loc>${origin}/</loc></url><url><loc>${changed}</loc></url></urlset>`;
+ assert.deepEqual(selectChangedUrls([changed,changed],xml),[changed]);
+ for(const bad of ["https://example.com/","https://toeflhouse.com/?foo=1","https://toeflhouse.com/#hash","https://toeflhouse.com/not-in-sitemap/"]){
+  assert.throws(()=>selectChangedUrls([bad],xml));
  }
 });
 test("preview remains noindex and disallows crawling",async()=>{
