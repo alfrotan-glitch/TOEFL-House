@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { selectChangedUrls, selectAllSitemapUrls, notifyChangedUrls, notifyFullSitemap } from "../indexnow-notify.mjs";
+import { selectChangedUrls, notifyChangedUrls } from "../indexnow-notify.mjs";
 
 const root = "https://toeflhouse.com/";
 const guide = root + "fa/guides/english-for-beginners/";
@@ -53,13 +53,13 @@ async function runOfflineCli(fetchSource, args = []) {
   return result;
 }
 
-test("CLI full-sitemap mode reports a simulated network failure", async () => {
+test("CLI with no explicit changed URLs skips without network activity", async () => {
   const result = await runOfflineCli(
-    'async () => { throw new Error("simulated offline"); }'
+    'async () => { throw new Error("unexpected network request"); }'
   );
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /simulated offline/);
-  assert.equal(result.stdout.trim(), "");
+  assert.equal(result.status, 0);
+  assert.deepEqual(JSON.parse(result.stdout), {status:"SKIP",submitted:0});
+  assert.equal(result.stderr, "");
 });
 
 test("CLI rejects noncanonical URLs without a submission", async () => {
@@ -75,26 +75,6 @@ test("CLI rejects noncanonical URLs without a submission", async () => {
   assert.equal(result.stdout.trim(), "");
 });
 
-test("full-sitemap mode submits all canonical URLs after verified release", async () => {
-  const requests = [];
-  const fetchMock = async (url, opts) => {
-    requests.push({url, opts});
-    if (url.endsWith("/sitemap.xml")) return new Response(xml);
-    if (url.endsWith(".txt")) return new Response("031eae0168934a01bd08407a30b4a739");
-    return new Response(null, {status:202});
-  };
-  const result = await notifyFullSitemap(fetchMock);
-  assert.equal(result.status, "PASS");
-  assert.equal(result.submitted, 2);
-  assert.equal(result.mode, "full-sitemap");
-  assert.equal(requests.length, 3);
-  assert.deepEqual(JSON.parse(requests[2].opts.body).urlList, [root, guide]);
-});
-test("full-sitemap mode deduplicates and validates against live sitemap", () => {
-  const urls = selectAllSitemapUrls(xml);
-  assert.deepEqual(urls, [root, guide]);
-  assert.throws(() => selectAllSitemapUrls("<urlset></urlset>"), /Empty live sitemap/);
-});
 test("distinguishes submission acceptance from indexing claim", async () => {
   // A 202 from IndexNow means the notification was received, NOT that pages are indexed.
   const fetchMock = async (url) => {
@@ -102,7 +82,7 @@ test("distinguishes submission acceptance from indexing claim", async () => {
     if (url.endsWith(".txt")) return new Response("031eae0168934a01bd08407a30b4a739");
     return new Response(null, {status:202});
   };
-  const result = await notifyFullSitemap(fetchMock);
+  const result = await notifyChangedUrls([guide], fetchMock);
   // The result records submission status only — no "indexed" claim.
   assert.equal(result.status, "PASS");
   assert.ok(!("indexed" in result));

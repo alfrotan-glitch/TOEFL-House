@@ -1,11 +1,7 @@
 #!/usr/bin/env node
-// Operator-only IndexNow notification after verified production release.
-// Modes:
-//   No arguments        -> full-sitemap mode: submits all canonical sitemap URLs (post-deploy).
-//   Explicit URL args    -> changed-URL mode: validates each URL against the live sitemap,
-//                           then submits only those that match.
-// Distinguishes successful submission from actual indexing — acceptance by IndexNow
-// means the notification was received, not that pages are indexed.
+// Operator-only IndexNow notification for explicitly reviewed changed canonical URLs.
+// No arguments or an empty list must skip without network activity; never submit a full sitemap.
+// Successful submission is not evidence that a URL was indexed.
 import { pathToFileURL } from "node:url";
 const ORIGIN = "https://toeflhouse.com";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -23,12 +19,6 @@ export function selectChangedUrls(requested, xml) {
     selected.add(value);
   }
   return [...selected];
-}
-
-export function selectAllSitemapUrls(xml) {
-  const sitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  if (!sitemap.length) throw Error("Empty live sitemap");
-  return selectChangedUrls(sitemap, xml);
 }
 
 async function fetchSitemap(fetchImpl) {
@@ -56,23 +46,10 @@ export async function notifyChangedUrls(requested, fetchImpl = fetch) {
   return submitUrls(urls, fetchImpl, "changed-urls");
 }
 
-export async function notifyFullSitemap(fetchImpl = fetch) {
-  const xml = await fetchSitemap(fetchImpl);
-  const urls = selectAllSitemapUrls(xml);
-  return submitUrls(urls, fetchImpl, "full-sitemap");
-}
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  if (args.length === 0) {
-    notifyFullSitemap().then(result => console.log(JSON.stringify(result))).catch(error => {
-      console.error(error.message);
-      process.exitCode = 1;
-    });
-  } else {
-    notifyChangedUrls(args).then(result => console.log(JSON.stringify(result))).catch(error => {
-      console.error(error.message);
-      process.exitCode = 1;
-    });
-  }
+  notifyChangedUrls(args).then(result => console.log(JSON.stringify(result))).catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
 }
