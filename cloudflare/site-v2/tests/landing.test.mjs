@@ -427,7 +427,7 @@ test("Semester Qaws 1405 video announcement is visible, accessible and localised
   assert.equal(r.status,200,path);
   assert.equal((html.match(/id="semester-qaws-1405"/g)||[]).length,1,path);
   assert.ok(html.includes(teaser),path+" does not show new semester offer");
-  assert.match(html,/class="semester-video" controls playsinline preload="none" poster="\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg/);
+  assert.match(html,/class="semester-video" controls playsinline preload="none" poster="\/assets\/aistudio\/campus-640_c222a08a\.webp/);
   assert.match(html,/type="video\/mp4"/);
   assert.match(html,/src="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/user_[^"]+\.mp4"/);
   assert.match(html,/href="\/(?:fa\/|ps\/)?admissions\/\?utm_source=website&amp;utm_campaign=qaws_1405_semester"/);
@@ -866,7 +866,7 @@ test("Course cards use concise localized headings, whole-card native hit areas, 
   assert.equal(response.status,200);
   const page=await response.text();
   assert.ok(page.includes('<meta property="og:locale" content="'+ogLocale+'">'),root+" missing correct OpenGraph locale");
-  assert.ok(page.includes('alt="'+photoAlt+'" loading="lazy"'),root+" campus image requires meaningful native language alt");
+  assert.ok(page.includes('alt="'+photoAlt+'" loading="eager" fetchpriority="high"'),root+" campus image requires meaningful native language alt");
   const card=page.match(/<article id="course-special-speaking" class="course-card [^"]*">([\s\S]*?)<\/article>/);
   assert.ok(card,root+" missing Special Speaking card");
   assert.ok(card[1].includes("<h3>"+speakingTitle+"</h3>"),root+" course card title too verbose");
@@ -1028,10 +1028,10 @@ test("Google Meet copy across three languages preserves legacy online routes and
  }
 });
 
-test("Desktop-only image preload and revision-qualified cache lifetime",async()=>{
+test("Hero image preload and revision-qualified cache lifetime",async()=>{
  const root=await worker.fetch(new Request("https://toeflhouse.com/"),env());
  const html=await root.text();
- assert.match(html,/<link rel="preload" media="\(min-width: 761px\)"[^>]+as="image"/);
+ assert.match(html,/<link rel="preload" href="[^"]+" as="image" fetchpriority="high"/);
  const rev=html.match(/site\.css\?v=([a-f0-9]{12})/)[1];
  for(const path of ["site.css","site.js"]){
   const versioned=await worker.fetch(new Request("https://toeflhouse.com/__th/v2/"+path+"?v="+rev),env());
@@ -1142,15 +1142,15 @@ test("Dari and Pashto homepages discover their pinned font early without preload
  }
 });
 
-test("All three homepages scope the hero JPEG preload to desktop while prioritizing CSS and RTL font discovery on mobile",async()=>{
+test("All three homepages eagerly discover the now-visible LCP campus image",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
   const hero=html.match(/<div class="photo-frame">(<img[^>]+>)/)?.[1];
   assert.ok(hero);
-  assert.match(hero,/loading="lazy"/);
+  assert.match(hero,/loading="eager" fetchpriority="high"/);
   const imagePreload=html.match(/<link rel="preload"[^>]*as="image"[^>]*>/)?.[0];
   assert.ok(imagePreload);
-  assert.match(imagePreload,/media="\(min-width: 761px\)"/);
+  assert.match(imagePreload,/fetchpriority="high"/);assert.doesNotMatch(imagePreload,/\bmedia=/);
   assert.ok(html.indexOf('rel="stylesheet"')<html.indexOf(imagePreload));
  }
 });
@@ -1162,11 +1162,14 @@ test("Campus photo describes only a real asset in responsive image markup",async
   const html=await response.text();
   const image=html.match(/<div class="photo-frame"><img\b[^>]*>/);
   assert.ok(image,"Campus hero image missing: "+prefix);
-  assert.match(image[0],/src="\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg"/);
-  assert.doesNotMatch(image[0],/\bsrcset=|\bsizes=/,"Do not claim nonexistent derivative images");
-  const preloads=[...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)];
-  for(const preload of preloads)assert.doesNotMatch(preload[0],/\bimagesrcset=|\bimagesizes=/);
-  assert.match(image[0],/loading="lazy"/);
+  assert.match(image[0],/src="\/assets\/aistudio\/campus-640_c222a08a\.webp"/);
+  assert.match(image[0],/srcset="\/assets\/aistudio\/campus-640_c222a08a\.webp 640w"/);
+  const srcset=image[0].match(/srcset="([^"]+)"/)[1],sizes=image[0].match(/sizes="([^"]+)"/)[1];
+  assert.ok(html.includes('imagesrcset="'+srcset+'" imagesizes="'+sizes+'"'),"preload and rendered candidates must match");
+  assert.match(image[0],/width="640" height="480"/);
+  assert.ok(html.includes('poster="/assets/aistudio/campus-640_c222a08a.webp"'),"Semester poster must reuse the preloaded campus image");
+  assert.match(html,/<img src="\/assets\/aistudio\/campus-640_c222a08a\.webp" width="640" height="480" loading="lazy" fetchpriority="low"/);
+  assert.match(image[0],/loading="eager" fetchpriority="high"/);
  }
 });
 
@@ -1340,9 +1343,9 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
 
 
 test("Academic identity is integrated into the existing hero and why-us sections; online mission is consolidated",async()=>{
- for(const [root,title,why] of [["/","From everyday English","An academic approach to learning."],["/fa/","از انگلیسی عمومی","آموزش با رویکرد اکادمیک."],["/ps/","له عمومي انګلیسي","د زده‌کړې اکاډمیکه تګلاره."]]){
+ for(const [root,title,accent,why] of [["/","The TOEFL House —","Where ability begins","Academic English. The heart of our mission."],["/fa/","تافل هاوس؛","آغاز توانایی","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","تافل هوس؛","د وړتیا پیل","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+root),env());assert.equal(r.status,200);
-  const html=await r.text();assert.ok(html.includes(title),root);assert.ok(html.includes(why),root);
+  const html=await r.text();assert.ok(html.includes("<h1>"+title+" <span>"+accent+"</span></h1>"),root+" brand slogan");assert.ok(html.includes(title+" "+accent+" · "),root+" footer slogan");assert.ok(html.includes(why),root);
   assert.equal((html.match(/id="academic-identity"/g)||[]).length,1,root);
   assert.doesNotMatch(html,/<section[^>]*id="academic-identity"/);
   assert.equal((html.match(/id="why-us"/g)||[]).length,1,root);
@@ -1359,7 +1362,7 @@ test("Academic identity is integrated into the existing hero and why-us sections
 
 
 test("Admissions copy is independent of the homepage and every course CTA retains program context",async()=>{
- for(const [root,heading,brand] of [["/","How to enroll","An academic approach to learning."],["/fa/","مراحل ثبت‌نام","آموزش با رویکرد اکادمیک."],["/ps/","د نوم‌لیکنې پړاوونه","د زده‌کړې اکاډمیکه تګلاره."]]){
+ for(const [root,heading,brand] of [["/","How to enroll","Academic English. The heart of our mission."],["/fa/","مراحل ثبت‌نام","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","د نوم‌لیکنې پړاوونه","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
   const admission=await worker.fetch(new Request("https://toeflhouse.com"+root+"admissions/"),env());assert.equal(admission.status,200);
   const html=await admission.text();const steps=html.match(/<section class="admission-steps section">([\s\S]*?)<\/section>/)?.[1];assert.ok(steps?.includes("<h2>"+heading+"</h2>"),root);assert.ok(!steps.includes(brand),root);
   for(const id of allIds){
