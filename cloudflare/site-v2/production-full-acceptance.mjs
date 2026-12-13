@@ -32,8 +32,8 @@ const requireInstitution=process.env.TOEFL_QA_EXPECT_INSTITUTION==="1"||paths.so
 if(requireInstitution)for(const lang of ["","fa/","ps/"])for(const hub of ["programs","about"])expectedPaths.push("/"+lang+hub+"/");
 const check=new Set(paths),failures=[],rows=[];
 if(requireInstitution&&(urls.length!==PUBLIC_COUNT||PUBLIC_PATHS.some(path=>!check.has(path))))failures.push("Current institutional sitemap differs from exact public contract");
-else if(!requireInstitution&&requireHubs&&urls.length!==90)failures.push("Expected exactly 87 sitemap URLs");
-else if(!requireHubs&&process.env.TOEFL_QA_REQUIRE_PRACTICAL_GUIDES==="1"&&urls.length!==84)failures.push("Expected exactly 81 sitemap URLs");
+else if(!requireInstitution&&requireHubs&&urls.length!==90)failures.push("Expected exactly 90 sitemap URLs");
+else if(!requireHubs&&process.env.TOEFL_QA_REQUIRE_PRACTICAL_GUIDES==="1"&&urls.length!==84)failures.push("Expected exactly 84 sitemap URLs");
 for(const path of expectedPaths)if(!check.has(path))failures.push("missing sitemap entry "+path);
 for(const path of paths){
  try{
