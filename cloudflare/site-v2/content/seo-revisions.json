@@ -70,5 +70,17 @@
   "/ps/about/": {
     "date": "2026-12-08",
     "evidence": "Introduced the dedicated institutional Programs catalog and About history hubs with trilingual navigation, first-party copy and canonical metadata."
+  },
+  "/guides/new-toefl-easier/": {
+    "date": "2026-12-13",
+    "evidence": "Published a trilingual educational guide and event announcement explaining the 2026 TOEFL iBT format, adaptive sections, score reporting and the 17 December 2026 Kabul session."
+  },
+  "/fa/guides/new-toefl-easier/": {
+    "date": "2026-12-13",
+    "evidence": "Published a trilingual educational guide and event announcement explaining the 2026 TOEFL iBT format, adaptive sections, score reporting and the 17 December 2026 Kabul session."
+  },
+  "/ps/guides/new-toefl-easier/": {
+    "date": "2026-12-13",
+    "evidence": "Published a trilingual educational guide and event announcement explaining the 2026 TOEFL iBT format, adaptive sections, score reporting and the 17 December 2026 Kabul session."
   }
 }
