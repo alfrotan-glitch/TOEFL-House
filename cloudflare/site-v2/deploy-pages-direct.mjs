@@ -267,8 +267,7 @@ const guides = [
   "got-it-series",
   "active-skills-for-reading",
   "longman-academic-writing",
-  "contemporary-topics",
-  "new-toefl-easier"
+  "contemporary-topics"
 ];
 const routes = [];
 for (const prefix of ["/", "/fa/", "/ps/"]) {
