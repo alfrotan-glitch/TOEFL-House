@@ -70,5 +70,17 @@
   "/ps/about/": {
     "date": "2026-12-08",
     "evidence": "Introduced the dedicated institutional Programs catalog and About history hubs with trilingual navigation, first-party copy and canonical metadata."
+  },
+  "/guides/toefl-ibt-2026/": {
+    "date": "2026-12-13",
+    "evidence": "Updated the existing TOEFL iBT guide in English, Dari and Pashto with verified 2026 format and scoring information plus the 17 December 2026 TOEFL House educational session."
+  },
+  "/fa/guides/toefl-ibt-2026/": {
+    "date": "2026-12-13",
+    "evidence": "Updated the existing TOEFL iBT guide in English, Dari and Pashto with verified 2026 format and scoring information plus the 17 December 2026 TOEFL House educational session."
+  },
+  "/ps/guides/toefl-ibt-2026/": {
+    "date": "2026-12-13",
+    "evidence": "Updated the existing TOEFL iBT guide in English, Dari and Pashto with verified 2026 format and scoring information plus the 17 December 2026 TOEFL House educational session."
   }
 }

@@ -2,6 +2,7 @@
 const V2_GUIDE_SLUGS=V2_PUBLIC_GUIDES;
 const V2_GUIDE_REFERENCES={
  "english-courses-kabul":[["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
+ "toefl-ibt-2026":[["ETS — TOEFL iBT test content and structure","https://www.eu.ets.org/toefl/institutions/ibt/about/content-structure.html"],["ETS — TOEFL iBT score scale update","https://www.eu.ets.org/toefl/institutions/ibt/score-scale-update.html"]],
  "english-for-beginners":[["British Council — LearnEnglish level test","https://learnenglish.britishcouncil.org/level"],["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
  "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]]
 };
