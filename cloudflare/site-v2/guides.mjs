@@ -2,9 +2,9 @@
 const V2_GUIDE_SLUGS=V2_PUBLIC_GUIDES;
 const V2_GUIDE_REFERENCES={
  "english-courses-kabul":[["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
+ "toefl-ibt-2026":[["ETS — TOEFL iBT test content and structure","https://www.eu.ets.org/toefl/institutions/ibt/about/content-structure.html"],["ETS — TOEFL iBT score scale update","https://www.eu.ets.org/toefl/institutions/ibt/score-scale-update.html"]],
  "english-for-beginners":[["British Council — LearnEnglish level test","https://learnenglish.britishcouncil.org/level"],["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
- "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]],
- "new-toefl-easier":[["ETS — TOEFL iBT test content and structure","https://www.eu.ets.org/toefl/institutions/ibt/about/content-structure.html"],["ETS — TOEFL iBT score scale update","https://www.eu.ets.org/toefl/institutions/ibt/score-scale-update.html"]]
+ "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]]
 };
 const V2_GUIDE_REFERENCE_COPY={
  en:["Further reading and practice","Independent learning resources; these links do not imply endorsement or accreditation of The TOEFL House."],
@@ -52,8 +52,7 @@ function v2GuideText(text,locale,max=1000){
 // that a book is required or a substitute for institutional advice.
 const V2_RELATED_GUIDES={
  'english-courses-kabul':['english-for-beginners','learn-english-online'],
- 'toefl-ibt-2026':['new-toefl-easier','english-courses-kabul'],
- 'new-toefl-easier':['toefl-ibt-2026','speaking-practice'],
+ 'toefl-ibt-2026':['english-courses-kabul','speaking-practice'],
  'speaking-practice':['english-pronunciation-practice','everyday-english-conversation'],
  'english-for-beginners':['daily-english-study-plan','english-listening-practice'],
  'learn-english-online':['english-for-beginners','daily-english-study-plan'],
@@ -81,7 +80,7 @@ function v2GuideSections(item,locale){
 const V2_LEARNING_PATHS={
  start:['english-for-beginners','english-courses-kabul','daily-english-study-plan','learn-english-online'],
  skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice'],
- academic:['academic-reading-writing','toefl-ibt-2026','new-toefl-easier'],
+ academic:['academic-reading-writing','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };
 function v2LibrarySearch(locale,groups,copy){
