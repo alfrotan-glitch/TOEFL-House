@@ -2,6 +2,21 @@ name: TOEFL House upgrade performance comparison
 
 on:
   workflow_dispatch:
+    inputs:
+      baseline_url:
+        description: "Baseline origin (default: official production domain)"
+        required: false
+        default: "https://toeflhouse.com"
+        type: string
+      candidate_url:
+        description: "Candidate preview origin to compare against baseline"
+        required: true
+        type: string
+      rounds:
+        description: "Interleaved measurement rounds (2-10)"
+        required: false
+        default: "4"
+        type: string
 
 permissions:
   contents: read
@@ -15,4 +30,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node cloudflare/pages-edge/performance.mjs
+      - name: Run interleaved baseline vs candidate HTTP timing check
+        env:
+          TOEFL_PERF_BASELINE: ${{ inputs.baseline_url }}
+          TOEFL_PERF_CANDIDATE: ${{ inputs.candidate_url }}
+          TOEFL_PERF_ROUNDS: ${{ inputs.rounds }}
+        run: node cloudflare/pages-edge/performance.mjs

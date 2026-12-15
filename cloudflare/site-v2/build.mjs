@@ -8,14 +8,16 @@ import {PUBLIC_ROOTS,PUBLIC_COURSES,PUBLIC_GUIDES,PUBLIC_PATHS} from "./public-r
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
-function compactStatic(source,name){
- const pattern=name==="V2_COPY"?/const V2_COPY=(\{[\s\S]*?\n\});/:
-  /const V2_SEMESTER=(\{[\s\S]*?\n\});/;
+function gzipLazyGlobal(source,name,payloadVar,loaderFn,normalize){
+ const pattern=new RegExp("^const "+name+"=(\\{[\\s\\S]*?\\n\\});$","m");
  if(!pattern.test(source))throw Error("Static source shape moved: "+name);
- return source.replace(pattern,(_,json)=>{
-  const normalized=name==="V2_COPY"?json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'):json;
-  return "const "+name+"="+JSON.stringify(JSON.parse(normalized))+";";
+ const out=source.replace(pattern,(_,json)=>{
+  const parsed=JSON.parse(normalize?normalize(json):json);
+  const payload=gzipSync(Buffer.from(JSON.stringify(parsed)),{level:9}).toString("base64");
+  return "const "+payloadVar+"="+JSON.stringify(payload)+";\nlet "+name+",_mem_"+payloadVar+";\nfunction "+loaderFn+"(){return "+name+"?Promise.resolve("+name+"):(_mem_"+payloadVar+"??=v2UnpackGzipJson("+payloadVar+").then(d=>("+name+"=d)).catch(e=>{_mem_"+payloadVar+"=undefined;throw e;}));}";
  });
+ if(!out.includes("const "+payloadVar+"="))throw Error(name+" compression failed");
+ return out;
 }
 function gzipStaticJson(source,pattern,payloadVar,loaderFn){
  if(!pattern.test(source))throw Error("Compressed payload missing: "+payloadVar);
@@ -35,7 +37,8 @@ function v2UnpackGzipJson(b64){
 }
 let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
 `;
-let landing=gzipStaticJson(compactStatic(landingSource,"V2_COPY"),/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
+let landing=gzipLazyGlobal(landingSource,"V2_COPY","V2_COPY_PAYLOAD","v2LoadCopy",json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
+landing=gzipStaticJson(landing,/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
 for(const [name,payload,loader] of [["V2_SEMESTER","V2_SEMESTER_PAYLOAD","v2LoadSemester"],["V2_BORDERS","V2_BORDERS_PAYLOAD","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","V2_ACHIEVEMENT_PAYLOAD","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","V2_TEAM_PAYLOAD","v2LoadTeachingTeam"],["V2_HUB_COPY","V2_HUB_PAYLOAD","v2LoadHubCopy"]])landing=gzipStaticJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),payload,loader);
 landing=gzipStaticJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"V2_SUMMARY_PAYLOAD","v2LoadReviewedSummaries");
 landing=gzipStaticJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"V2_TIMETABLE_PAYLOAD","v2LoadTimetableCorrections");
@@ -52,7 +55,7 @@ for(const person of faculty){
 }
 if(!landing.includes("const V2_FACULTY_PROFILES=[];"))throw Error("Faculty roster marker moved");
 landing=landing.replace("const V2_FACULTY_PROFILES=[];","const V2_FACULTY_PROFILES="+JSON.stringify(faculty.map(({id,program,locales})=>({id,program,locales:Object.fromEntries(["en","fa","ps"].map(locale=>{const {name,role,bio}=locales[locale];return [locale,{name:name.trim(),role:role.trim(),bio:bio.trim()}];}))})))+";");
-const detail=await readFile(join(here,"detail.mjs"),"utf8");
+const detail=gzipLazyGlobal(await readFile(join(here,"detail.mjs"),"utf8"),"V2_DETAIL_LABELS","V2_DETAIL_LABELS_PAYLOAD","v2LoadDetailLabels",json=>json.replace(/^(\s*)(en|fa|ps):/gm,'$1"$2":'));
 const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
 const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
 const llmsManifest=await readFile(join(here,"llms-manifest.mjs"),"utf8");
@@ -78,6 +81,9 @@ const cssGz=gzipSync(Buffer.from(css),{level:9}).toString("base64");
 // The bundled CSS already ends with the exact editorial asset; avoid embedding it twice.
 const editionCssLength=editionCssMin.length;
 const js=await readFile(join(here,"site.js"),"utf8");
+const clientJsMatch=main.match(/^const CLIENT_JS=(".*");$/m);
+if(!clientJsMatch)throw Error("CLIENT_JS marker missing in edge worker");
+const engagementRev=createHash("sha256").update(JSON.parse(clientJsMatch[1])).digest("hex").slice(0,12);
 const assetRevision=createHash("sha256").update(css).update(js).digest("hex").slice(0,12);
 const buildDate=new Date().toISOString().slice(0,10);
 const routeIds=name=>JSON.parse(main.split("\n").find(line=>line.startsWith("const "+name+"=")).slice(("const "+name+"=").length,-1).replace(",...V2_PUBLIC_BOOK_GUIDES",""));
@@ -144,11 +150,12 @@ const render=[
 '    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,_v2EditionCssMem??=(_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ)).slice(-V2_EDITION_CSS_LENGTH),"text/css; charset=utf-8",V2_EDITION_REV);',
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ),"text/css; charset=utf-8",V2_REV);',
 '    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,_v2SiteJsMem??=await v2UnpackGzipText(V2_JS_GZ),"application/javascript; charset=utf-8",V2_REV);',
+'    if(url.pathname===JS_PATH) return staticResponse(request,CLIENT_JS,"application/javascript; charset=utf-8",V2_ENG_REV);',
 '    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))',
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");
-main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(js),{level:9}).toString("base64"))+";\n"+entry);
+main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_ENG_REV="+JSON.stringify(engagementRev)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(js),{level:9}).toString("base64"))+";\n"+entry);
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);

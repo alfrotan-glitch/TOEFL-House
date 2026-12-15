@@ -1,0 +1,1661 @@
+{
+  "schemaVersion": 1,
+  "name": "TOEFL House Public Website Performance Budgets",
+  "productionOrigin": "https://toeflhouse.com",
+  "platform": "Cloudflare Pages — Direct Upload",
+  "baselineCommit": "7c02fdc32d5f33ca05f45c7d559850fc2de185a2",
+  "measuredAt": "2026-12-15",
+  "scope": "cloudflare/site-v2 and cloudflare/pages-edge only (excludes the root Laravel ERP application).",
+  "compressionProfiles": {
+    "gzip9": "node:zlib gzip level 9 (deterministic upper-bound transfer comparison across environments)",
+    "brotli11": "node:zlib brotli quality 11 (matches static/cached Cloudflare CDN Brotli compression; note preview-server.mjs uses quality 5 dynamically)",
+    "binaryAssets": "WebP and WOFF2 are already compressed and counted at exact raw decoded byte length."
+  },
+  "governance": {
+    "policy": "Never silently raise a threshold. Every budget increase must update baseline fields, keep a written rationale, include before/after measurement output in the PR, and pass peer review.",
+    "450kbAuditNote": "Zero occurrences of a 450 KB / 450,000-byte budget exist in commit 7c02fdc, the last 40 commit messages queried via GitHub API, or GitHub PRs/issues."
+  },
+  "legacyGuards": {
+    "note": "Existing hard raw-byte CI guards are preserved intact and NOT relaxed. They measure raw UTF-8 files on disk, not visitor download size.",
+    "edgeWorkerSource": {
+      "file": "cloudflare/pages-edge/worker.mjs",
+      "maxBytesExclusive": 25000,
+      "transferredToVisitor": false,
+      "rationale": "Standalone edge routing/security source ceiling enforced by pages-edge-safety.yml and toefl-v2-production-quality.yml."
+    },
+    "compiledWorkerRaw": {
+      "file": "cloudflare/site-v2/dist/_worker.js",
+      "maxBytesExclusive": 400000,
+      "transferredToVisitor": false,
+      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 17 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers."
+    },
+    "siteCssSource": {
+      "file": "cloudflare/site-v2/site.css",
+      "maxBytesExclusive": 75000,
+      "transferredToVisitor": false,
+      "rationale": "Partial source ceiling only — excludes editorial.css (39,442 B raw), which build.mjs appends into the served /__th/v2/site.css bundle (110,744 B minified). Use globalAssets.siteCssBundle and routeProfiles.*.initialCss to govern real CSS delivery."
+    },
+    "siteJsSource": {
+      "file": "cloudflare/site-v2/site.js",
+      "maxBytesExclusive": 10000,
+      "transferredToVisitor": true,
+      "rationale": "Core client enhancement script source ceiling (served verbatim to satisfy source-integrity contract tests; compressed to 3,826 B gzip-9 / 3,054 B Brotli-11 on the wire)."
+    }
+  },
+  "serverWorker": {
+    "transferredToVisitor": false,
+    "cloudflareUploadLimitReference": {
+      "informationalOnly": true,
+      "freeCompressedMiB": 3,
+      "paidCompressedMiB": 10,
+      "note": "Cloudflare measures compressed Worker upload size, not raw uncompressed UTF-8 bytes."
+    },
+    "compiledWorker": {
+      "file": "cloudflare/site-v2/dist/_worker.js",
+      "baseline": {
+        "rawBeforeOptimization": 398421,
+        "raw": 383527,
+        "gzip9": 216285,
+        "brotli11": 193521
+      },
+      "max": {
+        "raw": 396000,
+        "gzip9": 230000,
+        "brotli11": 208000
+      },
+      "toleranceNote": "Raw regression budget keeps >=4,000 B margin below the hard 400,000 B guard (baseline 383,527 B + 12,473 B headroom for reviewed trilingual content). Gzip-9/Brotli-11 allow +6-7% for reviewed multilingual payloads.",
+      "rationale": "Gzip-packing V2_COPY and V2_DETAIL_LABELS restored 14,894 B of raw headroom (at +940 B outer gzip-9 due to base64 entropy). Tracks compressed size separately from raw source size."
+    },
+    "edgeWorkerSource": {
+      "file": "cloudflare/pages-edge/worker.mjs",
+      "baseline": {
+        "rawBeforeOptimization": 24731,
+        "raw": 24742,
+        "gzip9": 8063,
+        "brotli11": 6891
+      },
+      "max": {
+        "raw": 24999,
+        "gzip9": 8600,
+        "brotli11": 7400
+      },
+      "toleranceNote": "Preserves strict <25,000 B guard (258 B current headroom); compressed budgets allow ~7% growth.",
+      "rationale": "Tracks routing, redirect, security-header, and font-proxy worker source."
+    }
+  },
+  "globalAssets": {
+    "siteCssBundle": {
+      "endpoint": "/__th/v2/site.css",
+      "versioned": true,
+      "scope": "initial",
+      "category": "initial-css",
+      "baseline": {
+        "raw": 110744,
+        "gzip9": 21246,
+        "brotli11": 18195
+      },
+      "max": {
+        "raw": 118000,
+        "gzip9": 23000,
+        "brotli11": 19800
+      },
+      "toleranceNote": "+~6.5% raw, +~8-9% compressed over measured 110,744 B (21,246 B gz / 18,195 B br) baseline.",
+      "rationale": "Closes the legacy site.css-only blind spot by gating the actual render-blocking minified site.css + editorial.css bundle served on every route."
+    },
+    "editorialCssSource": {
+      "file": "cloudflare/site-v2/editorial.css",
+      "scope": "initial",
+      "category": "initial-css",
+      "baseline": {
+        "raw": 39442,
+        "gzip9": 8456,
+        "brotli11": 7382
+      },
+      "max": {
+        "raw": 45000,
+        "gzip9": 9600,
+        "brotli11": 8400
+      },
+      "toleranceNote": "+~14% room for scoped institutional component styles (e.g. faculty profiles) while keeping total siteCssBundle bounded.",
+      "rationale": "Previously had zero CI size enforcement despite shipping render-blocking on all 93 public routes."
+    },
+    "siteJs": {
+      "endpoint": "/__th/v2/site.js",
+      "versioned": true,
+      "scope": "initial",
+      "category": "initial-js",
+      "baseline": {
+        "raw": 9934,
+        "gzip9": 3826,
+        "brotli11": 3054
+      },
+      "max": {
+        "raw": 9999,
+        "gzip9": 4100,
+        "brotli11": 3300
+      },
+      "toleranceNote": "Preserves strict <10,000 B raw guard; +~7-8% compressed tolerance.",
+      "rationale": "Core deferred script shared across all 93 routes (menu, admissions WhatsApp form, anchor migration)."
+    },
+    "engagementJs": {
+      "endpoint": "/__th/engagement-v1.js",
+      "versioned": true,
+      "scope": "initial",
+      "category": "initial-js",
+      "baseline": {
+        "raw": 3755,
+        "gzip9": 1559,
+        "brotli11": 1332
+      },
+      "max": {
+        "raw": 4200,
+        "gzip9": 1750,
+        "brotli11": 1500
+      },
+      "toleranceNote": "+~12% tolerance over measured 3,755 B baseline.",
+      "rationale": "Anonymous aggregate CTA click tracker, now content-hashed (?v=) for 1-year immutable caching."
+    },
+    "studyToolsJs": {
+      "endpoint": "/__th/v2/study-tools.js",
+      "versioned": true,
+      "scope": "route-specific",
+      "category": "initial-js",
+      "baseline": {
+        "raw": 7127,
+        "gzip9": 2401,
+        "brotli11": 2060
+      },
+      "max": {
+        "raw": 8200,
+        "gzip9": 2750,
+        "brotli11": 2350
+      },
+      "toleranceNote": "+~14-15% tolerance over measured 7,127 B baseline.",
+      "rationale": "Loaded only on 12 routes hosting Pathway Advisor, library search, or 2026 TOEFL Band Planner."
+    },
+    "miniPracticeJs": {
+      "endpoint": "/__th/v2/mini-practice.js",
+      "versioned": true,
+      "scope": "route-specific",
+      "category": "initial-js",
+      "baseline": {
+        "raw": 1600,
+        "gzip9": 676,
+        "brotli11": 566
+      },
+      "max": {
+        "raw": 2200,
+        "gzip9": 900,
+        "brotli11": 750
+      },
+      "toleranceNote": "+600 B raw / +~200 B compressed tolerance.",
+      "rationale": "Loaded only on the 3 General English course routes for the inline mini-practice quiz."
+    },
+    "brandLogo": {
+      "endpoint": "/__th/v2/brand.webp",
+      "versioned": true,
+      "scope": "initial",
+      "category": "images",
+      "binary": true,
+      "baseline": {
+        "raw": 13814
+      },
+      "max": {
+        "raw": 14500
+      },
+      "toleranceNote": "+5% tolerance. Candidate for future asset resize (currently 600x287 rendered at 48x48).",
+      "rationale": "Eager header logo on every route; already WebP-compressed."
+    },
+    "dariFont": {
+      "vendoredBase64": "cloudflare/site-v2/vendor-font/Vazirmatn-33.003.woff2.base64",
+      "endpoint": "/__th/v2/font/vazirmatn-33.003.woff2",
+      "expectedSha256": "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92",
+      "scope": "initial-rtl-only",
+      "category": "fonts",
+      "binary": true,
+      "baseline": {
+        "raw": 111152
+      },
+      "max": {
+        "raw": 115000
+      },
+      "toleranceNote": "+3.5% tolerance; worker.mjs enforces pinned SHA-256 and [80,000..160,000] B range.",
+      "rationale": "Variable WOFF2 font (wght 100..900) for Afghan Dari (fa-AF) and Pashto (ps-AF). Never loaded on English routes."
+    },
+    "campusShowcase640": {
+      "file": "cloudflare/site-v2/campus-assets/toefl-campus-640.webp",
+      "scope": "deferred",
+      "category": "deferred-resources",
+      "binary": true,
+      "baseline": {
+        "raw": 70286
+      },
+      "max": {
+        "raw": 75000
+      },
+      "toleranceNote": "Deferred lazy-loaded image; never counted toward initial route transfer.",
+      "rationale": "Below-the-fold responsive campus illustration (640x360) locked by SHA-256 in campus-assets.test.mjs."
+    },
+    "campusShowcase1536": {
+      "file": "cloudflare/site-v2/campus-assets/toefl-campus-1536.webp",
+      "scope": "deferred",
+      "category": "deferred-resources",
+      "binary": true,
+      "baseline": {
+        "raw": 171346
+      },
+      "max": {
+        "raw": 180000
+      },
+      "toleranceNote": "Deferred lazy-loaded HiDPI image; never counted toward initial route transfer.",
+      "rationale": "Below-the-fold responsive campus illustration (1536x864) locked by SHA-256 in campus-assets.test.mjs."
+    }
+  },
+  "routeOptionalScriptAllowlist": {
+    "/__th/v2/study-tools.js": [
+      "^/(?:(?:fa|ps)/)?admissions/$",
+      "^/(?:(?:fa|ps)/)?guides/$",
+      "^/(?:(?:fa|ps)/)?courses/toefl-preparation/$",
+      "^/(?:(?:fa|ps)/)?guides/toefl-ibt-2026/$"
+    ],
+    "/__th/v2/mini-practice.js": [
+      "^/(?:(?:fa|ps)/)?courses/general-english/$"
+    ]
+  },
+  "thirdPartyPolicy": {
+    "allowedScriptHosts": [
+      "static.cloudflareinsights.com"
+    ],
+    "allowedScripts": [
+      "https://static.cloudflareinsights.com/beacon.min.js"
+    ],
+    "maxInitialThirdPartyScriptsProduction": 1,
+    "maxInitialThirdPartyScriptsPreview": 0,
+    "maxThirdPartyTransferBytes": 25000,
+    "maxInlineExecutableScripts": 0,
+    "maxRenderBlockingStylesheets": 1,
+    "maxRenderBlockingScripts": 0,
+    "rationale": "Only Cloudflare Web Analytics beacon (defer) is permitted on canonical production HTML; previews inject zero third-party scripts."
+  },
+  "deferredMediaPolicy": {
+    "allowedVideoHosts": [
+      "d2ol7oe51mr4n9.cloudfront.net"
+    ],
+    "requireVideoPreloadNone": true,
+    "requireImageDimensions": true,
+    "requireCampusShowcaseLazy": true,
+    "rationale": "Below-the-fold campus media and the semester announcement video stay deferred and must not block initial rendering or cause CLS."
+  },
+  "deploymentArtifact": {
+    "note": "Enforced in CI (cloudflare-pages-direct-upload job) when --stage-report cloudflare/site-v2/dist/pages-direct-upload-report.json is supplied. Upstream-fetched manifest assets are not reachable in offline sandboxes and are never fabricated locally.",
+    "expectedManifestEntries": 25,
+    "expectedExcludedLegacyShells": 6,
+    "expectedActiveManifestAssets": 19,
+    "expectedCampusAssets": 2,
+    "expectedTotalStaticAssets": 21,
+    "maxTotalDeploymentBytes": 5000000,
+    "maxUpstreamAssetBytes": {
+      "/assets/aistudio/campus-640_c222a08a.webp": 180000,
+      "/assets/aistudio/campus-960_85648e8f.webp": 350000,
+      "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg": 900000
+    }
+  },
+  "coreWebVitals": {
+    "fieldTargetsP75": {
+      "lcpMs": 2500,
+      "inpMs": 200,
+      "cls": 0.1,
+      "status": "insufficient-field-data",
+      "note": "No CrUX or RUM p75 dataset is committed in this repository; lab Lighthouse checks are proxy signals only."
+    },
+    "labGates": {
+      "mobile": {
+        "minPerformance": 95,
+        "maxLcpMs": 2500,
+        "maxCls": 0.05,
+        "maxTbtMs": 200,
+        "minAccessibility": 98,
+        "minBestPractices": 95
+      },
+      "desktop": {
+        "minPerformance": 98,
+        "maxLcpMs": 1200,
+        "maxCls": 0.05,
+        "maxTbtMs": 100,
+        "minAccessibility": 98,
+        "minBestPractices": 95
+      }
+    }
+  },
+  "routeProfiles": [
+    {
+      "id": "homepage-en",
+      "label": "Homepage (English)",
+      "locale": "en",
+      "pattern": "^/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": true,
+      "baseline": {
+        "htmlRawMax": 36258,
+        "htmlGzip9Max": 8498,
+        "htmlBrotli11Max": 6973,
+        "initialTransferKnownGzip9Max": 48943,
+        "initialTransferKnownBrotli11Max": 43368
+      },
+      "html": {
+        "maxRaw": 40500,
+        "maxGzip9": 9600,
+        "maxBrotli11": 8000
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 1,
+        "maxBytes": 180000
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 56000,
+        "maxBrotli11": 49500
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 230000
+      },
+      "deferredResources": {
+        "maxLazyImages": 2,
+        "maxVideos": 1
+      },
+      "rationale": "English homepage with 2 deferred 1P scripts, no RTL font, eager hero WebP preloaded with fetchpriority=high, and lazy campus/video assets excluded from initial total."
+    },
+    {
+      "id": "homepage-fa",
+      "label": "Homepage (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": true,
+      "baseline": {
+        "htmlRawMax": 43409,
+        "htmlGzip9Max": 9456,
+        "htmlBrotli11Max": 7964,
+        "initialTransferKnownGzip9Max": 161053,
+        "initialTransferKnownBrotli11Max": 155511
+      },
+      "html": {
+        "maxRaw": 48500,
+        "maxGzip9": 10800,
+        "maxBrotli11": 9200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 1,
+        "maxBytes": 180000
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 172000,
+        "maxBrotli11": 166000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 345000
+      },
+      "deferredResources": {
+        "maxLazyImages": 2,
+        "maxVideos": 1
+      },
+      "rationale": "Dari homepage includes preloaded pinned Vazirmatn-33.003.woff2 (111,152 B) and multi-byte UTF-8 Perso-Arabic HTML (~10-12% headroom over baseline)."
+    },
+    {
+      "id": "homepage-ps",
+      "label": "Homepage (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": true,
+      "baseline": {
+        "htmlRawMax": 43476,
+        "htmlGzip9Max": 9527,
+        "htmlBrotli11Max": 8005,
+        "initialTransferKnownGzip9Max": 161124,
+        "initialTransferKnownBrotli11Max": 155552
+      },
+      "html": {
+        "maxRaw": 48500,
+        "maxGzip9": 10800,
+        "maxBrotli11": 9200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 1,
+        "maxBytes": 180000
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 172000,
+        "maxBrotli11": 166000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 345000
+      },
+      "deferredResources": {
+        "maxLazyImages": 2,
+        "maxVideos": 1
+      },
+      "rationale": "Pashto homepage mirrors homepage-fa with preloaded Vazirmatn-33.003.woff2."
+    },
+    {
+      "id": "course-en",
+      "label": "Course pages (English)",
+      "locale": "en",
+      "pattern": "^/courses/[^/]+/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 31383,
+        "htmlGzip9Max": 7940,
+        "htmlBrotli11Max": 6396,
+        "initialTransferKnownGzip9Max": 50453,
+        "initialTransferKnownBrotli11Max": 44518
+      },
+      "html": {
+        "maxRaw": 35500,
+        "maxGzip9": 9000,
+        "maxBrotli11": 7400
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 58000,
+        "maxBrotli11": 51000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 51000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Covers all 7 English courses (largest HTML: general-english; study-tools.js allowed only on toefl-preparation; mini-practice.js only on general-english)."
+    },
+    {
+      "id": "course-fa",
+      "label": "Course pages (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/courses/[^/]+/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 38425,
+        "htmlGzip9Max": 9044,
+        "htmlBrotli11Max": 7534,
+        "initialTransferKnownGzip9Max": 162482,
+        "initialTransferKnownBrotli11Max": 156619
+      },
+      "html": {
+        "maxRaw": 43500,
+        "maxGzip9": 10300,
+        "maxBrotli11": 8700
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 173000,
+        "maxBrotli11": 167000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 167000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Covers all 7 Dari courses with preloaded Vazirmatn font (prevents ~600 ms mobile FCP/LCP delay and font-swap CLS)."
+    },
+    {
+      "id": "course-ps",
+      "label": "Course pages (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/courses/[^/]+/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 37969,
+        "htmlGzip9Max": 8883,
+        "htmlBrotli11Max": 7446,
+        "initialTransferKnownGzip9Max": 162063,
+        "initialTransferKnownBrotli11Max": 156263
+      },
+      "html": {
+        "maxRaw": 43000,
+        "maxGzip9": 10200,
+        "maxBrotli11": 8600
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 173000,
+        "maxBrotli11": 167000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 167000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Covers all 7 Pashto courses with preloaded Vazirmatn font."
+    },
+    {
+      "id": "faculty-hub-en",
+      "label": "Faculty hub (English)",
+      "locale": "en",
+      "pattern": "^/faculty/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 12939,
+        "htmlGzip9Max": 3501,
+        "htmlBrotli11Max": 2765,
+        "initialTransferKnownGzip9Max": 43946,
+        "initialTransferKnownBrotli11Max": 39160
+      },
+      "html": {
+        "maxRaw": 20000,
+        "maxGzip9": 5500,
+        "maxBrotli11": 4500
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 52000,
+        "maxBrotli11": 46500
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 46500
+      },
+      "deferredResources": {
+        "maxLazyImages": 12,
+        "maxVideos": 0
+      },
+      "rationale": "English faculty directory hub. Leaves explicit HTML room for upcoming approved instructor cards (faculty.json is currently [] on main)."
+    },
+    {
+      "id": "faculty-hub-fa",
+      "label": "Faculty hub (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/faculty/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 14931,
+        "htmlGzip9Max": 4047,
+        "htmlBrotli11Max": 3233,
+        "initialTransferKnownGzip9Max": 155644,
+        "initialTransferKnownBrotli11Max": 150780
+      },
+      "html": {
+        "maxRaw": 24000,
+        "maxGzip9": 6500,
+        "maxBrotli11": 5200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 168000,
+        "maxBrotli11": 162000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 162000
+      },
+      "deferredResources": {
+        "maxLazyImages": 12,
+        "maxVideos": 0
+      },
+      "rationale": "Dari faculty directory hub with preloaded Vazirmatn font (eliminates mobile hub-nav font-swap CLS)."
+    },
+    {
+      "id": "faculty-hub-ps",
+      "label": "Faculty hub (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/faculty/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 15201,
+        "htmlGzip9Max": 4171,
+        "htmlBrotli11Max": 3334,
+        "initialTransferKnownGzip9Max": 155768,
+        "initialTransferKnownBrotli11Max": 150881
+      },
+      "html": {
+        "maxRaw": 24000,
+        "maxGzip9": 6500,
+        "maxBrotli11": 5200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 168000,
+        "maxBrotli11": 162000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 162000
+      },
+      "deferredResources": {
+        "maxLazyImages": 12,
+        "maxVideos": 0
+      },
+      "rationale": "Pashto faculty directory hub with preloaded Vazirmatn font."
+    },
+    {
+      "id": "faculty-profile-en",
+      "label": "Faculty profiles (English)",
+      "locale": "en",
+      "pattern": "^/faculty/[^/]+/$",
+      "optionalWhenEmpty": true,
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": null,
+      "html": {
+        "maxRaw": 26000,
+        "maxGzip9": 7200,
+        "maxBrotli11": 6000
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 1,
+        "maxBytes": 60000
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 53000,
+        "maxBrotli11": 47500
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 107500
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Pre-registered profile for future /faculty/<id>/ pages (0 routes on main because faculty.json is []). Automatically activates once an approved instructor profile is added; sized from guide-article-en plus optional 60 KB portrait WebP."
+    },
+    {
+      "id": "faculty-profile-fa",
+      "label": "Faculty profiles (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/faculty/[^/]+/$",
+      "optionalWhenEmpty": true,
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": null,
+      "html": {
+        "maxRaw": 32000,
+        "maxGzip9": 8500,
+        "maxBrotli11": 7200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 1,
+        "maxBytes": 60000
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 170000,
+        "maxBrotli11": 164000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 224000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Pre-registered profile for future /fa/faculty/<id>/ pages with preloaded Vazirmatn font (0 routes on main)."
+    },
+    {
+      "id": "faculty-profile-ps",
+      "label": "Faculty profiles (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/faculty/[^/]+/$",
+      "optionalWhenEmpty": true,
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": null,
+      "html": {
+        "maxRaw": 32000,
+        "maxGzip9": 8500,
+        "maxBrotli11": 7200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 1,
+        "maxBytes": 60000
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 170000,
+        "maxBrotli11": 164000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 224000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Pre-registered profile for future /ps/faculty/<id>/ pages with preloaded Vazirmatn font (0 routes on main)."
+    },
+    {
+      "id": "guides-hub-en",
+      "label": "Guides & articles hub (English)",
+      "locale": "en",
+      "pattern": "^/guides/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 28704,
+        "htmlGzip9Max": 6768,
+        "htmlBrotli11Max": 5431,
+        "initialTransferKnownGzip9Max": 49614,
+        "initialTransferKnownBrotli11Max": 43886
+      },
+      "html": {
+        "maxRaw": 33000,
+        "maxGzip9": 7800,
+        "maxBrotli11": 6400
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 57500,
+        "maxBrotli11": 50500
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 50500
+      },
+      "deferredResources": {
+        "maxLazyImages": 0,
+        "maxVideos": 0
+      },
+      "rationale": "English guides index with 17 guide cards and study-tools.js (Pathway Advisor + library search)."
+    },
+    {
+      "id": "guides-hub-fa",
+      "label": "Guides & articles hub (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/guides/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 35381,
+        "htmlGzip9Max": 7741,
+        "htmlBrotli11Max": 6351,
+        "initialTransferKnownGzip9Max": 161739,
+        "initialTransferKnownBrotli11Max": 155958
+      },
+      "html": {
+        "maxRaw": 40500,
+        "maxGzip9": 9000,
+        "maxBrotli11": 7500
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 173000,
+        "maxBrotli11": 167000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 167000
+      },
+      "deferredResources": {
+        "maxLazyImages": 0,
+        "maxVideos": 0
+      },
+      "rationale": "Dari guides index with preloaded Vazirmatn font and study-tools.js."
+    },
+    {
+      "id": "guides-hub-ps",
+      "label": "Guides & articles hub (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/guides/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 34924,
+        "htmlGzip9Max": 7566,
+        "htmlBrotli11Max": 6209,
+        "initialTransferKnownGzip9Max": 161564,
+        "initialTransferKnownBrotli11Max": 155816
+      },
+      "html": {
+        "maxRaw": 40000,
+        "maxGzip9": 8800,
+        "maxBrotli11": 7400
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 173000,
+        "maxBrotli11": 167000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 167000
+      },
+      "deferredResources": {
+        "maxLazyImages": 0,
+        "maxVideos": 0
+      },
+      "rationale": "Pashto guides index with preloaded Vazirmatn font and study-tools.js."
+    },
+    {
+      "id": "guide-article-en",
+      "label": "Guides & articles (English)",
+      "locale": "en",
+      "pattern": "^/guides/[^/]+/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 25405,
+        "htmlGzip9Max": 6546,
+        "htmlBrotli11Max": 5233,
+        "initialTransferKnownGzip9Max": 49392,
+        "initialTransferKnownBrotli11Max": 43688
+      },
+      "html": {
+        "maxRaw": 29500,
+        "maxGzip9": 7600,
+        "maxBrotli11": 6200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 57000,
+        "maxBrotli11": 50500
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 50500
+      },
+      "deferredResources": {
+        "maxLazyImages": 2,
+        "maxVideos": 0
+      },
+      "rationale": "Covers all 17 English guides & book guides (largest: toefl-ibt-2026; study-tools.js permitted only on toefl-ibt-2026)."
+    },
+    {
+      "id": "guide-article-fa",
+      "label": "Guides & articles (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/guides/[^/]+/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 31116,
+        "htmlGzip9Max": 7530,
+        "htmlBrotli11Max": 6252,
+        "initialTransferKnownGzip9Max": 161528,
+        "initialTransferKnownBrotli11Max": 155859
+      },
+      "html": {
+        "maxRaw": 36000,
+        "maxGzip9": 8800,
+        "maxBrotli11": 7400
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 173000,
+        "maxBrotli11": 167000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 167000
+      },
+      "deferredResources": {
+        "maxLazyImages": 2,
+        "maxVideos": 0
+      },
+      "rationale": "Covers all 17 Dari guides & book guides with preloaded Vazirmatn font."
+    },
+    {
+      "id": "guide-article-ps",
+      "label": "Guides & articles (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/guides/[^/]+/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 30329,
+        "htmlGzip9Max": 7463,
+        "htmlBrotli11Max": 6167,
+        "initialTransferKnownGzip9Max": 161461,
+        "initialTransferKnownBrotli11Max": 155774
+      },
+      "html": {
+        "maxRaw": 35000,
+        "maxGzip9": 8700,
+        "maxBrotli11": 7300
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 173000,
+        "maxBrotli11": 167000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 167000
+      },
+      "deferredResources": {
+        "maxLazyImages": 2,
+        "maxVideos": 0
+      },
+      "rationale": "Covers all 17 Pashto guides & book guides with preloaded Vazirmatn font."
+    },
+    {
+      "id": "admissions-en",
+      "label": "Admissions & contact (English)",
+      "locale": "en",
+      "pattern": "^/admissions/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 19827,
+        "htmlGzip9Max": 5584,
+        "htmlBrotli11Max": 4489,
+        "initialTransferKnownGzip9Max": 48430,
+        "initialTransferKnownBrotli11Max": 42944
+      },
+      "html": {
+        "maxRaw": 23000,
+        "maxGzip9": 6500,
+        "maxBrotli11": 5400
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 56000,
+        "maxBrotli11": 49500
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 49500
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "English admissions/contact page (ContactPage schema, WhatsApp form, study-tools.js). Desktop sidebar photo now reuses cached campus-640 WebP lazily."
+    },
+    {
+      "id": "admissions-fa",
+      "label": "Admissions & contact (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/admissions/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 23985,
+        "htmlGzip9Max": 6358,
+        "htmlBrotli11Max": 5216,
+        "initialTransferKnownGzip9Max": 160356,
+        "initialTransferKnownBrotli11Max": 154823
+      },
+      "html": {
+        "maxRaw": 27500,
+        "maxGzip9": 7400,
+        "maxBrotli11": 6200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 172000,
+        "maxBrotli11": 166000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 166000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Dari admissions/contact page with preloaded Vazirmatn font and study-tools.js."
+    },
+    {
+      "id": "admissions-ps",
+      "label": "Admissions & contact (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/admissions/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 23795,
+        "htmlGzip9Max": 6294,
+        "htmlBrotli11Max": 5147,
+        "initialTransferKnownGzip9Max": 160292,
+        "initialTransferKnownBrotli11Max": 154754
+      },
+      "html": {
+        "maxRaw": 27500,
+        "maxGzip9": 7400,
+        "maxBrotli11": 6200
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 22400,
+        "maxGzip9": 8600,
+        "maxBrotli11": 7150,
+        "maxRequests": 3
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 172000,
+        "maxBrotli11": 166000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 166000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Pashto admissions/contact page with preloaded Vazirmatn font and study-tools.js."
+    },
+    {
+      "id": "institution-hub-en",
+      "label": "Institutional hubs: Programs, About, Students (English)",
+      "locale": "en",
+      "pattern": "^/(?:programs|about|students)/$",
+      "requireFontPreload": false,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 20179,
+        "htmlGzip9Max": 5033,
+        "htmlBrotli11Max": 4078,
+        "initialTransferKnownGzip9Max": 45478,
+        "initialTransferKnownBrotli11Max": 40473
+      },
+      "html": {
+        "maxRaw": 23500,
+        "maxGzip9": 6000,
+        "maxBrotli11": 5000
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 0,
+        "maxRequests": 0
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 53000,
+        "maxBrotli11": 47000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 47000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Covers /programs/, /about/, and /students/ so 100% of PUBLIC_PATHS are governed."
+    },
+    {
+      "id": "institution-hub-fa",
+      "label": "Institutional hubs: Programs, About, Students (Dari / fa-AF)",
+      "locale": "fa",
+      "pattern": "^/fa/(?:programs|about|students)/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 23749,
+        "htmlGzip9Max": 5708,
+        "htmlBrotli11Max": 4686,
+        "initialTransferKnownGzip9Max": 157305,
+        "initialTransferKnownBrotli11Max": 152233
+      },
+      "html": {
+        "maxRaw": 27500,
+        "maxGzip9": 6800,
+        "maxBrotli11": 5600
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 169000,
+        "maxBrotli11": 163000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 163000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Covers /fa/programs/, /fa/about/, and /fa/students/ with preloaded Vazirmatn font."
+    },
+    {
+      "id": "institution-hub-ps",
+      "label": "Institutional hubs: Programs, About, Students (Pashto / ps-AF)",
+      "locale": "ps",
+      "pattern": "^/ps/(?:programs|about|students)/$",
+      "requireFontPreload": true,
+      "requireHeroImagePreload": false,
+      "baseline": {
+        "htmlRawMax": 24108,
+        "htmlGzip9Max": 5756,
+        "htmlBrotli11Max": 4761,
+        "initialTransferKnownGzip9Max": 157353,
+        "initialTransferKnownBrotli11Max": 152308
+      },
+      "html": {
+        "maxRaw": 28000,
+        "maxGzip9": 6800,
+        "maxBrotli11": 5700
+      },
+      "initialCss": {
+        "maxRaw": 118000,
+        "maxGzip9": 23000,
+        "maxBrotli11": 19800,
+        "maxRequests": 1
+      },
+      "initialJs": {
+        "maxRaw": 14200,
+        "maxGzip9": 5850,
+        "maxBrotli11": 4800,
+        "maxRequests": 2
+      },
+      "initialFonts": {
+        "maxBytes": 115000,
+        "maxRequests": 1
+      },
+      "initialImagesWorkerOwned": {
+        "maxBytes": 14500,
+        "maxEagerRequests": 1
+      },
+      "initialImagesUpstream": {
+        "maxEagerRequests": 0,
+        "maxBytes": 0
+      },
+      "totalInitialTransferKnown": {
+        "maxGzip9": 169000,
+        "maxBrotli11": 163000
+      },
+      "totalInitialTransferWithUpstream": {
+        "maxBrotli11": 163000
+      },
+      "deferredResources": {
+        "maxLazyImages": 1,
+        "maxVideos": 0
+      },
+      "rationale": "Covers /ps/programs/, /ps/about/, and /ps/students/ with preloaded Vazirmatn font."
+    }
+  ]
+}

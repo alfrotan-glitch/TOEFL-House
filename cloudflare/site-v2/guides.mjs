@@ -19,6 +19,7 @@ function v2GuideReferences(locale,slug){
 
 let v2GuideRenderer;
 async function v2Guides(request,env,locale,slug){
+ await v2LoadCopy();
  if(!v2GuideRenderer)v2GuideRenderer=v2LoadGuideRenderer().catch(error=>{v2GuideRenderer=undefined;throw error;});
  const render=await v2GuideRenderer;
  return render(request,env,locale,slug);

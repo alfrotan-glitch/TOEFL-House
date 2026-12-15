@@ -34,7 +34,7 @@ try{
       });
       return {title:document.title,lang:document.documentElement.lang,dir:document.documentElement.dir,
         h1:h1.map(x=>x.textContent.trim().slice(0,80)),
-        scriptPresent:!!document.querySelector('script[src="/__th/engagement-v1.js"]')};
+        scriptPresent:!!document.querySelector('script[src="/__th/engagement-v1.js"],script[src^="/__th/engagement-v1.js?"]')};
     });
     assert.equal(response.status(),200);
     assert.equal(data.scriptPresent,true,route+" missing tracking script");
