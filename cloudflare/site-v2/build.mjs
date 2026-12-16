@@ -4,7 +4,7 @@ import {dirname,join} from "node:path";
 import {gzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {reviewedRevisions} from "./seo-revisions.mjs";
-import {PUBLIC_ROOTS,PUBLIC_COURSES,PUBLIC_GUIDES,PUBLIC_PATHS} from "./public-route-contract.mjs";
+import {PUBLIC_ROOTS,PUBLIC_COURSES,PUBLIC_GUIDES,PUBLIC_FACULTY,PUBLIC_PATHS} from "./public-route-contract.mjs";
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
@@ -57,17 +57,40 @@ landing=packJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"summar
 landing=packJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"timetable","v2LoadTimetableCorrections");
 const faculty=JSON.parse(await readFile(join(here,"content/faculty.json"),"utf8"));
 const facultyIds=new Set();
+const validParas=(arr,maxItems,maxLen)=>Array.isArray(arr)&&arr.length>=1&&arr.length<=maxItems&&arr.every(s=>typeof s==="string"&&s.trim().length>0&&s.length<=maxLen&&!/@/.test(s));
+const metaFromShortBio=paras=>{
+ const text=paras.join(" ").replace(/\s+/g," ").trim();
+ if(text.length<=160)return text;
+ return text.slice(0,159).replace(/\s+\S*$/,"").replace(/[,،؛;:\-—]+$/,"")+"…";
+};
 if(!Array.isArray(faculty))throw Error("Faculty roster must be an array");
 for(const person of faculty){
  if(!person||person.approved!==true||!/^[-a-z0-9]{1,64}$/.test(person.id||"")||facultyIds.has(person.id)||!["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"].includes(person.program))throw Error("Invalid approved faculty record");
+ if(person.institution!==undefined&&(typeof person.institution!=="string"||!person.institution.trim()||person.institution.length>100||/@/.test(person.institution)))throw Error("Invalid faculty institution: "+person.id);
+ if(person.affiliation!==undefined&&(!person.affiliation||!["CollegeOrUniversity","EducationalOrganization","Organization"].includes(person.affiliation.type)||typeof person.affiliation.name!=="string"||!person.affiliation.name.trim()||person.affiliation.name.length>200||/@/.test(person.affiliation.name)))throw Error("Invalid faculty affiliation: "+person.id);
+ if(person.knowsAbout!==undefined&&(!Array.isArray(person.knowsAbout)||person.knowsAbout.length>25||person.knowsAbout.some(s=>typeof s!=="string"||!s.trim()||s.length>120||/@/.test(s))))throw Error("Invalid faculty knowsAbout: "+person.id);
  facultyIds.add(person.id);
  for(const locale of ["en","fa","ps"]){
   const p=person.locales?.[locale];
-  if(!p||typeof p.name!=="string"||!p.name.trim()||p.name.length>100||typeof p.role!=="string"||!p.role.trim()||p.role.length>150||typeof p.bio!=="string"||p.bio.length>400||/@/.test(p.name+p.role+p.bio))throw Error("Invalid public faculty profile: "+person.id);
+  const shortBio=Array.isArray(p?.shortBio)?p.shortBio:typeof p?.bio==="string"&&p.bio.trim()?[p.bio.trim()]:null;
+  const fullProfile=Array.isArray(p?.fullProfile)?p.fullProfile:null;
+  if(!p||typeof p.name!=="string"||!p.name.trim()||p.name.length>120||typeof p.role!=="string"||!p.role.trim()||p.role.length>160||/@/.test(p.name+p.role)||!validParas(shortBio,5,1200)||!validParas(fullProfile,20,1500))throw Error("Invalid public faculty profile: "+person.id+" ("+locale+")");
+  if(p.cta!==undefined&&(!p.cta||!["courses","consultation","contact"].every(k=>typeof p.cta[k]==="string"&&p.cta[k].trim().length>0&&p.cta[k].length<=120&&!/@/.test(p.cta[k]))))throw Error("Invalid faculty CTA: "+person.id+" ("+locale+")");
  }
 }
 if(!landing.includes("const V2_FACULTY_PROFILES=[];"))throw Error("Faculty roster marker moved");
-dataBundle.faculty=faculty.map(({id,program,locales})=>({id,program,locales:Object.fromEntries(["en","fa","ps"].map(locale=>{const {name,role,bio}=locales[locale];return [locale,{name:name.trim(),role:role.trim(),bio:bio.trim()}];}))}));
+dataBundle.faculty=faculty.map(({id,program,institution,affiliation,knowsAbout,locales})=>({
+ id,program,institution:(institution||"TOEFL House").trim(),
+ ...(affiliation?{affiliation:{type:affiliation.type,name:affiliation.name.trim()}}:{}),
+ ...(knowsAbout?.length?{knowsAbout:knowsAbout.map(s=>s.trim())}:{}),
+ locales:Object.fromEntries(["en","fa","ps"].map(locale=>{
+  const p=locales[locale];
+  const shortBio=(Array.isArray(p.shortBio)?p.shortBio:[p.bio]).map(s=>s.trim());
+  const fullProfile=p.fullProfile.map(s=>s.trim());
+  const metaDescription=metaFromShortBio(shortBio);
+  return [locale,{name:p.name.trim(),role:p.role.trim(),shortBio,fullProfile,metaDescription,...(p.cta?{cta:{courses:p.cta.courses.trim(),consultation:p.cta.consultation.trim(),contact:p.cta.contact.trim()}}:{})}];
+ }))
+}));
 eagerGlobals.push(["V2_FACULTY_PROFILES","faculty"]);
 landing=landing.replace("const V2_FACULTY_PROFILES=[];","let V2_FACULTY_PROFILES=[];");
 let detail=packGlobal(await readFile(join(here,"detail.mjs"),"utf8"),"V2_DETAIL_LABELS","detailLabels","v2LoadDetailLabels",json=>json.replace(/^(\s*)(en|fa|ps):/gm,'$1"$2":'));
@@ -106,7 +129,7 @@ const buildDate=new Date().toISOString().slice(0,10);
 const routeIds=name=>JSON.parse(main.split("\n").find(line=>line.startsWith("const "+name+"=")).slice(("const "+name+"=").length,-1).replace(",...V2_PUBLIC_BOOK_GUIDES",""));
 const edgeRoots=JSON.parse(main.match(/const V2_PUBLIC_ROUTES=(\[.*?)(?=,\.\.\.V2_PUBLIC_COURSES)/)?.[1]+"]");
 const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
-if(!same(edgeRoots,PUBLIC_ROOTS)||!same(routeIds("V2_PUBLIC_COURSES"),PUBLIC_COURSES)||!same([...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")],PUBLIC_GUIDES))throw Error("Public route contract differs from edge inventory");
+if(!same(edgeRoots,PUBLIC_ROOTS)||!same(routeIds("V2_PUBLIC_COURSES"),PUBLIC_COURSES)||!same([...routeIds("V2_PUBLIC_GUIDES"),...routeIds("V2_PUBLIC_BOOK_GUIDES")],PUBLIC_GUIDES)||!same(routeIds("V2_PUBLIC_FACULTY"),PUBLIC_FACULTY)||!same([...facultyIds],PUBLIC_FACULTY))throw Error("Public route contract differs from edge inventory");
 const revisionRoutes=PUBLIC_PATHS;
 const reviewedDates=reviewedRevisions(JSON.parse(await readFile(join(here,"content/seo-revisions.json"),"utf8")),revisionRoutes,buildDate);
 const entry="const thEdgeHandler = {\n  async fetch(request,env,ctx){";
@@ -153,6 +176,10 @@ const render=[
 '    if(["faculty","students","programs","about"].includes(parts[0])&&parts.length===1){',
 '      return v2WebAnalytics(await v2InstitutionHub(request,env,routeLocale,parts[0]));',
 '    }',
+'    if(parts[0]==="faculty"&&parts.length===2&&V2_PUBLIC_FACULTY.includes(parts[1])){',
+'      const page=await v2FacultyProfile(request,env,routeLocale,parts[1]);',
+'      if(page)return v2WebAnalytics(page);',
+'    }',
 '    if(parts[0]==="admissions"&&parts.length===1){',
 '      const page=await v2Detail(request,env,routeLocale,"admissions",null);',
 '      if(page)return v2WebAnalytics(page);',
@@ -179,7 +206,7 @@ main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);
-if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2AcademicEnglishPage")||!main.includes("function v2SpecialProgramPage")||!main.includes("async function v2Home")||!main.includes("function v2NotFound")||!main.includes("const homeLocale=")||!main.includes("function v2Guides")||!main.includes("function v2PublicContent")||!main.includes("function v2PublicSitemap")||!main.includes("function v2LlmsManifest")||!main.includes("async function v2ServeLegacyTools")||!main.includes("env.LEGACY_CMS.fetch")||!main.includes("Never proxy to the retired Pages origin"))throw Error("Build missing new routes");
+if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2AcademicEnglishPage")||!main.includes("function v2SpecialProgramPage")||!main.includes("async function v2Home")||!main.includes("function v2NotFound")||!main.includes("const homeLocale=")||!main.includes("function v2Guides")||!main.includes("async function v2FacultyProfile")||!main.includes("function v2PublicContent")||!main.includes("function v2PublicSitemap")||!main.includes("function v2LlmsManifest")||!main.includes("async function v2ServeLegacyTools")||!main.includes("env.LEGACY_CMS.fetch")||!main.includes("Never proxy to the retired Pages origin"))throw Error("Build missing new routes");
 // Every marker assertion above has passed. Strip full-line comments, leading
 // indentation, and excess blank lines from the compiled worker to keep the
 // hard <400 KB edge budget available for reviewed content. Injected sources

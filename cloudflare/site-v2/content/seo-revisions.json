@@ -82,5 +82,29 @@
   "/ps/guides/toefl-ibt-2026/": {
     "date": "2026-12-13",
     "evidence": "Updated the existing TOEFL iBT guide in English, Dari and Pashto with verified 2026 format and scoring information plus the 17 December 2026 TOEFL House educational session."
+  },
+  "/faculty/": {
+    "date": "2026-12-16",
+    "evidence": "Added the owner-approved instructor directory card for Mohammad Zia Jubran (Arifi) linking to his trilingual profile page."
+  },
+  "/fa/faculty/": {
+    "date": "2026-12-16",
+    "evidence": "Added the owner-approved instructor directory card for Mohammad Zia Jubran (Arifi) linking to his trilingual profile page."
+  },
+  "/ps/faculty/": {
+    "date": "2026-12-16",
+    "evidence": "Added the owner-approved instructor directory card for Mohammad Zia Jubran (Arifi) linking to his trilingual profile page."
+  },
+  "/faculty/mohammad-zia-jubran-arifi/": {
+    "date": "2026-12-16",
+    "evidence": "Published the owner-approved verbatim English instructor profile for Mohammad Zia Jubran (Arifi) with ProfilePage and Person structured data."
+  },
+  "/fa/faculty/mohammad-zia-jubran-arifi/": {
+    "date": "2026-12-16",
+    "evidence": "Published the owner-approved verbatim Dari (fa-AF) instructor profile for Mohammad Zia Jubran (Arifi) with RTL bidi isolation and structured data."
+  },
+  "/ps/faculty/mohammad-zia-jubran-arifi/": {
+    "date": "2026-12-16",
+    "evidence": "Published the owner-approved verbatim Pashto (ps-AF) instructor profile for Mohammad Zia Jubran (Arifi) with RTL bidi isolation and structured data."
   }
 }

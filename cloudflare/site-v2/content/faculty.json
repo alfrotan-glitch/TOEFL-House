@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "approved": true,
+    "id": "mohammad-zia-jubran-arifi",
+    "program": "toefl-preparation",
+    "institution": "TOEFL House",
+    "affiliation": {
+      "type": "CollegeOrUniversity",
+      "name": "American University of Afghanistan (AUAF)"
+    },
+    "knowsAbout": [
+      "TOEFL Preparation",
+      "English Language Instruction",
+      "Academic Writing",
+      "Women's Economic Empowerment",
+      "Entrepreneurship",
+      "Education",
+      "Social Development"
+    ],
+    "locales": {
+      "en": {
+        "name": "Mohammad Zia Jubran (Arifi)",
+        "role": "English Instructor & TOEFL Coach | Researcher",
+        "shortBio": [
+          "Mohammad Zia Jubran (Arifi) is an English instructor and TOEFL coach at TOEFL House. He helps students strengthen their reading, listening, speaking, and writing skills while preparing strategically for the TOEFL examination. His teaching approach emphasizes practical learning, structured practice, effective communication, and student development. Alongside teaching, Zia is a researcher and the author of several academic publications in the areas of women's economic empowerment, entrepreneurship, education, and social development. He is currently a senior at the American University of Afghanistan (AUAF), pursuing a Bachelor of Business Administration with a concentration in Management and a minor in Public Administration."
+        ],
+        "fullProfile": [
+          "Mohammad Zia Jubran (Arifi) is an English instructor and TOEFL coach at TOEFL House. He is passionate about helping students develop their English language abilities, build confidence, and prepare for academic opportunities. He works with learners from diverse backgrounds to strengthen their reading, listening, speaking, and writing skills, with a particular focus on practical language development and TOEFL preparation.",
+          "His teaching approach emphasizes structured learning, meaningful practice, and effective communication. He believes that learning a language goes beyond memorizing vocabulary and grammar; it involves expressing ideas clearly, thinking critically, and communicating confidently in academic and everyday settings.",
+          "Alongside teaching, Zia is engaged in academic research and is the author of several academic publications. His research interests include women's economic empowerment, entrepreneurship, education, and social development.",
+          "He is currently a senior at the American University of Afghanistan (AUAF), pursuing a Bachelor of Business Administration with a concentration in Management and a minor in Public Administration.",
+          "Zia is committed to helping students become independent learners and confident communicators. He finds particular satisfaction in supporting students as they improve their academic writing, develop their TOEFL skills, and make meaningful progress in their English language learning journey."
+        ],
+        "cta": {
+          "courses": "View TOEFL Courses",
+          "consultation": "Book a Consultation",
+          "contact": "Contact Zia"
+        }
+      },
+      "fa": {
+        "name": "محمد ضیا جبران (عارفی)",
+        "role": "استاد زبان انگلیسی و آمادگی آزمون تافل | پژوهشگر",
+        "shortBio": [
+          "محمد ضیا جبران (عارفی) استاد زبان انگلیسی و آمادگی آزمون تافل در TOEFL House است. او به زبان‌آموزان کمک می‌کند تا مهارت‌های خواندن، شنیدن، صحبت‌کردن و نوشتن خود را تقویت کرده و به‌گونه هدفمند برای آزمون تافل آماده شوند. روش تدریس او بر یادگیری کاربردی، تمرین منظم، ارتباط مؤثر و پیشرفت زبان‌آموزان تأکید دارد.",
+          "ضیا در کنار تدریس، پژوهشگر است و نویسندۀ چندین مقالۀ علمی در زمینه‌های توانمندسازی اقتصادی زنان، کارآفرینی، آموزش و انکشاف اجتماعی می‌باشد. او در حال حاضر محصل سال آخر دانشگاه امریکایی افغانستان (AUAF) است و در رشتۀ مدیریت تجارت، با تمرکز بر مدیریت و گرایش فرعی اداره عامه، تحصیل می‌کند."
+        ],
+        "fullProfile": [
+          "محمد ضیا جبران (عارفی) استاد زبان انگلیسی و آمادگی آزمون تافل در TOEFL House است. او به آموزش زبان انگلیسی و کمک به زبان‌آموزان برای تقویت مهارت‌های زبانی، افزایش اعتمادبه‌نفس و آماده‌شدن برای فرصت‌های تحصیلی علاقه‌مند است. او با زبان‌آموزان از پیشینه‌های گوناگون کار می‌کند تا مهارت‌های خواندن، شنیدن، صحبت‌کردن و نوشتن آنان را تقویت کند و به‌ویژه در مسیر یادگیری کاربردی زبان انگلیسی و آمادگی آزمون تافل از آنان حمایت نماید.",
+          "روش آموزشی او بر یادگیری منظم، تمرین هدفمند و برقراری ارتباط مؤثر تأکید دارد. او باور دارد که یادگیری زبان تنها به حفظ واژگان و قواعد دستوری محدود نمی‌شود؛ بلکه توانایی بیان روشن افکار، تفکر انتقادی و برقراری ارتباط با اعتمادبه‌نفس در محیط‌های تحصیلی و زندگی روزمره را نیز در بر می‌گیرد.",
+          "ضیا در کنار تدریس، در عرصۀ پژوهش‌های علمی نیز فعالیت دارد و نویسندۀ چندین مقالۀ علمی است. زمینه‌های مورد علاقه پژوهشی او شامل توانمندسازی اقتصادی زنان، کارآفرینی، آموزش و انکشاف اجتماعی می‌شود.",
+          "او در حال حاضر محصل سال آخر دانشگاه امریکایی افغانستان (AUAF) است و در رشتۀ مدیریت تجارت، با تمرکز بر مدیریت و گرایش فرعی اداره عامه، تحصیل می‌کند.",
+          "ضیا متعهد است به زبان‌آموزان کمک کند تا به یادگیرندگان مستقل و افرادی با اعتمادبه‌نفس در برقراری ارتباط تبدیل شوند. او از همراهی با زبان‌آموزان در مسیر تقویت مهارت‌های نوشتاری تحصیلی، توسعه مهارت‌های تافل و پیشرفت در یادگیری زبان انگلیسی لذت می‌برد."
+        ],
+        "cta": {
+          "courses": "مشاهدهٔ دوره‌های تافل",
+          "consultation": "رزرو مشاوره",
+          "contact": "تماس با ضیا"
+        }
+      },
+      "ps": {
+        "name": "محمد ضیا جبران (عارفي)",
+        "role": "د انګلیسي ژبې او تافل د چمتووالي استاد | څېړونکی",
+        "shortBio": [
+          "محمد ضیا جبران (عارفي) په TOEFL House کې د انګلیسي ژبې او تافل ازموینې د چمتووالي استاد دی. هغه له زده‌کوونکو سره مرسته کوي چې د لوستلو، اورېدلو، خبرو کولو او لیکلو مهارتونه پیاوړي کړي او د تافل ازموینې لپاره په موخه‌مند ډول چمتو شي. د هغه تدریسي تګلاره پر عملي زده‌کړه، منظم تمرین، اغېزمنې اړیکې او د زده‌کوونکو پر پرمختګ ټینګار کوي.",
+          "ضیا د تدریس ترڅنګ څېړونکی هم دی او د ښځو د اقتصادي پیاوړتیا، متشبثیت، زده‌کړې او ټولنیزې پراختیا په برخو کې د څو علمي مقالو لیکوال دی. هغه اوس د افغانستان امریکايي پوهنتون (AUAF) د لیسانس د وروستي کال محصل دی او د سوداګرۍ ادارې په برخه کې د مدیریت په څانګه کې تخصص او د عامه ادارې په برخه کې فرعي زده‌کړې کوي."
+        ],
+        "fullProfile": [
+          "محمد ضیا جبران (عارفي) په TOEFL House کې د انګلیسي ژبې او تافل ازموینې د چمتووالي استاد دی. هغه د انګلیسي ژبې له تدریس سره مینه لري او هڅه کوي له زده‌کوونکو سره مرسته وکړي چې خپلې ژبنۍ وړتیاوې پیاوړې کړي، پر ځان باور پیدا کړي او د زده‌کړو لپاره له شته فرصتونو څخه ګټه واخلي. هغه له بېلابېلو مخینو څخه له زده‌کوونکو سره کار کوي، څو د لوستلو، اورېدلو، خبرو کولو او لیکلو مهارتونه پیاوړي کړي او په ځانګړي ډول د ژبې د عملي زده‌کړې او تافل ازموینې د چمتووالي په برخه کې ورسره مرسته وکړي.",
+          "د هغه تدریسي تګلاره پر منظمې زده‌کړې، هدفمند تمرین او اغېزمنې اړیکې ولاړه ده. هغه باور لري چې د ژبې زده‌کړه یوازې د لغتونو او ګرامر تر حفظ کولو محدوده نه ده؛ بلکې د نظرونو روښانه بیان، انتقادي فکر او په علمي چاپېریال او ورځني ژوند کې په ډاډه توګه د اړیکو ټینګول هم رانغاړي.",
+          "ضیا د تدریس ترڅنګ په علمي څېړنو کې هم بوخت دی او د څو علمي مقالو لیکوال دی. د هغه د څېړنې مهمې برخې د ښځو اقتصادي پیاوړتیا، متشبثیت، زده‌کړه او ټولنیزه پراختیا دي.",
+          "هغه اوس د افغانستان امریکايي پوهنتون (AUAF) د لیسانس د وروستي کال محصل دی او د سوداګرۍ ادارې په برخه کې د مدیریت په څانګه کې تخصص او د عامه ادارې په برخه کې فرعي زده‌کړې کوي.",
+          "ضیا ژمن دی چې له زده‌کوونکو سره مرسته وکړي څو خپلواک زده‌کوونکي او پر ځان باوري اړیکه‌نیونکي شي. هغه له زده‌کوونکو سره د علمي لیکلو د مهارتونو په پیاوړتیا، د تافل د وړتیاوو په پراختیا او د انګلیسي ژبې د زده‌کړې په بهیر کې د هغوی د پرمختګ په لیدلو خوښي احساسوي."
+        ],
+        "cta": {
+          "courses": "د تافل دورې وګورئ",
+          "consultation": "مشوره ونیسئ",
+          "contact": "له ضیا سره اړیکه ونیسئ"
+        }
+      }
+    }
+  }
+]

@@ -230,7 +230,7 @@ function v2Header(c,locale,suffix=""){
  const nav=[[prefix+"programs/",c.navPrograms],[prefix+"faculty/",facultyLabel],[prefix+"students/",{en:"Students",fa:"شاگردان",ps:"زده‌کوونکي"}[locale]],[prefix+"guides/",{en:"Articles & guides",fa:"مقالات و رهنماها",ps:"مقالې او لارښودونه"}[locale]],[prefix+"about/",{en:"About us",fa:"دربارۀ ما",ps:"زموږ په اړه"}[locale]],[anchorBase+"#contact",c.navContact]];
  const links=nav.map(([href,label],index)=>{
   const exact=Boolean(suffix)&&href===prefix+suffix;
-  const section=!exact&&Boolean(suffix)&&((href===prefix+"guides/"&&suffix.startsWith("guides/"))||(href===prefix+"programs/"&&suffix.startsWith("courses/")));
+  const section=!exact&&Boolean(suffix)&&((href===prefix+"guides/"&&suffix.startsWith("guides/"))||(href===prefix+"programs/"&&suffix.startsWith("courses/"))||(href===prefix+"faculty/"&&suffix.startsWith("faculty/")));
   const overview='<a href="'+href+'"'+(exact?' aria-current="page"':section?' class="nav-section-active"':'')+'>'+v2T(label)+'</a>';
   if(index!==0&&index!==3)return overview;
   const topics={en:["Getting started","Language skills","Academic English & TOEFL","Work & daily life","Textbooks"],fa:["شروع یادگیری","مهارت‌های زبان","انگلیسی اکادمیک و تافل","کار و زندگی روزمره","کتاب‌های درسی"],ps:["د زده‌کړې پیل","د ژبې مهارتونه","اکاډمیکه انګلیسي او TOEFL","کار او ورځنی ژوند","درسي کتابونه"]}[locale];
@@ -792,18 +792,57 @@ const V2_TEACHING_TEAM={
 };
 // Only owner-approved public records are compiled from content/faculty.json.
 const V2_FACULTY_PROFILES=[];
+function v2BidiText(text,locale,max=2500){
+ const value=String(text??"").slice(0,max);
+ if(locale==="en")return v2T(value,max);
+ return value.split(/(TOEFL House|TOEFL|AUAF)/g).map((part,i)=>i%2?'<bdi lang="en" dir="ltr">'+v2T(part,max)+'</bdi>':v2T(part,max)).join("");
+}
+function v2FacultyAvatar(size=96){
+ return '<span class="faculty-avatar" aria-hidden="true"><svg viewBox="0 0 64 64" width="'+size+'" height="'+size+'" fill="none" focusable="false"><rect width="64" height="64" rx="16" fill="#f4f2f1"/><circle cx="32" cy="24" r="11" fill="#d0cacc"/><path d="M14 54c2-10 9.5-15 18-15s16 5 18 15" fill="#d0cacc"/></svg></span>';
+}
 function v2FacultyDirectory(locale){
  const groups=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"];
  const labels={en:"Our instructors",fa:"استادان ما",ps:"زموږ استادان"}[locale];
+ const readLabel={en:"View full profile",fa:"مشاهدهٔ پروفایل کامل",ps:"بشپړ پروفایل وګورئ"}[locale];
+ const prefix=v2Prefix(locale);
  const sections=groups.map((id,i)=>{
   const people=V2_FACULTY_PROFILES.filter(p=>p.program===id);
   if(!people.length)return "";
-  return '<section class="faculty-group"><h3>'+v2T(V2_COPY[locale].courseNames[i])+'</h3><div class="faculty-directory">'+people.map(p=>{
-   const info=p.locales[locale];
-   return '<article class="faculty-profile"><h4>'+v2T(info.name)+'</h4><p class="faculty-role">'+v2T(info.role)+'</p>'+(info.bio?'<p>'+v2T(info.bio)+'</p>':"")+'</article>';
+  const gridClass=people.length===1?"faculty-directory faculty-directory-single":"faculty-directory";
+  return '<section class="faculty-group"><h3>'+v2T(V2_COPY[locale].courseNames[i])+'</h3><div class="'+gridClass+'">'+people.map(p=>{
+   const info=p.locales[locale],href=prefix+"faculty/"+p.id+"/",inst=p.institution||"TOEFL House";
+   const bioHtml=(info.shortBio||[]).map(para=>'<p class="faculty-summary">'+v2BidiText(para,locale,1500)+'</p>').join("");
+   return '<article class="faculty-profile"><div class="faculty-card-head">'+v2FacultyAvatar(56)+'<div class="faculty-card-meta"><h4><a href="'+href+'">'+v2BidiText(info.name,locale,160)+'</a></h4><p class="faculty-role">'+v2BidiText(info.role,locale,200)+'</p><p class="faculty-institution"><bdi lang="en" dir="ltr">'+v2T(inst,100)+'</bdi></p></div></div>'+bioHtml+'<p class="faculty-card-link"><a class="text-link" href="'+href+'" aria-label="'+v2T(readLabel+" — "+info.name,260)+'">'+v2T(readLabel)+' <span aria-hidden="true">↗</span></a></p></article>';
   }).join("")+'</div></section>';
  }).join("");
  return sections?'<section id="faculty-directory" class="faculty-directory-section" aria-labelledby="faculty-directory-title"><h2 id="faculty-directory-title">'+v2T(labels)+'</h2>'+sections+'</section>':"";
+}
+async function v2FacultyProfile(request,env,locale,id){
+ if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
+ await v2LoadCopy();
+ const person=V2_FACULTY_PROFILES.find(x=>x.id===id);
+ if(!person)return null;
+ const info=person.locales[locale],site=V2_COPY[locale],p=v2Prefix(locale),inst=person.institution||"TOEFL House";
+ const route=p+"faculty/"+person.id+"/",url=V2_ORIGIN+route;
+ const facultyLabel={en:"Faculty",fa:"استادان",ps:"استادان"}[locale];
+ const ctaFallback={en:{courses:"View TOEFL Courses",consultation:"Book a Consultation",contact:"Contact TOEFL House"},fa:{courses:"مشاهدهٔ دوره‌های تافل",consultation:"رزرو مشاوره",contact:"تماس با TOEFL House"},ps:{courses:"د تافل دورې وګورئ",consultation:"مشوره ونیسئ",contact:"له TOEFL House سره اړیکه ونیسئ"}}[locale];
+ const cta=info.cta||ctaFallback;
+ const navLabel={en:"Profile actions",fa:"اقدامات پروفایل",ps:"د پروفایل کړنې"}[locale];
+ const backLabel={en:"All instructors",fa:"بازگشت به فهرست استادان",ps:"د استادانو لړلیک ته بېرته لاړ شئ"}[locale];
+ const title=info.name+" — "+info.role+" | "+inst;
+ const shortBioText=(info.shortBio||[]).join(" ").replace(/\s+/g," ").trim();
+ const desc=info.metaDescription||shortBioText.slice(0,159);
+ const cms=await v2Cms(env).catch(()=>null);
+ const profilePage={"@context":"https://schema.org","@type":"ProfilePage","@id":url+"#webpage","url":url,"name":title,"description":desc,"inLanguage":site.lang,"isPartOf":{"@id":V2_ORIGIN+"/#website"},"about":{"@id":V2_ORG_ID},"mainEntity":{"@id":url+"#person"}};
+ const personSchema={"@context":"https://schema.org","@type":"Person","@id":url+"#person","name":info.name,"jobTitle":info.role,"description":shortBioText,"url":url,"mainEntityOfPage":{"@id":url+"#webpage"},"worksFor":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":inst,"url":V2_ORIGIN+"/"},...(person.affiliation?{"affiliation":{"@type":person.affiliation.type,"name":person.affiliation.name}}:{}),...(person.knowsAbout?.length?{"knowsAbout":person.knowsAbout}:{})};
+ const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":facultyLabel,"item":V2_ORIGIN+p+"faculty/"},{"@type":"ListItem","position":3,"name":info.name,"item":url}]};
+ const head=v2SubpageHead(locale,route,title,desc,[profilePage,personSchema,breadcrumbs]);
+ const crumb='<nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><a href="'+p+'faculty/">'+v2T(facultyLabel)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2BidiText(info.name,locale,160)+'</span></nav>';
+ const hero='<section class="guide-hero faculty-hero"><div class="shell">'+crumb+'<div class="faculty-hero-grid">'+v2FacultyAvatar(96)+'<div class="faculty-hero-copy"><p class="eyebrow"><bdi lang="en" dir="ltr">'+v2T(inst,100)+'</bdi></p><h1>'+v2BidiText(info.name,locale,160)+'</h1><p class="faculty-hero-role">'+v2BidiText(info.role,locale,200)+'</p></div></div></div></section>';
+ const paragraphs=(info.fullProfile||[]).map(para=>'<p>'+v2BidiText(para,locale,2000)+'</p>').join("");
+ const actions='<section class="faculty-cta" aria-label="'+v2T(navLabel)+'"><div class="faculty-cta-actions"><a class="button button-primary button-xl" href="'+p+'courses/toefl-preparation/">'+v2T(cta.courses,120)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="'+v2AdmissionHref(locale,person.program)+'">'+v2T(cta.consultation,120)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#contact">'+v2T(cta.contact,120)+'</a></div></section>';
+ const back='<p class="faculty-back"><a class="text-link" href="'+p+'faculty/"><span aria-hidden="true">'+(locale==="en"?"←":"→")+'</span> '+v2T(backLabel)+'</a></p>';
+ return v2SubpageResponse(request,head+'<main id="main" class="editorial-guides faculty-profile-page">'+hero+'<section class="guide-body faculty-body"><div class="shell"><div class="faculty-article-wrap"><article class="growth-article faculty-bio">'+paragraphs+'</article>'+actions+back+'</div></div></section></main>'+v2Footer(site,locale,cms,false,person.program)+'</body></html>',locale);
 }
 async function v2TeachingTeam(locale,hub=false){
  const c=(await v2LoadTeachingTeam())[locale],prefix=v2Prefix(locale);

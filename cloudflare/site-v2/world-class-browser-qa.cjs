@@ -362,6 +362,7 @@
       ["/fa/guides/got-it-series/", 200],
       ["/ps/guides/academic-reading-writing/", 200],
       ["/faculty/", 200],["/fa/faculty/", 200],["/ps/faculty/", 200],
+      ["/faculty/mohammad-zia-jubran-arifi/", 200],["/fa/faculty/mohammad-zia-jubran-arifi/", 200],["/ps/faculty/mohammad-zia-jubran-arifi/", 200],
       ["/students/", 200],["/fa/students/", 200],["/ps/students/", 200],
       ["/missing-page-check-404/", 404]
     ]) {
