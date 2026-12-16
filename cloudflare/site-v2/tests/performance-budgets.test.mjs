@@ -145,6 +145,16 @@ describe("Performance budgets and regression gates", () => {
     assert.ok(dirty.failures.some((f) => f.category === "unexpected-artifact" && f.file === "/assets/unexpected-bundle.js"));
     assert.ok(dirty.failures.some((f) => f.category === "upstream-asset" && f.file === "/assets/aistudio/campus-640_c222a08a.webp"));
     assert.ok(dirty.failures.some((f) => f.route === "/" && f.category === "images" && f.metric === "upstreamRawBytes"));
+
+    const oversizedTotal = await evaluatePerformanceBudgets({
+      routesOverride: ["/"],
+      stageReportOverride: {
+        workerBytes: 383527,
+        stagedAssets: baseAssets.map((a, i) => (i === 0 ? { ...a, bytes: 3250000 } : a))
+      }
+    });
+    assert.equal(oversizedTotal.ok, false);
+    assert.ok(oversizedTotal.failures.some((f) => f.category === "deployment-artifact" && f.metric === "totalDeploymentBytes"));
   });
 
   it("enforces third-party allowlist, Worker ceiling, editorial.css, and RTL font preload independently", async () => {
