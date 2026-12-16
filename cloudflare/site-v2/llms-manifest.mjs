@@ -23,6 +23,7 @@ function v2LlmsManifest(full=false){
   "- Admissions & WhatsApp: +93 794 357 509 (`https://wa.me/93794357509`)",
   "- Reception Desk Phone: +93 745 651 844",
   "- Additional Phone: +93 747 994 244",
+  "- Official Email: Info@toeflhouse.com",
   "- Operating Days: Saturday through Thursday (Friday closed; confirm exact shift availability with admissions)",
   "- Campus Class Format: Separate in-person shifts for men and women (70-minute daily sessions, 6 days/week)",
   "- Online Class Format: Live 1-to-1 individual classes worldwide via Google Meet (arranged across international time zones)",
