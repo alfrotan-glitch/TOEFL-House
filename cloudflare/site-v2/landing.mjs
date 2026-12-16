@@ -389,7 +389,7 @@ function v2Faq(c,content,locale){
  const entries=v2FaqEntries(c,content,locale);
  return '<section class="faq-section section" id="faq"><div class="shell faq-layout"><div class="faq-aside"><p class="eyebrow">'+v2T(c.faqLabel)+'</p><h2>'+v2T(c.faqTitle)+'</h2><p>'+v2T(c.faqLead)+'</p><a class="text-link" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.faqMore)+' <span aria-hidden="true">↗</span></a></div><div class="faq-list">'+entries.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2Short(q,160)+'<span class="faq-plus" aria-hidden="true"></span></summary><p>' +v2T(v2CleanFaqAnswer(a),680)+'</p></details>').join("")+'</div></div></section>';
 }
-const V2_SOCIAL=Object.freeze({facebook:"https://www.facebook.com/thetoeflhouse",instagram:"https://www.instagram.com/the_toefl_house_/"});
+const V2_SOCIAL=Object.freeze({facebook:"https://www.facebook.com/thetoeflhouse",instagram:"https://www.instagram.com/toeflhouse/"});
 function v2Footer(c,locale,content,inAdmissions=false,programId){
  const prefix=v2Prefix(locale);
  const contact=locale==="ps"?content?.pashto?.contact:content?.main?.locales?.[locale]?.contact;
