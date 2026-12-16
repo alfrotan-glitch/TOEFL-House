@@ -46,6 +46,7 @@ jobs:
           node --check cloudflare/site-v2/release-pages-production.mjs
           node --check cloudflare/site-v2/world-class-browser-qa.cjs
           node --check cloudflare/site-v2/isolated-preview-lighthouse.mjs
+          node --check cloudflare/site-v2/performance-budget-check.mjs
       - name: Verify CMS, multilingual pages, conversion tracking and fallback
         run: |
           node --test cloudflare/site-v2/tests/*.test.mjs
@@ -64,18 +65,23 @@ jobs:
         run: |
           npm install --prefix /tmp/toefl-accessibility --no-save playwright-core@1.56.0 axe-core@4.10.3 --silent
           TOEFL_QA_BASE=https://restore-public-site-20261122.toeflhouse.pages.dev node cloudflare/site-v2/accessibility-audit.cjs
-      - name: Enforce Cloudflare server-rendered Worker size budget
+      - name: Enforce Cloudflare Worker, legacy raw-byte, and route-aware performance budgets
         run: |
-          # Guide layouts, localization and CMS content are server-rendered; visitors download only compressed CSS/JS.
-          # The Worker embeds reviewed EN/FA/PS editorial copy, course detail modules and learning guides.
-          # Keep a 400 KB source budget; client downloads remain the separately versioned CSS/JS below.
+          # Guide layouts, localization and CMS content are server-rendered; visitors never download dist/_worker.js.
+          # Legacy hard raw-byte guards (preserved intact; site.css excludes editorial.css).
           test $(wc -c < cloudflare/pages-edge/worker.mjs) -lt 25000
           test $(wc -c < cloudflare/site-v2/dist/_worker.js) -lt 400000
-          # Readable source includes goal-based navigation and is compacted before delivery.
-          # CI checkout measures 74,206 bytes; the deployed minified CSS is 73,147 bytes.
-          # Keep a 75 KB source ceiling and preserve the 400 KB Worker / 10 KB JS ceilings.
           test $(wc -c < cloudflare/site-v2/site.css) -lt 75000
           test $(wc -c < cloudflare/site-v2/site.js) -lt 10000
+          # Route-aware performance budget gate across all canonical routes (raw, gzip-9, Brotli-11, cache & preload discipline).
+          node cloudflare/site-v2/performance-budget-check.mjs --out cloudflare/site-v2/dist/performance-budget-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toefl-v2-performance-budget-report
+          path: cloudflare/site-v2/dist/performance-budget-report.json
+          retention-days: 14
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: toefl-v2-release-worker
@@ -152,7 +158,7 @@ jobs:
           run_gate "WCAG 2.1 A/AA Axe Audit" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/accessibility-audit.cjs
           run_gate "Dari & Pashto Typography Browser QA" env TH_DARI_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/dari-typography-browser.cjs
           run_gate "World-Class Browser & Interactive Study Tools E2E" env TOEFL_QA_BASE=http://127.0.0.1:8788 node cloudflare/site-v2/world-class-browser-qa.cjs
-          run_gate "Lighthouse 13.6.0 Mobile Baseline vs Candidate" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_BASELINE_BASE=http://127.0.0.1:8789 node cloudflare/site-v2/isolated-preview-lighthouse.mjs
+          run_gate "Lighthouse 13.6.0 Mobile & Desktop Baseline vs Candidate" env TOEFL_QA_BASE=http://127.0.0.1:8788 TOEFL_BASELINE_BASE=http://127.0.0.1:8789 node cloudflare/site-v2/isolated-preview-lighthouse.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -185,6 +191,15 @@ jobs:
             exit 1
           fi
           cat /tmp/direct-upload.out
+          # Verify staged Direct Upload artifact membership, total size, and upstream eager hero image budget.
+          node cloudflare/site-v2/performance-budget-check.mjs --stage-report cloudflare/site-v2/dist/pages-direct-upload-report.json --out cloudflare/site-v2/dist/performance-budget-staged-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toefl-v2-performance-budget-staged-report
+          path: cloudflare/site-v2/dist/performance-budget-staged-report.json
+          retention-days: 14
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: toefl-v2-direct-upload-bundle

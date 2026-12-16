@@ -142,7 +142,7 @@ function staticResponse(request,content,type,revision){
   if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
   return new Response(request.method==="HEAD"?null:content,{status:200,headers:{
     "Content-Type":type,
-    "Cache-Control":revision&&new URL(request.url).searchParams.get("v")===revision?"public, max-age=31536000, immutable":"public, max-age=3600, immutable",
+    "Cache-Control":revision&&new URL(request.url).searchParams.get("v")===revision?"public, max-age=31536000, immutable":"public, max-age=3600",
     "X-Content-Type-Options":"nosniff",
     "Cross-Origin-Resource-Policy":"same-origin",
     "X-Robots-Tag":"noindex, nofollow, noarchive"
@@ -155,7 +155,7 @@ function thHarden(request,response){
  let path;
  try{path=decodeURIComponent(url.pathname).toLowerCase().replace(/\/+/g,"/").replace(/^\/(?:en|fa|ps)(?=\/|$)/,"")||"/"}catch{path="/api"}
  const sensitive=/^\/(?:api|admin|cms|owner|login|logout|register|registration|admissions|placement-test|account|dashboard|students?|tools|media)(?:\/|$)/.test(path);
- const versioned=/^\/__th\/v2\/(?:site\.css|site\.js|editorial\.css|mini-practice\.js|study-tools\.js|brand\.webp)$/.test(path)&&/^\?v=[a-zA-Z0-9_-]{1,64}$/.test(url.search);
+ const versioned=/^\/__th\/(?:v2\/(?:site\.css|site\.js|editorial\.css|mini-practice\.js|study-tools\.js|brand\.webp)|engagement-v1\.js)$/.test(path)&&/^\?v=[a-zA-Z0-9_-]{1,64}$/.test(url.search);
  const publicCampus=CAMPUS_PUBLIC_PATHS.has(url.pathname)&&response.status===200&&/^image\/webp\b/i.test(h.get("Content-Type")||"");
  if(!h.has("X-Content-Type-Options"))h.set("X-Content-Type-Options","nosniff");
  if(!h.has("Referrer-Policy"))h.set("Referrer-Policy","strict-origin-when-cross-origin");

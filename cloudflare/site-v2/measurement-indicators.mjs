@@ -173,21 +173,33 @@ async function measureTechnicalDiscoverability(baseUrl) {
     indicators.push({ id: "tech.server-rendering", name: "Server-rendered HTML", status: "untested", reason: String(e.message || e) });
   }
 
-  // 1f. Performance budgets — measure real file sizes from the checkout.
-  // Actual Lighthouse field/lab data runs in CI with a real browser.
+  // 1f. Performance budgets — measure real file sizes from the checkout using
+  // performance-budgets.json as the single source of truth (distinguishing the
+  // server-side compiled Worker from browser-downloaded CSS/JS/font payloads).
   try {
-    const { statSync } = await import("node:fs");
+    const { readFileSync, statSync } = await import("node:fs");
     const { join: joinPath } = await import("node:path");
+    const { brotliCompressSync, constants: zc, gzipSync } = await import("node:zlib");
     const size = rel => statSync(joinPath(here, rel)).size;
+    const budgetDoc = JSON.parse(readFileSync(joinPath(here, "performance-budgets.json"), "utf8"));
     const workerBytes = size("../pages-edge/worker.mjs");
-    const compiledBytes = size("dist/_worker.js");
+    const compiledBuf = readFileSync(joinPath(here, "dist/_worker.js"));
+    const compiledBytes = compiledBuf.byteLength;
     const cssBytes = size("site.css");
+    const editorialCssBytes = size("editorial.css");
     const jsBytes = size("site.js");
-    const budgets = { workerSourceBudget: 25000, compiledWorkerBudget: 400000, cssBudget: 75000, jsBudget: 10000 };
+    const budgets = {
+      workerSourceBudget: budgetDoc.legacyGuards.edgeWorkerSource.maxBytesExclusive,
+      compiledWorkerBudget: budgetDoc.legacyGuards.compiledWorkerRaw.maxBytesExclusive,
+      cssBudget: budgetDoc.legacyGuards.siteCssSource.maxBytesExclusive,
+      editorialCssBudget: budgetDoc.globalAssets.editorialCssSource.max.raw,
+      jsBudget: budgetDoc.legacyGuards.siteJsSource.maxBytesExclusive
+    };
     const within = {
       workerSource: workerBytes < budgets.workerSourceBudget,
       compiledWorker: compiledBytes < budgets.compiledWorkerBudget,
       css: cssBytes < budgets.cssBudget,
+      editorialCss: editorialCssBytes <= budgets.editorialCssBudget,
       js: jsBytes < budgets.jsBudget
     };
     indicators.push({
@@ -197,12 +209,18 @@ async function measureTechnicalDiscoverability(baseUrl) {
       value: {
         workerSourceBytes: workerBytes,
         compiledWorkerBytes: compiledBytes,
+        compiledWorkerGzip9Bytes: gzipSync(compiledBuf, { level: 9 }).byteLength,
+        compiledWorkerBrotli11Bytes: brotliCompressSync(compiledBuf, { params: { [zc.BROTLI_PARAM_QUALITY]: 11 } }).byteLength,
+        compiledWorkerTransferredToVisitor: false,
         cssBytes,
+        editorialCssBytes,
         jsBytes,
         budgets,
         withinBudget: within,
         allWithinBudget: Object.values(within).every(Boolean),
-        note: "Live file sizes from this checkout. Lighthouse lab scores are measured separately in CI with a real browser."
+        budgetConfig: "cloudflare/site-v2/performance-budgets.json",
+        fieldDataStatus: budgetDoc.coreWebVitals.fieldTargetsP75.status,
+        note: "Live file sizes from this checkout; run performance-budget-check.mjs for all 93 route-aware budgets. Lab Lighthouse scores run in CI; no real-user CrUX/RUM field dataset is stored in-repo."
       }
     });
   } catch (e) {

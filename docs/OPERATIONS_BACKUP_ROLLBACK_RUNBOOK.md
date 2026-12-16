@@ -17,7 +17,9 @@ Before any Cloudflare Pages production deployment to `https://toeflhouse.com/`:
    test $(wc -c < cloudflare/site-v2/dist/_worker.js) -lt 400000
    test $(wc -c < cloudflare/site-v2/site.css) -lt 75000
    test $(wc -c < cloudflare/site-v2/site.js) -lt 10000
+   node cloudflare/site-v2/performance-budget-check.mjs
    ```
+   See [`docs/PERFORMANCE_BUDGETS.md`](./PERFORMANCE_BUDGETS.md) for what the `400 KB` server-side Worker guard measures versus visitor browser transfer, the 24 route-aware budgets, and how to handle CI budget failures.
 2. **Run Complete Unit & Edge Security Suites (`146` offline tests):**
    ```bash
    node --test cloudflare/site-v2/tests/admissions-whatsapp-destination.test.mjs \
