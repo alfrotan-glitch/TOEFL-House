@@ -6,8 +6,19 @@ on:
       - main
     paths:
       - "cloudflare/pages-edge/browser-acceptance.cjs"
+      - "cloudflare/pages-edge/tests/browser-acceptance.test.mjs"
+      - ".github/workflows/pages-browser-acceptance.yml"
+  pull_request:
+    paths:
+      - "cloudflare/pages-edge/browser-acceptance.cjs"
+      - "cloudflare/pages-edge/tests/browser-acceptance.test.mjs"
       - ".github/workflows/pages-browser-acceptance.yml"
   workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Optional preview base URL (leave empty to verify https://toeflhouse.com)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -21,6 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Run URL and target-isolation unit tests
+        run: node --test cloudflare/pages-edge/tests/browser-acceptance.test.mjs
       - name: Install isolated browser test runtime
         run: |
           mkdir -p /tmp/toefl-browser
@@ -29,7 +42,32 @@ jobs:
         run: |
           which google-chrome || which chromium || which chromium-browser
       - name: Test 3 languages, CTA event dispatch and privacy (without writing real leads)
-        run: node cloudflare/pages-edge/browser-acceptance.cjs
+        env:
+          INPUT_BASE_URL: ${{ github.event.inputs.base_url }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node cloudflare/site-v2/build.mjs
+            PORT=8788 node cloudflare/site-v2/preview-server.mjs > /tmp/browser-acc-preview.log 2>&1 &
+            SRV_PID=$!
+            trap "kill $SRV_PID 2>/dev/null || true" EXIT
+            ready=0
+            for i in $(seq 1 40); do
+              if curl -fsS "http://127.0.0.1:8788/__th/health" >/dev/null 2>&1; then
+                ready=1
+                break
+              fi
+              sleep 0.5
+            done
+            if [ "$ready" -ne 1 ]; then
+              cat /tmp/browser-acc-preview.log >&2 || true
+              exit 1
+            fi
+            TOEFL_BASE=http://127.0.0.1:8788 TOEFL_EXPECT_PREVIEW=1 node cloudflare/pages-edge/browser-acceptance.cjs
+          elif [ -n "$INPUT_BASE_URL" ]; then
+            TOEFL_BASE="$INPUT_BASE_URL" node cloudflare/pages-edge/browser-acceptance.cjs
+          else
+            node cloudflare/pages-edge/browser-acceptance.cjs
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
