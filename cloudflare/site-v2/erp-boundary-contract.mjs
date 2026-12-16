@@ -19,7 +19,7 @@
 
 export const ERP_INTEGRATION_STATUS = Object.freeze({
   version: "v1-frappe-draft",
-  publicWebsiteSystem: "Project A — The TOEFL House Public Website (Cloudflare Pages / Workers / D1 CMS)",
+  publicWebsiteSystem: "Project A — TOEFL House Public Website (Cloudflare Pages / Workers / D1 CMS)",
   institutionalErpSystem: "Project B — Independent Institutional ERP (Frappe Framework / ERPNext)",
   erpRepositoryCoupling: "none",
   persistenceInPublicWebsite: "forbidden",

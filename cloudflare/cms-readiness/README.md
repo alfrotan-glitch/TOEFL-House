@@ -1,4 +1,4 @@
-# The TOEFL House — CMS Readiness, Security & Recovery Runbook
+# TOEFL House — CMS Readiness, Security & Recovery Runbook
 
 **Scope:** live `the-toefl-house.pages.dev`, production Cloudflare Pages + D1 CMS.  
 **Operating rule:** preserve live data, independent rollback and owner-controlled authentication. This repository is public: **never commit passwords, TOTP seeds, session cookies, invitation tokens, staff details, draft content, complete D1 exports or private backups.**

@@ -46,7 +46,7 @@ for(const [route,lang,dir] of [["/","en","ltr"],["/fa/","fa-AF","rtl"],["/ps/","
   assert.match(html,/<script type="application\/ld\+json">/);
   assert.doesNotMatch(html,/500 Internal Server Error/);
   assert.doesNotMatch(html,/the-toefl-house\\.pages\\.dev/);
-  assert.doesNotMatch(html,/Figures reported by The TOEFL House|آمار منتشرشده توسط تافل هوس|د خانه موفقیت خپاره کړي شمېرې|The course itself is not free|01:01/,"No editorial/design leftovers in public content");
+  assert.doesNotMatch(html,/Figures reported by TOEFL House|آمار منتشرشده توسط تافل هوس|د خانه موفقیت خپاره کړي شمېرې|The course itself is not free|01:01/,"No editorial/design leftovers in public content");
  });
 }
 test("Preview home is noindex but visible",async()=>{
@@ -355,7 +355,7 @@ test("Public course and admissions pages remove legacy branding and internal-ver
   assert.equal(response.status,200,path);
   const html=await response.text();
   assert.doesNotMatch(html,/خانه موفقیت|View original student form|فورم قبلی|پخوانی فورم/,path);
-  assert.match(html,/THE TOEFL HOUSE/,path);
+  assert.match(html,/TOEFL HOUSE/,path);
  }
  assert.ok(updated.locales.fa.programs[0].details.includes("خانه موفقیت"),"Original CMS remains unchanged");
 });
@@ -600,7 +600,7 @@ test("Public pages expose canonical branded social previews in EN, Dari and Pash
    assert.equal(res.status,200,path);
    const html=await res.text();
    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'),path+" needs large preview card");
-   assert.ok(html.includes('<meta property="og:site_name" content="The TOEFL House">'),path+" missing brand metadata");
+   assert.ok(html.includes('<meta property="og:site_name" content="TOEFL House">'),path+" missing brand metadata");
    assert.match(html,/<meta property="og:image:alt" content="[^"]+">/);
    assert.ok(html.includes('<meta property="og:url" content="'+source+'">'),path+" missing canonical share URL");
   }
@@ -807,11 +807,11 @@ test("Home publishes six genuine localized courses in valid search structured da
   assert.equal(org.telephone,"+93794357509");
   assert.deepEqual(org.contactPoint.map(x=>x.telephone),["+93794357509","+93745651844","+93747994244"]);
   assert.ok(org.sameAs.includes(maps));
-  assert.deepEqual(org.alternateName,["TOEFL House","تافل هوس","تافل هاوس"]);
+  assert.deepEqual(org.alternateName,["The TOEFL House","تافل هوس","تافل هاوس"]); // legacy name kept as alternateName after 2026-12-16 rename to TOEFL House
   assert.ok(org.sameAs.includes("https://www.facebook.com/thetoeflhouse"));
   const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,"localized footer missing");
-  for(const href of ["https://www.facebook.com/thetoeflhouse","https://www.instagram.com/the_toefl_house_/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
+  for(const href of ["https://www.facebook.com/thetoeflhouse","https://www.instagram.com/toeflhouse/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
   assert.ok(footer.includes('<bdi dir="ltr">0794 357 509</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0745 651 844</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0747 994 244</bdi>'));
@@ -829,7 +829,7 @@ test("Home publishes six genuine localized courses in valid search structured da
    assert.equal(row.item.url,url);
    assert.ok(row.item.name.length>=3);
    assert.ok(row.item.description.length>=10);
-   assert.equal(row.item.provider.name,"The TOEFL House");
+   assert.equal(row.item.provider.name,"TOEFL House");
    assert.equal(row.item.provider["@id"],id);
   }
   assert.equal(list.itemListElement.some(x=>x.url.includes("online-individual-zoom")),false,"online is a format not a seventh course");
@@ -857,7 +857,7 @@ test("Admissions displays the actual verified fee and never invents TOEFL tuitio
 
 test("Course cards use concise localized headings, whole-card native hit areas, and descriptive campus images",async()=>{
  const expected=[
-  ["/","en_US","Exterior of The TOEFL House campus in Dasht-e-Barchi, Kabul","Special Speaking"],
+  ["/","en_US","Exterior of TOEFL House campus in Dasht-e-Barchi, Kabul","Special Speaking"],
   ["/fa/","fa_AF","نمای ساختمان تافل هوس در دشت برچی، کابل","مکالمهٔ ویژه"],
   ["/ps/","ps_AF","د کابل په دشت برچي کې د تافل هوس د ودانۍ بڼه","ځانګړې خبرې"]
  ];
@@ -1343,7 +1343,7 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
 
 
 test("Academic identity is integrated into the existing hero and why-us sections; online mission is consolidated",async()=>{
- for(const [root,title,accent,why] of [["/","The TOEFL House —","Where ability begins","Academic English. The heart of our mission."],["/fa/","تافل هاوس؛","آغاز توانایی","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","تافل هوس؛","د وړتیا پیل","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
+ for(const [root,title,accent,why] of [["/","TOEFL House —","Where ability begins","Academic English. The heart of our mission."],["/fa/","تافل هاوس؛","آغاز توانایی","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","تافل هوس؛","د وړتیا پیل","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+root),env());assert.equal(r.status,200);
   const html=await r.text();assert.ok(html.includes("<h1>"+title+" <span>"+accent+"</span></h1>"),root+" brand slogan");assert.ok(html.includes(title+" "+accent+" · "),root+" footer slogan");assert.ok(html.includes(why),root);
   assert.equal((html.match(/id="academic-identity"/g)||[]).length,1,root);
@@ -1417,7 +1417,7 @@ test("Academic heritage links to the dated newspaper advertisement and current E
 
 test("Home search metadata describes local programs and free assessment in each locale",async()=>{
  for(const [root,area,assessment,brand] of [
-  ["/","Dasht-e-Barchi, Kabul","free placement assessment","The TOEFL House"],
+  ["/","Dasht-e-Barchi, Kabul","free placement assessment","TOEFL House"],
   ["/fa/","دشت برچی، کابل","تعیین سطح رایگان","تافل هوس"],
   ["/ps/","دشت برچي، کابل","د سویې د وړیا ارزونې","تافل هوس"]
  ]){
@@ -1958,12 +1958,12 @@ test("Document titles carry the localized brand suffix on every Dari and Pashto 
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
   const html=await r.text(),title=html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title,url);
-  assert.doesNotMatch(title,/\| The TOEFL House/,"English brand suffix leaked into localized title: "+url+" => "+title);
+  assert.doesNotMatch(title,/\| TOEFL House/,"English brand suffix leaked into localized title: "+url+" => "+title);
   assert.doesNotMatch(title,/· Kabul/,"English locale suffix leaked into localized title: "+url+" => "+title);
  }
   const exact={
-   "/programs/":"<title>English programs | The TOEFL House</title>",
-   "/about/":"<title>About The TOEFL House</title>",
+   "/programs/":"<title>English programs | TOEFL House</title>",
+   "/about/":"<title>About TOEFL House</title>",
   "/fa/about/":"<title>دربارۀ تافل هوس</title>",
   "/ps/about/":"<title>د تافل هوس په اړه</title>",
   "/fa/programs/":"<title>برنامه‌های آموزشی | تافل هوس</title>",

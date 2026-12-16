@@ -7,7 +7,7 @@ const V2_ORIGIN=CANONICAL_ORIGIN;
 const V2_ORG_ID=V2_ORIGIN+"/#organization";
 const V2_MAP="https://maps.google.com/maps?cid=13523662540834377854";
 const V2_IMG="/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg";
-const V2_CAMPUS_ALT={en:"Exterior of The TOEFL House campus in Dasht-e-Barchi, Kabul",fa:"نمای ساختمان تافل هوس در دشت برچی، کابل",ps:"د کابل په دشت برچي کې د تافل هوس د ودانۍ بڼه"};
+const V2_CAMPUS_ALT={en:"Exterior of TOEFL House campus in Dasht-e-Barchi, Kabul",fa:"نمای ساختمان تافل هوس در دشت برچی، کابل",ps:"د کابل په دشت برچي کې د تافل هوس د ودانۍ بڼه"};
 const V2_OG_LOCALE={en:"en_US",fa:"fa_AF",ps:"ps_AF"};
 
 // Only one campus image exists; do not advertise fictitious resized variants.
@@ -21,26 +21,26 @@ const V2_OG="/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg";
 const V2_COURSE_IDS=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"];
 const V2_COPY={
  en:{
-  lang:"en",dir:"ltr",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"ENGLISH LANGUAGE EDUCATION · KABUL",
-  navPrograms:"Programs",navGuides:"Learning guides",navWhy:"Why The TOEFL House",navOnline:"Online classes",navFaq:"FAQ",navContact:"Contact",navMenu:"Menu",
+  lang:"en",dir:"ltr",name:"TOEFL HOUSE",localName:"تافل هوس",tag:"ENGLISH LANGUAGE EDUCATION · KABUL",
+  navPrograms:"Programs",navGuides:"Learning guides",navWhy:"Why TOEFL House",navOnline:"Online classes",navFaq:"FAQ",navContact:"Contact",navMenu:"Menu",
   navApply:"Free assessment",badge:"Admissions are open · Placement assessment is free",
-  lead:"The TOEFL House —",leadAccent:"Where ability begins",subtitle:"Academic English is at the heart of our teaching in Dasht-e-Barchi, Kabul. From your first words to university study and TOEFL iBT preparation.",
+  lead:"TOEFL House —",leadAccent:"Where ability begins",subtitle:"Academic English is at the heart of our teaching in Dasht-e-Barchi, Kabul. From your first words to university study and TOEFL iBT preparation.",
   heroCta:"Request a free placement assessment",heroSecondary:"Explore our programs",heroBottom:"In-person classes in Kabul · Private online lessons by arrangement",
-  photoBadge:"Learning together",photoSub:"Dasht-e-Barchi · Kabul",micro:"THE TOEFL HOUSE • EST. 2013",
-  trustTitle:"Learning that opens doors",trustSub:"The TOEFL House community at a glance",
+  photoBadge:"Learning together",photoSub:"Dasht-e-Barchi · Kabul",micro:"TOEFL HOUSE • EST. 2013",
+  trustTitle:"Learning that opens doors",trustSub:"TOEFL House community at a glance",
   courseEyebrow:"EXPLORE OUR PROGRAMS",coursesTitle:"Find the program that",coursesAccent:"fits your goals.",coursesLead:"Explore six classroom programs, including General English (AFN 500/month), Special Speaking, Academic English and TOEFL preparation. Our admissions team can help you choose a level and confirm current class times.",
   courseDetail:"View program",courseDuration:"Duration",scheduleEyebrow:"CLASS SCHEDULE",scheduleTitle:"Seven shifts a day, six days a week.",scheduleLead:"Seventy-minute sessions, Saturday–Thursday. Friday is closed.",scheduleShift:"Shift",scheduleMen:"Men",scheduleWomen:"Women",schedulePopular:"Popular",scheduleFull:"Full",scheduleNote:"Women's morning shifts start 10 minutes later and afternoon shifts 10 minutes earlier than men's.",onlineLabel:"Private online learning",onlineTitle:"Personalized English lessons, wherever you are.",onlineText:"Live, one-to-one Google Meet lessons can be arranged for learners in Kabul or abroad, including Europe and Canada. The curriculum, teacher availability, time zone and fees are confirmed before registration.",onlineCta:"Ask about online classes",
-  whyLabel:"WHY THE TOEFL HOUSE",whyTitle:"Academic English. The heart of our mission.",whyLead:"Established in 2013, The TOEFL House is committed to advancing Academic English in Kabul. Our structured pathway combines internationally recognized learning materials, specialist instruction and preparation for the updated 2026 TOEFL iBT, building the skills for communication, university study and professional life.",
+  whyLabel:"WHY TOEFL HOUSE",whyTitle:"Academic English. The heart of our mission.",whyLead:"Established in 2013, TOEFL House is committed to advancing Academic English in Kabul. Our structured pathway combines internationally recognized learning materials, specialist instruction and preparation for the updated 2026 TOEFL iBT, building the skills for communication, university study and professional life.",
   steps:[["01","Complete pathway from zero to academic English","Five General English stages (Pre-Starter to Prep Three) build the foundation for Special Speaking, four-level EAP and 2026 TOEFL iBT."],["02","Team-taught classes & structured textbooks","Two instructors teach core lessons and Speaking in General English (AFN 500/mo); three instructors teach reading, listening and writing in EAP (AFN 1,000/mo)."],["03","Free placement & guided classroom practice","Begin with a free diagnostic placement check—from zero prior English upward—supported by active pair work and instructor feedback."]],
   toolsLabel:"ADMISSIONS SUPPORT",toolsTitle:"Need help choosing your next step?",toolsText:"Our admissions team can help you choose a suitable English program and arrange your free placement assessment.",toolsCta:"Request guidance",
   faqLabel:"GOOD TO KNOW",faqTitle:"Questions before you enroll?",faqLead:"Essential information about placement, tuition and available classes.",faqMore:"More questions? Message our team",
-  visitLabel:"VISIT US",visitTitle:"Visit The TOEFL House in Kabul.",visitText:"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan.",hours:"Office hours 6:30 AM–5:10 PM, Saturday–Thursday · Friday closed · Confirm class times with admissions",phone:"Call admissions",wa:"WhatsApp admissions",map:"Find our campus",
+  visitLabel:"VISIT US",visitTitle:"Visit TOEFL House in Kabul.",visitText:"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan.",hours:"Office hours 6:30 AM–5:10 PM, Saturday–Thursday · Friday closed · Confirm class times with admissions",phone:"Call admissions",wa:"WhatsApp admissions",map:"Find our campus",
   finalEyebrow:"YOUR NEXT CHAPTER",finalTitle:"Your next step begins with the right level.",finalText:"Request a free placement assessment and ask our admissions team about current programs, fees and class times.",finalCta:"Request your free assessment",
   footerRights:"All rights reserved.",footPrograms:"Programs",footTools:"Student tools",notFoundTitle:"Page not found",notFoundText:"The page you were looking for may have moved, or the address may be incorrect. You can return to the homepage or explore our programs.",notFoundHome:"Back to the homepage",
   statsFallback:[["6,000+","Graduates since 2013"],["500+","TOEFL test-takers guided"],["100+","University admissions worldwide"]],courseNames:["General English","Academic English","TOEFL Preparation","Special Speaking","Professional Writing","Teacher Training"],fallbackFaq:[["Is the placement assessment free, and can I start from zero?","Yes. Complete beginners start in Pre-Starter with no prior English required, and the free placement assessment identifies the right starting stage for everyone else."],["Can I enroll without an email?","Yes. You may contact admissions through WhatsApp or by phone."],["Are online classes available?","Private online classes via Google Meet can be arranged based on teacher availability and time zones."]]
  },
  fa:{
-  lang:"fa-AF",dir:"rtl",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"آموزش تخصصی زبان انگلیسی · کابل",
+  lang:"fa-AF",dir:"rtl",name:"TOEFL HOUSE",localName:"تافل هوس",tag:"آموزش تخصصی زبان انگلیسی · کابل",
   navPrograms:"برنامه‌ها",navGuides:"رهنماهای درسی",navWhy:"چرا تافل هوس؟",navOnline:"صنف‌های آنلاین",navFaq:"پرسش‌ها",navContact:"تماس",navMenu:"فهرست",
   navApply:"تعیین سطح رایگان",badge:"ثبت‌نام جریان دارد · تعیین سطح رایگان",
   lead:"تافل هاوس؛",leadAccent:"آغاز توانایی",subtitle:"انگلیسی اکادمیک، محور آموزش ماست. در دشت برچی کابل، از نخستین واژه‌ها تا مهارت‌های دانشگاهی، مکالمه و آمادگی تافل، هدفمند پیش بروید.",
@@ -59,7 +59,7 @@ const V2_COPY={
   statsFallback:[["۶٬۰۰۰+","فارغ‌التحصیل از سال ۲۰۱۳"],["۵۰۰+","اشتراک‌کننده در تافل"],["۱۰۰+","پذیرش در دانشگاه‌های جهان"]],courseNames:["انگلیسی عمومی","انگلیسی اکادمیک","آمادگی تافل","مکالمهٔ ویژه","نگارش مسلکی","تربیهٔ استاد"],fallbackFaq:[["آیا تعیین سطح رایگان است و می‌توانم از صفر شروع کنم؟","بلی. افراد کاملاً مبتدی بدون پیش‌زمینهٔ قبلی از سطح Pre-Starter آغاز می‌کنند و تعیین سطح رایگان صنف مناسب را برای سایر زبان‌آموزان مشخص می‌سازد."],["آیا بدون ایمیل می‌توانم معلومات بگیرم؟","بلی. از طریق واتساپ یا تماس تلفونی با بخش پذیرش در ارتباط شوید."],["آیا صنف آنلاین دارید؟","صنف‌های آنلاین انفرادی از طریق Google Meet مطابق ظرفیت استاد و منطقهٔ زمانی با هماهنگی برگزار می‌شود."]]
  },
  ps:{
-  lang:"ps-AF",dir:"rtl",name:"THE TOEFL HOUSE",localName:"تافل هوس",tag:"د انګلیسي ژبې مسلکي زده‌کړه · کابل",
+  lang:"ps-AF",dir:"rtl",name:"TOEFL HOUSE",localName:"تافل هوس",tag:"د انګلیسي ژبې مسلکي زده‌کړه · کابل",
   navPrograms:"پروګرامونه",navGuides:"د زده‌کړې لارښود",navWhy:"ولې تافل هوس؟",navOnline:"آنلاین ټولګي",navFaq:"پوښتنې",navContact:"اړیکه",navMenu:"لړلیک",
   navApply:"د سویې وړیا ارزونه",badge:"نوم‌لیکنه روانه ده · د سویې ارزونه وړیا ده",
   lead:"تافل هوس؛",leadAccent:"د وړتیا پیل",subtitle:"اکاډمیکه انګلیسي زموږ د ښوونې محور دی. د کابل په دشت برچي کې له لومړنیو کلمو تر خبرو، پوهنتوني زده‌کړو او TOEFL چمتووالي پورې پرمختګ وکړئ.",
@@ -165,7 +165,7 @@ const V2_SEMESTER={
 function v2SemesterCampaign(locale,semester){
  const p=v2Prefix(locale),c=semester[locale];
  const signup=p+"admissions/?utm_source=website&amp;utm_campaign=qaws_1405_semester";
- return '<section class="semester-section" id="semester-qaws-1405" aria-labelledby="semester-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.eyebrow)+'</p><h2 id="semester-heading" class="semester-title">'+v2T(c.title)+' <span>'+v2T(c.accent)+'</span></h2><p class="semester-lead">'+v2T(c.lead)+'</p><ul class="semester-chips">'+c.chips.map(x=>'<li>'+v2T(x)+'</li>').join("")+'</ul><div class="semester-actions"><a class="button semester-primary" href="'+signup+'">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="#programs">'+v2T(c.secondary)+'</a></div></div><div class="semester-media"><div class="semester-video-frame"><video class="semester-video" controls playsinline preload="none" poster="'+V2_HERO_IMAGE+'" width="720" height="1280" aria-label="'+v2T(c.videoLabel)+'"><source src="'+V2_SEMESTER_VIDEO+'" type="video/mp4">'+v2T(c.videoFallback)+'</video><button class="semester-video-cover" type="button" hidden aria-label="'+v2T(c.playText)+' — '+v2T(c.play)+'"><img src="'+V2_HERO_IMAGE+'" width="640" height="480" loading="lazy" fetchpriority="low" decoding="async" alt=""><span class="semester-cover-shade" aria-hidden="true"></span><span class="semester-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.6c0-.8.9-1.3 1.6-.9L20 11.2c.6.4.6 1.2 0 1.6L9.6 19.3C8.9 19.7 8 19.2 8 18.4V5.6z"/></svg></span><span class="semester-play-caption" aria-hidden="true">'+v2T(c.playText)+'</span></button><span class="semester-filmmark" aria-hidden="true">THE TOEFL HOUSE · 00:36</span></div><p class="semester-video-caption">'+v2T(c.videoCaption)+'</p></div></div><div class="semester-spotlights"><a class="semester-eap-spotlight semester-ge-spotlight" href="'+p+'courses/general-english/"><span class="semester-eap-mark" dir="ltr">GE</span><span class="semester-eap-copy"><small>'+v2T(c.geLabel)+'</small><strong>'+v2T(c.geTeaser)+'</strong><span>'+v2T(c.geDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.geLink)+' <span aria-hidden="true">↗</span></span></a><a class="semester-eap-spotlight" href="'+p+'courses/academic-english/"><span class="semester-eap-mark" dir="ltr">EAP</span><span class="semester-eap-copy"><small>'+v2T(c.eapLabel)+'</small><strong>'+v2T(c.eapTeaser)+'</strong><span>'+v2T(c.eapDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.eapLink)+' <span aria-hidden="true">↗</span></span></a></div></div></section>';
+ return '<section class="semester-section" id="semester-qaws-1405" aria-labelledby="semester-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.eyebrow)+'</p><h2 id="semester-heading" class="semester-title">'+v2T(c.title)+' <span>'+v2T(c.accent)+'</span></h2><p class="semester-lead">'+v2T(c.lead)+'</p><ul class="semester-chips">'+c.chips.map(x=>'<li>'+v2T(x)+'</li>').join("")+'</ul><div class="semester-actions"><a class="button semester-primary" href="'+signup+'">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="#programs">'+v2T(c.secondary)+'</a></div></div><div class="semester-media"><div class="semester-video-frame"><video class="semester-video" controls playsinline preload="none" poster="'+V2_HERO_IMAGE+'" width="720" height="1280" aria-label="'+v2T(c.videoLabel)+'"><source src="'+V2_SEMESTER_VIDEO+'" type="video/mp4">'+v2T(c.videoFallback)+'</video><button class="semester-video-cover" type="button" hidden aria-label="'+v2T(c.playText)+' — '+v2T(c.play)+'"><img src="'+V2_HERO_IMAGE+'" width="640" height="480" loading="lazy" fetchpriority="low" decoding="async" alt=""><span class="semester-cover-shade" aria-hidden="true"></span><span class="semester-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.6c0-.8.9-1.3 1.6-.9L20 11.2c.6.4.6 1.2 0 1.6L9.6 19.3C8.9 19.7 8 19.2 8 18.4V5.6z"/></svg></span><span class="semester-play-caption" aria-hidden="true">'+v2T(c.playText)+'</span></button><span class="semester-filmmark" aria-hidden="true">TOEFL HOUSE · 00:36</span></div><p class="semester-video-caption">'+v2T(c.videoCaption)+'</p></div></div><div class="semester-spotlights"><a class="semester-eap-spotlight semester-ge-spotlight" href="'+p+'courses/general-english/"><span class="semester-eap-mark" dir="ltr">GE</span><span class="semester-eap-copy"><small>'+v2T(c.geLabel)+'</small><strong>'+v2T(c.geTeaser)+'</strong><span>'+v2T(c.geDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.geLink)+' <span aria-hidden="true">↗</span></span></a><a class="semester-eap-spotlight" href="'+p+'courses/academic-english/"><span class="semester-eap-mark" dir="ltr">EAP</span><span class="semester-eap-copy"><small>'+v2T(c.eapLabel)+'</small><strong>'+v2T(c.eapTeaser)+'</strong><span>'+v2T(c.eapDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.eapLink)+' <span aria-hidden="true">↗</span></span></a></div></div></section>';
 }
 // Keep the legacy online program ID and URL stable; normalize only its public editorial fields.
 function v2OnlineProgramCopy(locale){
@@ -239,7 +239,7 @@ function v2Header(c,locale,suffix=""){
  }).join("");
  return '<a class="skip" href="#main">'+(locale==="en"?"Skip to content":locale==="fa"?"رفتن به محتوا":"منځپانګې ته لاړ شئ")+'</a>'
   +'<div class="topline"><div class="shell topline-inner"><span class="top-dots"></span><span>'+v2T(c.badge)+'</span><a class="toplink" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+' <span aria-hidden="true">↗</span></a></div></div>'
-  +'<header class="site-header"><div class="shell header-inner"><a class="brand" href="'+prefix+'" aria-label="'+v2T(c.name)+'"><img src="'+V2_LOGO+'" width="48" height="48" alt="" decoding="async"><span><strong>THE TOEFL HOUSE</strong><small>'+v2T(c.localName)+'</small></span></a>'
+  +'<header class="site-header"><div class="shell header-inner"><a class="brand" href="'+prefix+'" aria-label="'+v2T(c.name)+'"><img src="'+V2_LOGO+'" width="48" height="48" alt="" decoding="async"><span><strong>TOEFL HOUSE</strong><small>'+v2T(c.localName)+'</small></span></a>'
   +'<nav class="main-nav" aria-label="'+v2T(c.navMenu)+'">'+links+'</nav>'
   +'<div class="header-actions"><div class="language-links" role="group" aria-label="'+v2T(locale==="en"?"Choose language":locale==="fa"?"انتخاب زبان":"ژبه وټاکئ")+'">'+l+'</div><a class="button button-primary desktop-apply" href="'+applyHref+'">'+v2T(applyLabel)+' <span aria-hidden="true">↗</span></a></div>'
   +'<a class="mobile-quick-apply" href="'+applyHref+'" aria-label="'+v2T(compactLabel)+' — '+v2T(inAdmissions?applyLabel:c.heroCta)+'">'+v2T(compactLabel)+'</a>'
@@ -389,7 +389,7 @@ function v2Faq(c,content,locale){
  const entries=v2FaqEntries(c,content,locale);
  return '<section class="faq-section section" id="faq"><div class="shell faq-layout"><div class="faq-aside"><p class="eyebrow">'+v2T(c.faqLabel)+'</p><h2>'+v2T(c.faqTitle)+'</h2><p>'+v2T(c.faqLead)+'</p><a class="text-link" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.faqMore)+' <span aria-hidden="true">↗</span></a></div><div class="faq-list">'+entries.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2Short(q,160)+'<span class="faq-plus" aria-hidden="true"></span></summary><p>' +v2T(v2CleanFaqAnswer(a),680)+'</p></details>').join("")+'</div></div></section>';
 }
-const V2_SOCIAL=Object.freeze({facebook:"https://www.facebook.com/thetoeflhouse",instagram:"https://www.instagram.com/the_toefl_house_/"});
+const V2_SOCIAL=Object.freeze({facebook:"https://www.facebook.com/thetoeflhouse",instagram:"https://www.instagram.com/toeflhouse/"});
 function v2Footer(c,locale,content,inAdmissions=false,programId){
  const prefix=v2Prefix(locale);
  const contact=locale==="ps"?content?.pashto?.contact:content?.main?.locales?.[locale]?.contact;
@@ -415,20 +415,20 @@ function v2OrganizationSchema(description){
  const address={"@type":"PostalAddress","streetAddress":"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi","addressLocality":"Kabul","addressCountry":"AF"};
  const languages=["en","fa-AF","ps-AF"];
  const openingHours=[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"06:30","closes":"17:10"}];
- return {"@context":"https://schema.org","@id":V2_ORG_ID,"@type":["EducationalOrganization","LocalBusiness"],"name":"The TOEFL House","alternateName":["TOEFL House","تافل هوس","تافل هاوس"],"url":V2_ORIGIN+"/","description":description,"foundingDate":"2013","address":address,"telephone":"+93794357509","email":"Info@toeflhouse.com","contactPoint":[{"@type":"ContactPoint","contactType":"admissions","telephone":"+93794357509","email":"Info@toeflhouse.com","availableLanguage":languages},{"@type":"ContactPoint","contactType":"admissions","telephone":"+93745651844","availableLanguage":languages},{"@type":"ContactPoint","contactType":"admissions","telephone":"+93747994244","availableLanguage":languages}],"logo":V2_ORIGIN+V2_LOGO,"image":V2_ORIGIN+V2_IMG,"sameAs":[V2_MAP,V2_SOCIAL.facebook,V2_SOCIAL.instagram],"location":{"@type":"Place","@id":V2_ORIGIN+"/#campus","name":"The TOEFL House","address":address,"hasMap":V2_MAP},"hasMap":V2_MAP,"openingHoursSpecification":openingHours,"availableLanguage":languages};
+ return {"@context":"https://schema.org","@id":V2_ORG_ID,"@type":["EducationalOrganization","LocalBusiness"],"name":"TOEFL House","alternateName":["The TOEFL House","تافل هوس","تافل هاوس"],"url":V2_ORIGIN+"/","description":description,"foundingDate":"2013","address":address,"telephone":"+93794357509","email":"Info@toeflhouse.com","contactPoint":[{"@type":"ContactPoint","contactType":"admissions","telephone":"+93794357509","email":"Info@toeflhouse.com","availableLanguage":languages},{"@type":"ContactPoint","contactType":"admissions","telephone":"+93745651844","availableLanguage":languages},{"@type":"ContactPoint","contactType":"admissions","telephone":"+93747994244","availableLanguage":languages}],"logo":V2_ORIGIN+V2_LOGO,"image":V2_ORIGIN+V2_IMG,"sameAs":[V2_MAP,V2_SOCIAL.facebook,V2_SOCIAL.instagram],"location":{"@type":"Place","@id":V2_ORIGIN+"/#campus","name":"TOEFL House","address":address,"hasMap":V2_MAP},"hasMap":V2_MAP,"openingHoursSpecification":openingHours,"availableLanguage":languages};
 }
-function v2WebsiteSchema(){return {"@context":"https://schema.org","@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"The TOEFL House","url":V2_ORIGIN+"/","inLanguage":["en","fa-AF","ps-AF"],"publisher":{"@id":V2_ORG_ID}};}
+function v2WebsiteSchema(){return {"@context":"https://schema.org","@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"TOEFL House","url":V2_ORIGIN+"/","inLanguage":["en","fa-AF","ps-AF"],"publisher":{"@id":V2_ORG_ID}};}
 async function v2CourseListSchema(locale,content){
  const summaries=await v2LoadReviewedSummaries();
  const names=V2_COPY[locale].courseNames,root=v2Prefix(locale);
  const programs=locale==="ps"?content.pashto.programs:content.main.locales[locale].programs;
- const provider={"@id":V2_ORG_ID,"@type":"Organization","name":"The TOEFL House","url":V2_ORIGIN+"/"};
+ const provider={"@id":V2_ORG_ID,"@type":"Organization","name":"TOEFL House","url":V2_ORIGIN+"/"};
  return {"@context":"https://schema.org","@type":"ItemList","itemListElement":V2_COURSE_IDS.map((id,i)=>{
   const course=programs.find(p=>p.id===id)||{};
   const url=V2_ORIGIN+root+"courses/"+id+"/";
   const name=String(course.title||names[i]).trim().slice(0,180);
   const summary=String(summaries[locale]?.[id]||course.summary||course.details||"").replace(/\s+/g," ").trim();
-  const description=(summary.length>=10?summary:name+" course at The TOEFL House in Kabul.").slice(0,280);
+  const description=(summary.length>=10?summary:name+" course at TOEFL House in Kabul.").slice(0,280);
   return {"@type":"ListItem","position":i+1,"url":url,"item":{"@type":"Course","@id":url+"#course","name":name,"description":description,"url":url,"provider":provider}};
  })};
 }
@@ -456,7 +456,7 @@ const V2_LEARNING_HABITS={
    ]
   ],
   "resourceTitle": "Free learning guides",
-  "resourceIntro": "Explore practical advice from The TOEFL House before choosing your next learning goal.",
+  "resourceIntro": "Explore practical advice from TOEFL House before choosing your next learning goal.",
   "links": [
    [
     "speaking-practice",
@@ -579,7 +579,7 @@ function v2AcademicArchive(locale){
  return '<article class="journey-step" id="academic-archive"><h3>'+v2T(copy[0])+'</h3><p>'+v2T(copy[1])+'</p><p><a href="'+archive+'">'+v2T(copy[2])+'</a> · <a href="'+v2Prefix(locale)+'courses/academic-english/">'+v2T(copy[3])+'</a></p></article>';
 }
 const V2_CAMPUS_DESIGN={
- en:["Our learning environment","Our campus","Our campus in Dasht-e-Barchi, Kabul · AI-enhanced image.","Exterior of The TOEFL House campus"],
+ en:["Our learning environment","Our campus","Our campus in Dasht-e-Barchi, Kabul · AI-enhanced image.","Exterior of TOEFL House campus"],
  fa:["محیط آموزشی ما","ساختمان تافل هوس","ساختمان ما در دشت برچی کابل · تصویر بهسازی‌شده با هوش مصنوعی.","نمای ساختمان تافل هوس"],
  ps:["زموږ د زده‌کړې چاپېریال","زموږ ودانۍ","په کابل، دشت برچي کې زموږ ودانۍ · په مصنوعي ځیرکتیا ښه شوی انځور.","د تافل هوس د ودانۍ بهرنۍ بڼه"]
 };
@@ -627,7 +627,7 @@ async function v2Page(locale,content,campusDesign=false){
  const [semester,borders]=await Promise.all([v2LoadSemester(),v2LoadBorders()]);
  const c=V2_COPY[locale],prefix=v2Prefix(locale),canonical=V2_ORIGIN+prefix;
  const [title,desc]={
-  en:["English and TOEFL in Dasht-e-Barchi, Kabul | The TOEFL House","Learn General English from zero, speaking, EAP and 2026 TOEFL iBT in Dasht-e-Barchi, Kabul. AFN 500/mo beginner path & free placement assessment."],
+  en:["English and TOEFL in Dasht-e-Barchi, Kabul | TOEFL House","Learn General English from zero, speaking, EAP and 2026 TOEFL iBT in Dasht-e-Barchi, Kabul. AFN 500/mo beginner path & free placement assessment."],
   fa:["کورس زبان انگلیسی و آمادگی تافل در برچی، کابل | تافل هوس","کورس انگلیسی عمومی از صفر، مکالمه، EAP و آمادگی TOEFL iBT در دشت برچی، کابل؛ فیس ماهانه از ۵۰۰ افغانی همراه با تعیین سطح رایگان."],
   ps:["په دشت برچي، کابل کې د انګلیسي او TOEFL کورسونه | تافل هوس","په دشت برچي، کابل کې له صفره عمومي انګلیسي، خبرې، EAP او TOEFL iBT چمتووالی؛ میاشتنی فیس له ۵۰۰ افغانیو او د سویې د وړیا ارزونې فرصت."]
  }[locale];
@@ -635,7 +635,7 @@ async function v2Page(locale,content,campusDesign=false){
  const webSiteSchema=v2WebsiteSchema();
  const webPageSchema={"@context":"https://schema.org","@type":"WebPage","@id":canonical+"#webpage","url":canonical,"name":title,"description":desc,"inLanguage":c.lang,"isPartOf":{"@id":V2_ORIGIN+"/#website"},"about":{"@id":V2_ORG_ID}};
  const ld=JSON.stringify([v2OrganizationSchema(c.subtitle),await v2CourseListSchema(locale,content),webSiteSchema,webPageSchema,v2FaqSchema(v2FaqEntries(c,content,locale))]).replace(/</g,"\\u003c");
- return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><link rel="preload" href="'+V2_HERO_IMAGE+'" as="image" fetchpriority="high" imagesrcset="'+V2_HERO_SRCSET+'" imagesizes="'+V2_HERO_SIZES+'">'+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+'<link rel="icon" href="' + V2_LOGO + '"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js?v='+V2_ENG_REV+'"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
+ return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title)+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><link rel="preload" href="'+V2_HERO_IMAGE+'" as="image" fetchpriority="high" imagesrcset="'+V2_HERO_SRCSET+'" imagesizes="'+V2_HERO_SIZES+'">'+(locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':'')+'<meta name="description" content="'+v2T(desc,400)+'"><meta name="theme-color" content="#faf9f8"><meta property="og:type" content="website"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+v2T(title)+'"><meta property="og:description" content="'+v2T(desc)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="TOEFL House"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="'+canonical+'">'+language+'<link rel="icon" href="' + V2_LOGO + '"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js?v='+V2_ENG_REV+'"></script><script type="application/ld+json">'+ld+'</script></head><body class="home-editorial">'
  +v2Header(c,locale)
  +'<main id="main">'+v2HomeHero(c,locale,prefix,semester)
  +v2Stats(c,content,locale)
@@ -834,7 +834,7 @@ async function v2NotFound(request){
  const url=new URL(request.url);
  const locale=url.pathname==="/fa"||url.pathname.startsWith("/fa/")?"fa":url.pathname==="/ps"||url.pathname.startsWith("/ps/")?"ps":"en";
  const c=V2_COPY[locale],prefix=v2Prefix(locale);
- const title=c.notFoundTitle+" | The TOEFL House";
+ const title=c.notFoundTitle+" | TOEFL House";
  const html='<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+v2T(title,200)+'</title><meta name="description" content="'+v2T(c.notFoundText,400)+'"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#faf9f8"><link rel="icon" href="'+V2_LOGO+'"><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js?v='+V2_ENG_REV+'"></script></head><body>'
  +v2Header(c,locale,"404/")
  +'<main id="main"><section class="notfound-section"><div class="shell"><div class="notfound-inner"><span class="notfound-code" dir="ltr" aria-hidden="true">404</span><h1>'+v2T(c.notFoundTitle)+'</h1><p>'+v2T(c.notFoundText)+'</p><div class="notfound-actions"><a class="button button-primary button-xl" href="'+prefix+'">'+v2T(c.notFoundHome)+'</a><a class="button button-quiet button-xl" href="'+prefix+'#programs">'+v2T(c.navPrograms)+'</a></div></div></div></section></main>'
@@ -859,7 +859,7 @@ const V2_BORDERS={
     "apply": "درخواست ثبت‌نام"
   },
   "en": {
-    "label": "Online learning · The TOEFL House",
+    "label": "Online learning · TOEFL House",
     "title": "How private 1-to-1 online study works",
     "lead": "Structured live instruction when you cannot attend campus in Kabul.",
     "paragraphs": [
@@ -867,7 +867,7 @@ const V2_BORDERS={
       "Private instruction adapts pacing, homework and speaking feedback to your current level and schedule while following the same structured textbooks and curriculum milestones taught on campus in Dasht-e-Barchi.",
       "Before registration, admissions arranges a free diagnostic placement check and confirms your instructor's availability, time-zone schedule and tuition details via WhatsApp or phone."
     ],
-    "signature": "The TOEFL House · In-person classes in Kabul and live 1-to-1 instruction worldwide.",
+    "signature": "TOEFL House · In-person classes in Kabul and live 1-to-1 instruction worldwide.",
     "read": "Online study details",
     "programs": "Explore programs",
     "apply": "Request placement"
@@ -921,7 +921,7 @@ const V2_HUB_COPY={
     },
     "students": {
       "title": "Student success and resources",
-      "desc": "Explore learner achievements, practical study resources, class schedules and TOEFL preparation at The TOEFL House in Kabul.",
+      "desc": "Explore learner achievements, practical study resources, class schedules and TOEFL preparation at TOEFL House in Kabul.",
       "lead": "Celebrate our students’ achievements and explore resources for your next step.",
       "heading": "Keep learning",
       "items": [
@@ -942,11 +942,11 @@ const V2_HUB_COPY={
     },
     "programs": {
       "title": "English programs",
-      "desc": "Compare General English, Academic English, speaking, TOEFL and professional courses at The TOEFL House in Kabul.",
+      "desc": "Compare General English, Academic English, speaking, TOEFL and professional courses at TOEFL House in Kabul.",
       "lead": "Find your program by goal, duration and tuition."
     },
     "about": {
-      "title": "About The TOEFL House",
+      "title": "About TOEFL House",
       "desc": "Discover our history, academic approach and learning environment in Dasht-e-Barchi, Kabul.",
       "lead": "English language education in Dasht-e-Barchi since 2013."
     }
@@ -1072,7 +1072,7 @@ function v2HubNavigation(locale,kind){
 }
 // Localized "| brand" title suffix; never duplicates a title that already contains the brand.
 function v2BrandTitle(locale,title){
- const brand=locale==="en"?"The TOEFL House":V2_COPY[locale].localName;
+ const brand=locale==="en"?"TOEFL House":V2_COPY[locale].localName;
  return title.includes(brand)?title:title+" | "+brand;
 }
 async function v2InstitutionHub(request,env,locale,kind){
@@ -1084,7 +1084,7 @@ async function v2InstitutionHub(request,env,locale,kind){
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":copy.title,"item":url}]};
  const head=v2SubpageHead(locale,route,v2BrandTitle(locale,copy.title),copy.desc,[schema,breadcrumbs]);
  const content=kind==="programs"?await v2Programs(site,cms||v2FallbackCms(),locale,await v2ProgramComparison(locale)):kind==="about"?v2HomeAcademicIdentity(site,locale,true)+(await v2CampusDesignAvailable(request,env)?v2CampusDesign(locale):""):kind==="faculty"?await v2TeachingTeam(locale,true):await v2StudentAchievements(locale,cms,true);
- const hero='<section class="guide-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(copy.title)+'</span></nav><p class="eyebrow">THE TOEFL HOUSE</p><h1>'+v2T(copy.title)+'</h1><p>'+v2T(copy.lead)+'</p></div></section>';
+ const hero='<section class="guide-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(copy.title)+'</span></nav><p class="eyebrow">TOEFL HOUSE</p><h1>'+v2T(copy.title)+'</h1><p>'+v2T(copy.lead)+'</p></div></section>';
  const more=copy.items?'<section class="section hub-next" id="hub-next"><div class="shell"><h2>'+v2T(copy.heading)+'</h2><div class="student-path-grid">'+copy.items.map(([title,description])=>'<article><h3>'+v2T(title)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><a class="button button-primary button-xl" href="'+p+'admissions/">'+v2T(copy.cta)+' <span aria-hidden="true">↗</span></a></div></section>':v2HomeFinalCta(site,p);
  return v2SubpageResponse(request,head+'<main id="main" class="institution-hub editorial-guides">'+hero+(copy.items?v2HubNavigation(locale,kind):"")+content+more+'</main>'+v2Footer(site,locale,cms)+'</body></html>',locale);
 }

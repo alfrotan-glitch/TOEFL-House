@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Isolated Preview HTTP Server for Project A — The TOEFL House Public Website.
+ * Isolated Preview HTTP Server for Project A — TOEFL House Public Website.
  *
  * Runs the exact compiled Cloudflare Pages Worker (`cloudflare/site-v2/dist/_worker.js`)
  * on an isolated HTTP port (`0.0.0.0:8788` by default) with:

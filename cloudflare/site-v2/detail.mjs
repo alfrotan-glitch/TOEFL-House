@@ -9,32 +9,32 @@ const V2_DETAIL_LABELS={
 // Editorial metadata for stable, publicly described routes. Keep localized page content and CMS untouched.
 const V2_SEARCH_TITLES={
  "admissions/": [
-  "English Course Admissions in Kabul | The TOEFL House",
+  "English Course Admissions in Kabul | TOEFL House",
   "ثبت‌نام کورس انگلیسی و تعیین سطح رایگان | تافل هوس کابل",
   "نوم‌لیکنه او د سویې وړیا ارزونه | تافل هوس"
  ],
  "courses/academic-english/": [
-  "Academic English (EAP) in Kabul | The TOEFL House",
+  "Academic English (EAP) in Kabul | TOEFL House",
   "انگلیسی آکادمیک (EAP) در کابل | تافل هوس",
   "اکاډمیکه انګلیسي (EAP) په کابل کې | تافل هوس"
  ],
  "courses/online-individual-zoom/": [
-  "Private Online English Classes | The TOEFL House",
+  "Private Online English Classes | TOEFL House",
   "صنف‌های آنلاین انفرادی انگلیسی | تافل هوس",
   "انفرادي آنلاین انګلیسي ټولګي | تافل هوس"
  ],
  "courses/special-speaking/": [
-  "Special Speaking in Kabul | The TOEFL House",
+  "Special Speaking in Kabul | TOEFL House",
   "اسپیشل اسپیکینگ در کابل | تافل هوس",
   "Special Speaking په کابل کې | تافل هوس"
  ],
  "courses/toefl-preparation/": [
-  "TOEFL iBT Preparation in Kabul | The TOEFL House",
+  "TOEFL iBT Preparation in Kabul | TOEFL House",
   "آمادگی TOEFL iBT در کابل | تافل هوس",
   "د TOEFL iBT چمتووالی په کابل کې | تافل هوس"
  ],
  "guides/active-skills-for-reading/": [
-  "ACTIVE Skills for Reading | The TOEFL House",
+  "ACTIVE Skills for Reading | TOEFL House",
   "ACTIVE Skills for Reading | تافل هوس",
   "ACTIVE Skills for Reading | د لوستلو لارښود"
  ],
@@ -44,12 +44,12 @@ const V2_SEARCH_TITLES={
   "Contemporary Topics: اکاډمیک اورېدل | تافل هوس"
  ],
  "guides/got-it-series/": [
-  "Got it! Series: General English | The TOEFL House",
+  "Got it! Series: General English | TOEFL House",
   "مجموعهٔ Got it! برای انگلیسی عمومی | تافل هوس",
   "Got it! Series: عمومي انګلیسي | تافل هوس"
  ],
  "guides/longman-academic-writing/": [
-  "Longman Academic Writing Series | The TOEFL House",
+  "Longman Academic Writing Series | TOEFL House",
   "Longman Academic Writing؛ نگارش آکادمیک | تافل هوس",
   "Longman Academic Writing: اکاډمیکه لیکنه | تافل هوس"
  ],
@@ -64,12 +64,12 @@ const V2_SEARCH_TITLES={
   "په کابل کې له صفره د انګلیسي زده‌کړه | تافل هوس"
  ],
  "guides/learn-english-online/": [
-  "Learn English Online | The TOEFL House",
+  "Learn English Online | TOEFL House",
   "آموزش آنلاین زبان انگلیسی | تافل هوس",
   "د انګلیسي آنلاین زده‌کړه | تافل هوس"
  ],
  "guides/speaking-practice/": [
-  "Build English Speaking Habits | The TOEFL House",
+  "Build English Speaking Habits | TOEFL House",
   "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",
   "د انګلیسي خبرو تمرین | تافل هوس"
  ],
@@ -97,7 +97,7 @@ function v2SubpageHead(locale,route,title,description,schema){
  const json=JSON.stringify([...nodes,v2WebsiteSchema(),v2OrganizationSchema(c.subtitle)]).replace(/</g,"\\u003c");
  const suffix=route.startsWith("/fa/")?route.slice(4):route.startsWith("/ps/")?route.slice(4):route.slice(1);
  const fontPreload=locale!=="en"?'<link rel="preload" href="/__th/v2/font/vazirmatn-33.003.woff2" as="font" type="font/woff2" crossorigin>':"";
- return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+clean+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'">'+fontPreload+'<meta name="description" content="'+desc+'"><meta name="theme-color" content="#faf9f8"><link rel="canonical" href="'+url+'">'+hreflangs+'<link rel="icon" href="'+V2_LOGO+'"><meta property="og:type" content="'+(main?.["@type"]==="Article"?"article":"website")+'"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+clean+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="The TOEFL House"><meta name="twitter:card" content="summary_large_image"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js?v='+V2_ENG_REV+'"></script><script type="application/ld+json">'+json+'</script></head><body>'+v2Header(c,locale,suffix);
+ return '<!doctype html><html lang="'+c.lang+'" dir="'+c.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+clean+'</title><link rel="stylesheet" href="/__th/v2/site.css?v='+V2_REV+'">'+fontPreload+'<meta name="description" content="'+desc+'"><meta name="theme-color" content="#faf9f8"><link rel="canonical" href="'+url+'">'+hreflangs+'<link rel="icon" href="'+V2_LOGO+'"><meta property="og:type" content="'+(main?.["@type"]==="Article"?"article":"website")+'"><meta property="og:locale" content="'+V2_OG_LOCALE[locale]+'"><meta property="og:title" content="'+clean+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+V2_ORIGIN+V2_OG+'"><meta property="og:image:alt" content="'+v2T(c.photoSub,180)+'"><meta property="og:site_name" content="TOEFL House"><meta name="twitter:card" content="summary_large_image"><script defer src="/__th/v2/site.js?v='+V2_REV+'"></script><script defer src="/__th/engagement-v1.js?v='+V2_ENG_REV+'"></script><script type="application/ld+json">'+json+'</script></head><body>'+v2Header(c,locale,suffix);
 }
 function v2SubpageResponse(request,html,locale){
  const preview=noindex(new URL(request.url).hostname);
@@ -121,7 +121,7 @@ async function v2CoursePage(locale,cms,id){
  const route=prefix+"courses/"+id+"/";
  const summary=ge?ge.heroIntro:(program.summary||"");
  const apply=v2AdmissionHref(locale,id);
- const courseSchema={"@context":"https://schema.org","@type":"Course","name":title,"description":summary||title,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route};
+ const courseSchema={"@context":"https://schema.org","@type":"Course","name":title,"description":summary||title,"provider":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"TOEFL House","url":V2_ORIGIN+"/"},"url":V2_ORIGIN+route};
  if(ge){
   courseSchema.educationalLevel="Beginner to Intermediate (Pre-Starter, Starter, Prep One, Prep Two, Prep Three)";
   courseSchema.offers={"@type":"Offer","price":"500","priceCurrency":"AFN","description":"Monthly tuition (AFN 500 for 1-month Pre-Starter; AFN 1,000 per two-month stage)"};
@@ -136,7 +136,7 @@ async function v2CoursePage(locale,cms,id){
  };
  const meta=ge?{title:ge.seoTitle,description:ge.seoDescription}:null;
  const localizedDescription=specificDescriptions[id]?.[locale];
- const head=v2SubpageHead(locale,route,meta?meta.title:locale==="en"?title+" | The TOEFL House · Kabul":v2BrandTitle(locale,title),meta?meta.description:localizedDescription||summary||title,structured);
+ const head=v2SubpageHead(locale,route,meta?meta.title:locale==="en"?title+" | TOEFL House · Kabul":v2BrandTitle(locale,title),meta?meta.description:localizedDescription||summary||title,structured);
  const related=V2_COURSE_IDS.filter(x=>x!==id).slice(0,3).map(x=>{const item=source.find(y=>y.id===x);return '<a class="related-course" href="'+prefix+'courses/'+x+'/">'+v2T(item?.title||x)+' <span aria-hidden="true">↗</span></a>'}).join("");
  return head+'<main id="main" class="detail-page"><section class="detail-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+prefix+'">'+v2T(c.name)+'</a><span aria-hidden="true">/</span><a href="'+prefix+'#programs">'+v2T(l.back)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(title)+'</span></nav><div class="detail-grid"><div class="detail-intro"><span class="eyebrow">'+v2T(l.course)+'</span><h1>'+v2T(title)+'</h1>'+(ge?'<p class="ge-hero-tagline"><strong>'+v2T(ge.heroTagline)+'</strong></p>':"")+'<p>'+v2T(summary)+'</p><div class="detail-actions"><a class="button button-primary button-xl" href="'+apply+'">'+v2T(l.start)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(l.whatsapp)+'</a></div><div class="detail-disclaimer">'+v2T(l.notice)+'</div>'+(ge?'<a class="text-link ge-pathway-link" href="#ge-pathway">'+v2T(ge.roadmapLink)+' <span aria-hidden="true">↓</span></a>':"")+'</div><aside class="detail-summary" aria-label="'+v2T(l.curriculum)+'"><div class="detail-summary-head"><span>'+v2T(l.duration)+'</span><strong>'+v2Short(duration,120)+'</strong></div><div class="detail-summary-line"></div><span class="detail-small-label">'+v2T(l.learn)+'</span><ul>'+highlights.map(x=>'<li>'+v2T(x,190)+'</li>').join("")+'</ul></aside></div></div></section><section class="detail-body section"><div class="shell detail-body-grid"><article><h2>'+v2T(ge?ge.overviewTitle:l.curriculum)+'</h2><p class="detail-longcopy">'+v2T(ge?ge.overview:(program.details||summary),2500)+'</p>'+(program.levels&&!ge?'<div class="detail-info"><span>'+v2T(l.levels)+'</span><p>'+v2T(program.levels,400)+'</p></div>':"")+(program.schedule?'<div class="detail-info"><span>'+v2T(l.schedule)+'</span><p>'+v2T(program.schedule,450)+'</p></div>':"")+'</article><aside class="detail-aside"><h3>'+v2T(l.who)+'</h3><p>'+v2T(ge?ge.audience:(program.recommendedFor||program.recommended||l.notice),450)+'</p></aside></div></section>'+(ge?v2GeneralEnglish(locale,geData):supp.html)+'<section class="detail-related section"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(l.related)+'</p><h2>'+v2T(l.all)+'</h2></div></div><div class="related-list">'+related+'</div></div></section><section class="final-cta"><div class="shell final-inner"><div><p class="eyebrow">'+v2T(c.finalEyebrow)+'</p><h2>'+v2T(c.finalTitle)+'</h2><p>'+v2T(c.finalText)+'</p></div><a class="button button-white" href="'+apply+'">'+v2T(c.finalCta)+' <span aria-hidden="true">↗</span></a></div></section></main>'+v2Footer(c,locale,cms,false,id);
 }
@@ -175,7 +175,7 @@ async function v2AdmissionsPage(locale,cms){
  const source=locale==="ps"?cms.pashto.programs:cms.main.locales[locale].programs;
  const programs=source.filter(x=>V2_COURSE_IDS.includes(x.id)||x.id==="online-individual-zoom");
  const options=programs.map(p=>{const position=V2_COURSE_IDS.indexOf(p.id),label=position>=0?c.courseNames[position]:c.onlineLabel;return '<option value="'+v2T(p.id)+'" data-summary="'+v2T(V2_ADMISSIONS_FACTS[locale]?.[p.id]||"")+'">'+v2T(label||p.title)+'</option>';}).join("");
- const schema=[{"@context":"https://schema.org","@type":"ContactPage","name":l.admissionTitle,"url":V2_ORIGIN+route,"isPartOf":{"@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"The TOEFL House","url":V2_ORIGIN+"/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":c.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":l.admissionEyebrow,"item":V2_ORIGIN+route}]}];
+ const schema=[{"@context":"https://schema.org","@type":"ContactPage","name":l.admissionTitle,"url":V2_ORIGIN+route,"isPartOf":{"@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"TOEFL House","url":V2_ORIGIN+"/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":c.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":l.admissionEyebrow,"item":V2_ORIGIN+route}]}];
  const head=v2SubpageHead(locale,route,v2BrandTitle(locale,l.admissionTitle),l.admissionIntro,schema);
  const advisorHtml=await v2PathwayAdvisor(locale);
  return head+'<main id="main" class="admissions-page"><section class="admissions-hero"><div class="shell admissions-grid"><div class="admissions-copy"><p class="eyebrow">'+v2T(l.admissionEyebrow)+'</p><h1>'+v2T(l.admissionTitle)+'</h1><p>'+v2T(l.admissionIntro)+'</p><div class="admissions-benefits"><span>✓ '+v2T(l.free)+'</span><span>✓ '+v2T(l.noEmail)+'</span></div><div class="admissions-photo"><img src="'+V2_HERO_IMAGE+'" srcset="'+V2_HERO_SRCSET+'" sizes="(max-width:760px) calc(100vw - 38px), 560px" alt="'+v2T(V2_CAMPUS_ALT[locale])+'" loading="lazy" decoding="async" width="640" height="480"></div></div><div class="admissions-formbox" id="assessment-form" tabindex="-1" role="region" aria-labelledby="assessment-heading"><span class="form-step">'+v2T(l.free)+'</span><h2 id="assessment-heading">'+v2T(l.formTitle)+'</h2><div id="assessment-fields" hidden><form id="v2-enquiry-form" data-locale="'+locale+'" data-number="93794357509" action="https://wa.me/93794357509" method="get"><label for="v2-program">'+v2T(l.program)+'</label><select id="v2-program" name="program" required><option value="" disabled selected>'+v2T(l.programPlaceholder)+'</option>'+options+'</select><p class="program-preview" id="v2-program-preview" role="status" aria-live="polite" hidden></p><label for="v2-format">'+v2T(l.format)+'</label><select id="v2-format" name="format" required><option value="campus">'+v2T(l.campus)+'</option><option value="online">'+v2T(l.online)+'</option></select><label for="v2-when">'+v2T(l.when)+'</label><select id="v2-when" name="when" required><option value="flexible">'+v2T(l.flexible)+'</option><option value="morning">'+v2T(l.morning)+'</option><option value="afternoon">'+v2T(l.afternoon)+'</option></select><button class="button button-primary form-submit" type="submit">'+v2T(l.submit)+' <span aria-hidden="true">↗</span></button><p class="form-privacy">'+v2T(l.formNote)+'</p></form></div><div id="assessment-contact"><a class="text-link" href="https://wa.me/93794357509">'+v2T(l.whatsapp)+'</a></div></div></div></section><section class="admission-steps section"><div class="shell"><div class="section-head"><div><h2>'+v2T(l.proof)+'</h2></div></div><div class="journey-grid">'+l.steps.map((x,i)=>'<div class="journey-step"><span class="step-no">'+String(i+1).padStart(2,"0")+'</span><div class="step-line"></div><h3>'+v2T(x)+'</h3></div>').join("")+'</div></div></section>'+(advisorHtml?'<section class="section pathway-advisor-section"><div class="shell">'+advisorHtml+'</div></section><script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':"")+'<section class="admission-help"><div class="shell admission-help-inner"><div><p class="eyebrow">'+v2T(c.faqLabel)+'</p><h2>'+v2T(l.need)+'</h2><p>'+v2T(l.needCopy)+'</p></div><div class="admission-help-actions"><a class="button button-primary" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(l.whatsapp)+'</a><a class="button button-quiet" href="tel:+93745651844">'+v2T(l.call)+'</a></div></div></section></main>'+v2Footer(c,locale,cms,true);

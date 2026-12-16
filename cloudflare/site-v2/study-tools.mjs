@@ -8,7 +8,7 @@ const V2_STUDY_DATA = {
   "en": {
    "summary": "Compare all programs side by side",
    "hint": "Levels · duration · verified AFN tuition · format",
-   "caption": "Verified program structure at The TOEFL House. Initial placement assessment is free; confirm current intake schedules and book arrangements with admissions.",
+   "caption": "Verified program structure at TOEFL House. Initial placement assessment is free; confirm current intake schedules and book arrangements with admissions.",
    "cols": ["Program", "Levels & Structure", "Duration", "Tuition", "Format"],
    "rows": [
     ["general-english", "General English", "Start from zero: 5 stages (Pre-Starter to Prep Three) · 2 instructors", "Pre-Starter: 1 mo · Other levels: 2 mo", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul); 1:1 online by arrangement"],
@@ -147,7 +147,7 @@ const V2_STUDY_DATA = {
      ["04", "Micro-teaching practicum & peer reflection", "Deliver observed practice lessons, evaluate classroom decisions and refine explanations using structured trainer feedback."]
     ],
     "evalTitle": "Practicum assessment & professional growth",
-    "evalText": "Trainees are assessed through written lesson plans, classroom observation tasks and supervised micro-teaching demonstrations. Completion reflects teacher-training coursework at The TOEFL House and does not guarantee employment.",
+    "evalText": "Trainees are assessed through written lesson plans, classroom observation tasks and supervised micro-teaching demonstrations. Completion reflects teacher-training coursework at TOEFL House and does not guarantee employment.",
     "guideHref": "/guides/speaking-practice/",
     "guideLabel": "Explore classroom speaking strategies",
     "faqTitle": "Teacher Training questions",
@@ -296,7 +296,7 @@ const V2_STUDY_DATA = {
     "academic": "Bands 3.5–4.5 (CEFR B1–B2): Strengthen academic reading, lecture note-taking and structured writing in EAP and targeted four-month TOEFL iBT Preparation.",
     "advanced": "Bands 5.0–6.0 (CEFR C1–C2): Focus on timed adaptive Reading/Listening accuracy, concise academic discussion writing and spontaneous interview delivery."
    },
-   "tableCols": ["2026 Band (1–6)", "ETS CEFR Level", "Weekly Self-Study", "Recommended Track at The TOEFL House"],
+   "tableCols": ["2026 Band (1–6)", "ETS CEFR Level", "Weekly Self-Study", "Recommended Track at TOEFL House"],
    "tableRows": [
     ["6.0", "C2", "10–12 hrs / wk", "Timed TOEFL iBT mastery, academic synthesis & interview precision"],
     ["5.0 – 5.5", "C1", "8–10 hrs / wk", "Four-month TOEFL iBT Preparation (adaptive Reading/Listening & tasks)"],
