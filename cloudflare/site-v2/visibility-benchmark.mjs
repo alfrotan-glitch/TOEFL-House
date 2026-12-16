@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ORIGIN = "https://toeflhouse.com";
-const INSTITUTION = "The TOEFL House";
+const INSTITUTION = "TOEFL House";
 const BRANCH = "toeflhouse.com";
 
 const now = new Date();

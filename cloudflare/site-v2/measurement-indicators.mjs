@@ -393,7 +393,7 @@ async function main() {
   const framework = {
     date: DATE,
     timestamp: TIMESTAMP,
-    institution: "The TOEFL House",
+    institution: "TOEFL House",
     domain: "toeflhouse.com",
     baseUrl,
     indicators: {}

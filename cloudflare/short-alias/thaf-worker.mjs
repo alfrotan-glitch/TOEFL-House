@@ -1,5 +1,5 @@
 /**
- * Free, memorable Cloudflare Pages alias for The TOEFL House.
+ * Free, memorable Cloudflare Pages alias for TOEFL House.
  * https://thaf.pages.dev/ -> Afghan Dari homepage in-place.
  *
  * Read-only reverse proxy: original production Pages site remains the only

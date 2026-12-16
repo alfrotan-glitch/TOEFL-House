@@ -125,7 +125,7 @@ if(enquiry){
   var values=[chosen?.selectedOptions[0]?.textContent||"",format?.selectedOptions[0]?.textContent||"",when?.selectedOptions[0]?.textContent||""];
   var current=enquiry.getAttribute("data-locale")||"en";
   var template={
-   en:"Hello. I would like information about courses at The TOEFL House and a free placement assessment.\nProgram: ",
+   en:"Hello. I would like information about courses at TOEFL House and a free placement assessment.\nProgram: ",
    fa:"سلام. می‌خواهم در مورد صنف‌های تافل هوس معلومات بگیرم و تعیین سطح رایگان انجام بدهم.\nبرنامه: ",
    ps:"سلام. د تافل هوس د انګلیسي پروګرامونو په اړه معلومات او د سویې د وړیا ارزونې غوښتنه لرم.\nپروګرام: "
   };
