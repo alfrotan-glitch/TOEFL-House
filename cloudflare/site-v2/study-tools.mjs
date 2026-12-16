@@ -497,8 +497,7 @@ const V2_STUDY_DATA = {
  }
 };
 
-let v2StudyCache;
-const v2LoadStudyData = () => v2StudyCache ??= v2UnpackGzipJson(V2_STUDY_DATA_GZIP).catch(e => { v2StudyCache = null; throw e; });
+const v2LoadStudyData = () => v2LoadData().then(d => d.study);
 
 async function v2ProgramComparison(locale) {
  const data = (await v2LoadStudyData()).compare[locale];

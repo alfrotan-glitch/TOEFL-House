@@ -8,40 +8,53 @@ import {PUBLIC_ROOTS,PUBLIC_COURSES,PUBLIC_GUIDES,PUBLIC_PATHS} from "./public-r
 const here=dirname(fileURLToPath(import.meta.url));
 let main=await readFile(join(here,"../pages-edge/worker.mjs"),"utf8");
 const landingSource=await readFile(join(here,"landing.mjs"),"utf8");
-function gzipLazyGlobal(source,name,payloadVar,loaderFn,normalize){
- const pattern=new RegExp("^const "+name+"=(\\{[\\s\\S]*?\\n\\});$","m");
+const dataBundle={};
+const eagerGlobals=[];
+function packGlobal(source,name,key,loaderFn,normalize,singleLine=false){
+ const pattern=singleLine?new RegExp("^const "+name+"=(\\{[^\\n]*\\});$","m"):new RegExp("^const "+name+"=(\\{[\\s\\S]*?\\n\\});$","m");
  if(!pattern.test(source))throw Error("Static source shape moved: "+name);
+ let matched=false;
  const out=source.replace(pattern,(_,json)=>{
-  const parsed=JSON.parse(normalize?normalize(json):json);
-  const payload=gzipSync(Buffer.from(JSON.stringify(parsed)),{level:9}).toString("base64");
-  return "const "+payloadVar+"="+JSON.stringify(payload)+";\nlet "+name+",_mem_"+payloadVar+";\nfunction "+loaderFn+"(){return "+name+"?Promise.resolve("+name+"):(_mem_"+payloadVar+"??=v2UnpackGzipJson("+payloadVar+").then(d=>("+name+"=d)).catch(e=>{_mem_"+payloadVar+"=undefined;throw e;}));}";
+  matched=true;
+  dataBundle[key]=JSON.parse(normalize?normalize(json):json);
+  eagerGlobals.push([name,key]);
+  return "let "+name+";"+(loaderFn?"\nfunction "+loaderFn+"(){return "+name+"?Promise.resolve("+name+"):v2LoadData().then(d=>d."+key+");}\n":"\n");
  });
- if(!out.includes("const "+payloadVar+"="))throw Error(name+" compression failed");
+ if(!matched)throw Error(name+" compression failed");
  return out;
 }
-function gzipStaticJson(source,pattern,payloadVar,loaderFn){
- if(!pattern.test(source))throw Error("Compressed payload missing: "+payloadVar);
+function packJson(source,pattern,key,loaderFn){
+ if(!pattern.test(source))throw Error("Compressed payload missing: "+key);
  return source.replace(pattern,(_,json)=>{
-  const payload=gzipSync(Buffer.from(JSON.stringify(JSON.parse(json))),{level:9}).toString("base64");
-  return "const "+payloadVar+"="+JSON.stringify(payload)+";\n"+
-   (loaderFn?"let _cache_"+payloadVar+";\nfunction "+loaderFn+"(){return _cache_"+payloadVar+"??=v2UnpackGzipJson("+payloadVar+").catch(e=>{_cache_"+payloadVar+"=undefined;throw e;});}\n":"");
+  dataBundle[key]=JSON.parse(json);
+  return loaderFn?"function "+loaderFn+"(){return v2LoadData().then(d=>d."+key+");}\n":"";
  });
 }
-const unpackHelper=`function v2UnpackGzipText(b64){
- const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
- return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+const gzipB64=obj=>gzipSync(Buffer.from(typeof obj==="string"?obj:JSON.stringify(obj)),{level:9}).toString("base64");
+function makeUnpackHelper(){
+ const assign=eagerGlobals.map(([name,key])=>name+"=d."+key).join(",");
+ return `function v2B64Bytes(b64){
+const s=atob(b64),b=new Uint8Array(s.length);
+for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
+return b;
 }
 function v2UnpackGzipJson(b64){
- const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
- return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+return new Response(new Blob([v2B64Bytes(b64)]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 }
-let _v2CssMem,_v2EditionCssMem,_v2SiteJsMem,_v2PracticeJsMem,_v2StudyJsMem;
+let _v2DataMem,_v2AssetsMem;
+function v2LoadData(){
+return _v2DataMem??=v2UnpackGzipJson(V2_DATA_GZ).then(d=>{${assign};return d;}).catch(e=>{_v2DataMem=undefined;throw e;});
+}
+function v2LoadAssets(){
+return _v2AssetsMem??=v2UnpackGzipJson(V2_ASSETS_GZ).catch(e=>{_v2AssetsMem=undefined;throw e;});
+}
 `;
-let landing=gzipLazyGlobal(landingSource,"V2_COPY","V2_COPY_PAYLOAD","v2LoadCopy",json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
-landing=gzipStaticJson(landing,/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"V2_HABITS_PAYLOAD","v2LoadLearningHabits");
-for(const [name,payload,loader] of [["V2_SEMESTER","V2_SEMESTER_PAYLOAD","v2LoadSemester"],["V2_BORDERS","V2_BORDERS_PAYLOAD","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","V2_ACHIEVEMENT_PAYLOAD","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","V2_TEAM_PAYLOAD","v2LoadTeachingTeam"],["V2_HUB_COPY","V2_HUB_PAYLOAD","v2LoadHubCopy"]])landing=gzipStaticJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),payload,loader);
-landing=gzipStaticJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"V2_SUMMARY_PAYLOAD","v2LoadReviewedSummaries");
-landing=gzipStaticJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"V2_TIMETABLE_PAYLOAD","v2LoadTimetableCorrections");
+}
+let landing=packGlobal(landingSource,"V2_COPY","copy","v2LoadCopy",json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
+landing=packJson(landing,/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"habits","v2LoadLearningHabits");
+for(const [name,key,loader] of [["V2_SEMESTER","semester","v2LoadSemester"],["V2_BORDERS","borders","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","achievements","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","team","v2LoadTeachingTeam"],["V2_HUB_COPY","hub","v2LoadHubCopy"]])landing=packJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),key,loader);
+landing=packJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"summaries","v2LoadReviewedSummaries");
+landing=packJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"timetable","v2LoadTimetableCorrections");
 const faculty=JSON.parse(await readFile(join(here,"content/faculty.json"),"utf8"));
 const facultyIds=new Set();
 if(!Array.isArray(faculty))throw Error("Faculty roster must be an array");
@@ -54,30 +67,34 @@ for(const person of faculty){
  }
 }
 if(!landing.includes("const V2_FACULTY_PROFILES=[];"))throw Error("Faculty roster marker moved");
-landing=landing.replace("const V2_FACULTY_PROFILES=[];","const V2_FACULTY_PROFILES="+JSON.stringify(faculty.map(({id,program,locales})=>({id,program,locales:Object.fromEntries(["en","fa","ps"].map(locale=>{const {name,role,bio}=locales[locale];return [locale,{name:name.trim(),role:role.trim(),bio:bio.trim()}];}))})))+";");
-const detail=gzipLazyGlobal(await readFile(join(here,"detail.mjs"),"utf8"),"V2_DETAIL_LABELS","V2_DETAIL_LABELS_PAYLOAD","v2LoadDetailLabels",json=>json.replace(/^(\s*)(en|fa|ps):/gm,'$1"$2":'));
-const generalEnglish=gzipStaticJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"V2_GE_PAYLOAD","v2LoadGeneralEnglish");
-const studyTools=gzipStaticJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"V2_STUDY_DATA_GZIP",null);
+dataBundle.faculty=faculty.map(({id,program,locales})=>({id,program,locales:Object.fromEntries(["en","fa","ps"].map(locale=>{const {name,role,bio}=locales[locale];return [locale,{name:name.trim(),role:role.trim(),bio:bio.trim()}];}))}));
+eagerGlobals.push(["V2_FACULTY_PROFILES","faculty"]);
+landing=landing.replace("const V2_FACULTY_PROFILES=[];","let V2_FACULTY_PROFILES=[];");
+let detail=packGlobal(await readFile(join(here,"detail.mjs"),"utf8"),"V2_DETAIL_LABELS","detailLabels","v2LoadDetailLabels",json=>json.replace(/^(\s*)(en|fa|ps):/gm,'$1"$2":'));
+detail=packGlobal(detail,"V2_SEARCH_TITLES","searchTitles",null);
+detail=packGlobal(detail,"V2_ADMISSIONS_FACTS","admissionsFacts",null);
+let generalEnglish=packJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"ge","v2LoadGeneralEnglish");
+generalEnglish=packGlobal(generalEnglish,"V2_GE_PRACTICE_UI","geUi",null,null,true);
+const studyTools=packJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"study",null);
 const llmsManifest=await readFile(join(here,"llms-manifest.mjs"),"utf8");
 const guideSource=await readFile(join(here,"guides.mjs"),"utf8");
-const guideContent=JSON.parse(await readFile(join(here,"content/guides.json"),"utf8"));
-const guidePayload=gzipSync(Buffer.from(JSON.stringify(guideContent)),{level:9}).toString("base64");
+dataBundle.guides=JSON.parse(await readFile(join(here,"content/guides.json"),"utf8"));
 const editorialCss=await readFile(join(here,"editorial.css"),"utf8");
 const practiceJs=await readFile(join(here,"mini-practice.js"),"utf8");
 const studyJs=await readFile(join(here,"study-tools.js"),"utf8");
 const practiceRev=createHash("sha256").update(practiceJs).digest("hex").slice(0,12);
 const studyRev=createHash("sha256").update(studyJs).digest("hex").slice(0,12);
 const editionRev=createHash("sha256").update(editorialCss).digest("hex").slice(0,12);
-const guides="const V2_PRACTICE_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(practiceJs),{level:9}).toString("base64"))+";\nconst V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_STUDY_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(studyJs),{level:9}).toString("base64"))+";\nconst V2_STUDY_REV="+JSON.stringify(studyRev)+";\nconst V2_GUIDE_PAYLOAD="+JSON.stringify(guidePayload)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
+const guides="const V2_PRACTICE_REV="+JSON.stringify(practiceRev)+";\nconst V2_STUDY_REV="+JSON.stringify(studyRev)+";\nconst V2_EDITION_REV="+JSON.stringify(editionRev)+";\n"+guideSource;
 const publicContent=await readFile(join(here,"public-content.mjs"),"utf8");
-const academicEnglish=gzipStaticJson(await readFile(join(here,"academic-english.mjs"),"utf8"),/^const V2_EAP=(\{[^\n]*\});$/m,"V2_EAP_PAYLOAD","v2LoadAcademicEnglish");
-const specialPrograms=gzipStaticJson(await readFile(join(here,"special-programs.mjs"),"utf8"),/^const V2_SPECIAL_COURSES=(\{[^\n]*\});$/m,"V2_SPECIAL_PAYLOAD","v2LoadSpecialCourses");
+const academicEnglish=packJson(await readFile(join(here,"academic-english.mjs"),"utf8"),/^const V2_EAP=(\{[^\n]*\});$/m,"eap","v2LoadAcademicEnglish");
+let specialPrograms=packJson(await readFile(join(here,"special-programs.mjs"),"utf8"),/^const V2_SPECIAL_COURSES=(\{[^\n]*\});$/m,"special","v2LoadSpecialCourses");
+specialPrograms=packGlobal(specialPrograms,"V2_SPECIAL_UI","specialUi",null,null,true);
 
 // Bundle editorial.css into published V2_CSS so homepages and guides require only one render-blocking stylesheet.
 const minifyCss=src=>src.replace(/\/\*[\s\S]*?\*\//g,"").split("\n").map(line=>line.trim()).join("");
 const editionCssMin=minifyCss(editorialCss);
 const css=minifyCss(await readFile(join(here,"site.css"),"utf8"))+editionCssMin;
-const cssGz=gzipSync(Buffer.from(css),{level:9}).toString("base64");
 // The bundled CSS already ends with the exact editorial asset; avoid embedding it twice.
 const editionCssLength=editionCssMin.length;
 const js=await readFile(join(here,"site.js"),"utf8");
@@ -141,31 +158,34 @@ const render=[
 '      if(page)return v2WebAnalytics(page);',
 '    }',
 '    if(url.pathname==="/__th/v2/brand.webp"){',
-'      const image=staticResponse(request,Uint8Array.from(atob(V2_LOGO_DATA),c=>c.charCodeAt(0)),"image/webp",V2_LOGO_REV);',
+'      const image=staticResponse(request,v2B64Bytes(V2_LOGO_DATA),"image/webp",V2_LOGO_REV);',
 '      if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");',
 '      return image;',
 '    }',
-'    if(url.pathname==="/__th/v2/mini-practice.js") return staticResponse(request,_v2PracticeJsMem??=await v2UnpackGzipText(V2_PRACTICE_JS_GZ),"application/javascript; charset=utf-8",V2_PRACTICE_REV);',
-'    if(url.pathname==="/__th/v2/study-tools.js") return staticResponse(request,_v2StudyJsMem??=await v2UnpackGzipText(V2_STUDY_JS_GZ),"application/javascript; charset=utf-8",V2_STUDY_REV);',
-'    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,_v2EditionCssMem??=(_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ)).slice(-V2_EDITION_CSS_LENGTH),"text/css; charset=utf-8",V2_EDITION_REV);',
-'    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,_v2CssMem??=await v2UnpackGzipText(V2_CSS_GZ),"text/css; charset=utf-8",V2_REV);',
-'    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,_v2SiteJsMem??=await v2UnpackGzipText(V2_JS_GZ),"application/javascript; charset=utf-8",V2_REV);',
+'    if(url.pathname==="/__th/v2/mini-practice.js") return staticResponse(request,(await v2LoadAssets()).practiceJs,"application/javascript; charset=utf-8",V2_PRACTICE_REV);',
+'    if(url.pathname==="/__th/v2/study-tools.js") return staticResponse(request,(await v2LoadAssets()).studyJs,"application/javascript; charset=utf-8",V2_STUDY_REV);',
+'    if(url.pathname==="/__th/v2/editorial.css") return staticResponse(request,(await v2LoadAssets()).css.slice(-V2_EDITION_CSS_LENGTH),"text/css; charset=utf-8",V2_EDITION_REV);',
+'    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,(await v2LoadAssets()).css,"text/css; charset=utf-8",V2_REV);',
+'    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,(await v2LoadAssets()).siteJs,"application/javascript; charset=utf-8",V2_REV);',
 '    if(url.pathname===JS_PATH) return staticResponse(request,CLIENT_JS,"application/javascript; charset=utf-8",V2_ENG_REV);',
 '    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))',
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");
-main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_ENG_REV="+JSON.stringify(engagementRev)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_CSS_GZ="+JSON.stringify(cssGz)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_JS_GZ="+JSON.stringify(gzipSync(Buffer.from(js),{level:9}).toString("base64"))+";\n"+entry);
+const dataGz=gzipB64(dataBundle);
+const assetsGz=gzipB64({css,siteJs:js,studyJs,practiceJs});
+const unpackHelper=makeUnpackHelper();
+main=main.replace(entry,unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_ENG_REV="+JSON.stringify(engagementRev)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_DATA_GZ="+JSON.stringify(dataGz)+";\nconst V2_ASSETS_GZ="+JSON.stringify(assetsGz)+";\n"+entry);
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);
 if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2AcademicEnglishPage")||!main.includes("function v2SpecialProgramPage")||!main.includes("async function v2Home")||!main.includes("function v2NotFound")||!main.includes("const homeLocale=")||!main.includes("function v2Guides")||!main.includes("function v2PublicContent")||!main.includes("function v2PublicSitemap")||!main.includes("function v2LlmsManifest")||!main.includes("async function v2ServeLegacyTools")||!main.includes("env.LEGACY_CMS.fetch")||!main.includes("Never proxy to the retired Pages origin"))throw Error("Build missing new routes");
-// Every marker assertion above has passed. Strip full-line comments from the
-// compiled worker to keep the hard <400 KB edge budget available for reviewed
-// content. Injected sources contain no multi-line templates or continued
-// strings whose content lines start with "//" (verified for this codebase);
-// `node --check` and the full test suite validate the stripped output.
-main=main.replace(/^[ \t]*\/\/.*$/gm,"").replace(/\n{3,}/g,"\n\n");
+// Every marker assertion above has passed. Strip full-line comments, leading
+// indentation, and excess blank lines from the compiled worker to keep the
+// hard <400 KB edge budget available for reviewed content. Injected sources
+// contain no multi-line templates or continued strings with meaningful leading
+// whitespace or "//" prefixes; `node --check`, tests, and route diffs verify.
+main=main.replace(/^[ \t]*\/\/.*$/gm,"").replace(/^[ \t]+/gm,"").replace(/\n{2,}/g,"\n");
 await mkdir(join(here,"dist"),{recursive:true});
 await writeFile(join(here,"dist/_worker.js"),main);
 console.log(JSON.stringify({output:"dist/_worker.js",bytes:Buffer.byteLength(main),assetRevision,buildDate,cssBytes:Buffer.byteLength(css),clientBytes:Buffer.byteLength(js),retiredOriginProxy:false}));
