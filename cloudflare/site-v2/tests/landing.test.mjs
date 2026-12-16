@@ -811,7 +811,7 @@ test("Home publishes six genuine localized courses in valid search structured da
   assert.ok(org.sameAs.includes("https://www.facebook.com/thetoeflhouse"));
   const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,"localized footer missing");
-  for(const href of ["https://www.facebook.com/thetoeflhouse","https://www.instagram.com/the_toefl_house_/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
+  for(const href of ["https://www.facebook.com/thetoeflhouse","https://www.instagram.com/toeflhouse/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
   assert.ok(footer.includes('<bdi dir="ltr">0794 357 509</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0745 651 844</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0747 994 244</bdi>'));
