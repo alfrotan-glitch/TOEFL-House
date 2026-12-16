@@ -13,7 +13,7 @@
   },
   "governance": {
     "policy": "Never silently raise a threshold. Every budget increase must update baseline fields, keep a written rationale, include before/after measurement output in the PR, and pass peer review.",
-    "450kbAuditNote": "Zero occurrences of a 450 KB / 450,000-byte budget exist in commit 7c02fdc, the last 40 commit messages queried via GitHub API, or GitHub PRs/issues."
+    "450kbAuditNote": "Zero occurrences of a 450 KB / 450,000-byte budget were found in the commit 7c02fdc working tree, GitHub PRs/issues, or the latest 40 commit messages queried via GitHub API. Because the local clone is shallow (depth=1), commits older than those 40 were not scanned; this is not a complete historical repository scan."
   },
   "legacyGuards": {
     "note": "Existing hard raw-byte CI guards are preserved intact and NOT relaxed. They measure raw UTF-8 files on disk, not visitor download size.",
@@ -287,17 +287,30 @@
     "rationale": "Below-the-fold campus media and the semester announcement video stay deferred and must not block initial rendering or cause CLS."
   },
   "deploymentArtifact": {
-    "note": "Enforced in CI (cloudflare-pages-direct-upload job) when --stage-report cloudflare/site-v2/dist/pages-direct-upload-report.json is supplied. Upstream-fetched manifest assets are not reachable in offline sandboxes and are never fabricated locally.",
+    "note": "Enforced in CI (cloudflare-pages-direct-upload job) when --stage-report cloudflare/site-v2/dist/pages-direct-upload-report.json is supplied. Upstream-fetched manifest assets are downloaded by deploy-pages-direct.mjs during CI staging and are not reachable in offline sandboxes. Thresholds below are tightened with ~14-15% headroom above the exact CI staging baseline (GitHub Actions run 49593392264, 2026-12-15).",
+    "baseline": {
+      "ciRunId": 49593392264,
+      "measuredAt": "2026-12-15",
+      "workerBytes": 383527,
+      "staticAssetCount": 21,
+      "staticAssetsBytes": 2745419,
+      "totalDeploymentBytes": 3128946,
+      "upstreamAssets": {
+        "/assets/aistudio/campus-640_c222a08a.webp": 96378,
+        "/assets/aistudio/campus-960_85648e8f.webp": 201114,
+        "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg": 249476
+      }
+    },
     "expectedManifestEntries": 25,
     "expectedExcludedLegacyShells": 6,
     "expectedActiveManifestAssets": 19,
     "expectedCampusAssets": 2,
     "expectedTotalStaticAssets": 21,
-    "maxTotalDeploymentBytes": 5000000,
+    "maxTotalDeploymentBytes": 3600000,
     "maxUpstreamAssetBytes": {
-      "/assets/aistudio/campus-640_c222a08a.webp": 180000,
-      "/assets/aistudio/campus-960_85648e8f.webp": 350000,
-      "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg": 900000
+      "/assets/aistudio/campus-640_c222a08a.webp": 110000,
+      "/assets/aistudio/campus-960_85648e8f.webp": 230000,
+      "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg": 285000
     }
   },
   "coreWebVitals": {
@@ -340,7 +353,8 @@
         "htmlGzip9Max": 8498,
         "htmlBrotli11Max": 6973,
         "initialTransferKnownGzip9Max": 48943,
-        "initialTransferKnownBrotli11Max": 43368
+        "initialTransferKnownBrotli11Max": 43368,
+        "initialTransferWithUpstreamBrotli11Max": 139746
       },
       "html": {
         "maxRaw": 40500,
@@ -369,14 +383,14 @@
       },
       "initialImagesUpstream": {
         "maxEagerRequests": 1,
-        "maxBytes": 180000
+        "maxBytes": 110000
       },
       "totalInitialTransferKnown": {
         "maxGzip9": 56000,
         "maxBrotli11": 49500
       },
       "totalInitialTransferWithUpstream": {
-        "maxBrotli11": 230000
+        "maxBrotli11": 160000
       },
       "deferredResources": {
         "maxLazyImages": 2,
@@ -396,7 +410,8 @@
         "htmlGzip9Max": 9456,
         "htmlBrotli11Max": 7964,
         "initialTransferKnownGzip9Max": 161053,
-        "initialTransferKnownBrotli11Max": 155511
+        "initialTransferKnownBrotli11Max": 155511,
+        "initialTransferWithUpstreamBrotli11Max": 251889
       },
       "html": {
         "maxRaw": 48500,
@@ -425,14 +440,14 @@
       },
       "initialImagesUpstream": {
         "maxEagerRequests": 1,
-        "maxBytes": 180000
+        "maxBytes": 110000
       },
       "totalInitialTransferKnown": {
         "maxGzip9": 172000,
         "maxBrotli11": 166000
       },
       "totalInitialTransferWithUpstream": {
-        "maxBrotli11": 345000
+        "maxBrotli11": 276000
       },
       "deferredResources": {
         "maxLazyImages": 2,
@@ -452,7 +467,8 @@
         "htmlGzip9Max": 9527,
         "htmlBrotli11Max": 8005,
         "initialTransferKnownGzip9Max": 161124,
-        "initialTransferKnownBrotli11Max": 155552
+        "initialTransferKnownBrotli11Max": 155552,
+        "initialTransferWithUpstreamBrotli11Max": 251930
       },
       "html": {
         "maxRaw": 48500,
@@ -481,14 +497,14 @@
       },
       "initialImagesUpstream": {
         "maxEagerRequests": 1,
-        "maxBytes": 180000
+        "maxBytes": 110000
       },
       "totalInitialTransferKnown": {
         "maxGzip9": 172000,
         "maxBrotli11": 166000
       },
       "totalInitialTransferWithUpstream": {
-        "maxBrotli11": 345000
+        "maxBrotli11": 276000
       },
       "deferredResources": {
         "maxLazyImages": 2,

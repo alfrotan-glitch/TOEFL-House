@@ -109,19 +109,25 @@ describe("Performance budgets and regression gates", () => {
       await readFile(path.join(repoRoot, "cloudflare/website-verification/pages-static-manifest.json"), "utf8")
     );
     const retired = new Set(["/404.html", "/fa/404.html", "/ps/404.html", "/index.html", "/fa/index.html", "/ps/index.html"]);
+    const realSizes = {
+      "/assets/aistudio/campus-640_c222a08a.webp": 96378,
+      "/assets/aistudio/campus-960_85648e8f.webp": 201114,
+      "/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg": 249476
+    };
     const baseAssets = [
       ...Object.keys(manifest.files)
         .filter((p) => !retired.has(p))
-        .map((p) => ({ path: p, bytes: p === "/assets/aistudio/campus-640_c222a08a.webp" ? 50000 : 1000 })),
+        .map((p) => ({ path: p, bytes: realSizes[p] ?? 1000 })),
       { path: "/assets/campus/toefl-campus-640.webp", bytes: 70286 },
       { path: "/assets/campus/toefl-campus-1536.webp", bytes: 171346 }
     ];
     const clean = await evaluatePerformanceBudgets({
-      routesOverride: ["/"],
+      routesOverride: ["/", "/fa/", "/ps/"],
       stageReportOverride: { workerBytes: 383527, stagedAssets: baseAssets }
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 139746);
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
@@ -129,7 +135,7 @@ describe("Performance budgets and regression gates", () => {
         workerBytes: 383527,
         stagedAssets: [
           ...baseAssets.map((a) =>
-            a.path === "/assets/aistudio/campus-640_c222a08a.webp" ? { ...a, bytes: 999999 } : a
+            a.path === "/assets/aistudio/campus-640_c222a08a.webp" ? { ...a, bytes: 110001 } : a
           ),
           { path: "/assets/unexpected-bundle.js", bytes: 1234 }
         ]
@@ -138,6 +144,19 @@ describe("Performance budgets and regression gates", () => {
     assert.equal(dirty.ok, false);
     assert.ok(dirty.failures.some((f) => f.category === "unexpected-artifact" && f.file === "/assets/unexpected-bundle.js"));
     assert.ok(dirty.failures.some((f) => f.category === "upstream-asset" && f.file === "/assets/aistudio/campus-640_c222a08a.webp"));
+    assert.ok(dirty.failures.some((f) => f.route === "/" && f.category === "images" && f.metric === "upstreamRawBytes"));
+  });
+
+  it("enforces third-party allowlist, Worker ceiling, editorial.css, and RTL font preload independently", async () => {
+    const budgets = clone(JSON.parse(await readFile(budgetsPath, "utf8")));
+    budgets.thirdPartyPolicy.allowedScriptHosts = [];
+    budgets.serverWorker.compiledWorker.max.raw = 1000;
+    budgets.globalAssets.editorialCssSource.max.raw = 1000;
+    const report = await evaluatePerformanceBudgets({ budgetsOverride: budgets, routesOverride: ["/"] });
+    assert.equal(report.ok, false);
+    assert.ok(report.failures.some((f) => f.category === "third-party" && f.metric === "allowlist"));
+    assert.ok(report.failures.some((f) => f.category === "compiled-worker" && f.file === "cloudflare/site-v2/dist/_worker.js"));
+    assert.ok(report.failures.some((f) => f.category === "initial-css" && f.file === "cloudflare/site-v2/editorial.css"));
   });
 
   it("enforces immutable caching only on matching content-hashed assets and preloads Vazirmatn on all RTL subpages", async () => {

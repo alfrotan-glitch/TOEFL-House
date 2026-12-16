@@ -6,7 +6,10 @@
  *   1. Legacy hard raw-byte CI guards (preserved, never relaxed).
  *   2. Server-side compiled Worker and edge source budgets (raw, gzip-9, Brotli-11).
  *   3. Global Worker-served and vendored assets (raw, gzip-9, Brotli-11, Cache-Control).
- *   4. Every canonical route in `PUBLIC_PATHS` (matched to exactly one route profile):
+ *   4. Every canonical route in `PUBLIC_PATHS` (evaluated in-process via
+ *      `worker.fetch()` against the local compiled `dist/_worker.js` using
+ *      synthetic production/preview `Request` origins — does NOT make live
+ *      network requests to production; matched to exactly one route profile):
  *      HTML, initial CSS, initial first-party JS, fonts, Worker-owned eager images,
  *      third-party policy (production vs preview isolation), deferred resources,
  *      render-blocking counts, inline executable JS, preload directives, image dims,
