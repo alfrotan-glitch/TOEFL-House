@@ -25,9 +25,7 @@ async function v2Guides(request,env,locale,slug){
  return render(request,env,locale,slug);
 }
 async function v2LoadGuideRenderer(){
- const bytes=Uint8Array.from(atob(V2_GUIDE_PAYLOAD),c=>c.charCodeAt(0));
- const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
- return v2CreateGuideRenderer(data);
+ return v2CreateGuideRenderer((await v2LoadData()).guides);
 }
 function v2CreateGuideRenderer(content){
  const {ui:V2_GUIDE_UI,data:V2_GUIDE_DATA,bookUi:V2_BOOK_UI,bookData:V2_BOOK_DATA,feedback:V2_BOOK_FEEDBACK,nav:V2_GUIDE_NAV}=content;
