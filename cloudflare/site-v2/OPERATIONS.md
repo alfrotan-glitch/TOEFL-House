@@ -1,4 +1,4 @@
-# The TOEFL House — Website V2 release & operations
+# TOEFL House — Website V2 release & operations
 
 ## Live production and source
 
@@ -11,7 +11,7 @@
 
 ## CI
 
-`The TOEFL House V2 — Production Quality Gate` checks:
+`TOEFL House V2 — Production Quality Gate` checks:
 
 1. Repeatable Worker build and syntax.
 2. Trilingual, CMS resilience, privacy and routing unit tests.

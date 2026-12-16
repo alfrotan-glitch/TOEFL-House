@@ -169,7 +169,7 @@ test("homepage has valid EducationalOrganization JSON-LD with institutional fiel
       for (const item of items) {
         if (item && [item["@type"]].flat().includes("EducationalOrganization")) {
           orgFound = true;
-          assert.equal(item.name, "The TOEFL House");
+          assert.equal(item.name, "TOEFL House");
           assert.ok(Array.isArray(item.alternateName), "has alternateName");
           assert.equal(item.url, ORIGIN + "/");
           assert.ok(item.foundingDate, "has foundingDate");
@@ -294,7 +294,7 @@ test("llms.txt and llms-full.txt are accessible and contain institutional facts"
     assert.equal(r.status, 200, path + " returns 200");
     assert.match(r.headers.get("Content-Type"), /text\/plain/);
     const text = await r.text();
-    assert.match(text, /The TOEFL House/);
+    assert.match(text, /TOEFL House/);
     assert.match(text, /\+93 794 357 509/);
     assert.match(text, /toeflhouse\.com/);
     assert.match(text, /does not guarantee indexing/);

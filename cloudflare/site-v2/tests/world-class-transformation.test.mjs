@@ -157,7 +157,7 @@ test("AI / Answer Engine Optimization manifests (/llms.txt and /llms-full.txt) s
     assert.match(res.headers.get("Strict-Transport-Security") || "", /max-age=31536000/);
     assert.equal(res.headers.get("Cross-Origin-Opener-Policy"), "same-origin");
     const body = await res.text();
-    assert.match(body, /The TOEFL House/);
+    assert.match(body, /TOEFL House/);
     assert.match(body, /Dasht-e-Barchi, Kabul/);
     assert.match(body, /\+93 794 357 509/);
     assert.match(body, /AFN 500/);

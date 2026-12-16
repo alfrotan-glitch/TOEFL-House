@@ -1,5 +1,5 @@
 /**
- * Canonical public host for The TOEFL House.
+ * Canonical public host for TOEFL House.
  * The browser stays on toeflhouse.pages.dev; the legacy Pages origin is an
  * internal read-only content/asset source while the CMS migration is completed.
  */
@@ -106,7 +106,7 @@ export default {
    upstream=await fetch(new Request(upstreamUrl.href,{method:request.method,headers,redirect:"follow"}));
   } catch(error) {
    console.error("Short canonical origin temporarily unavailable",String(error));
-   return plain("The TOEFL House is temporarily unavailable. Please try again shortly.",503,{"Retry-After":"60"});
+   return plain("TOEFL House is temporarily unavailable. Please try again shortly.",503,{"Retry-After":"60"});
   }
   const responseHeaders=new Headers(upstream.headers);
   responseHeaders.delete("set-cookie");

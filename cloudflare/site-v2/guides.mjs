@@ -7,7 +7,7 @@ const V2_GUIDE_REFERENCES={
  "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]]
 };
 const V2_GUIDE_REFERENCE_COPY={
- en:["Further reading and practice","Independent learning resources; these links do not imply endorsement or accreditation of The TOEFL House."],
+ en:["Further reading and practice","Independent learning resources; these links do not imply endorsement or accreditation of TOEFL House."],
  fa:["منابع برای مطالعه و تمرین بیشتر","این منابع آموزشی مستقل‌اند؛ معرفی آن‌ها به معنای تأیید یا اعتباردهی تافل هوس از سوی این نهادها نیست."],
  ps:["د لا زیاتې مطالعې او تمرین سرچینې","دا خپلواکې زده‌کړیزې سرچینې دي؛ لینکونه د دغو ادارو له خوا د تافل هوس د تایید یا اعتبار ورکولو معنا نه لري."]
 };
@@ -134,7 +134,7 @@ async function renderGuide(request,env,locale,slug){
  const title=item?.title||ui.indexTitle,displayTitle=V2_BOOK_NAMES[slug]||title,description=item?.description||ui.indexDescription;
  const cms=await v2Cms(env).catch(()=>null);
  const isArticle=Boolean(slug),canon=V2_ORIGIN+route;
- const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"The TOEFL House","url":V2_ORIGIN+"/"}};
+ const record={"@context":"https://schema.org","@type":isArticle?"Article":"CollectionPage","name":title,"description":description,"inLanguage":site.lang,"url":canon,"publisher":{"@id":V2_ORG_ID,"@type":"EducationalOrganization","name":"TOEFL House","url":V2_ORIGIN+"/"}};
  record["@id"]=canon+(isArticle?"#article":"#webpage");
  record.isPartOf={"@id":V2_ORIGIN+"/#website"};
  if(isArticle){record.headline=title;record.mainEntityOfPage={"@type":"WebPage","@id":canon+"#webpage"};if(V2_GUIDE_REFERENCES[slug])record.citation=V2_GUIDE_REFERENCES[slug].map(([,url])=>url);}

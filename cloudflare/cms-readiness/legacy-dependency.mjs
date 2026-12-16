@@ -17,7 +17,7 @@ async function read(path){
  return {response,body};
 }
 const home=await read("/");
-if(home.response.status!==200||!home.body.includes("The TOEFL House"))errors.push("Canonical homepage unavailable");
+if(home.response.status!==200||!home.body.includes("TOEFL House"))errors.push("Canonical homepage unavailable");
 if(home.body.includes("the-toefl-house.pages.dev"))errors.push("Retired Pages origin leaked into homepage");
 if(/href=["'][^"']*\/(?:fa\/|ps\/)?tools\/?["']/i.test(home.body))errors.push("Public homepage links to the disabled tools route");
 const [fa,ps,admin,pub,privateApi,campus,poster,tools,missing,robots,sitemap]=await Promise.all([

@@ -55,7 +55,7 @@ const V2_GENERAL_ENGLISH={
   ],
   "oxfordLevelsLabel": "Publisher's book levels",
   "oxfordLevels": "Got it! Starter · Got it! Level 1 · Got it! Level 2 · Got it! Level 3",
-  "oxfordNote": "The TOEFL House’s five stages are separate from the four publisher book levels. Confirm the edition and materials for your class with admissions. Textbook use does not imply Oxford endorsement or accreditation.",
+  "oxfordNote": "TOEFL House’s five stages are separate from the four publisher book levels. Confirm the edition and materials for your class with admissions. Textbook use does not imply Oxford endorsement or accreditation.",
   "speakingLabel": "DEDICATED SPEAKING CHAPTER",
   "speakingTitle": "From knowing English to using it",
   "speakingText": "The dedicated Speaking chapter creates opportunities to practise pronunciation, ask questions, exchange ideas and respond to others in everyday situations.",
@@ -136,7 +136,7 @@ const V2_GENERAL_ENGLISH={
   "overviewTitle": "A practical foundation for your next step",
   "overview": "Whether you are learning your first English words or building on what you learned at school, develop listening, speaking, reading and writing together. Practise everyday conversations and build the foundations for further study.",
   "audience": "For complete beginners, school and university students, and adults who want to strengthen their everyday English. Your progress depends on regular attendance, practice and feedback.",
-  "seoTitle": "General English Courses in Kabul & Barchi | The TOEFL House",
+  "seoTitle": "General English Courses in Kabul & Barchi | TOEFL House",
   "seoDescription": "Learn English from zero in Dasht-e-Barchi, Kabul. Five General English stages, two instructors, dedicated speaking practice and AFN 500 monthly tuition.",
   "heroTagline": "English for life. A foundation for what comes next.",
   "stageFocus": [

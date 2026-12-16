@@ -38,7 +38,7 @@
         assert.match(r.headers.get("x-robots-tag") || "", /noindex/i, path + " preview missing noindex");
       }
       const txt = await r.text();
-      assert.match(txt, /The TOEFL House/);
+      assert.match(txt, /TOEFL House/);
       assert.match(txt, /\+93 794 357 509/);
       assert.match(txt, /does not guarantee indexing, citation, or discoverability/i);
       assert.doesNotMatch(txt, /خانه موفقیت/, path + " must not contain retired name");
