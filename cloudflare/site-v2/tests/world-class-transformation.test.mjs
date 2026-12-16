@@ -422,7 +422,7 @@ test("Campus asset binding cache invalidates immediately on upstream failure and
   assert.match(fallbackHome, /\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg/);
 });
 
-test("All 93 canonical trilingual routes, all 372 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
+test("All 96 canonical trilingual routes, all 384 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
   const courses = [
     "general-english",
     "academic-english",
@@ -451,15 +451,17 @@ test("All 93 canonical trilingual routes, all 372 alias redirects, preview read-
     "longman-academic-writing",
     "contemporary-topics"
   ];
+  const faculty = ["mohammad-zia-jubran-arifi"];
   const routes = [];
   for (const prefix of ["/", "/fa/", "/ps/"]) {
     routes.push(prefix, `${prefix}admissions/`, `${prefix}guides/`, `${prefix}faculty/`, `${prefix}students/`, `${prefix}programs/`, `${prefix}about/`);
     for (const c of courses) routes.push(`${prefix}courses/${c}/`);
     for (const g of guides) routes.push(`${prefix}guides/${g}/`);
+    for (const f of faculty) routes.push(`${prefix}faculty/${f}/`);
   }
-  assert.equal(routes.length, 93, "Expected 93 canonical trilingual routes");
+  assert.equal(routes.length, 96, "Expected 96 canonical trilingual routes");
 
-  // Verify all 93 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
+  // Verify all 96 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
   for (const route of routes) {
     const res = await worker.fetch(new Request("https://toeflhouse.com" + route), env());
     assert.equal(res.status, 200, `Canonical route failed: ${route}`);
@@ -473,7 +475,7 @@ test("All 93 canonical trilingual routes, all 372 alias redirects, preview read-
     }
   }
 
-  // Verify all 372 exact alias redirects (2 hosts x 93 routes x 2 methods = 372)
+  // Verify all 384 exact alias redirects (2 hosts x 96 routes x 2 methods = 384)
   let redirectCount = 0;
   for (const host of ["toeflhouse.pages.dev", "www.toeflhouse.com"]) {
     for (const route of routes) {
@@ -485,7 +487,7 @@ test("All 93 canonical trilingual routes, all 372 alias redirects, preview read-
       }
     }
   }
-  assert.equal(redirectCount, 372);
+  assert.equal(redirectCount, 384);
 
   // Verify preview host read-only mutation guard (403) and host-gated conversion script
   for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {

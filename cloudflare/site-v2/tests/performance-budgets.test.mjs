@@ -127,7 +127,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 139756); // -14 brotli bytes: Instagram handle @the_toefl_house_ -> @toeflhouse (2026-12-16)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140177); // +421 brotli bytes: scoped faculty directory & profile styles in editorial.css (2026-12-16)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
