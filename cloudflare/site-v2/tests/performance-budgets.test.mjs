@@ -127,7 +127,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 139773);
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 139773); // +27 brotli bytes: footer official-email mailto link (2026-12-16)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
