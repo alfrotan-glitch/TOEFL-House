@@ -55,7 +55,7 @@ const LOCALES = [
   { key: "ps", prefix: "/ps/", lang: "ps-AF", dir: "rtl", ogLocale: "ps_AF", surname: "عارفي", surnameEnd: 0x064a, contactCta: "له TOEFL House سره اړیکه ونیسئ" }
 ];
 
-test("faculty route contract includes Mohammad Zia Jubran (Arifi) and totals 96 canonical routes", () => {
+test("faculty route contract includes Mohammad Zia Jibran (Arifi) and totals 96 canonical routes", () => {
   assert.ok(record && record.approved === true);
   assert.ok(PUBLIC_FACULTY.includes(SLUG));
   assert.equal(PUBLIC_COUNT, 96);
