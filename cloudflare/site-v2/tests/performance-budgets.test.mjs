@@ -129,7 +129,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140197); // +20 brotli bytes: faculty portrait img object-fit & responsive rule in editorial.css (2026-12-17)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140251); // +54 brotli bytes: ChatGPT Business Hub verification meta tag (2026-12-17)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
