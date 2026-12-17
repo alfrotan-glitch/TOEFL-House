@@ -84,27 +84,27 @@
     "evidence": "Updated the existing TOEFL iBT guide in English, Dari and Pashto with verified 2026 format and scoring information plus the 17 December 2026 TOEFL House educational session."
   },
   "/faculty/": {
-    "date": "2026-12-16",
-    "evidence": "Added the owner-approved instructor directory card for Mohammad Zia Jubran (Arifi) linking to his trilingual profile page."
+    "date": "2026-12-17",
+    "evidence": "Updated the Mohammad Zia Jubran (Arifi) faculty directory card with his approved official portrait photo."
   },
   "/fa/faculty/": {
-    "date": "2026-12-16",
-    "evidence": "Added the owner-approved instructor directory card for Mohammad Zia Jubran (Arifi) linking to his trilingual profile page."
+    "date": "2026-12-17",
+    "evidence": "Updated the Mohammad Zia Jubran (Arifi) Dari faculty directory card with his approved official portrait photo."
   },
   "/ps/faculty/": {
-    "date": "2026-12-16",
-    "evidence": "Added the owner-approved instructor directory card for Mohammad Zia Jubran (Arifi) linking to his trilingual profile page."
+    "date": "2026-12-17",
+    "evidence": "Updated the Mohammad Zia Jubran (Arifi) Pashto faculty directory card with his approved official portrait photo."
   },
   "/faculty/mohammad-zia-jubran-arifi/": {
-    "date": "2026-12-16",
-    "evidence": "Published the owner-approved verbatim English instructor profile for Mohammad Zia Jubran (Arifi) with ProfilePage and Person structured data."
+    "date": "2026-12-17",
+    "evidence": "Added the approved official portrait photo with Person.image and Open Graph image metadata, and updated the contact CTA to Contact TOEFL House."
   },
   "/fa/faculty/mohammad-zia-jubran-arifi/": {
-    "date": "2026-12-16",
-    "evidence": "Published the owner-approved verbatim Dari (fa-AF) instructor profile for Mohammad Zia Jubran (Arifi) with RTL bidi isolation and structured data."
+    "date": "2026-12-17",
+    "evidence": "Added the approved official portrait photo with Person.image and Open Graph image metadata, and updated the Dari contact CTA to TOEFL House."
   },
   "/ps/faculty/mohammad-zia-jubran-arifi/": {
-    "date": "2026-12-16",
-    "evidence": "Published the owner-approved verbatim Pashto (ps-AF) instructor profile for Mohammad Zia Jubran (Arifi) with RTL bidi isolation and structured data."
+    "date": "2026-12-17",
+    "evidence": "Added the approved official portrait photo with Person.image and Open Graph image metadata, and updated the Pashto contact CTA to TOEFL House."
   }
 }

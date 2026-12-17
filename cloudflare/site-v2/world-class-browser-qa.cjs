@@ -373,16 +373,25 @@
 
       const res = await page.goto(base + pagePath, { waitUntil: "networkidle", timeout: 30000 });
       assert.equal(res.status(), expectedStatus, pagePath);
-      const check = await page.evaluate(() => ({
-        hasHeader: !!document.querySelector("header.site-header"),
-        hasFooter: !!document.querySelector("footer.footer"),
-        h1Count: document.querySelectorAll("h1").length,
-        overflow: document.documentElement.scrollWidth > window.innerWidth + 2
-      }));
+      const check = await page.evaluate(() => {
+        const heroImg = document.querySelector(".faculty-hero .faculty-avatar img");
+        return {
+          hasHeader: !!document.querySelector("header.site-header"),
+          hasFooter: !!document.querySelector("footer.footer"),
+          h1Count: document.querySelectorAll("h1").length,
+          overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+          hasHeroImg: !!heroImg,
+          heroImgLoaded: heroImg ? heroImg.complete && heroImg.naturalWidth > 0 : false
+        };
+      });
       assert.equal(check.hasHeader, true, pagePath + " missing header");
       assert.equal(check.hasFooter, true, pagePath + " missing footer");
       assert.equal(check.h1Count, 1, pagePath + " must have exactly 1 h1");
       assert.equal(check.overflow, false, pagePath + " overflow @390px");
+      if (/\/faculty\/[^/]+\/$/.test(pagePath)) {
+        assert.equal(check.hasHeroImg, true, pagePath + " missing faculty portrait <img>");
+        assert.equal(check.heroImgLoaded, true, pagePath + " faculty portrait failed to decode");
+      }
 
       await page.addScriptTag({ content: axe.source });
       const cAudit = await page.evaluate(() =>

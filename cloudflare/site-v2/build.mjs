@@ -1,4 +1,4 @@
-import {readFile,mkdir,writeFile} from "node:fs/promises";
+import {readFile,mkdir,stat,writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {dirname,join} from "node:path";
 import {gzipSync} from "node:zlib";
@@ -67,6 +67,14 @@ if(!Array.isArray(faculty))throw Error("Faculty roster must be an array");
 for(const person of faculty){
  if(!person||person.approved!==true||!/^[-a-z0-9]{1,64}$/.test(person.id||"")||facultyIds.has(person.id)||!["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"].includes(person.program))throw Error("Invalid approved faculty record");
  if(person.institution!==undefined&&(typeof person.institution!=="string"||!person.institution.trim()||person.institution.length>100||/@/.test(person.institution)))throw Error("Invalid faculty institution: "+person.id);
+ if(person.photo!==undefined){
+  const ph=person.photo;
+  if(!ph||typeof ph.src!=="string"||!/^\/assets\/faculty\/[a-z0-9][a-z0-9._-]{1,120}\.webp$/.test(ph.src)||typeof ph.og!=="string"||!/^\/assets\/faculty\/[a-z0-9][a-z0-9._-]{1,120}\.(?:jpe?g|webp|png)$/.test(ph.og)||!Number.isInteger(ph.width)||!Number.isInteger(ph.height)||ph.width<112||ph.width>4096||ph.height<112||ph.height>4096)throw Error("Invalid faculty photo: "+person.id);
+  for(const assetPath of [ph.src,ph.og]){
+   const info=await stat(join(here,"faculty-assets",assetPath.slice("/assets/faculty/".length))).catch(()=>null);
+   if(!info||!info.isFile()||info.size<1024)throw Error("Missing faculty photo asset "+assetPath+" for "+person.id);
+  }
+ }
  if(person.affiliation!==undefined&&(!person.affiliation||!["CollegeOrUniversity","EducationalOrganization","Organization"].includes(person.affiliation.type)||typeof person.affiliation.name!=="string"||!person.affiliation.name.trim()||person.affiliation.name.length>200||/@/.test(person.affiliation.name)))throw Error("Invalid faculty affiliation: "+person.id);
  if(person.knowsAbout!==undefined&&(!Array.isArray(person.knowsAbout)||person.knowsAbout.length>25||person.knowsAbout.some(s=>typeof s!=="string"||!s.trim()||s.length>120||/@/.test(s))))throw Error("Invalid faculty knowsAbout: "+person.id);
  facultyIds.add(person.id);
@@ -79,8 +87,9 @@ for(const person of faculty){
  }
 }
 if(!landing.includes("const V2_FACULTY_PROFILES=[];"))throw Error("Faculty roster marker moved");
-dataBundle.faculty=faculty.map(({id,program,institution,affiliation,knowsAbout,locales})=>({
+dataBundle.faculty=faculty.map(({id,program,institution,photo,affiliation,knowsAbout,locales})=>({
  id,program,institution:(institution||"TOEFL House").trim(),
+ ...(photo?{photo:{src:photo.src,og:photo.og,width:photo.width,height:photo.height}}:{}),
  ...(affiliation?{affiliation:{type:affiliation.type,name:affiliation.name.trim()}}:{}),
  ...(knowsAbout?.length?{knowsAbout:knowsAbout.map(s=>s.trim())}:{}),
  locales:Object.fromEntries(["en","fa","ps"].map(locale=>{

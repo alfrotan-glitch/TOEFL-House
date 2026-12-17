@@ -24,7 +24,7 @@
  *     [--stage-report cloudflare/site-v2/dist/pages-direct-upload-report.json]
  */
 import { createHash } from "node:crypto";
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from "node:zlib";
@@ -178,6 +178,23 @@ export async function evaluatePerformanceBudgets({
     readFile(path.join(repoRoot, budgets.globalAssets.dariFont.vendoredBase64), "utf8")
   ]);
   const fontBytes = Buffer.from(fontB64.trim(), "base64");
+  const facultyDir = path.join(__dirname, "faculty-assets");
+  const facultyFileNames = (await readdir(facultyDir, { withFileTypes: true }).catch(() => []))
+    .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)$/i.test(d.name))
+    .map((d) => d.name)
+    .sort();
+  const facultyMap = Object.fromEntries(
+    await Promise.all(
+      facultyFileNames.map(async (name) => [
+        `/assets/faculty/${name}`,
+        {
+          bytes: await readFile(path.join(facultyDir, name)),
+          type: /\.webp$/i.test(name) ? "image/webp" : /\.png$/i.test(name) ? "image/png" : "image/jpeg"
+        }
+      ])
+    )
+  );
+  const localFacultySizes = new Map(Object.entries(facultyMap).map(([p, v]) => [p, v.bytes.byteLength]));
   const campusMap = {
     "/assets/campus/toefl-campus-640.webp": campus640,
     "/assets/campus/toefl-campus-1536.webp": campus1536
@@ -203,6 +220,12 @@ export async function evaluatePerformanceBudgets({
           return new Response(req.method === "HEAD" ? null : campusMap[p], {
             status: 200,
             headers: { "Content-Type": "image/webp" }
+          });
+        }
+        if (Object.hasOwn(facultyMap, p)) {
+          return new Response(req.method === "HEAD" ? null : facultyMap[p].bytes, {
+            status: 200,
+            headers: { "Content-Type": facultyMap[p].type }
           });
         }
         return new Response("Not found", { status: 404 });
@@ -415,7 +438,8 @@ export async function evaluatePerformanceBudgets({
     const expectedStatic = new Set([
       ...[...manifestPaths].filter((p) => !RETIRED_LEGACY_HTML.has(p)),
       "/assets/campus/toefl-campus-640.webp",
-      "/assets/campus/toefl-campus-1536.webp"
+      "/assets/campus/toefl-campus-1536.webp",
+      ...Object.keys(facultyMap)
     ]);
     let staticTotal = 0;
     const seen = new Set();
@@ -832,6 +856,17 @@ export async function evaluatePerformanceBudgets({
           message: `${route} references unmanifested image ${bare}`
         });
       }
+      if (bare.startsWith("/assets/faculty/") && !localFacultySizes.has(bare)) {
+        addFailure(failures, {
+          route,
+          category: "missing-asset",
+          file: bare,
+          metric: "facultyAssetMembership",
+          actual: "missing",
+          allowed: "in cloudflare/site-v2/faculty-assets/",
+          message: `${route} references missing faculty portrait asset ${bare}`
+        });
+      }
       if (budgets.deferredMediaPolicy.requireCampusShowcaseLazy && bare.startsWith("/assets/campus/") && im.loading !== "lazy") {
         addFailure(failures, {
           route,
@@ -913,6 +948,7 @@ export async function evaluatePerformanceBudgets({
     let allUpstreamKnown = true;
     for (const bare of upstreamImgReqs) {
       if (stagedAssetSizes.has(bare)) upstreamImgBytes += stagedAssetSizes.get(bare);
+      else if (localFacultySizes.has(bare)) upstreamImgBytes += localFacultySizes.get(bare);
       else {
         allUpstreamKnown = false;
         unmeasuredUpstream.add(bare);

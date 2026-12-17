@@ -14,7 +14,7 @@
  */
 import http from "node:http";
 import zlib from "node:zlib";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import worker from "./dist/_worker.js";
@@ -240,7 +240,42 @@ const legacyCmsStub = {
   }
 };
 
+const facultyDir = path.join(__dirname, "faculty-assets");
+const facultyFiles = (await readdir(facultyDir, { withFileTypes: true }).catch(() => []))
+  .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)$/i.test(d.name))
+  .map((d) => d.name)
+  .sort();
+const facultyAssetsMap = Object.fromEntries(
+  await Promise.all(
+    facultyFiles.map(async (name) => [
+      `/assets/faculty/${name}`,
+      {
+        bytes: await readFile(path.join(facultyDir, name)),
+        type: /\.webp$/i.test(name) ? "image/webp" : /\.png$/i.test(name) ? "image/png" : "image/jpeg"
+      }
+    ])
+  )
+);
+
+const assetsStub = {
+  async fetch(request) {
+    const p = new URL(request.url).pathname;
+    if (!Object.hasOwn(facultyAssetsMap, p)) {
+      return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    }
+    const { bytes, type } = facultyAssetsMap[p];
+    return new Response(request.method === "HEAD" ? null : bytes, {
+      status: 200,
+      headers: {
+        "Content-Type": type,
+        "Content-Length": String(bytes.byteLength)
+      }
+    });
+  }
+};
+
 const env = {
+  ASSETS: assetsStub,
   CAMPUS_ASSETS: campusWorker,
   LEGACY_CMS: legacyCmsStub,
   CMS_DB: {

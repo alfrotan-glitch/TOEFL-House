@@ -22,9 +22,11 @@ const cleanEnv={...process.env}; delete cleanEnv.CLOUDFLARE_API_TOKEN;delete cle
 const report=JSON.parse(await readFile(path.join(dist,"pages-direct-upload-report.json"),"utf8"));
 assert.equal(report.commitSha,sha,"Artifact source SHA differs from workflow");
 assert.equal(report.deployed,false,"Staging job must never deploy");
-assert.equal(report.totalStaticAssetsStaged,21);
-assert.equal(report.stagedAssets.length,21);
+assert.equal(report.totalStaticAssetsStaged,23);
+assert.equal(report.stagedAssets.length,23);
 for(const p of ["/assets/aistudio/campus-640_c222a08a.webp","/assets/aistudio/campus-960_85648e8f.webp"])assert.ok(report.stagedAssets.some(a=>a.path===p&&a.bytes>4096),"Missing responsive campus asset: "+p);
+const facultyAssets=report.stagedAssets.filter(a=>a.path.startsWith("/assets/faculty/")&&a.bytes>1024);
+assert.equal(facultyAssets.length,2,"Missing approved faculty portrait assets in release bundle");
 function digest(bytes){return createHash("sha256").update(bytes).digest("hex")}
 const expected=new Map([["_worker.js",report.workerSha256]]);
 for(const asset of report.stagedAssets){
@@ -99,6 +101,12 @@ async function qa(base,production){
   const beacons=(html.match(/data-cf-beacon\s*=/gi)||[]).length;
   assert.equal(beacons,production?1:0,"Unexpected analytics count "+loc.pathname);
   if(production)assert.match(response.headers.get("content-security-policy")||"",/static\.cloudflareinsights\.com/);
+ }
+ for(const asset of facultyAssets){
+  const r=await fetch(base+asset.path,{redirect:"manual",signal:AbortSignal.timeout(20000)});
+  assert.equal(r.status,200,"Faculty asset failed: "+asset.path);
+  const ct=r.headers.get("content-type")||"";
+  assert.match(ct,/\.webp$/i.test(asset.path)?/^image\/webp\b/i:/^image\/jpeg\b/i,"Unexpected MIME for "+asset.path+": "+ct);
  }
  for(const route of ["/admissions/","/fa/admissions/","/ps/admissions/"]){
   const r=await fetch(base+route+"?format=campus&when=flexible",{redirect:"manual",signal:AbortSignal.timeout(20000)});

@@ -400,7 +400,7 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .faculty-card-head{display:flex;align-items:center;gap:16px;margin-block-end:16px}
 .faculty-card-meta{min-width:0}
 .faculty-avatar{flex:0 0 auto;display:block;border-radius:16px;border:1px solid var(--line);overflow:hidden;line-height:0}
-.faculty-avatar svg{display:block;height:auto}
+.faculty-avatar :is(svg,img){display:block;height:auto;object-fit:cover}
 .faculty-profile h4{margin-block:0 4px;font-size:1.2rem;line-height:1.45}
 .faculty-profile h4 a{color:var(--ink);text-decoration:none}
 .faculty-profile h4 a:hover,.faculty-profile h4 a:focus-visible{color:var(--red-dark);text-decoration:underline;text-underline-offset:3px}
@@ -431,7 +431,7 @@ html[dir=rtl] .faculty-bio p{line-height:2.05}
 @media(forced-colors:active){.faculty-profile,.faculty-avatar,.faculty-cta{border:1px solid CanvasText}}
 .home-editorial #student-achievements .journey-grid{grid-template-columns:minmax(0,1fr)}
 .home-editorial #student-achievements .journey-step{max-width:520px}
-@media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.faculty-profile{padding:20px}.faculty-hero-grid{flex-direction:column;align-items:flex-start}.faculty-hero .faculty-avatar svg{width:72px;height:72px}.faculty-cta-actions{display:grid}.faculty-cta-actions .button{width:100%}.hub-nav a{padding-inline:12px;font-size:.9rem}}
+@media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.faculty-profile{padding:20px}.faculty-hero-grid{flex-direction:column;align-items:flex-start}.faculty-hero .faculty-avatar :is(svg,img){width:72px;height:72px}.faculty-cta-actions{display:grid}.faculty-cta-actions .button{width:100%}.hub-nav a{padding-inline:12px;font-size:.9rem}}
 
 /* One coherent course entry surface: four paths, equally accessible. */
 .home-paths .goal-finder{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 24px}
