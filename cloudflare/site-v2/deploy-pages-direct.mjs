@@ -8,14 +8,15 @@
 //      `/`, `/fa/`, `/ps/`, and localized 404 pages via SSR, and excluding `index.html` guarantees
 //      retired `/tools/` routes fail closed with HTTP `503` (`X-Robots-Tag: noindex`).
 //    - Stages the 2 owner-verified campus showcase WebP assets (`/assets/campus/toefl-campus-640.webp`,
-//      `/assets/campus/toefl-campus-1536.webp`) alongside compiled `_worker.js`.
+//      `/assets/campus/toefl-campus-1536.webp`) and approved faculty portrait assets (`/assets/faculty/*`)
+//      alongside compiled `_worker.js`.
 // 2. Never mutates Cloudflare Pages project bindings (`CMS_DB`, `CAMPUS_ASSETS`, `LEGACY_CMS`).
 // 3. When `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` are present: deploys Preview or Production.
 // 4. When `CLOUDFLARE_API_TOKEN` is absent: reports honest credential status without faking deployment.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +25,7 @@ const repoRoot = path.resolve(__dirname, "..", "..");
 const manifestPath = path.join(repoRoot, "cloudflare", "website-verification", "pages-static-manifest.json");
 const workerPath = path.join(__dirname, "dist", "_worker.js");
 const campusDir = path.join(__dirname, "campus-assets");
+const facultyDir = path.join(__dirname, "faculty-assets");
 const stageDir = path.resolve(process.env.STAGE_DIR || path.join(__dirname, "dist", "pages-direct-upload"));
 const reportPath = path.resolve(
   process.env.STAGE_REPORT || path.join(__dirname, "dist", "pages-direct-upload-report.json")
@@ -127,7 +129,30 @@ for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp"]) {
   });
 }
 
-assert.equal(stagedAssets.length, 21, `Expected 21 total static assets staged, got ${stagedAssets.length}`);
+// Stage approved owner-verified faculty portrait assets from local repository source
+const facultyFiles = (await readdir(facultyDir, { withFileTypes: true }).catch(() => []))
+  .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)$/i.test(d.name))
+  .map((d) => d.name)
+  .sort();
+for (const fileName of facultyFiles) {
+  assert.match(fileName, /^[a-z0-9][a-z0-9._-]{1,120}\.(?:webp|jpe?g|png)$/, `Unsafe faculty asset name: ${fileName}`);
+  const srcPath = path.join(facultyDir, fileName);
+  const bytes = await readFile(srcPath);
+  const publicPath = `/assets/faculty/${fileName}`;
+  const dest = path.join(stageDir, publicPath.slice(1));
+  await mkdir(path.dirname(dest), { recursive: true });
+  await writeFile(dest, bytes);
+  stagedAssets.push({
+    path: publicPath,
+    bytes: bytes.byteLength,
+    manifestHash: "repo-verified-faculty-asset",
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+    sourceHost: "local:cloudflare/site-v2/faculty-assets"
+  });
+}
+
+assert.equal(facultyFiles.length, 2, `Expected 2 approved faculty assets staged, got ${facultyFiles.length}`);
+assert.equal(stagedAssets.length, 23, `Expected 23 total static assets staged, got ${stagedAssets.length}`);
 const workerStat = await stat(path.join(stageDir, "_worker.js"));
 assert.equal(workerStat.size, workerBytes.byteLength);
 
@@ -143,6 +168,7 @@ const summary = {
   manifestEntriesVerified: manifestEntries.length,
   activeManifestAssetsStaged: 19,
   campusAssetsStaged: 2,
+  facultyAssetsStaged: facultyFiles.length,
   excludedRetiredLegacyShells: excludedLegacyShells.length,
   totalStaticAssetsStaged: stagedAssets.length,
   cloudflareCredentialsConfigured: Boolean(apiToken && accountId),

@@ -4,6 +4,12 @@
     "id": "mohammad-zia-jubran-arifi",
     "program": "toefl-preparation",
     "institution": "TOEFL House",
+    "photo": {
+      "src": "/assets/faculty/mohammad-zia-jubran-arifi-288_47015b23.webp",
+      "og": "/assets/faculty/mohammad-zia-jubran-arifi-og_5f6c2bdc.jpg",
+      "width": 800,
+      "height": 800
+    },
     "affiliation": {
       "type": "CollegeOrUniversity",
       "name": "American University of Afghanistan (AUAF)"
@@ -34,7 +40,7 @@
         "cta": {
           "courses": "View TOEFL Courses",
           "consultation": "Book a Consultation",
-          "contact": "Contact Zia"
+          "contact": "Contact TOEFL House"
         }
       },
       "fa": {
@@ -54,7 +60,7 @@
         "cta": {
           "courses": "مشاهدهٔ دوره‌های تافل",
           "consultation": "رزرو مشاوره",
-          "contact": "تماس با ضیا"
+          "contact": "تماس با TOEFL House"
         }
       },
       "ps": {
@@ -74,7 +80,7 @@
         "cta": {
           "courses": "د تافل دورې وګورئ",
           "consultation": "مشوره ونیسئ",
-          "contact": "له ضیا سره اړیکه ونیسئ"
+          "contact": "له TOEFL House سره اړیکه ونیسئ"
         }
       }
     }

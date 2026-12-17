@@ -119,7 +119,9 @@ describe("Performance budgets and regression gates", () => {
         .filter((p) => !retired.has(p))
         .map((p) => ({ path: p, bytes: realSizes[p] ?? 1000 })),
       { path: "/assets/campus/toefl-campus-640.webp", bytes: 70286 },
-      { path: "/assets/campus/toefl-campus-1536.webp", bytes: 171346 }
+      { path: "/assets/campus/toefl-campus-1536.webp", bytes: 171346 },
+      { path: "/assets/faculty/mohammad-zia-jubran-arifi-288_47015b23.webp", bytes: 12840 },
+      { path: "/assets/faculty/mohammad-zia-jubran-arifi-og_5f6c2bdc.jpg", bytes: 74161 }
     ];
     const clean = await evaluatePerformanceBudgets({
       routesOverride: ["/", "/fa/", "/ps/"],
@@ -127,7 +129,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140177); // +421 brotli bytes: scoped faculty directory & profile styles in editorial.css (2026-12-16)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140197); // +20 brotli bytes: faculty portrait img object-fit & responsive rule in editorial.css (2026-12-17)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],

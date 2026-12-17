@@ -305,7 +305,8 @@
     "expectedExcludedLegacyShells": 6,
     "expectedActiveManifestAssets": 19,
     "expectedCampusAssets": 2,
-    "expectedTotalStaticAssets": 21,
+    "expectedFacultyAssets": 2,
+    "expectedTotalStaticAssets": 23,
     "maxTotalDeploymentBytes": 3600000,
     "maxUpstreamAssetBytes": {
       "/assets/aistudio/campus-640_c222a08a.webp": 110000,
