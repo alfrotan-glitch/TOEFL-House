@@ -58,6 +58,11 @@ const V2_SEARCH_TITLES={
   "انتخاب کورس انگلیسی در کابل و دشت برچی | تافل هوس",
   "په کابل او برچي کې د انګلیسي کورس ټاکل | تافل هوس"
  ],
+ "guides/intensive-english-course/": [
+  "Intensive English Course in Kabul — Starts 1 Jadi | TOEFL House",
+  "صنف فشردهٔ انگلیسی در کابل؛ آغاز از اول جدی | تافل هاوس",
+  "په کابل کې د انګلیسي فشرده کورس؛ پیل له لومړي جدي | تافل هاوس"
+ ],
  "guides/english-for-beginners/": [
   "Learn English from Zero in Kabul: Beginner Guide | TOEFL House",
   "آموزش زبان انگلیسی از صفر در کابل | رهنمای مبتدیان تافل هوس",

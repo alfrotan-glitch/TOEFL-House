@@ -50,7 +50,8 @@ function v2GuideText(text,locale,max=1000){
 // One curated learning pathway per guide. These are navigation, not a claim
 // that a book is required or a substitute for institutional advice.
 const V2_RELATED_GUIDES={
- 'english-courses-kabul':['english-for-beginners','learn-english-online'],
+ 'english-courses-kabul':['intensive-english-course','english-for-beginners'],
+ 'intensive-english-course':['english-courses-kabul','daily-english-study-plan'],
  'toefl-ibt-2026':['english-courses-kabul','speaking-practice'],
  'speaking-practice':['english-pronunciation-practice','everyday-english-conversation'],
  'english-for-beginners':['daily-english-study-plan','english-listening-practice'],
@@ -77,7 +78,7 @@ function v2GuideSections(item,locale){
  }).join('');
 }
 const V2_LEARNING_PATHS={
- start:['english-for-beginners','english-courses-kabul','daily-english-study-plan','learn-english-online'],
+ start:['english-for-beginners','english-courses-kabul','intensive-english-course','daily-english-study-plan','learn-english-online'],
  skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice'],
  academic:['academic-reading-writing','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
