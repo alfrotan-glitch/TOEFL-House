@@ -1,6 +1,7 @@
 /* Guide copy is loaded once per isolate. The learner receives a complete HTML page. */
 const V2_GUIDE_SLUGS=V2_PUBLIC_GUIDES;
 const V2_GUIDE_REFERENCES={
+ "why-learners-cannot-speak-english":[["Council of Europe — CEFR qualitative aspects of spoken language use","https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use"],["British Council — How to improve your English speaking","http://learnenglish.britishcouncil.org/comment/203523"]],
  "english-courses-kabul":[["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
  "toefl-ibt-2026":[["ETS — TOEFL iBT test content and structure","https://www.eu.ets.org/toefl/institutions/ibt/about/content-structure.html"],["ETS — TOEFL iBT score scale update","https://www.eu.ets.org/toefl/institutions/ibt/score-scale-update.html"]],
  "english-for-beginners":[["British Council — LearnEnglish level test","https://learnenglish.britishcouncil.org/level"],["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
@@ -53,7 +54,8 @@ const V2_RELATED_GUIDES={
  'english-courses-kabul':['intensive-english-course','english-for-beginners'],
  'intensive-english-course':['english-courses-kabul','daily-english-study-plan'],
  'toefl-ibt-2026':['english-courses-kabul','speaking-practice'],
- 'speaking-practice':['english-pronunciation-practice','everyday-english-conversation'],
+ 'speaking-practice':['why-learners-cannot-speak-english','english-pronunciation-practice'],
+ 'why-learners-cannot-speak-english':['speaking-practice','intensive-english-course'],
  'english-for-beginners':['daily-english-study-plan','english-listening-practice'],
  'learn-english-online':['english-for-beginners','daily-english-study-plan'],
  'daily-english-study-plan':['english-grammar-practice','english-vocabulary-practice'],
@@ -79,7 +81,7 @@ function v2GuideSections(item,locale){
 }
 const V2_LEARNING_PATHS={
  start:['english-for-beginners','english-courses-kabul','intensive-english-course','daily-english-study-plan','learn-english-online'],
- skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice'],
+ skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english'],
  academic:['academic-reading-writing','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };

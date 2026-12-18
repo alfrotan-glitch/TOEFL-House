@@ -281,6 +281,7 @@ const guides = [
   "intensive-english-course",
   "toefl-ibt-2026",
   "speaking-practice",
+  "why-learners-cannot-speak-english",
   "english-for-beginners",
   "learn-english-online",
   "daily-english-study-plan",

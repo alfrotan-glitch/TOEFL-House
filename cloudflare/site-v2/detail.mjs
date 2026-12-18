@@ -73,6 +73,11 @@ const V2_SEARCH_TITLES={
   "آموزش آنلاین زبان انگلیسی | تافل هوس",
   "د انګلیسي آنلاین زده‌کړه | تافل هوس"
  ],
+ "guides/why-learners-cannot-speak-english/": [
+  "Why Learners Know Grammar but Cannot Speak | TOEFL House",
+  "چرا زبان‌آموز گرامر می‌داند اما مکالمه نمی‌تواند؟ | تافل هاوس",
+  "ولې زده‌کوونکی ګرامر پېژني خو خبرې نه شي کولی؟ | تافل هاوس"
+ ],
  "guides/speaking-practice/": [
   "Build English Speaking Habits | TOEFL House",
   "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",
