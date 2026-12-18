@@ -47,7 +47,7 @@ const GUIDE_A11Y_STYLE='a[href="#content"][style*="-9999px"]{left:0!important;to
 function noindex(host){return !isProductionHost(host);}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
-const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
+const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
 const V2_PUBLIC_FACULTY=["mohammad-zia-jubran-arifi"];
 const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/","/faculty/","/students/","/programs/","/about/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/"),...V2_PUBLIC_FACULTY.map(id=>"/faculty/"+id+"/")];
 // Only published, idempotent public URLs migrate. Legacy staff and API sessions
