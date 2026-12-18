@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {waitForPreview,previewRobotsDenyAll,waitForPreviewRoutes,waitForProductionRoutes} from "../pages-preview-readiness.mjs";
 import {PUBLIC_PATHS} from "../public-route-contract.mjs";
 const base="https://abcd1234.toeflhouse.pages.dev";
-const sitemap="<urlset>"+Array.from({length:96},(_,i)=>
+const sitemap="<urlset>"+Array.from({length:99},(_,i)=>
  "<url><loc>https://toeflhouse.com/route-"+i+"/</loc></url>").join("")+"</urlset>";
 const xml=()=>new Response(sitemap,{headers:{"content-type":"application/xml"}});
 const robots=()=>new Response("User-agent: *\nDisallow: /\n");
@@ -62,7 +62,7 @@ function routeResponse(url,{status=200,noindex=true,wrongCanonical=false}={}){
   (wrongCanonical?"/wrong/":p)+'"><link href="/__th/v2/site.css">',
   {headers:{"content-type":"text/html","x-robots-tag":noindex?"noindex":""}});
 }
-test("all 96 exact routes must pass two consecutive sweeps after a partial 404",async()=>{
+test("all 99 exact routes must pass two consecutive sweeps after a partial 404",async()=>{
  const visits=new Map();
  await waitForPreviewRoutes(base,{...opts(async(url,init)=>{
   assert.equal(new URL(url).origin,base);
@@ -72,7 +72,7 @@ test("all 96 exact routes must pass two consecutive sweeps after a partial 404",
   const n=(visits.get(url)||0)+1;visits.set(url,n);
   return routeResponse(url,{status:url.endsWith("/route-0/")&&n===1?404:200});
  })});
- assert.equal(visits.size,96);
+ assert.equal(visits.size,99);
  assert.ok([...visits.values()].every(n=>n===3));
 });
 test("persistent route 404 refuses rather than publishing",async()=>{
@@ -99,7 +99,7 @@ test("transient discovery 404 after prior readiness resets the full sweep",async
   if(url.endsWith("/robots.txt"))return robots();
   html++;return routeResponse(url);
  }),attempts:4});
- assert.equal(scans,4);assert.equal(html,288);
+ assert.equal(scans,4);assert.equal(html,297);
 });
 test("persistent discovery failures never reach a successful sweep",async()=>{
  for(const status of [404,429,503]){
@@ -117,7 +117,7 @@ test("robots becomes unsafe between clean route sweeps",async()=>{
   if(url.endsWith("/robots.txt"))return ++scans===2?new Response("User-agent: *\nAllow: /"):robots();
   html++;return routeResponse(url);
  }),attempts:4});
- assert.equal(scans,4);assert.equal(html,288);
+ assert.equal(scans,4);assert.equal(html,297);
 });
 
 const production="https://toeflhouse.com",revision="abcdef123456";

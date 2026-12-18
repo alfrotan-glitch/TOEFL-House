@@ -9,7 +9,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 import xml.etree.ElementTree as ET
 
 LOCALES={"en":"/","fa-AF":"/fa/","ps-AF":"/ps/"}
-GUIDES=("english-courses-kabul","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","academic-reading-writing","toefl-ibt-2026","everyday-english-conversation","english-job-interview","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics")
+GUIDES=("english-courses-kabul","intensive-english-course","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","academic-reading-writing","toefl-ibt-2026","everyday-english-conversation","english-job-interview","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics")
 class Page(HTMLParser):
  def __init__(self):
   super().__init__(convert_charrefs=True)

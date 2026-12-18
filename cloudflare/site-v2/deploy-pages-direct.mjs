@@ -278,6 +278,7 @@ const courses = [
 ];
 const guides = [
   "english-courses-kabul",
+  "intensive-english-course",
   "toefl-ibt-2026",
   "speaking-practice",
   "english-for-beginners",
