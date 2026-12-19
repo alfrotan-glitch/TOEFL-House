@@ -797,7 +797,7 @@ function v2BidiText(text,locale,max=2500){
  if(locale==="en")return v2T(value,max);
  return value.split(/(TOEFL House|TOEFL|AUAF)/g).map((part,i)=>i%2?'<bdi lang="en" dir="ltr">'+v2T(part,max)+'</bdi>':v2T(part,max)).join("");
 }
-function v2FacultyAvatar(person,alt="",size=96,lazy=false){
+function v2FacultyAvatar(person,alt="",size=160,lazy=false){
  if(person?.photo?.src){
   return '<span class="faculty-avatar"><img src="'+v2T(person.photo.src,200)+'" alt="'+v2T(alt,200)+'" width="'+size+'" height="'+size+'"'+(lazy?' loading="lazy"':"")+' decoding="async"></span>';
  }
@@ -815,7 +815,7 @@ function v2FacultyDirectory(locale){
   return '<section class="faculty-group"><h3>'+v2T(V2_COPY[locale].courseNames[i])+'</h3><div class="'+gridClass+'">'+people.map(p=>{
    const info=p.locales[locale],href=prefix+"faculty/"+p.id+"/",inst=p.institution||"TOEFL House";
    const bioHtml=(info.shortBio||[]).map(para=>'<p class="faculty-summary">'+v2BidiText(para,locale,1500)+'</p>').join("");
-   return '<article class="faculty-profile"><div class="faculty-card-head">'+v2FacultyAvatar(p,info.name,56,true)+'<div class="faculty-card-meta"><h4><a href="'+href+'">'+v2BidiText(info.name,locale,160)+'</a></h4><p class="faculty-role">'+v2BidiText(info.role,locale,200)+'</p><p class="faculty-institution"><bdi lang="en" dir="ltr">'+v2T(inst,100)+'</bdi></p></div></div>'+bioHtml+'<p class="faculty-card-link"><a class="text-link" href="'+href+'" aria-label="'+v2T(readLabel+" — "+info.name,260)+'">'+v2T(readLabel)+' <span aria-hidden="true">↗</span></a></p></article>';
+   return '<article class="faculty-profile"><div class="faculty-card-head">'+v2FacultyAvatar(p,info.name,112,true)+'<div class="faculty-card-meta"><h4><a href="'+href+'">'+v2BidiText(info.name,locale,160)+'</a></h4><p class="faculty-role">'+v2BidiText(info.role,locale,200)+'</p><p class="faculty-institution"><bdi lang="en" dir="ltr">'+v2T(inst,100)+'</bdi></p></div></div>'+bioHtml+'<p class="faculty-card-link"><a class="text-link" href="'+href+'" aria-label="'+v2T(readLabel+" — "+info.name,260)+'">'+v2T(readLabel)+' <span aria-hidden="true">↗</span></a></p></article>';
   }).join("")+'</div></section>';
  }).join("");
  return sections?'<section id="faculty-directory" class="faculty-directory-section" aria-labelledby="faculty-directory-title"><h2 id="faculty-directory-title">'+v2T(labels)+'</h2>'+sections+'</section>':"";
@@ -843,7 +843,7 @@ async function v2FacultyProfile(request,env,locale,id){
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":facultyLabel,"item":V2_ORIGIN+p+"faculty/"},{"@type":"ListItem","position":3,"name":info.name,"item":url}]};
  const head=v2SubpageHead(locale,route,title,desc,[profilePage,personSchema,breadcrumbs]);
  const crumb='<nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><a href="'+p+'faculty/">'+v2T(facultyLabel)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2BidiText(info.name,locale,160)+'</span></nav>';
- const hero='<section class="guide-hero faculty-hero"><div class="shell">'+crumb+'<div class="faculty-hero-grid">'+v2FacultyAvatar(person,photoAlt,96,false)+'<div class="faculty-hero-copy"><p class="eyebrow"><bdi lang="en" dir="ltr">'+v2T(inst,100)+'</bdi></p><h1>'+v2BidiText(info.name,locale,160)+'</h1><p class="faculty-hero-role">'+v2BidiText(info.role,locale,200)+'</p></div></div></div></section>';
+ const hero='<section class="guide-hero faculty-hero"><div class="shell">'+crumb+'<div class="faculty-hero-grid">'+v2FacultyAvatar(person,photoAlt,160,false)+'<div class="faculty-hero-copy"><p class="eyebrow"><bdi lang="en" dir="ltr">'+v2T(inst,100)+'</bdi></p><h1>'+v2BidiText(info.name,locale,160)+'</h1><p class="faculty-hero-role">'+v2BidiText(info.role,locale,200)+'</p></div></div></div></section>';
  const paragraphs=(info.fullProfile||[]).map(para=>'<p>'+v2BidiText(para,locale,2000)+'</p>').join("");
  const actions='<section class="faculty-cta" aria-label="'+v2T(navLabel)+'"><div class="faculty-cta-actions"><a class="button button-primary button-xl" href="'+p+'courses/toefl-preparation/">'+v2T(cta.courses,120)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="'+v2AdmissionHref(locale,person.program)+'">'+v2T(cta.consultation,120)+' <span aria-hidden="true">↗</span></a><a class="button button-quiet button-xl" href="#contact"><span>'+v2BidiText(cta.contact,locale,120)+'</span></a></div></section>';
  const back='<p class="faculty-back"><a class="text-link" href="'+p+'faculty/"><span aria-hidden="true">'+(locale==="en"?"←":"→")+'</span> '+v2T(backLabel)+'</a></p>';

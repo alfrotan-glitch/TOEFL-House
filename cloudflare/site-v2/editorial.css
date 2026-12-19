@@ -431,7 +431,7 @@ html[dir=rtl] .faculty-bio p{line-height:2.05}
 @media(forced-colors:active){.faculty-profile,.faculty-avatar,.faculty-cta{border:1px solid CanvasText}}
 .home-editorial #student-achievements .journey-grid{grid-template-columns:minmax(0,1fr)}
 .home-editorial #student-achievements .journey-step{max-width:520px}
-@media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.faculty-profile{padding:20px}.faculty-hero-grid{flex-direction:column;align-items:flex-start}.faculty-hero .faculty-avatar :is(svg,img){width:72px;height:72px}.faculty-cta-actions{display:grid}.faculty-cta-actions .button{width:100%}.hub-nav a{padding-inline:12px;font-size:.9rem}}
+@media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.faculty-profile{padding:20px}.faculty-hero-grid{flex-direction:column;align-items:flex-start}.faculty-hero .faculty-avatar :is(svg,img){width:128px;height:128px}.faculty-card-head .faculty-avatar :is(svg,img){width:88px;height:88px}.faculty-cta-actions{display:grid}.faculty-cta-actions .button{width:100%}.hub-nav a{padding-inline:12px;font-size:.9rem}}
 
 /* One coherent course entry surface: four paths, equally accessible. */
 .home-paths .goal-finder{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 24px}
