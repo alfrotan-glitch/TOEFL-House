@@ -178,7 +178,7 @@ test("trilingual instructor profile pages render verbatim approved content, bidi
     assert.ok(!/<svg\b/i.test(hero), "Neutral SVG placeholder must be replaced by the approved portrait <img>");
     const heroImg = hero.match(/<img\b[^>]*>/)?.[0] || "";
     assert.ok(heroImg.includes(`src="${PORTRAIT_PATH}"`));
-    assert.ok(heroImg.includes('width="96"') && heroImg.includes('height="96"'));
+    assert.ok(heroImg.includes('width="160"') && heroImg.includes('height="160"'));
     assert.ok(heroImg.includes('decoding="async"'));
     assert.ok(!heroImg.includes('loading="lazy"'), "Above-the-fold hero portrait should load eagerly");
     assert.equal(decodeHtml(heroImg.match(/\balt="([^"]*)"/)?.[1] || ""), expectedPhotoAlt);
@@ -280,7 +280,7 @@ test("faculty hub renders verbatim Short Bio summary card linking to full profil
     assert.ok(!/<svg\b/i.test(card), `${loc.key} hub card must replace neutral SVG placeholder with portrait <img>`);
     const cardImg = card.match(/<img\b[^>]*>/)?.[0] || "";
     assert.ok(cardImg.includes(`src="${PORTRAIT_PATH}"`));
-    assert.ok(cardImg.includes('width="56"') && cardImg.includes('height="56"'));
+    assert.ok(cardImg.includes('width="112"') && cardImg.includes('height="112"'));
     assert.ok(cardImg.includes('loading="lazy"') && cardImg.includes('decoding="async"'));
     assert.equal(decodeHtml(cardImg.match(/\balt="([^"]*)"/)?.[1] || ""), info.name);
     assert.ok(hub.includes('<meta property="og:image" content="https://toeflhouse.com/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg">'), `${loc.key} faculty hub must retain institutional og:image`);
