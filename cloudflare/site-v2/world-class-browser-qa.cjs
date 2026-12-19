@@ -267,7 +267,7 @@
       await search.fill("zzzz-no-such-resource-12345");
       assert.equal(await page.locator(".growth-card:visible").count(),0,guidesRoute+" no-match state");
       await page.locator("[data-library-clear]").click();
-      assert.equal(await page.locator(".growth-card:visible").count(),18,guidesRoute+" reset");
+      assert.equal(await page.locator(".growth-card:visible").count(),19,guidesRoute+" reset");
       await page.locator("#library-topic").selectOption("book-library-title");
       assert.equal(await page.locator(".growth-card:visible").count(),4,guidesRoute+" textbook filter");
       await page.locator("[data-library-clear]").click();
