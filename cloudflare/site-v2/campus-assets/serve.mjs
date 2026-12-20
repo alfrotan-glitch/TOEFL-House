@@ -1,4 +1,4 @@
-// Serve only the two immutable owner-approved public image files.
+// Serve only the immutable owner-approved public image files.
 export function createCampusAssetWorker(images){
  return {async fetch(request){
   const path=new URL(request.url).pathname;
