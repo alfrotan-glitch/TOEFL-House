@@ -885,20 +885,20 @@
       },
       "initialImagesUpstream": {
         "maxEagerRequests": 1,
-        "maxBytes": 60000
+        "maxBytes": 80000
       },
       "totalInitialTransferKnown": {
         "maxGzip9": 53000,
         "maxBrotli11": 47500
       },
       "totalInitialTransferWithUpstream": {
-        "maxBrotli11": 107500
+        "maxBrotli11": 122000
       },
       "deferredResources": {
         "maxLazyImages": 1,
         "maxVideos": 0
       },
-      "rationale": "Pre-registered profile for future /faculty/<id>/ pages (0 routes on main because faculty.json is []). Automatically activates once an approved instructor profile is added; sized from guide-article-en plus optional 60 KB portrait WebP."
+      "rationale": "Faculty profile with owner-ordered full-width hero portrait (800x800, 74 KB) above name/details; image allowance sized to that single eager portrait."
     },
     {
       "id": "faculty-profile-fa",
@@ -936,20 +936,20 @@
       },
       "initialImagesUpstream": {
         "maxEagerRequests": 1,
-        "maxBytes": 60000
+        "maxBytes": 80000
       },
       "totalInitialTransferKnown": {
         "maxGzip9": 170000,
         "maxBrotli11": 164000
       },
       "totalInitialTransferWithUpstream": {
-        "maxBrotli11": 224000
+        "maxBrotli11": 230000
       },
       "deferredResources": {
         "maxLazyImages": 1,
         "maxVideos": 0
       },
-      "rationale": "Pre-registered profile for future /fa/faculty/<id>/ pages with preloaded Vazirmatn font (0 routes on main)."
+      "rationale": "Pre-registered profile for future /fa/faculty/<id>/ pages with preloaded Vazirmatn font (0 routes on main). Full-width hero portrait allowance 80 KB (owner-ordered large photo, 2026-12-20)."
     },
     {
       "id": "faculty-profile-ps",
@@ -987,20 +987,20 @@
       },
       "initialImagesUpstream": {
         "maxEagerRequests": 1,
-        "maxBytes": 60000
+        "maxBytes": 80000
       },
       "totalInitialTransferKnown": {
         "maxGzip9": 170000,
         "maxBrotli11": 164000
       },
       "totalInitialTransferWithUpstream": {
-        "maxBrotli11": 224000
+        "maxBrotli11": 230000
       },
       "deferredResources": {
         "maxLazyImages": 1,
         "maxVideos": 0
       },
-      "rationale": "Pre-registered profile for future /ps/faculty/<id>/ pages with preloaded Vazirmatn font (0 routes on main)."
+      "rationale": "Pre-registered profile for future /ps/faculty/<id>/ pages with preloaded Vazirmatn font (0 routes on main). Full-width hero portrait allowance 80 KB (owner-ordered large photo, 2026-12-20)."
     },
     {
       "id": "guides-hub-en",
