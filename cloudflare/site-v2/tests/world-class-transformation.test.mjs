@@ -114,7 +114,7 @@ test("Single consolidated stylesheet and strict Worker/Edge/CSS/JS byte budgets"
   const cssBytes = statSync("cloudflare/site-v2/site.css").size;
   const jsBytes = statSync("cloudflare/site-v2/site.js").size;
   assert.ok(edgeBytes < 25000, `Edge worker exceeded 25 KB: ${edgeBytes}`);
-  assert.ok(workerBytes < 440000, `Compiled worker exceeded 440 KB: ${workerBytes}`);
+  assert.ok(workerBytes < 400000, `Compiled worker exceeded 400 KB: ${workerBytes}`);
   assert.ok(cssBytes < 75000, `site.css exceeded 75 KB: ${cssBytes}`);
   assert.ok(jsBytes < 10000, `site.js exceeded 10 KB: ${jsBytes}`);
 
@@ -422,7 +422,7 @@ test("Campus asset binding cache invalidates immediately on upstream failure and
   assert.match(fallbackHome, /\/assets\/aistudio\/FB_IMG_1793645643808_dad823ce\.jpg/);
 });
 
-test("All 108 canonical trilingual routes, all 432 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
+test("All 105 canonical trilingual routes, all 420 alias redirects, preview read-only 403 guards, and valid JSON-LD schemas pass", async () => {
   const courses = [
     "general-english",
     "academic-english",
@@ -437,7 +437,6 @@ test("All 108 canonical trilingual routes, all 432 alias redirects, preview read
     "intensive-english-course",
     "why-learners-cannot-speak-english",
     "grammar-before-speaking",
-    "how-long-to-speak-english-fluently",
     "toefl-ibt-2026",
     "speaking-practice",
     "english-for-beginners",
@@ -463,9 +462,9 @@ test("All 108 canonical trilingual routes, all 432 alias redirects, preview read
     for (const g of guides) routes.push(`${prefix}guides/${g}/`);
     for (const f of faculty) routes.push(`${prefix}faculty/${f}/`);
   }
-  assert.equal(routes.length, 108, "Expected 108 canonical trilingual routes");
+  assert.equal(routes.length, 105, "Expected 105 canonical trilingual routes");
 
-  // Verify all 108 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
+  // Verify all 105 canonical routes return 200 OK with valid JSON-LD and zero unverified ratings
   for (const route of routes) {
     const res = await worker.fetch(new Request("https://toeflhouse.com" + route), env());
     assert.equal(res.status, 200, `Canonical route failed: ${route}`);
@@ -479,7 +478,7 @@ test("All 108 canonical trilingual routes, all 432 alias redirects, preview read
     }
   }
 
-  // Verify all 432 exact alias redirects (2 hosts x 108 routes x 2 methods = 432)
+  // Verify all 420 exact alias redirects (2 hosts x 105 routes x 2 methods = 420)
   let redirectCount = 0;
   for (const host of ["toeflhouse.pages.dev", "www.toeflhouse.com"]) {
     for (const route of routes) {
@@ -491,7 +490,7 @@ test("All 108 canonical trilingual routes, all 432 alias redirects, preview read
       }
     }
   }
-  assert.equal(redirectCount, 432);
+  assert.equal(redirectCount, 420);
 
   // Verify preview host read-only mutation guard (403) and host-gated conversion script
   for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
@@ -523,7 +522,7 @@ test("Beginner messaging is actionable, factual and does not imply a compulsory 
  assert.match(full,/Completing every program is not a prerequisite/);
 });
 
-test("Guide discovery metadata matches all 19 visible guide links in every locale",async()=>{
+test("Guide discovery metadata matches all 21 visible guide links in every locale",async()=>{
  const ids=["english-for-beginners","english-courses-kabul","intensive-english-course","daily-english-study-plan","learn-english-online","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","academic-reading-writing","toefl-ibt-2026","everyday-english-conversation","english-job-interview","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
  const origin="https://toeflhouse.com";
  const records=html=>[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>[JSON.parse(m[1])].flat());
