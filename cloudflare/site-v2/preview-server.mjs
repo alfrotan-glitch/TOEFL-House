@@ -178,11 +178,13 @@ if(process.env.CI==="true"&&process.env.TOEFL_PREVIEW_OFFLINE!=="1")for(const p 
  const asset=upstreamAssetCache.get(p);if(!asset||asset.type.split(";")[0]!=="image/webp"||asset.bytes.length<4096||asset.bytes.toString("ascii",0,4)!=="RIFF"||asset.bytes.toString("ascii",8,12)!=="WEBP")throw Error("Missing real campus qualification asset: "+p);
 }
 
+// Baseline preview copies this server into an older tree without poster files; fall back gracefully.
+const posterAsset = async (w) => { try { return Buffer.from((await readFile(new URL(`./campus-assets/intensive-announcement-${w}.webp.b64`, import.meta.url), "utf8")).trim(), "base64"); } catch { return campus640; } };
 const campusWorker = createCampusAssetWorker({
   "/assets/campus/toefl-campus-640.webp": campus640,
   "/assets/campus/toefl-campus-1536.webp": campus1536,
-  "/assets/campus/intensive-announcement-420.webp": Buffer.from((await readFile(new URL("./campus-assets/intensive-announcement-420.webp.b64", import.meta.url), "utf8")).trim(), "base64"),
-  "/assets/campus/intensive-announcement-840.webp": Buffer.from((await readFile(new URL("./campus-assets/intensive-announcement-840.webp.b64", import.meta.url), "utf8")).trim(), "base64")
+  "/assets/campus/intensive-announcement-420.webp": await posterAsset(420),
+  "/assets/campus/intensive-announcement-840.webp": await posterAsset(840)
 });
 
 const legacyCmsStub = {
