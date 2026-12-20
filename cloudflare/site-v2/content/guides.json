@@ -879,22 +879,22 @@
           }
         ],
         "faq": [
-          {
-            "q": "Can I become fluent in three months?",
-            "a": "No. In three months you can reach an A2 base and everyday conversation; practical fluency usually needs roughly 600–750 practice hours."
-          },
-          {
-            "q": "Where should I start?",
-            "a": "With a placement test, not a guess. Free placement shows exactly where you are."
-          },
-          {
-            "q": "What is the best age to learn?",
-            "a": "Whenever you start. Adults progress fast with rules and focused practice; consistency matters most."
-          },
-          {
-            "q": "How do I know I am improving?",
-            "a": "Retest yourself every three months with the same material; more understanding and fewer pauses mean progress."
-          }
+          [
+            "Can I become fluent in three months?",
+            "No. In three months you can reach an A2 base and everyday conversation; practical fluency usually needs roughly 600–750 practice hours."
+          ],
+          [
+            "Where should I start?",
+            "With a placement test, not a guess. Free placement shows exactly where you are."
+          ],
+          [
+            "What is the best age to learn?",
+            "Whenever you start. Adults progress fast with rules and focused practice; consistency matters most."
+          ],
+          [
+            "How do I know I am improving?",
+            "Retest yourself every three months with the same material; more understanding and fewer pauses mean progress."
+          ]
         ]
       }
     },
@@ -1878,22 +1878,22 @@
           }
         ],
         "faq": [
-          {
-            "q": "آیا در سه ماه می‌توان روان صحبت کرد؟",
-            "a": "خیر. در سه ماه می‌توانید به پایهٔ A2 و مکالمهٔ روزمره برسید؛ روان‌گویی عملی معمولاً به ۶۰۰ تا ۷۵۰ ساعت تمرین تقریبی نیاز دارد."
-          },
-          {
-            "q": "از کجا شروع کنم؟",
-            "a": "از تعیین سطح، نه حدس. تعیین سطح رایگان نشان می‌دهد دقیقاً کجای مسیر هستید."
-          },
-          {
-            "q": "بهترین سن یادگیری زبان چیست؟",
-            "a": "هر زمانی که شروع کنید. بزرگسالان در قواعد و تمرین هدفمند سریع پیش می‌روند؛ شرط اصلی، پیوستگی است."
-          },
-          {
-            "q": "چطور بفهمم پیشرفت کرده‌ام؟",
-            "a": "هر سه ماه خود را با همان محتوای ابتدای مسیر بسنجید؛ فهم بیشتر و مکث کمتر نشانهٔ پیشرفت است."
-          }
+          [
+            "آیا در سه ماه می‌توان روان صحبت کرد؟",
+            "خیر. در سه ماه می‌توانید به پایهٔ A2 و مکالمهٔ روزمره برسید؛ روان‌گویی عملی معمولاً به ۶۰۰ تا ۷۵۰ ساعت تمرین تقریبی نیاز دارد."
+          ],
+          [
+            "از کجا شروع کنم؟",
+            "از تعیین سطح، نه حدس. تعیین سطح رایگان نشان می‌دهد دقیقاً کجای مسیر هستید."
+          ],
+          [
+            "بهترین سن یادگیری زبان چیست؟",
+            "هر زمانی که شروع کنید. بزرگسالان در قواعد و تمرین هدفمند سریع پیش می‌روند؛ شرط اصلی، پیوستگی است."
+          ],
+          [
+            "چطور بفهمم پیشرفت کرده‌ام؟",
+            "هر سه ماه خود را با همان محتوای ابتدای مسیر بسنجید؛ فهم بیشتر و مکث کمتر نشانهٔ پیشرفت است."
+          ]
         ]
       }
     },
@@ -2744,22 +2744,22 @@
           }
         ],
         "faq": [
-          {
-            "q": "ایا په درې میاشتو کې روان کېدای شم؟",
-            "a": "نه. په درې میاشتو کې A2 بنسټ او ورځنۍ خبرې ممکنې دي؛ عملي رواني نږدې ۶۰۰ تر ۷۵۰ ساعتونو ته اړتیا لري."
-          },
-          {
-            "q": "له کومه پیل وکړم؟",
-            "a": "له کچه ټاکنې، نه له اټکل. وړیا کچه ټاکنه ښيي چې چېرته یاست."
-          },
-          {
-            "q": "د زده‌کړې غوره عمر کوم دی؟",
-            "a": "هر وخت چې پیل وکړئ. لویان په قواعدو او هدفمند تمرین کې چټک پرمختګ کوي."
-          },
-          {
-            "q": "څنګه پوه شم چې پرمختګ مې کړی؟",
-            "a": "هرې درې میاشتې ځان له هماغو موادو سره وازمایئ."
-          }
+          [
+            "ایا په درې میاشتو کې روان کېدای شم؟",
+            "نه. په درې میاشتو کې A2 بنسټ او ورځنۍ خبرې ممکنې دي؛ عملي رواني نږدې ۶۰۰ تر ۷۵۰ ساعتونو ته اړتیا لري."
+          ],
+          [
+            "له کومه پیل وکړم؟",
+            "له کچه ټاکنې، نه له اټکل. وړیا کچه ټاکنه ښيي چې چېرته یاست."
+          ],
+          [
+            "د زده‌کړې غوره عمر کوم دی؟",
+            "هر وخت چې پیل وکړئ. لویان په قواعدو او هدفمند تمرین کې چټک پرمختګ کوي."
+          ],
+          [
+            "څنګه پوه شم چې پرمختګ مې کړی؟",
+            "هرې درې میاشتې ځان له هماغو موادو سره وازمایئ."
+          ]
         ]
       }
     }
