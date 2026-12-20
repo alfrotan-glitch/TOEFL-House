@@ -374,7 +374,7 @@
       const res = await page.goto(base + pagePath, { waitUntil: "networkidle", timeout: 30000 });
       assert.equal(res.status(), expectedStatus, pagePath);
       const check = await page.evaluate(() => {
-        const heroImg = document.querySelector(".faculty-hero .faculty-avatar img");
+        const heroImg = document.querySelector(".faculty-hero .faculty-hero-photo img");
         return {
           hasHeader: !!document.querySelector("header.site-header"),
           hasFooter: !!document.querySelector("footer.footer"),
