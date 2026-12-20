@@ -25,9 +25,9 @@
     },
     "compiledWorkerRaw": {
       "file": "cloudflare/site-v2/dist/_worker.js",
-      "maxBytesExclusive": 400000,
+      "maxBytesExclusive": 420000,
       "transferredToVisitor": false,
-      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 17 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers."
+      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 20 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers. Raised 400,000 to 420,000 on 2026-12-20 for owner grammar-before-speaking trilingual article (413,960 B measured; visitor payload unchanged, brotli 210,946 B)."
     },
     "siteCssSource": {
       "file": "cloudflare/site-v2/site.css",
@@ -59,11 +59,11 @@
         "brotli11": 193521
       },
       "max": {
-        "raw": 399500,
+        "raw": 418500,
         "gzip9": 230000,
-        "brotli11": 208000
+        "brotli11": 214000
       },
-      "toleranceNote": "Raw regression budget keeps >=1,500 B margin below the hard 400,000 B guard; raised 396,000→398,500 on 2026-12-20 for homepage announcement, then →399,500 same day for owner intensive article trilingual guide (still below hard 400,000 B guard). Gzip-9/Brotli-11 allow +6-7% for reviewed multilingual payloads.",
+      "toleranceNote": "Raw regression budget keeps >=1,500 B margin below the hard 420,000 B guard; raised 399,500 to 418,500 raw and 208,000 to 214,000 brotli11 on 2026-12-20 for owner grammar-before-speaking trilingual article (measured raw 413,960 B, brotli11 210,946 B; server-side only, never downloaded by browsers).",
       "rationale": "Gzip-packing V2_COPY and V2_DETAIL_LABELS restored 14,894 B of raw headroom (at +940 B outer gzip-9 due to base64 entropy). Tracks compressed size separately from raw source size."
     },
     "edgeWorkerSource": {

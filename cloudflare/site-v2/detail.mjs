@@ -78,6 +78,11 @@ const V2_SEARCH_TITLES={
   "چرا زبان‌آموز گرامر می‌داند اما مکالمه نمی‌تواند؟ | تافل هاوس",
   "ولې زده‌کوونکی ګرامر پېژني خو خبرې نه شي کولی؟ | تافل هاوس"
  ],
+ "guides/grammar-before-speaking/": [
+  "Do You Need to Master Grammar Before Speaking English? | TOEFL House",
+  "آیا برای صحبت‌کردن به انگلیسی باید اول گرامر را کامل یاد بگیریم؟ | تافل هاوس",
+  "ایا د انګلیسي خبرو لپاره باید لومړی ګرامر بشپړ زده کړو؟ | تافل هاوس"
+ ],
  "guides/speaking-practice/": [
   "Build English Speaking Habits | TOEFL House",
   "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",
