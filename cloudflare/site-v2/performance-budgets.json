@@ -59,11 +59,11 @@
         "brotli11": 193521
       },
       "max": {
-        "raw": 396000,
+        "raw": 398500,
         "gzip9": 230000,
         "brotli11": 208000
       },
-      "toleranceNote": "Raw regression budget keeps >=4,000 B margin below the hard 400,000 B guard (baseline 383,527 B + 12,473 B headroom for reviewed trilingual content). Gzip-9/Brotli-11 allow +6-7% for reviewed multilingual payloads.",
+      "toleranceNote": "Raw regression budget keeps >=1,500 B margin below the hard 400,000 B guard; raised 396,000→398,500 on 2026-12-20 for the reviewed trilingual intensive-course homepage announcement (+1,990 B). Gzip-9/Brotli-11 allow +6-7% for reviewed multilingual payloads.",
       "rationale": "Gzip-packing V2_COPY and V2_DETAIL_LABELS restored 14,894 B of raw headroom (at +940 B outer gzip-9 due to base64 entropy). Tracks compressed size separately from raw source size."
     },
     "edgeWorkerSource": {
