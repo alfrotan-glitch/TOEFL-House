@@ -25,9 +25,9 @@
     },
     "compiledWorkerRaw": {
       "file": "cloudflare/site-v2/dist/_worker.js",
-      "maxBytesExclusive": 420000,
+      "maxBytesExclusive": 440000,
       "transferredToVisitor": false,
-      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 20 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers. Raised 400,000 to 420,000 on 2026-12-20 for owner grammar-before-speaking trilingual article (413,960 B measured; visitor payload unchanged, brotli 210,946 B)."
+      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 21 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers. Raised 400,000 to 420,000 on 2026-12-20 for owner grammar-before-speaking article, then to 440,000 same day for owner how-long-to-speak-english-fluently trilingual article (423,876 B measured; server-side only, visitor payload unchanged)."
     },
     "siteCssSource": {
       "file": "cloudflare/site-v2/site.css",
@@ -59,11 +59,11 @@
         "brotli11": 193521
       },
       "max": {
-        "raw": 418500,
-        "gzip9": 230000,
-        "brotli11": 214000
+        "raw": 438500,
+        "gzip9": 245000,
+        "brotli11": 228000
       },
-      "toleranceNote": "Raw regression budget keeps >=1,500 B margin below the hard 420,000 B guard; raised 399,500 to 418,500 raw and 208,000 to 214,000 brotli11 on 2026-12-20 for owner grammar-before-speaking trilingual article (measured raw 413,960 B, brotli11 210,946 B; server-side only, never downloaded by browsers).",
+      "toleranceNote": "Raw regression budget keeps >=1,500 B margin below the hard 440,000 B guard; raised 2026-12-20 for owner grammar-before-speaking then how-long-to-speak-english-fluently trilingual articles (measured raw 423,876 B, gzip9 233,762 B, brotli11 217,883 B; server-side only, never downloaded by browsers).",
       "rationale": "Gzip-packing V2_COPY and V2_DETAIL_LABELS restored 14,894 B of raw headroom (at +940 B outer gzip-9 due to base64 entropy). Tracks compressed size separately from raw source size."
     },
     "edgeWorkerSource": {

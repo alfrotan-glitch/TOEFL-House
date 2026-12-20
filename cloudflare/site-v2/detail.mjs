@@ -83,6 +83,11 @@ const V2_SEARCH_TITLES={
   "آیا برای صحبت‌کردن به انگلیسی باید اول گرامر را کامل یاد بگیریم؟ | تافل هاوس",
   "ایا د انګلیسي خبرو لپاره باید لومړی ګرامر بشپړ زده کړو؟ | تافل هاوس"
  ],
+ "guides/how-long-to-speak-english-fluently/": [
+  "How Long Does It Take to Speak English Fluently? An Honest Answer | TOEFL House",
+  "چقدر طول می‌کشد تا انگلیسی را روان صحبت کنیم؟ پاسخ صادقانه | تافل هاوس",
+  "څومره وخت نیسي چې انګلیسي روانې خبرې وکړو؟ رښتینی ځواب | تافل هاوس"
+ ],
  "guides/speaking-practice/": [
   "Build English Speaking Habits | TOEFL House",
   "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",

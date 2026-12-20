@@ -57,6 +57,7 @@ const V2_RELATED_GUIDES={
  'speaking-practice':['why-learners-cannot-speak-english','english-pronunciation-practice'],
  'why-learners-cannot-speak-english':['speaking-practice','intensive-english-course'],
  'grammar-before-speaking':['intensive-english-course','speaking-practice'],
+ 'how-long-to-speak-english-fluently':['intensive-english-course','grammar-before-speaking'],
  'english-for-beginners':['daily-english-study-plan','english-listening-practice'],
  'learn-english-online':['english-for-beginners','daily-english-study-plan'],
  'daily-english-study-plan':['english-grammar-practice','english-vocabulary-practice'],
@@ -82,7 +83,7 @@ function v2GuideSections(item,locale){
 }
 const V2_LEARNING_PATHS={
  start:['english-for-beginners','english-courses-kabul','intensive-english-course','daily-english-study-plan','learn-english-online'],
- skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english','grammar-before-speaking'],
+ skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english','grammar-before-speaking','how-long-to-speak-english-fluently'],
  academic:['academic-reading-writing','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };
@@ -170,7 +171,7 @@ async function renderGuide(request,env,locale,slug){
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
   const guideTool=slug==='toefl-ibt-2026'?await v2ToeflBandPlanner(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':'';
   const faqHtml=Array.isArray(item.faq)&&item.faq.length?'<section class="guide-faq"><h2>'+v2T({en:'Frequently asked questions',fa:'سوالات متداول',ps:'ډېرې پوښتل کېدونکې پوښتنې'}[locale])+'</h2>'+item.faq.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2GuideText(q,locale,220)+'</summary><p>'+v2GuideText(a,locale,680)+'</p></details>').join('')+'</section>':'';
-  const grammarLinks=slug==='grammar-before-speaking'?'<nav class="guide-pathway-links"><ul><li><a href="'+p+'guides/intensive-english-course/">'+v2T({en:'Intensive English classes at TOEFL House',fa:'صنف‌های فشرده انگلیسی در TOEFL House',ps:'په TOEFL House کې د انګلیسي فشرده ټولګي'}[locale])+' <span aria-hidden="true">↗</span></a></li><li><a href="https://toeflhouse.com/wa" rel="noopener noreferrer">WhatsApp +93 79 435 7509 <span aria-hidden="true">↗</span></a></li></ul></nav>':'';
+  const grammarLinks=(slug==='grammar-before-speaking'||slug==='how-long-to-speak-english-fluently')?'<nav class="guide-pathway-links"><ul><li><a href="'+p+'guides/intensive-english-course/">'+v2T({en:'Intensive English classes at TOEFL House',fa:'صنف‌های فشرده انگلیسی در TOEFL House',ps:'په TOEFL House کې د انګلیسي فشرده ټولګي'}[locale])+' <span aria-hidden="true">↗</span></a></li>'+(slug==='how-long-to-speak-english-fluently'?'<li><a href="'+p+'guides/grammar-before-speaking/">'+v2T({en:'Must grammar come before speaking?',fa:'آیا برای صحبت‌کردن باید اول گرامر را کامل یاد بگیریم؟',ps:'ایا د خبرو لپاره باید لومړی ګرامر بشپړ زده کړو؟'}[locale])+' <span aria-hidden="true">↗</span></a></li>':'')+'<li><a href="https://toeflhouse.com/wa" rel="noopener noreferrer">WhatsApp +93 79 435 7509 <span aria-hidden="true">↗</span></a></li></ul></nav>':'';
   body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+grammarLinks+faqHtml+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+kabulLinks+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
  }else{
   const advisorHtml=await v2PathwayAdvisor(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>';
