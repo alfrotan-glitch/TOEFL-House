@@ -249,6 +249,34 @@
       },
       "toleranceNote": "Deferred lazy-loaded HiDPI image; never counted toward initial route transfer.",
       "rationale": "Below-the-fold responsive campus illustration (1536x864) locked by SHA-256 in campus-assets.test.mjs."
+    },
+    "intensivePoster540": {
+      "file": "cloudflare/site-v2/campus-assets/intensive-announcement-540.webp",
+      "scope": "deferred",
+      "category": "deferred-resources",
+      "binary": true,
+      "baseline": {
+        "raw": 63504
+      },
+      "max": {
+        "raw": 70000
+      },
+      "toleranceNote": "Deferred lazy-loaded owner poster; never counted toward initial route transfer.",
+      "rationale": "Owner intensive-announcement poster (540x675 WebP) on homepage announcement, responsive srcset."
+    },
+    "intensivePoster1080": {
+      "file": "cloudflare/site-v2/campus-assets/intensive-announcement-1080.webp",
+      "scope": "deferred",
+      "category": "deferred-resources",
+      "binary": true,
+      "baseline": {
+        "raw": 124514
+      },
+      "max": {
+        "raw": 135000
+      },
+      "toleranceNote": "Deferred lazy-loaded HiDPI owner poster; never counted toward initial route transfer.",
+      "rationale": "Owner intensive-announcement poster (1080x1350 WebP) on homepage announcement, responsive srcset."
     }
   },
   "routeOptionalScriptAllowlist": {
@@ -304,9 +332,9 @@
     "expectedManifestEntries": 25,
     "expectedExcludedLegacyShells": 6,
     "expectedActiveManifestAssets": 19,
-    "expectedCampusAssets": 2,
+    "expectedCampusAssets": 4,
     "expectedFacultyAssets": 2,
-    "expectedTotalStaticAssets": 23,
+    "expectedTotalStaticAssets": 25,
     "maxTotalDeploymentBytes": 3600000,
     "maxUpstreamAssetBytes": {
       "/assets/aistudio/campus-640_c222a08a.webp": 110000,
@@ -394,10 +422,10 @@
         "maxBrotli11": 160000
       },
       "deferredResources": {
-        "maxLazyImages": 2,
+        "maxLazyImages": 3,
         "maxVideos": 1
       },
-      "rationale": "English homepage with 2 deferred 1P scripts, no RTL font, eager hero WebP preloaded with fetchpriority=high, and lazy campus/video assets excluded from initial total."
+      "rationale": "English homepage with 2 deferred 1P scripts, no RTL font, eager hero WebP preloaded with fetchpriority=high, and lazy campus/video assets excluded from initial total. Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero)."
     },
     {
       "id": "homepage-fa",
@@ -451,10 +479,10 @@
         "maxBrotli11": 276000
       },
       "deferredResources": {
-        "maxLazyImages": 2,
+        "maxLazyImages": 3,
         "maxVideos": 1
       },
-      "rationale": "Dari homepage includes preloaded pinned Vazirmatn-33.003.woff2 (111,152 B) and multi-byte UTF-8 Perso-Arabic HTML (~10-12% headroom over baseline)."
+      "rationale": "Dari homepage includes preloaded pinned Vazirmatn-33.003.woff2 (111,152 B) and multi-byte UTF-8 Perso-Arabic HTML (~10-12% headroom over baseline). Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero)."
     },
     {
       "id": "homepage-ps",
@@ -508,10 +536,10 @@
         "maxBrotli11": 276000
       },
       "deferredResources": {
-        "maxLazyImages": 2,
+        "maxLazyImages": 3,
         "maxVideos": 1
       },
-      "rationale": "Pashto homepage mirrors homepage-fa with preloaded Vazirmatn-33.003.woff2."
+      "rationale": "Pashto homepage mirrors homepage-fa with preloaded Vazirmatn-33.003.woff2. Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero)."
     },
     {
       "id": "course-en",

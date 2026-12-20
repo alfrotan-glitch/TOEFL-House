@@ -197,7 +197,9 @@ export async function evaluatePerformanceBudgets({
   const localFacultySizes = new Map(Object.entries(facultyMap).map(([p, v]) => [p, v.bytes.byteLength]));
   const campusMap = {
     "/assets/campus/toefl-campus-640.webp": campus640,
-    "/assets/campus/toefl-campus-1536.webp": campus1536
+    "/assets/campus/toefl-campus-1536.webp": campus1536,
+    "/assets/campus/intensive-announcement-540.webp": await readFile(path.join(__dirname, "campus-assets", "intensive-announcement-540.webp")),
+    "/assets/campus/intensive-announcement-1080.webp": await readFile(path.join(__dirname, "campus-assets", "intensive-announcement-1080.webp"))
   };
 
   const env = {
@@ -439,6 +441,8 @@ export async function evaluatePerformanceBudgets({
       ...[...manifestPaths].filter((p) => !RETIRED_LEGACY_HTML.has(p)),
       "/assets/campus/toefl-campus-640.webp",
       "/assets/campus/toefl-campus-1536.webp",
+      "/assets/campus/intensive-announcement-540.webp",
+      "/assets/campus/intensive-announcement-1080.webp",
       ...Object.keys(facultyMap)
     ]);
     let staticTotal = 0;

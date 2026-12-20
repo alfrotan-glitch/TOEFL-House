@@ -180,7 +180,9 @@ if(process.env.CI==="true"&&process.env.TOEFL_PREVIEW_OFFLINE!=="1")for(const p 
 
 const campusWorker = createCampusAssetWorker({
   "/assets/campus/toefl-campus-640.webp": campus640,
-  "/assets/campus/toefl-campus-1536.webp": campus1536
+  "/assets/campus/toefl-campus-1536.webp": campus1536,
+  "/assets/campus/intensive-announcement-540.webp": await readFile(new URL("./campus-assets/intensive-announcement-540.webp", import.meta.url)),
+  "/assets/campus/intensive-announcement-1080.webp": await readFile(new URL("./campus-assets/intensive-announcement-1080.webp", import.meta.url))
 });
 
 const legacyCmsStub = {
