@@ -113,7 +113,7 @@ assert.equal(excludedLegacyShells.length, 6, "Expected 6 retired legacy HTML she
 assert.equal(stagedAssets.length, 19, `Expected 19 active manifest assets staged, got ${stagedAssets.length}`);
 
 // Stage the 2 owner-verified campus showcase WebP files from local repository source
-for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp", "intensive-announcement-540.webp", "intensive-announcement-1080.webp"]) {
+for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp", "intensive-announcement-420.webp", "intensive-announcement-840.webp"]) {
   const srcPath = path.join(campusDir, fileName);
   const raw = await readFile(srcPath.endsWith(".webp") && fileName.startsWith("intensive-") ? srcPath + ".b64" : srcPath);
   const bytes = fileName.startsWith("intensive-") ? Buffer.from(raw.toString("utf8").trim(), "base64") : raw;

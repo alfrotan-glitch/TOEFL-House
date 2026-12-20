@@ -64,7 +64,7 @@ function publicMigrationRedirect(request,url){
   // Concatenate only fixed trusted origin with an allowlisted path and its query.
   return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+(isPublic?normalized:path)+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
 }
-const CAMPUS_PUBLIC_PATHS=new Set(["toefl-campus-640","toefl-campus-1536","intensive-announcement-540","intensive-announcement-1080"].map(n=>"/assets/campus/"+n+".webp"));
+const CAMPUS_PUBLIC_PATHS=new Set(["toefl-campus-640","toefl-campus-1536","intensive-announcement-420","intensive-announcement-840"].map(n=>"/assets/campus/"+n+".webp"));
 // Exact public assets only.
 async function campusPublicAsset(request,env){
  const url=new URL(request.url);

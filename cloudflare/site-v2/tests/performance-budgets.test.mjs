@@ -120,8 +120,8 @@ describe("Performance budgets and regression gates", () => {
         .map((p) => ({ path: p, bytes: realSizes[p] ?? 1000 })),
       { path: "/assets/campus/toefl-campus-640.webp", bytes: 70286 },
       { path: "/assets/campus/toefl-campus-1536.webp", bytes: 171346 },
-      { path: "/assets/campus/intensive-announcement-540.webp", bytes: 63504 },
-      { path: "/assets/campus/intensive-announcement-1080.webp", bytes: 124514 },
+      { path: "/assets/campus/intensive-announcement-420.webp", bytes: 42642 },
+      { path: "/assets/campus/intensive-announcement-840.webp", bytes: 94378 },
       { path: "/assets/faculty/mohammad-zia-jubran-arifi-288_47015b23.webp", bytes: 12840 },
       { path: "/assets/faculty/mohammad-zia-jubran-arifi-og_5f6c2bdc.jpg", bytes: 74161 }
     ];
@@ -131,7 +131,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140672); // +178 brotli bytes: owner intensive-announcement poster on homepage (2026-12-20)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140671); // +177 brotli bytes: owner intensive-announcement poster on homepage (2026-12-20)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
