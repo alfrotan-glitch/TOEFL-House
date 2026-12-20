@@ -113,9 +113,10 @@ assert.equal(excludedLegacyShells.length, 6, "Expected 6 retired legacy HTML she
 assert.equal(stagedAssets.length, 19, `Expected 19 active manifest assets staged, got ${stagedAssets.length}`);
 
 // Stage the 2 owner-verified campus showcase WebP files from local repository source
-for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp"]) {
+for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp", "intensive-announcement-540.webp", "intensive-announcement-1080.webp"]) {
   const srcPath = path.join(campusDir, fileName);
-  const bytes = await readFile(srcPath);
+  const raw = await readFile(srcPath.endsWith(".webp") && fileName.startsWith("intensive-") ? srcPath + ".b64" : srcPath);
+  const bytes = fileName.startsWith("intensive-") ? Buffer.from(raw.toString("utf8").trim(), "base64") : raw;
   const publicPath = `/assets/campus/${fileName}`;
   const dest = path.join(stageDir, publicPath.slice(1));
   await mkdir(path.dirname(dest), { recursive: true });
@@ -152,7 +153,7 @@ for (const fileName of facultyFiles) {
 }
 
 assert.equal(facultyFiles.length, 2, `Expected 2 approved faculty assets staged, got ${facultyFiles.length}`);
-assert.equal(stagedAssets.length, 23, `Expected 23 total static assets staged, got ${stagedAssets.length}`);
+assert.equal(stagedAssets.length, 25, `Expected 25 total static assets staged, got ${stagedAssets.length}`);
 const workerStat = await stat(path.join(stageDir, "_worker.js"));
 assert.equal(workerStat.size, workerBytes.byteLength);
 
@@ -167,7 +168,7 @@ const summary = {
   workerSha256,
   manifestEntriesVerified: manifestEntries.length,
   activeManifestAssetsStaged: 19,
-  campusAssetsStaged: 2,
+  campusAssetsStaged: 4,
   facultyAssetsStaged: facultyFiles.length,
   excludedRetiredLegacyShells: excludedLegacyShells.length,
   totalStaticAssetsStaged: stagedAssets.length,
