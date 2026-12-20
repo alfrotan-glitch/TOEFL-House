@@ -55,6 +55,10 @@ landing=packJson(landing,/const V2_LEARNING_HABITS=(\{[\s\S]*?\n\});/,"habits","
 for(const [name,key,loader] of [["V2_SEMESTER","semester","v2LoadSemester"],["V2_BORDERS","borders","v2LoadBorders"],["V2_STUDENT_ACHIEVEMENTS","achievements","v2LoadStudentAchievements"],["V2_TEACHING_TEAM","team","v2LoadTeachingTeam"],["V2_HUB_COPY","hub","v2LoadHubCopy"]])landing=packJson(landing,new RegExp("const "+name+"=(\\{[\\s\\S]*?\\n\\});"),key,loader);
 landing=packJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"summaries","v2LoadReviewedSummaries");
 landing=packJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"timetable","v2LoadTimetableCorrections");
+landing=landing.replace(/^const V2_COURSE_GLYPHS=\[([\s\S]*?)\n\];/m,(_,body)=>{dataBundle.glyphs=body.trim().split(/,\n/).map(s=>s.trim().slice(1,-1));eagerGlobals.push(["V2_COURSE_GLYPHS","glyphs"]);return "let V2_COURSE_GLYPHS;";});
+landing=packGlobal(landing,"V2_CAMPUS_ALT","campusAlt",null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'),true);
+for(const [n,k] of [["V2_HOME_PATHS","homePaths"],["V2_CAMPUS_DESIGN","campusDesign"]])landing=packGlobal(landing,n,k,null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'));
+landing=packGlobal(landing,"V2_INTENSIVE","intensive",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
 const faculty=JSON.parse(await readFile(join(here,"content/faculty.json"),"utf8"));
 const facultyIds=new Set();
 const validParas=(arr,maxItems,maxLen)=>Array.isArray(arr)&&arr.length>=1&&arr.length<=maxItems&&arr.every(s=>typeof s==="string"&&s.trim().length>0&&s.length<=maxLen&&!/@/.test(s));
@@ -105,11 +109,19 @@ landing=landing.replace("const V2_FACULTY_PROFILES=[];","let V2_FACULTY_PROFILES
 let detail=packGlobal(await readFile(join(here,"detail.mjs"),"utf8"),"V2_DETAIL_LABELS","detailLabels","v2LoadDetailLabels",json=>json.replace(/^(\s*)(en|fa|ps):/gm,'$1"$2":'));
 detail=packGlobal(detail,"V2_SEARCH_TITLES","searchTitles",null);
 detail=packGlobal(detail,"V2_ADMISSIONS_FACTS","admissionsFacts",null);
+detail=packGlobal(detail,"V2_SEARCH_EN_DESCRIPTIONS","searchEnDesc",null,null,true);
 let generalEnglish=packJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"ge","v2LoadGeneralEnglish");
 generalEnglish=packGlobal(generalEnglish,"V2_GE_PRACTICE_UI","geUi",null,null,true);
 const studyTools=packJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"study",null);
-const llmsManifest=await readFile(join(here,"llms-manifest.mjs"),"utf8");
-const guideSource=await readFile(join(here,"guides.mjs"),"utf8");
+let llmsManifest=await readFile(join(here,"llms-manifest.mjs"),"utf8");
+{
+ const grab=(name)=>{const m=llmsManifest.match(new RegExp(" const "+name+"=(\\[[\\s\\S]*?\\n \\]);"));if(!m)throw Error("llms "+name+" shape moved");llmsManifest=llmsManifest.replace(m[0]," const "+name+"=V2_LLMS."+name+";");return JSON.parse(m[1]);};
+ dataBundle.llms={summary:grab("summary"),extra:grab("extra")};
+ eagerGlobals.push(["V2_LLMS","llms"]);
+ llmsManifest="let V2_LLMS;\n"+llmsManifest;
+}
+let guideSource=await readFile(join(here,"guides.mjs"),"utf8");
+for(const [n,k] of [["V2_GUIDE_REFERENCE_COPY","guideRefCopy"],["V2_RELATED_GUIDES","relatedGuides"],["V2_LEARNING_PATHS","learningPaths"],["V2_GUIDE_TOPIC","guideTopic"]]){guideSource=packGlobal(guideSource,n,k,null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'));guideSource=guideSource.replace("let "+n+";\n","");guideSource="let "+n+";\n"+guideSource;}
 dataBundle.guides=JSON.parse(await readFile(join(here,"content/guides.json"),"utf8"));
 const editorialCss=await readFile(join(here,"editorial.css"),"utf8");
 const practiceJs=await readFile(join(here,"mini-practice.js"),"utf8");
@@ -161,7 +173,7 @@ const render=[
 '      if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 '      const llmsHeaders={"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Cross-Origin-Opener-Policy":"same-origin","X-Content-Type-Options":"nosniff"};',
 '      if(noindex(url.hostname))llmsHeaders["X-Robots-Tag"]="noindex, nofollow, noarchive";',
-'      const llmsBody=v2LlmsManifest(url.pathname==="/llms-full.txt");',
+'      await v2LoadData();const llmsBody=v2LlmsManifest(url.pathname==="/llms-full.txt");',
 '      return new Response(request.method==="HEAD"?null:llmsBody,{status:200,headers:llmsHeaders});',
 '    }',
 '    if(url.pathname==="/api/content"&&["GET","HEAD"].includes(request.method)){',

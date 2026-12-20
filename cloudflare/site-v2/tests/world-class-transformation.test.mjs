@@ -114,7 +114,7 @@ test("Single consolidated stylesheet and strict Worker/Edge/CSS/JS byte budgets"
   const cssBytes = statSync("cloudflare/site-v2/site.css").size;
   const jsBytes = statSync("cloudflare/site-v2/site.js").size;
   assert.ok(edgeBytes < 25000, `Edge worker exceeded 25 KB: ${edgeBytes}`);
-  assert.ok(workerBytes < 420000, `Compiled worker exceeded 420 KB: ${workerBytes}`);
+  assert.ok(workerBytes < 400000, `Compiled worker exceeded 400 KB: ${workerBytes}`);
   assert.ok(cssBytes < 75000, `site.css exceeded 75 KB: ${cssBytes}`);
   assert.ok(jsBytes < 10000, `site.js exceeded 10 KB: ${jsBytes}`);
 

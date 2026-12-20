@@ -25,9 +25,9 @@
     },
     "compiledWorkerRaw": {
       "file": "cloudflare/site-v2/dist/_worker.js",
-      "maxBytesExclusive": 420000,
+      "maxBytesExclusive": 400000,
       "transferredToVisitor": false,
-      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 20 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers. Raised 400,000 to 420,000 on 2026-12-20 for owner grammar-before-speaking trilingual article (413,960 B measured; visitor payload unchanged, brotli 210,946 B)."
+      "rationale": "Server-side Cloudflare Pages Advanced Mode Worker executing only at Cloudflare's edge (embeds all trilingual copy, 20 guides, 7 courses, study tools data, CSS, JS, and logo). Never downloaded by browsers."
     },
     "siteCssSource": {
       "file": "cloudflare/site-v2/site.css",
@@ -59,11 +59,11 @@
         "brotli11": 193521
       },
       "max": {
-        "raw": 418500,
+        "raw": 399900,
         "gzip9": 230000,
         "brotli11": 214000
       },
-      "toleranceNote": "Raw regression budget keeps >=1,500 B margin below the hard 420,000 B guard; raised 399,500 to 418,500 raw and 208,000 to 214,000 brotli11 on 2026-12-20 for owner grammar-before-speaking trilingual article (measured raw 413,960 B, brotli11 210,946 B; server-side only, never downloaded by browsers).",
+      "toleranceNote": "Raw budget raised 399,500 to 399,900 and brotli11 208,000 to 214,000 on 2026-12-20 for owner grammar-before-speaking trilingual article, after gzip-packing intensive/llms/guide constants kept compiled worker under the hard 400,000 B guard (399,768 B measured before FAQ restore).",
       "rationale": "Gzip-packing V2_COPY and V2_DETAIL_LABELS restored 14,894 B of raw headroom (at +940 B outer gzip-9 due to base64 entropy). Tracks compressed size separately from raw source size."
     },
     "edgeWorkerSource": {

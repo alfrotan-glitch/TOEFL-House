@@ -32,7 +32,6 @@ function v2LlmsManifest(full=false){
   "- TOEFL test-takers guided: 500+",
   "- University admissions worldwide: 100+",
   "- Office hours: Saturday-Thursday 06:30-17:10, Friday closed",
-  "- No IELTS programme is offered",
   "",
   "## Academic Programs & Verified Tuition (AFN)",
   "1. General English (`/courses/general-english/`): The entry point for learners with zero prior English—`Pre-Starter` 1 month (AFN 500) for absolute beginners, followed by 5 stages total (`Starter`, `Prep One`, `Prep Two`, `Prep Three` 2 months each; 9 months consecutive). Taught by 2 instructors per class using selected Oxford *Got it!* lessons plus a dedicated Speaking chapter. Verified tuition: AFN 500/month (AFN 1,000 per 2-month stage; AFN 4,500 if all 5 stages are taken consecutively).",
