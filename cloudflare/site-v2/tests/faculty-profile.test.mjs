@@ -55,7 +55,7 @@ const LOCALES = [
   { key: "ps", prefix: "/ps/", lang: "ps-AF", dir: "rtl", ogLocale: "ps_AF", surname: "عارفي", surnameEnd: 0x064a, contactCta: "له TOEFL House سره اړیکه ونیسئ" }
 ];
 
-test("faculty route contract includes Mohammad Zia Jibran (Arifi) and totals 102 canonical routes", () => {
+test("faculty route contract includes Mohammad Zia Jubran (Arifi) and totals 102 canonical routes", () => {
   assert.ok(record && record.approved === true);
   assert.ok(PUBLIC_FACULTY.includes(SLUG));
   assert.equal(PUBLIC_COUNT, 102);
@@ -173,12 +173,12 @@ test("trilingual instructor profile pages render verbatim approved content, bidi
     assert.equal(stripTags(h1s[0][1]), info.name);
     const hero = html.match(/<section class="guide-hero faculty-hero">([\s\S]*?)<\/section>/)?.[1] || "";
     assert.ok(hero.includes("TOEFL House"));
-    assert.ok(hero.includes('<span class="faculty-avatar"><img '));
-    assert.ok(!hero.includes('class="faculty-avatar" aria-hidden="true"'));
+    assert.ok(hero.includes('<figure class="faculty-hero-photo"><img '), "full-width hero photo figure");
+    assert.ok(hero.indexOf('<figure class="faculty-hero-photo">') < hero.indexOf("<h1>"), "photo must come before name/details below it");
     assert.ok(!/<svg\b/i.test(hero), "Neutral SVG placeholder must be replaced by the approved portrait <img>");
     const heroImg = hero.match(/<img\b[^>]*>/)?.[0] || "";
-    assert.ok(heroImg.includes(`src="${PORTRAIT_PATH}"`));
-    assert.ok(heroImg.includes('width="160"') && heroImg.includes('height="160"'));
+    assert.ok(heroImg.includes(`src="${OG_PATH}"`), "hero uses the full-size 800px portrait");
+    assert.ok(heroImg.includes('width="800"') && heroImg.includes('height="800"'));
     assert.ok(heroImg.includes('decoding="async"'));
     assert.ok(!heroImg.includes('loading="lazy"'), "Above-the-fold hero portrait should load eagerly");
     assert.equal(decodeHtml(heroImg.match(/\balt="([^"]*)"/)?.[1] || ""), expectedPhotoAlt);
@@ -190,7 +190,8 @@ test("trilingual instructor profile pages render verbatim approved content, bidi
     const renderedParas = [...article.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
     assert.equal(renderedParas.length, info.fullProfile.length, `${loc.key} paragraph count mismatch`);
     renderedParas.forEach((rawP, idx) => {
-      assert.equal(stripTags(rawP), info.fullProfile[idx], `${loc.key} paragraph ${idx + 1} altered`);
+      const expectedPara = loc.key === "fa" ? info.fullProfile[idx].replaceAll("پوهنتونی", "دانشگاهی").replaceAll("پوهنتون", "دانشگاه") : info.fullProfile[idx]; // site Dari normalization
+      assert.equal(stripTags(rawP), expectedPara, `${loc.key} paragraph ${idx + 1} altered`);
       if (loc.key !== "en") {
         if (info.fullProfile[idx].includes("TOEFL House")) {
           assert.ok(rawP.includes('<bdi lang="en" dir="ltr">TOEFL House</bdi>'), `${loc.key} missing bidi isolation for TOEFL House`);
@@ -276,11 +277,12 @@ test("faculty hub renders verbatim Short Bio summary card linking to full profil
     assert.ok(hub.includes('id="faculty-directory"'));
     assert.ok(hub.includes(`href="${loc.prefix}faculty/${SLUG}/"`));
     const card = hub.match(/<article class="faculty-profile">([\s\S]*?)<\/article>/)?.[1] || "";
-    assert.ok(card.includes('<span class="faculty-avatar"><img '));
+    assert.ok(card.includes('<figure class="faculty-card-photo"><img '), "full-card-width photo");
+    assert.ok(card.indexOf('<figure class="faculty-card-photo">') < card.indexOf("<h4>"), "card photo above name/details");
     assert.ok(!/<svg\b/i.test(card), `${loc.key} hub card must replace neutral SVG placeholder with portrait <img>`);
     const cardImg = card.match(/<img\b[^>]*>/)?.[0] || "";
-    assert.ok(cardImg.includes(`src="${PORTRAIT_PATH}"`));
-    assert.ok(cardImg.includes('width="112"') && cardImg.includes('height="112"'));
+    assert.ok(cardImg.includes(`src="${OG_PATH}"`), "card uses the full-size 800px portrait");
+    assert.ok(cardImg.includes('width="800"') && cardImg.includes('height="800"'));
     assert.ok(cardImg.includes('loading="lazy"') && cardImg.includes('decoding="async"'));
     assert.equal(decodeHtml(cardImg.match(/\balt="([^"]*)"/)?.[1] || ""), info.name);
     assert.ok(hub.includes('<meta property="og:image" content="https://toeflhouse.com/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg">'), `${loc.key} faculty hub must retain institutional og:image`);
@@ -288,7 +290,7 @@ test("faculty hub renders verbatim Short Bio summary card linking to full profil
     assert.deepEqual(summaries, info.shortBio, `${loc.key} hub Short Bio mismatch`);
     if (loc.key !== "en") {
       assert.ok(card.includes('<bdi lang="en" dir="ltr">TOEFL House</bdi>'));
-      assert.ok(card.includes('<bdi lang="en" dir="ltr">AUAF</bdi>'));
+      if (info.shortBio.join(" ").includes("AUAF")) assert.ok(card.includes('<bdi lang="en" dir="ltr">AUAF</bdi>'));
     }
 
     const missing = await worker.fetch(new Request(`${ORIGIN}${loc.prefix}faculty/nonexistent-instructor/`), makeEnv());
