@@ -56,6 +56,8 @@ const V2_RELATED_GUIDES={
  'toefl-ibt-2026':['english-courses-kabul','speaking-practice'],
  'speaking-practice':['why-learners-cannot-speak-english','english-pronunciation-practice'],
  'why-learners-cannot-speak-english':['speaking-practice','intensive-english-course'],
+ 'grammar-before-speaking':['intensive-english-course','speaking-practice'],
+ 'how-long-to-speak-english-fluently':['intensive-english-course','grammar-before-speaking'],
  'english-for-beginners':['daily-english-study-plan','english-listening-practice'],
  'learn-english-online':['english-for-beginners','daily-english-study-plan'],
  'daily-english-study-plan':['english-grammar-practice','english-vocabulary-practice'],
@@ -81,7 +83,7 @@ function v2GuideSections(item,locale){
 }
 const V2_LEARNING_PATHS={
  start:['english-for-beginners','english-courses-kabul','intensive-english-course','daily-english-study-plan','learn-english-online'],
- skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english'],
+ skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english','grammar-before-speaking','how-long-to-speak-english-fluently'],
  academic:['academic-reading-writing','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };
@@ -143,7 +145,8 @@ async function renderGuide(request,env,locale,slug){
  else record.mainEntity=v2GuideCollectionSchema(locale,p,canon);
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":ui.back,"item":V2_ORIGIN+p+"guides/"}]};
  if(isArticle)breadcrumbs.itemListElement.push({"@type":"ListItem","position":3,"name":title,"item":canon});
- const top=v2SubpageHead(locale,route,v2BrandTitle(locale,title),description,[record,breadcrumbs]).replace("</head>",v2EditorialStyles()+"</head>");
+ const faqSchema=isArticle&&Array.isArray(item.faq)&&item.faq.length?[v2FaqSchema(item.faq)]:[];
+ const top=v2SubpageHead(locale,route,v2BrandTitle(locale,title),description,[record,breadcrumbs,...faqSchema]).replace("</head>",v2EditorialStyles()+"</head>");
  const crumb='<nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span>'+(isArticle?'<a href="'+p+'guides/">'+v2T(ui.back)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2GuideText(displayTitle,locale)+'</span>':'<span aria-current="page">'+v2T(ui.back)+'</span>')+'</nav>';
  let body;
  if(isArticle){
@@ -167,7 +170,9 @@ async function renderGuide(request,env,locale,slug){
   const related=V2_RELATED_GUIDES[slug];
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
   const guideTool=slug==='toefl-ibt-2026'?await v2ToeflBandPlanner(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':'';
-  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+kabulLinks+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
+  const faqHtml=Array.isArray(item.faq)&&item.faq.length?'<section class="guide-faq"><h2>'+v2T({en:'Frequently asked questions',fa:'سوالات متداول',ps:'ډېرې پوښتل کېدونکې پوښتنې'}[locale])+'</h2>'+item.faq.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2GuideText(q,locale,220)+'</summary><p>'+v2GuideText(a,locale,680)+'</p></details>').join('')+'</section>':'';
+  const grammarLinks=(slug==='grammar-before-speaking'||slug==='how-long-to-speak-english-fluently')?'<nav class="guide-pathway-links"><ul><li><a href="'+p+'guides/intensive-english-course/">'+v2T({en:'Intensive English classes at TOEFL House',fa:'صنف‌های فشرده انگلیسی در TOEFL House',ps:'په TOEFL House کې د انګلیسي فشرده ټولګي'}[locale])+' <span aria-hidden="true">↗</span></a></li>'+(slug==='how-long-to-speak-english-fluently'?'<li><a href="'+p+'guides/grammar-before-speaking/">'+v2T({en:'Must grammar come before speaking?',fa:'آیا برای صحبت‌کردن باید اول گرامر را کامل یاد بگیریم؟',ps:'ایا د خبرو لپاره باید لومړی ګرامر بشپړ زده کړو؟'}[locale])+' <span aria-hidden="true">↗</span></a></li>':'')+'<li><a href="https://toeflhouse.com/wa" rel="noopener noreferrer">WhatsApp +93 79 435 7509 <span aria-hidden="true">↗</span></a></li></ul></nav>':'';
+  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+grammarLinks+faqHtml+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+kabulLinks+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
  }else{
   const advisorHtml=await v2PathwayAdvisor(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>';
   body=v2LibraryPaths(locale,p)+'<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section>'+advisorHtml;

@@ -47,7 +47,7 @@ const manifestEntries = Object.entries(manifest.files);
 assert.equal(manifestEntries.length, 25, `Expected 25 manifest entries, found ${manifestEntries.length}`);
 
 const workerBytes = await readFile(workerPath);
-assert.ok(workerBytes.byteLength > 50_000 && workerBytes.byteLength < 400_000, "Invalid _worker.js bundle size");
+assert.ok(workerBytes.byteLength > 50_000 && workerBytes.byteLength < 440_000, "Invalid _worker.js bundle size");
 const workerSha256 = createHash("sha256").update(workerBytes).digest("hex");
 
 await rm(stageDir, { recursive: true, force: true });
@@ -282,6 +282,8 @@ const guides = [
   "toefl-ibt-2026",
   "speaking-practice",
   "why-learners-cannot-speak-english",
+  "grammar-before-speaking",
+  "how-long-to-speak-english-fluently",
   "english-for-beginners",
   "learn-english-online",
   "daily-english-study-plan",
