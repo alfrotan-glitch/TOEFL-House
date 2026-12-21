@@ -1311,6 +1311,11 @@ test("Facebook domain verification is present exactly once in canonical homepage
   const other=await worker.fetch(new Request(url),env());
   assert.doesNotMatch(await other.text(),/facebook-domain-verification/);
  }
+ for(const path of ["/","/fa/","/ps/"]){
+  const home=await (await worker.fetch(new Request(origin+path),env())).text();
+  assert.match(home,/<figure class="semester-media"><a class="poster-link"[^>]*><img[^>]*class="poster-image"/,path+" poster must use stylesheet classes");
+  assert.doesNotMatch(home,/<(?:figure|a|img)[^>]*style=/,path+" poster inline styles violate CSP and break aspect ratio");
+ }
 });
 
 
