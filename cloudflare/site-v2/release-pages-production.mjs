@@ -22,9 +22,9 @@ const cleanEnv={...process.env}; delete cleanEnv.CLOUDFLARE_API_TOKEN;delete cle
 const report=JSON.parse(await readFile(path.join(dist,"pages-direct-upload-report.json"),"utf8"));
 assert.equal(report.commitSha,sha,"Artifact source SHA differs from workflow");
 assert.equal(report.deployed,false,"Staging job must never deploy");
-assert.equal(report.totalStaticAssetsStaged,23);
-assert.equal(report.stagedAssets.length,23);
-for(const p of ["/assets/aistudio/campus-640_c222a08a.webp","/assets/aistudio/campus-960_85648e8f.webp"])assert.ok(report.stagedAssets.some(a=>a.path===p&&a.bytes>4096),"Missing responsive campus asset: "+p);
+assert.equal(report.totalStaticAssetsStaged,25);
+assert.equal(report.stagedAssets.length,25);
+for(const p of ["/assets/aistudio/campus-640_c222a08a.webp","/assets/aistudio/campus-960_85648e8f.webp","/assets/campus/intensive-announcement-540.webp","/assets/campus/intensive-announcement-1080.webp"])assert.ok(report.stagedAssets.some(a=>a.path===p&&a.bytes>4096),"Missing responsive campus asset: "+p);
 const facultyAssets=report.stagedAssets.filter(a=>a.path.startsWith("/assets/faculty/")&&a.bytes>1024);
 assert.equal(facultyAssets.length,2,"Missing approved faculty portrait assets in release bundle");
 function digest(bytes){return createHash("sha256").update(bytes).digest("hex")}
