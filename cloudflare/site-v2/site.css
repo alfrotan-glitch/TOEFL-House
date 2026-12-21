@@ -343,7 +343,8 @@ html[dir=rtl] .semester-chips li{font-size:12px}
 .semester-primary:hover{background:#f4f2f1}
 .semester-secondary{padding:14px 18px;min-height:53px;border:1px solid #ffffffad;background:transparent;color:#fff;font-size:12px}
 .semester-secondary:hover{background:#ffffff20}
-.semester-media{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.semester-media{margin:0;position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.poster-link{display:block;width:min(100%,340px);border-radius:18px;overflow:hidden;border:6px solid #fffe;box-shadow:0 28px 50px #69091275}.poster-image{width:100%;height:auto}
 .semester-video-frame{position:relative;width:min(100%,310px);aspect-ratio:9/16;overflow:hidden;border:6px solid #ffffffee;border-radius:22px;background:#292629;box-shadow:0 28px 50px #69091275;transform:rotate(2deg)}
 .semester-video{width:100%;height:100%;display:block;object-fit:cover;background:#292629;outline-offset:-7px}
 .semester-filmmark{position:absolute;top:16px;inset-inline-start:15px;border-radius:20px;padding:6px 10px;background:#690912ab;color:#fff;font-family:var(--ui);font-size:9px;font-weight:800;letter-spacing:.08em;pointer-events:none}
