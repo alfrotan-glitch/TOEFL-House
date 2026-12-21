@@ -1299,6 +1299,21 @@ test("Google ownership verification is present exactly once in canonical homepag
 });
 
 
+test("Facebook domain verification is present exactly once in canonical homepage head only",async()=>{
+ const tag='<meta name="facebook-domain-verification" content="mr17w2rf5s71kjcmdhgoq4bu5dut0r">';
+ const origin="https://toeflhouse.com";
+ const response=await worker.fetch(new Request(origin+"/"),env());
+ assert.equal(response.status,200);
+ const html=await response.text();
+ assert.equal(html.split(tag).length-1,1);
+ assert.ok(html.slice(0,html.indexOf("</head>")).includes(tag));
+ for(const url of [origin+"/fa/",origin+"/ps/",origin+"/admissions/","https://preview.toeflhouse.pages.dev/"]){
+  const other=await worker.fetch(new Request(url),env());
+  assert.doesNotMatch(await other.text(),/facebook-domain-verification/);
+ }
+});
+
+
 test("Every public course detail and learning guide references the same verified institution",async()=>{
  for(const root of ["/","/fa/","/ps/"]){
   for(const slug of allIds){
