@@ -131,7 +131,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140704); // +29 brotli bytes Facebook meta tag, +17 poster CSS classes replacing CSP-blocked inline styles (2026-12-21)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140711); // +29 brotli bytes Facebook meta tag, +17 poster CSS classes replacing CSP-blocked inline styles (2026-12-21), +7 renewed ChatGPT verification token (2026-12-22)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
