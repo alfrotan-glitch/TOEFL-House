@@ -370,7 +370,8 @@ test("Legacy published timetable blurbs use a consistent, verifiable public sche
   const html=await r.text();
   assert.equal(r.status,200,path);
   assert.doesNotMatch(html,/6:20 AM–5:50 PM|۶:۲۰ صبح تا ۵:۵۰ شام|سهار ۶:۲۰ تر ماښام ۶:۰۰/);
-  assert.match(html,/Confirm class times with admissions|وقت دقیق صنف را از پذیرش بپرسید|د ټولګي دقیق وخت له ادارې وپوښتئ/);
+  assert.match(html,/[Tt]ea break 7:50–8:10 AM|وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح|د چای دمه سهار ۷:۵۰ تر ۸:۱۰/);
+  assert.doesNotMatch(html,/6:30 AM–5:10 PM|۶:۳۰ صبح تا ۵:۱۰|سهار ۶:۳۰ تر ماښام ۵:۱۰|\"opens\":\"06:30\"|\"closes\":\"17:10\"/);
  }
  p.contact.hours="د نوې دورې مهالوېش CMS_EDITED_HOURS";
  const page=await worker.fetch(new Request("https://toeflhouse.com/ps/"),env(e,p));
@@ -389,9 +390,9 @@ test("Homepage renders the published seven-shift timetable from CMS in all langu
  ];
  const e=structuredClone(main);e.timetable=shifts;
  const cases=[
-  ["/",["6:30 – 7:40 AM","6:40 – 7:50 AM","8:00 – 9:10 AM","8:10 – 9:20 AM","9:20 – 10:30 AM","9:30 – 10:40 AM","10:40 – 11:50 AM","10:50 AM – 12:00 PM","1:30 – 2:40 PM","1:20 – 2:30 PM","2:45 – 3:55 PM","2:35 – 3:45 PM","4:00 – 5:10 PM","3:50 – 5:00 PM","Shift 1","Shift 7"]],
-  ["/fa/",["۶:۳۰ – ۷:۴۰ صبح","۶:۴۰ – ۷:۵۰ صبح","۸:۰۰ – ۹:۱۰ صبح","۸:۱۰ – ۹:۲۰ صبح","۹:۲۰ – ۱۰:۳۰ قبل از ظهر","۹:۳۰ – ۱۰:۴۰ قبل از ظهر","۱۰:۴۰ – ۱۱:۵۰ قبل از ظهر","۱۰:۵۰ قبل از ظهر – ۱۲:۰۰ ظهر","۱:۳۰ – ۲:۴۰ بعد از ظهر","۱:۲۰ – ۲:۳۰ بعد از ظهر","۲:۴۵ – ۳:۵۵ بعد از ظهر","۲:۳۵ – ۳:۴۵ بعد از ظهر","۴:۰۰ – ۵:۱۰ عصر","۳:۵۰ – ۵:۰۰ عصر","شیفت ۱","شیفت ۷"]],
-  ["/ps/",["۶:۳۰ – ۷:۴۰ سهار","۶:۴۰ – ۷:۵۰ سهار","۸:۰۰ – ۹:۱۰ سهار","۸:۱۰ – ۹:۲۰ سهار","۹:۲۰ – ۱۰:۳۰ سهار","۹:۳۰ – ۱۰:۴۰ سهار","۱۰:۴۰ – ۱۱:۵۰ سهار","۱۰:۵۰ سهار – ۱۲:۰۰ غرمه","۱:۳۰ – ۲:۴۰ ماسپښین","۱:۲۰ – ۲:۳۰ ماسپښین","۲:۴۵ – ۳:۵۵ ماسپښین","۲:۳۵ – ۳:۴۵ ماسپښین","۴:۰۰ – ۵:۱۰ ماښام","۳:۵۰ – ۵:۰۰ ماسپښین","شفټ ۱","شفټ ۷"]]
+  ["/",["6:40 – 7:50 AM","8:10 – 9:20 AM","9:20 – 10:30 AM","10:30 – 11:40 AM","1:30 – 2:40 PM","2:40 – 3:50 PM","3:50 – 5:00 PM","tea break 7:50–8:10 AM","Shift 1","Shift 7"]],
+  ["/fa/",["۶:۴۰ – ۷:۵۰ صبح","۸:۱۰ – ۹:۲۰ صبح","۹:۲۰ – ۱۰:۳۰ قبل از ظهر","۱۰:۳۰ – ۱۱:۴۰ قبل از ظهر","۱:۳۰ – ۲:۴۰ بعد از ظهر","۲:۴۰ – ۳:۵۰ بعد از ظهر","۳:۵۰ – ۵:۰۰ عصر","وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح","شیفت ۱","شیفت ۷"]],
+  ["/ps/",["۶:۴۰ – ۷:۵۰ سهار","۸:۱۰ – ۹:۲۰ سهار","۹:۲۰ – ۱۰:۳۰ سهار","۱۰:۳۰ – ۱۱:۴۰ سهار","۱:۳۰ – ۲:۴۰ ماسپښین","۲:۴۰ – ۳:۵۰ ماسپښین","۳:۵۰ – ۵:۰۰ ماسپښین","د چای دمه سهار ۷:۵۰ تر ۸:۱۰","شفټ ۱","شفټ ۷"]]
  ];
  for(const [path,terms] of cases){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+path),env(e,ps));
@@ -406,7 +407,7 @@ test("Homepage renders the published seven-shift timetable from CMS in all langu
   assert.equal((html.match(/class="schedule-full"/g)||[]).length,1,path+" needs one closed shift");
   for(const term of terms)assert.ok(html.includes(term),path+" missing "+term);
  }
- const approved=[{"id":"shift-1","timeEn":"Men 6:30 – 7:40 AM · Women 6:40 – 7:50 AM","timeFa":"برادران: ۶:۳۰ – ۷:۴۰ صبح · خواهران: ۶:۴۰ – ۷:۵۰ صبح"},{"id":"shift-2","timeEn":"Men 8:00 – 9:10 AM · Women 8:10 – 9:20 AM","timeFa":"برادران: ۸:۰۰ – ۹:۱۰ صبح · خواهران: ۸:۱۰ – ۹:۲۰ صبح"},{"id":"shift-3","timeEn":"Men 9:20 – 10:30 AM · Women 9:30 – 10:40 AM","timeFa":"برادران: ۹:۲۰ – ۱۰:۳۰ قبل از ظهر · خواهران: ۹:۳۰ – ۱۰:۴۰ قبل از ظهر"},{"id":"shift-4","timeEn":"Men 10:40 – 11:50 AM · Women 10:50 AM – 12:00 PM","timeFa":"برادران: ۱۰:۴۰ – ۱۱:۵۰ قبل از ظهر · خواهران: ۱۰:۵۰ قبل از ظهر – ۱۲:۰۰ ظهر"},{"id":"shift-5","timeEn":"Men 1:30 – 2:40 PM · Women 1:20 – 2:30 PM","timeFa":"برادران: ۱:۳۰ – ۲:۴۰ بعد از ظهر · خواهران: ۱:۲۰ – ۲:۳۰ بعد از ظهر"},{"id":"shift-6","timeEn":"Men 2:45 – 3:55 PM · Women 2:35 – 3:45 PM","timeFa":"برادران: ۲:۴۵ – ۳:۵۵ بعد از ظهر · خواهران: ۲:۳۵ – ۳:۴۵ بعد از ظهر"},{"id":"shift-7","timeEn":"Men 4:00 – 5:10 PM · Women 3:50 – 5:00 PM","timeFa":"برادران: ۴:۰۰ – ۵:۱۰ عصر · خواهران: ۳:۵۰ – ۵:۰۰ عصر"}];
+ const approved=[{"id":"shift-1","timeEn":"Men 6:40 – 7:50 AM · Women 6:40 – 7:50 AM","timeFa":"برادران: ۶:۴۰ – ۷:۵۰ صبح · خواهران: ۶:۴۰ – ۷:۵۰ صبح"},{"id":"shift-2","timeEn":"Men 8:10 – 9:20 AM · Women 8:10 – 9:20 AM","timeFa":"برادران: ۸:۱۰ – ۹:۲۰ صبح · خواهران: ۸:۱۰ – ۹:۲۰ صبح"},{"id":"shift-3","timeEn":"Men 9:20 – 10:30 AM · Women 9:20 – 10:30 AM","timeFa":"برادران: ۹:۲۰ – ۱۰:۳۰ قبل از ظهر · خواهران: ۹:۲۰ – ۱۰:۳۰ قبل از ظهر"},{"id":"shift-4","timeEn":"Men 10:30 – 11:40 AM · Women 10:30 – 11:40 AM","timeFa":"برادران: ۱۰:۳۰ – ۱۱:۴۰ قبل از ظهر · خواهران: ۱۰:۳۰ – ۱۱:۴۰ قبل از ظهر"},{"id":"shift-5","timeEn":"Men 1:30 – 2:40 PM · Women 1:30 – 2:40 PM","timeFa":"برادران: ۱:۳۰ – ۲:۴۰ بعد از ظهر · خواهران: ۱:۳۰ – ۲:۴۰ بعد از ظهر"},{"id":"shift-6","timeEn":"Men 2:40 – 3:50 PM · Women 2:40 – 3:50 PM","timeFa":"برادران: ۲:۴۰ – ۳:۵۰ بعد از ظهر · خواهران: ۲:۴۰ – ۳:۵۰ بعد از ظهر"},{"id":"shift-7","timeEn":"Men 3:50 – 5:00 PM · Women 3:50 – 5:00 PM","timeFa":"برادران: ۳:۵۰ – ۵:۰۰ عصر · خواهران: ۳:۵۰ – ۵:۰۰ عصر"}];
  const response=await worker.fetch(new Request("https://toeflhouse.com/api/content"),env(e,ps));
  const payload=await response.json();
  assert.deepEqual(payload.timetable,shifts.map((row,i)=>({...row,...approved[i]})));
