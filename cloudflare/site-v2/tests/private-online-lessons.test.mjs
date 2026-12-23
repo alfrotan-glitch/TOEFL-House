@@ -13,3 +13,5 @@ test("private-online-lessons redirects to canonical trilingual Private Online pa
   assert.match(await page.text(),/Google Meet/);
  }
 });
+
+// Retrigger preview after failure check.
