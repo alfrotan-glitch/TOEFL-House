@@ -193,6 +193,7 @@ const render=[
 '    }',
 '    const parts=url.pathname.split("/").filter(Boolean);',
 '    const routeLocale=["fa","ps"].includes(parts[0])?parts.shift():"en";',
+'    if(parts[1]==="private-online-lessons"&&!parts[2]){const t=new URL(v2Prefix(routeLocale)+"courses/online-individual-zoom/",url.origin);t.search=url.search;return Response.redirect(t,301);}',
 '    if(parts[0]==="courses"&&parts.length===2&&(V2_COURSE_IDS.includes(parts[1])||parts[1]==="online-individual-zoom")){',
 '      const page=await v2Detail(request,env,routeLocale,"course",parts[1]);',
 '      if(page)return v2WebAnalytics(page);',
