@@ -10,53 +10,53 @@ const V2_DETAIL_LABELS={
 const V2_SEARCH_TITLES={
  "admissions/": [
   "English Course Admissions in Kabul | TOEFL House",
-  "ثبت‌نام کورس انگلیسی و تعیین سطح رایگان | تافل هوس کابل",
-  "نوم‌لیکنه او د سویې وړیا ارزونه | تافل هوس"
+  "ثبت‌نام کورس انگلیسی و تعیین سطح رایگان | تافل هاوس کابل",
+  "نوم‌لیکنه او د سویې وړیا ارزونه | تافل هاوس"
  ],
  "courses/academic-english/": [
   "Academic English (EAP) in Kabul | TOEFL House",
-  "انگلیسی آکادمیک (EAP) در کابل | تافل هوس",
-  "اکاډمیکه انګلیسي (EAP) په کابل کې | تافل هوس"
+  "انگلیسی آکادمیک (EAP) در کابل | تافل هاوس",
+  "اکاډمیکه انګلیسي (EAP) په کابل کې | تافل هاوس"
  ],
  "courses/online-individual-zoom/": [
   "Private Online English Classes | TOEFL House",
-  "صنف‌های آنلاین انفرادی انگلیسی | تافل هوس",
-  "انفرادي آنلاین انګلیسي ټولګي | تافل هوس"
+  "صنف‌های آنلاین انفرادی انگلیسی | تافل هاوس",
+  "انفرادي آنلاین انګلیسي ټولګي | تافل هاوس"
  ],
  "courses/special-speaking/": [
   "Special Speaking in Kabul | TOEFL House",
-  "اسپیشل اسپیکینگ در کابل | تافل هوس",
-  "Special Speaking په کابل کې | تافل هوس"
+  "اسپیشل اسپیکینگ در کابل | تافل هاوس",
+  "Special Speaking په کابل کې | تافل هاوس"
  ],
  "courses/toefl-preparation/": [
   "TOEFL iBT Preparation in Kabul | TOEFL House",
-  "آمادگی TOEFL iBT در کابل | تافل هوس",
-  "د TOEFL iBT چمتووالی په کابل کې | تافل هوس"
+  "آمادگی TOEFL iBT در کابل | تافل هاوس",
+  "د TOEFL iBT چمتووالی په کابل کې | تافل هاوس"
  ],
  "guides/active-skills-for-reading/": [
   "ACTIVE Skills for Reading | TOEFL House",
-  "ACTIVE Skills for Reading | تافل هوس",
+  "ACTIVE Skills for Reading | تافل هاوس",
   "ACTIVE Skills for Reading | د لوستلو لارښود"
  ],
  "guides/contemporary-topics/": [
   "Contemporary Topics: Academic Listening | TOEFL House",
-  "Contemporary Topics؛ شنیدن آکادمیک | تافل هوس",
-  "Contemporary Topics: اکاډمیک اورېدل | تافل هوس"
+  "Contemporary Topics؛ شنیدن آکادمیک | تافل هاوس",
+  "Contemporary Topics: اکاډمیک اورېدل | تافل هاوس"
  ],
  "guides/got-it-series/": [
   "Got it! Series: General English | TOEFL House",
-  "مجموعهٔ Got it! برای انگلیسی عمومی | تافل هوس",
-  "Got it! Series: عمومي انګلیسي | تافل هوس"
+  "مجموعهٔ Got it! برای انگلیسی عمومی | تافل هاوس",
+  "Got it! Series: عمومي انګلیسي | تافل هاوس"
  ],
  "guides/longman-academic-writing/": [
   "Longman Academic Writing Series | TOEFL House",
-  "Longman Academic Writing؛ نگارش آکادمیک | تافل هوس",
-  "Longman Academic Writing: اکاډمیکه لیکنه | تافل هوس"
+  "Longman Academic Writing؛ نگارش آکادمیک | تافل هاوس",
+  "Longman Academic Writing: اکاډمیکه لیکنه | تافل هاوس"
  ],
  "guides/english-courses-kabul/": [
   "How to Choose English Courses in Kabul & Barchi | TOEFL House",
-  "انتخاب کورس انگلیسی در کابل و دشت برچی | تافل هوس",
-  "په کابل او برچي کې د انګلیسي کورس ټاکل | تافل هوس"
+  "انتخاب کورس انگلیسی در کابل و دشت برچی | تافل هاوس",
+  "په کابل او برچي کې د انګلیسي کورس ټاکل | تافل هاوس"
  ],
  "guides/intensive-english-course/": [
   "Intensive English Course in Kabul — Starts 1 Jadi | TOEFL House",
@@ -65,13 +65,13 @@ const V2_SEARCH_TITLES={
  ],
  "guides/english-for-beginners/": [
   "Learn English from Zero in Kabul: Beginner Guide | TOEFL House",
-  "آموزش زبان انگلیسی از صفر در کابل | رهنمای مبتدیان تافل هوس",
-  "په کابل کې له صفره د انګلیسي زده‌کړه | تافل هوس"
+  "آموزش زبان انگلیسی از صفر در کابل | رهنمای مبتدیان تافل هاوس",
+  "په کابل کې له صفره د انګلیسي زده‌کړه | تافل هاوس"
  ],
  "guides/learn-english-online/": [
   "Learn English Online | TOEFL House",
-  "آموزش آنلاین زبان انگلیسی | تافل هوس",
-  "د انګلیسي آنلاین زده‌کړه | تافل هوس"
+  "آموزش آنلاین زبان انگلیسی | تافل هاوس",
+  "د انګلیسي آنلاین زده‌کړه | تافل هاوس"
  ],
  "guides/why-learners-cannot-speak-english/": [
   "Why Learners Know Grammar but Cannot Speak | TOEFL House",
@@ -90,13 +90,13 @@ const V2_SEARCH_TITLES={
  ],
  "guides/speaking-practice/": [
   "Build English Speaking Habits | TOEFL House",
-  "تقویت عادت‌های مکالمۀ انگلیسی | تافل هوس",
-  "د انګلیسي خبرو تمرین | تافل هوس"
+  "تقویت عادت‌های مکالمۀ انگلیسی | تافل هاوس",
+  "د انګلیسي خبرو تمرین | تافل هاوس"
  ],
  "guides/toefl-ibt-2026/": [
   "TOEFL iBT in 2026: Test Format Guide | TOEFL House",
-  "راهنمای ساختار TOEFL iBT در سال ۲۰۲۶ | تافل هوس",
-  "د TOEFL iBT د ۲۰۲۶ بڼې لارښود | تافل هوس"
+  "راهنمای ساختار TOEFL iBT در سال ۲۰۲۶ | تافل هاوس",
+  "د TOEFL iBT د ۲۰۲۶ بڼې لارښود | تافل هاوس"
  ]
 };
 const V2_SEARCH_EN_DESCRIPTIONS={"courses/general-english/":"Start English from zero in Pre-Starter (1 mo, AFN 500) or study 5 General English stages with 2 instructors & Oxford Got it! in Dasht-e-Barchi, Kabul.","courses/special-speaking/":"Build fluency in Kabul with a two-month Special Speaking program, Master Speaking and practical grammar. Request a free placement assessment."};
@@ -111,7 +111,7 @@ function v2SubpageHead(locale,route,title,description,schema){
  const main=nodes.find(x=>["Article","Course","ProfilePage","CollectionPage","AboutPage","ContactPage"].includes(x["@type"]));
  for(const node of nodes){
   if(node["@type"]==="Course"){node["@id"]=url+"#course";node.inLanguage??=c.lang;}
-  if(["ProfilePage","CollectionPage","AboutPage","ContactPage"].includes(node["@type"])){node["@id"]=url+"#webpage";node.inLanguage=c.lang;node.about={"@id":V2_ORG_ID};node.isPartOf={"@id":V2_ORIGIN+"/#website"};}
+  if(["ProfilePage","CollectionPage","AboutPage","ContactPage","WebPage"].includes(node["@type"])){node["@id"]=url+"#webpage";node.inLanguage=c.lang;node.about={"@id":V2_ORG_ID};node.isPartOf={"@id":V2_ORIGIN+"/#website"};}
  }
  if(!nodes.some(x=>["ProfilePage","CollectionPage","AboutPage","ContactPage","WebPage"].includes(x["@type"])))nodes.push({"@context":"https://schema.org","@type":"WebPage","@id":url+"#webpage","url":url,"name":authored||title,"description":summary,"inLanguage":c.lang,"isPartOf":{"@id":V2_ORIGIN+"/#website"},"about":{"@id":V2_ORG_ID},...(main?{mainEntity:{"@id":main["@id"]}}:{})});
  const json=JSON.stringify([...nodes,v2WebsiteSchema(),v2OrganizationSchema(c.subtitle)]).replace(/</g,"\\u003c");
@@ -159,8 +159,8 @@ async function v2CoursePage(locale,cms,id){
  const faqItems=ge?ge.faqs:supp.faqs;
  if(Array.isArray(faqItems)&&faqItems.length)structured.push(v2FaqSchema(faqItems));
  const specificDescriptions={
-  "professional-writing":{fa:"تقویت نگارش انگلیسی برای مقاله‌های اکادمیک، درخواست‌های تحصیلی و ارتباطات کاری؛ برنامۀ نگارش تافل هوس در کابل.",ps:"د اکاډمیکو مقالو، تحصیلي غوښتنلیکونو او کاري اړیکو لپاره د انګلیسي لیکنې مهارتونه په تافل هوس کې پیاوړي کړئ."},
-  "teacher-training":{fa:"برنامۀ تربیۀ استاد انگلیسی در تافل هوس؛ روش تدریس، طرح درس، مدیریت صنف و تمرین تدریس.",ps:"په تافل هوس کې د انګلیسي ښوونکو روزنه؛ د تدریس لارې، درسي پلان، د ټولګي مدیریت او عملي تمرین."},
+  "professional-writing":{fa:"تقویت نگارش انگلیسی برای مقاله‌های اکادمیک، درخواست‌های تحصیلی و ارتباطات کاری؛ برنامۀ نگارش تافل هاوس در کابل.",ps:"د اکاډمیکو مقالو، تحصیلي غوښتنلیکونو او کاري اړیکو لپاره د انګلیسي لیکنې مهارتونه په تافل هاوس کې پیاوړي کړئ."},
+  "teacher-training":{fa:"برنامۀ تربیۀ استاد انگلیسی در تافل هاوس؛ روش تدریس، طرح درس، مدیریت صنف و تمرین تدریس.",ps:"په تافل هاوس کې د انګلیسي ښوونکو روزنه؛ د تدریس لارې، درسي پلان، د ټولګي مدیریت او عملي تمرین."},
   "online-individual-zoom":{fa:"صنف خصوصی آنلاین انگلیسی از طریق Google Meet؛ برنامۀ یک‌به‌یک متناسب با سطح، هدف و زمان شما.",ps:"د Google Meet له لارې د انګلیسي انفرادي آنلاین ټولګي؛ ستاسو د سویې، موخې او وخت سره سم."}
  };
  const meta=ge?{title:ge.seoTitle,description:ge.seoDescription}:null;

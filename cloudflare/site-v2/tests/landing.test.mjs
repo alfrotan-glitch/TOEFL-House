@@ -46,7 +46,7 @@ for(const [route,lang,dir] of [["/","en","ltr"],["/fa/","fa-AF","rtl"],["/ps/","
   assert.match(html,/<script type="application\/ld\+json">/);
   assert.doesNotMatch(html,/500 Internal Server Error/);
   assert.doesNotMatch(html,/the-toefl-house\\.pages\\.dev/);
-  assert.doesNotMatch(html,/Figures reported by TOEFL House|آمار منتشرشده توسط تافل هوس|د خانه موفقیت خپاره کړي شمېرې|The course itself is not free|01:01/,"No editorial/design leftovers in public content");
+  assert.doesNotMatch(html,/Figures reported by TOEFL House|آمار منتشرشده توسط تافل هاوس|د خانه موفقیت خپاره کړي شمېرې|The course itself is not free|01:01/,"No editorial/design leftovers in public content");
  });
 }
 test("Preview home is noindex but visible",async()=>{
@@ -191,10 +191,10 @@ test("Learning guides are reachable from main header and footer in all languages
 test("Afghan Dari V2 public marketing uses the current TOEFL House name",async()=>{
  const home=await worker.fetch(new Request("https://toeflhouse.com/fa/"),env());
  const html=await home.text();
- assert.match(html,/<title>کورس زبان انگلیسی و آمادگی تافل در برچی، کابل \| تافل هوس<\/title>/);
- assert.match(html,/تافل هوس/);
+ assert.match(html,/<title>کورس زبان انگلیسی و آمادگی تافل در برچی، کابل \| تافل هاوس<\/title>/);
+ assert.match(html,/تافل هاوس/);
  const admissions=await worker.fetch(new Request("https://toeflhouse.com/fa/admissions/"),env());
- assert.match(await admissions.text(),/تافل هوس/);
+ assert.match(await admissions.text(),/تافل هاوس/);
 });
 
 test("Malformed URL hash does not crash the student menu or enrolment script",async()=>{
@@ -334,8 +334,8 @@ test("Published CMS historical name uses visitor brand without modifying saved d
   worker.fetch(new Request("https://toeflhouse.com/fa/"),env(fa,pashto)),
   worker.fetch(new Request("https://toeflhouse.com/ps/"),env(fa,pashto))
  ]);
- assert.match(await faResponse.text(),/در تافل هوس تعیین سطح رایگان است/);
- assert.match(await psResponse.text(),/په تافل هوس کې د سویې معلومول وړیا دي/);
+ assert.match(await faResponse.text(),/در تافل هاوس تعیین سطح رایگان است/);
+ assert.match(await psResponse.text(),/په تافل هاوس کې د سویې معلومول وړیا دي/);
  assert.equal(fa.locales.fa.faq.items[0].a,"بلی، در خانه موفقیت تعیین سطح رایگان است.");
 });
 
@@ -858,8 +858,8 @@ test("Admissions displays the actual verified fee and never invents TOEFL tuitio
 test("Course cards use concise localized headings, whole-card native hit areas, and descriptive campus images",async()=>{
  const expected=[
   ["/","en_US","Exterior of TOEFL House campus in Dasht-e-Barchi, Kabul","Special Speaking"],
-  ["/fa/","fa_AF","نمای ساختمان تافل هوس در دشت برچی، کابل","مکالمهٔ ویژه"],
-  ["/ps/","ps_AF","د کابل په دشت برچي کې د تافل هوس د ودانۍ بڼه","ځانګړې خبرې"]
+  ["/fa/","fa_AF","نمای ساختمان تافل هاوس در دشت برچی، کابل","مکالمهٔ ویژه"],
+  ["/ps/","ps_AF","د کابل په دشت برچي کې د تافل هاوس د ودانۍ بڼه","ځانګړې خبرې"]
  ];
  for(const [root,ogLocale,photoAlt,speakingTitle] of expected){
   const response=await worker.fetch(new Request("https://toeflhouse.com"+root),env());
@@ -950,7 +950,7 @@ test("HEAD and non-GET unknown paths still fail safely",async()=>{
 });
 
 test("Retired anchor-only routes show the branded 404",async()=>{
- for(const path of ["/online/","/contact/","/faq/"]){
+ for(const path of ["/online/","/faq/"]){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+path),env());
   assert.equal(r.status,404,path);
   const html=await r.text();
@@ -973,8 +973,8 @@ test("Sitemap lists canonical URLs, reciprocal language alternates without inven
  assert.equal([...xml.matchAll(/<lastmod>/g)].length,Object.keys(revisions).length,"No extra or duplicate lastmod tags");
  assert.doesNotMatch(xml,/<changefreq>/);
  const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
- assert.equal(entries.length,108);
- assert.equal(new Set(entries.map(m=>m[1])).size,108);
+ assert.equal(entries.length,123);
+ assert.equal(new Set(entries.map(m=>m[1])).size,123);
  for(const [,loc,links] of entries){
   const path=new URL(loc).pathname.replace(/^\/(?:fa|ps)(?=\/)/,"");
   const expected=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"],["x-default",""]];
@@ -1340,7 +1340,7 @@ test("Editorial search snippets are unique, localized and review access is volun
  const r=await worker.fetch(new Request("https://toeflhouse.com/sitemap.xml"),env());
  assert.equal(r.status,200);
  const xml=await r.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,108);
+ assert.equal(urls.length,123);
  const seen=new Set();
  for(const url of urls){
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
@@ -1356,14 +1356,14 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
  const origin="https://toeflhouse.com";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,108);
+ const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,123);
  const h=await worker.fetch(new Request(origin+"/sitemap.txt",{method:"HEAD"}),env());assert.equal(h.status,200);assert.equal(await h.text(),"");assert.equal(h.headers.get("Content-Type"),r.headers.get("Content-Type"));
  const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/sitemap.txt"),env());assert.equal(preview.status,200);assert.match(preview.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await preview.text(),body);
 });
 
 
 test("Academic identity is integrated into the existing hero and why-us sections; online mission is consolidated",async()=>{
- for(const [root,title,accent,why] of [["/","TOEFL House —","Where ability begins","Academic English. The heart of our mission."],["/fa/","تافل هاوس؛","آغاز توانایی","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","تافل هوس؛","د وړتیا پیل","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
+ for(const [root,title,accent,why] of [["/","TOEFL House —","Where ability begins","Academic English. The heart of our mission."],["/fa/","تافل هاوس؛","آغاز توانایی","انگلیسی اکادمیک؛ محور رسالت آموزشی ما."],["/ps/","تافل هاوس؛","د وړتیا پیل","اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور."]]){
   const r=await worker.fetch(new Request("https://toeflhouse.com"+root),env());assert.equal(r.status,200);
   const html=await r.text();assert.ok(html.includes("<h1>"+title+" <span>"+accent+"</span></h1>"),root+" brand slogan");assert.ok(html.includes(title+" "+accent+" · "),root+" footer slogan");assert.ok(html.includes(why),root);
   assert.equal((html.match(/id="academic-identity"/g)||[]).length,1,root);
@@ -1438,8 +1438,8 @@ test("Academic heritage links to the dated newspaper advertisement and current E
 test("Home search metadata describes local programs and free assessment in each locale",async()=>{
  for(const [root,area,assessment,brand] of [
   ["/","Dasht-e-Barchi, Kabul","free placement assessment","TOEFL House"],
-  ["/fa/","دشت برچی، کابل","تعیین سطح رایگان","تافل هوس"],
-  ["/ps/","دشت برچي، کابل","د سویې د وړیا ارزونې","تافل هوس"]
+  ["/fa/","دشت برچی، کابل","تعیین سطح رایگان","تافل هاوس"],
+  ["/ps/","دشت برچي، کابل","د سویې د وړیا ارزونې","تافل هاوس"]
  ]){
   const origin="https://toeflhouse.com";
   const response=await worker.fetch(new Request(origin+root),env());
@@ -1512,12 +1512,12 @@ test("Learning library offers complete, distinct goal pathways without JavaScrip
 });
 
 
-test("Domain migration: all 108 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
+test("Domain migration: all 123 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
  const origin="https://toeflhouse.com",legacy="https://toeflhouse.pages.dev",www="https://www.toeflhouse.com";
  const sitemap=await worker.fetch(new Request(origin+"/sitemap.xml"),env());
  assert.equal(sitemap.status,200);
  const xml=await sitemap.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,108);assert.equal(new Set(urls).size,108);
+ assert.equal(urls.length,123);assert.equal(new Set(urls).size,123);
  assert.ok(urls.every(url=>new URL(url).origin===origin));
  for(const url of urls){
   const path=new URL(url).pathname;
@@ -1562,7 +1562,7 @@ test("Actual campus showcase uses responsive owner-supplied AI-enhanced images o
   const withAssets=env();const requested=[];withAssets.ASSETS={async fetch(req){requested.push(new URL(req.url).pathname);assert.equal(req.method,"HEAD");return new Response(null,{status:200,headers:{"Content-Type":"image/webp"}});}};
   const res=await worker.fetch(new Request("https://toeflhouse.com"+prefix),withAssets);const html=await res.text();assert.match(html,/id="campus-design-title"/);assert.match(html,/srcset="\/assets\/campus\/toefl-campus-640.webp 640w, \/assets\/campus\/toefl-campus-1536.webp 1536w"/);assert.match(html,/width="1536" height="864" loading="lazy"/);assert.equal(requested.length,2);
   const showcase=html.match(/<section class="section campus-showcase"[^>]*>[\s\S]*?<\/section>/)?.[0]||"";
-  const title={"/":"Our campus","/fa/":"ساختمان تافل هوس","/ps/":"زموږ ودانۍ"}[prefix];
+  const title={"/":"Our campus","/fa/":"ساختمان تافل هاوس","/ps/":"زموږ ودانۍ"}[prefix];
   const enhanced={"/":"AI-enhanced image","/fa/":"تصویر بهسازی‌شده با هوش مصنوعی","/ps/":"په مصنوعي ځیرکتیا ښه شوی انځور"}[prefix];
   assert.ok(showcase.includes(title),prefix);assert.ok(showcase.includes(enhanced),prefix);
   assert.doesNotMatch(showcase,/proposed|پیشنهادی|وړاندیز شوې/i,prefix);
@@ -1599,11 +1599,11 @@ test("redundant admissions defaults redirect to each canonical locale, preservin
  }
 });
 
-test("all 108 canonical public pages have parseable linked data and stable institution identity",async()=>{
+test("all 123 canonical public pages have parseable linked data and stable institution identity",async()=>{
  const origin="https://toeflhouse.com";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,108);
+ assert.equal(urls.length,123);
  for(const url of urls){
   const response=await worker.fetch(new Request(url),env());assert.equal(response.status,200,url);
   const html=await response.text();
@@ -1973,7 +1973,7 @@ test("Document titles carry the localized brand suffix on every Dari and Pashto 
  const origin="https://toeflhouse.com";
  const sitemap=await(await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>/\/(fa|ps)\//.test(new URL(u).pathname));
- assert.equal(urls.length,72,"expected 72 Dari/Pashto sitemap URLs");
+ assert.equal(urls.length,82,"expected 82 Dari/Pashto sitemap URLs");
  for(const url of urls){
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
   const html=await r.text(),title=html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -1988,18 +1988,18 @@ test("Document titles carry the localized brand suffix on every Dari and Pashto 
   const exact={
    "/programs/":"<title>English programs | TOEFL House</title>",
    "/about/":"<title>About TOEFL House</title>",
-  "/fa/about/":"<title>دربارۀ تافل هوس</title>",
-  "/ps/about/":"<title>د تافل هوس په اړه</title>",
-  "/fa/programs/":"<title>برنامه‌های آموزشی | تافل هوس</title>",
-  "/ps/programs/":"<title>ښوونیز پروګرامونه | تافل هوس</title>",
-  "/fa/faculty/":"<title>استادان و تیم آموزشی تافل هوس</title>",
-  "/ps/faculty/":"<title>د تافل هوس استادان او ښوونیز ټیم</title>",
-  "/fa/students/":"<title>دستاوردها و منابع شاگردان | تافل هوس</title>",
-  "/ps/students/":"<title>د زده‌کوونکو لاسته راوړنې او سرچینې | تافل هوس</title>",
-  "/fa/courses/professional-writing/":"<title>نگارش مسلکی | تافل هوس</title>",
-  "/ps/courses/teacher-training/":"<title>د ښوونکو روزنه | تافل هوس</title>",
-  "/fa/guides/english-grammar-practice/":"<title>آموزش و تمرین گرامر زبان انگلیسی | تافل هوس</title>",
-  "/ps/guides/everyday-english-conversation/":"<title>د سفر او ورځني ژوند لپاره انګلیسي خبرې | تافل هوس</title>"
+  "/fa/about/":"<title>دربارۀ تافل هاوس</title>",
+  "/ps/about/":"<title>د تافل هاوس په اړه</title>",
+  "/fa/programs/":"<title>برنامه‌های آموزشی | تافل هاوس</title>",
+  "/ps/programs/":"<title>ښوونیز پروګرامونه | تافل هاوس</title>",
+  "/fa/faculty/":"<title>استادان و تیم آموزشی تافل هاوس</title>",
+  "/ps/faculty/":"<title>د تافل هاوس استادان او ښوونیز ټیم</title>",
+  "/fa/students/":"<title>دستاوردها و منابع شاگردان | تافل هاوس</title>",
+  "/ps/students/":"<title>د زده‌کوونکو لاسته راوړنې او سرچینې | تافل هاوس</title>",
+  "/fa/courses/professional-writing/":"<title>نگارش مسلکی | تافل هاوس</title>",
+  "/ps/courses/teacher-training/":"<title>د ښوونکو روزنه | تافل هاوس</title>",
+  "/fa/guides/english-grammar-practice/":"<title>آموزش و تمرین گرامر زبان انگلیسی | تافل هاوس</title>",
+  "/ps/guides/everyday-english-conversation/":"<title>د سفر او ورځني ژوند لپاره انګلیسي خبرې | تافل هاوس</title>"
  };
  for(const [path,expected] of Object.entries(exact)){
   const html=await(await worker.fetch(new Request(origin+path),env())).text();

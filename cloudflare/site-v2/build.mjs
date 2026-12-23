@@ -201,7 +201,7 @@ const render=[
 '      const page=await v2Guides(request,env,routeLocale,parts[1]||null);',
 '      if(page)return v2WebAnalytics(page);',
 '    }',
-'    if(["faculty","students","programs","about"].includes(parts[0])&&parts.length===1){',
+'    if(["faculty","students","programs","about","contact","fees","timetable","placement-test"].includes(parts[0])&&parts.length===1){',
 '      return v2WebAnalytics(await v2InstitutionHub(request,env,routeLocale,parts[0]));',
 '    }',
 '    if(parts[0]==="faculty"&&parts.length===2&&V2_PUBLIC_FACULTY.includes(parts[1])){',

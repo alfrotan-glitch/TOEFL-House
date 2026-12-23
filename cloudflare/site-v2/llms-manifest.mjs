@@ -5,14 +5,14 @@
  */
 function v2LlmsManifest(full=false){
  const summary=[
-  "# TOEFL House (تافل هوس)",
+  "# TOEFL House (تافل هاوس)",
   "",
   "> Complete English language institute from zero prior English—Pre-Starter through five-stage General English, Special Speaking, four-level Academic English (EAP), Professional Writing, Teacher Training, and post-January-2026 TOEFL iBT preparation in Dasht-e-Barchi, Kabul, Afghanistan, with 1-to-1 live online instruction worldwide via Google Meet.",
   "",
   "> Notice: This machine-readable public summary is provided as an informational reference only. Publishing `/llms.txt` or `/llms-full.txt` does not guarantee indexing, citation, or discoverability by search engines or AI systems. Always confirm current schedules, textbook editions, and unquoted tuition directly with admissions.",
   "",
   "## Verified Institutional Facts",
-  "- Official Name: TOEFL House (Afghan Dari & Pashto: تافل هوس; formerly styled The TOEFL House; legacy transliteration in older local citations: تافل هاوس)",
+  "- Official Name: TOEFL House (Afghan Dari & Pashto: تافل هاوس; formerly styled The TOEFL House; legacy transliteration in older local citations: تافل هاوس)",
   "- Founded: 2013 in Kabul, Afghanistan",
   "- Canonical Website: https://toeflhouse.com/",
   "- Supported Languages: English (`https://toeflhouse.com/`), Afghan Dari (`https://toeflhouse.com/fa/`), Pashto (`https://toeflhouse.com/ps/`)",

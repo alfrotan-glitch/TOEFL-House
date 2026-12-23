@@ -93,7 +93,7 @@ let cmsMain = {
       programs: ALL_IDS.map((id) => ({
         id,
         title: id,
-        summary: "برنامهٔ منظم آموزشی در تافل هوس با ارزیابی رایگان تعیین سطح.",
+        summary: "برنامهٔ منظم آموزشی در تافل هاوس با ارزیابی رایگان تعیین سطح.",
         duration: id === "toefl-preparation" ? "۴ ماه" : "۲ ماه"
       })),
       stats: {
@@ -119,7 +119,7 @@ let cmsPashto = {
   programs: ALL_IDS.map((id) => ({
     id,
     title: id,
-    summary: "په تافل هوس کې منظم ښوونیز پروګرام د سویې له وړیا ارزونې سره.",
+    summary: "په تافل هاوس کې منظم ښوونیز پروګرام د سویې له وړیا ارزونې سره.",
     duration: id === "toefl-preparation" ? "څلور میاشتې" : "دوه میاشتې"
   })),
   statistics: [
