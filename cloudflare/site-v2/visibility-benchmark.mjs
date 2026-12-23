@@ -41,9 +41,9 @@ const QUERIES = [
   { engine: "google", query: "TOEFL House Kabul", lang: "en", branded: true },
   { engine: "google", query: "English classes for beginners Kabul", lang: "en", branded: false },
   { engine: "google", query: "کورس انگلیسی کابل دشت برچی", lang: "fa", branded: false },
-  { engine: "google", query: "تافل هوس کابل", lang: "fa", branded: true },
+  { engine: "google", query: "تافل هاوس کابل", lang: "fa", branded: true },
   { engine: "google", query: "په کابل کې د پیل کوونکو لپاره د انګلیسي کورس", lang: "ps", branded: false },
-  { engine: "google", query: "تافل هوس کابل", lang: "ps", branded: true },
+  { engine: "google", query: "تافل هاوس کابل", lang: "ps", branded: true },
 
   { engine: "bing", query: "English courses Kabul Dasht-e-Barchi", lang: "en", branded: false },
   { engine: "bing", query: "TOEFL House Kabul", lang: "en", branded: true },

@@ -334,7 +334,7 @@
     "expectedActiveManifestAssets": 19,
     "expectedCampusAssets": 4,
     "expectedFacultyAssets": 2,
-    "expectedTotalStaticAssets": 25,
+    "expectedTotalStaticAssets": 27,
     "maxTotalDeploymentBytes": 3600000,
     "maxUpstreamAssetBytes": {
       "/assets/aistudio/campus-640_c222a08a.webp": 110000,
@@ -1538,7 +1538,7 @@
       "id": "institution-hub-en",
       "label": "Institutional hubs: Programs, About, Students (English)",
       "locale": "en",
-      "pattern": "^/(?:programs|about|students)/$",
+      "pattern": "^/(?:programs|about|students|contact|fees|timetable|placement-test)/$",
       "requireFontPreload": false,
       "requireHeroImagePreload": false,
       "baseline": {
@@ -1594,7 +1594,7 @@
       "id": "institution-hub-fa",
       "label": "Institutional hubs: Programs, About, Students (Dari / fa-AF)",
       "locale": "fa",
-      "pattern": "^/fa/(?:programs|about|students)/$",
+      "pattern": "^/fa/(?:programs|about|students|contact|fees|timetable|placement-test)/$",
       "requireFontPreload": true,
       "requireHeroImagePreload": false,
       "baseline": {
@@ -1650,7 +1650,7 @@
       "id": "institution-hub-ps",
       "label": "Institutional hubs: Programs, About, Students (Pashto / ps-AF)",
       "locale": "ps",
-      "pattern": "^/ps/(?:programs|about|students)/$",
+      "pattern": "^/ps/(?:programs|about|students|contact|fees|timetable|placement-test)/$",
       "requireFontPreload": true,
       "requireHeroImagePreload": false,
       "baseline": {

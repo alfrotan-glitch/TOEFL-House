@@ -55,10 +55,10 @@ const LOCALES = [
   { key: "ps", prefix: "/ps/", lang: "ps-AF", dir: "rtl", ogLocale: "ps_AF", surname: "عارفي", surnameEnd: 0x064a, contactCta: "له TOEFL House سره اړیکه ونیسئ" }
 ];
 
-test("faculty route contract includes Mohammad Zia Jubran (Arifi) and totals 108 canonical routes", () => {
+test("faculty route contract includes Mohammad Zia Jubran (Arifi) and totals 123 canonical routes", () => {
   assert.ok(record && record.approved === true);
   assert.ok(PUBLIC_FACULTY.includes(SLUG));
-  assert.equal(PUBLIC_COUNT, 108);
+  assert.equal(PUBLIC_COUNT, 123);
   for (const { prefix } of LOCALES) {
     assert.ok(PUBLIC_PATHS.includes(`${prefix}faculty/${SLUG}/`), `Missing ${prefix}faculty/${SLUG}/`);
   }
@@ -276,7 +276,7 @@ test("faculty hub renders verbatim Short Bio summary card linking to full profil
     const hub = await (await worker.fetch(new Request(`${ORIGIN}${loc.prefix}faculty/`), makeEnv())).text();
     assert.ok(hub.includes('id="faculty-directory"'));
     assert.ok(hub.includes(`href="${loc.prefix}faculty/${SLUG}/"`));
-    const card = hub.match(/<article class="faculty-profile">([\s\S]*?)<\/article>/)?.[1] || "";
+    const card = [...hub.matchAll(/<article class="faculty-profile">([\s\S]*?)<\/article>/g)].map(m=>m[1]).find(c=>c.includes(`faculty/${SLUG}/`)) || "";
     assert.ok(card.includes('<figure class="faculty-card-photo"><img '), "full-card-width photo");
     assert.ok(card.indexOf('<figure class="faculty-card-photo">') < card.indexOf("<h4>"), "card photo above name/details");
     assert.ok(!/<svg\b/i.test(card), `${loc.key} hub card must replace neutral SVG placeholder with portrait <img>`);

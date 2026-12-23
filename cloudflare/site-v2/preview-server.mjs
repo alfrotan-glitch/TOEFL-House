@@ -93,7 +93,7 @@ let cmsMain = {
       programs: ALL_IDS.map((id) => ({
         id,
         title: id,
-        summary: "برنامهٔ منظم آموزشی در تافل هوس با ارزیابی رایگان تعیین سطح.",
+        summary: "برنامهٔ منظم آموزشی در تافل هاوس با ارزیابی رایگان تعیین سطح.",
         duration: id === "toefl-preparation" ? "۴ ماه" : "۲ ماه"
       })),
       stats: {
@@ -119,7 +119,7 @@ let cmsPashto = {
   programs: ALL_IDS.map((id) => ({
     id,
     title: id,
-    summary: "په تافل هوس کې منظم ښوونیز پروګرام د سویې له وړیا ارزونې سره.",
+    summary: "په تافل هاوس کې منظم ښوونیز پروګرام د سویې له وړیا ارزونې سره.",
     duration: id === "toefl-preparation" ? "څلور میاشتې" : "دوه میاشتې"
   })),
   statistics: [
@@ -244,15 +244,15 @@ const legacyCmsStub = {
 
 const facultyDir = path.join(__dirname, "faculty-assets");
 const facultyFiles = (await readdir(facultyDir, { withFileTypes: true }).catch(() => []))
-  .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)$/i.test(d.name))
+  .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)(?:\.b64)?$/i.test(d.name))
   .map((d) => d.name)
   .sort();
 const facultyAssetsMap = Object.fromEntries(
   await Promise.all(
     facultyFiles.map(async (name) => [
-      `/assets/faculty/${name}`,
+      `/assets/faculty/${name.replace(/\.b64$/, "")}`,
       {
-        bytes: await readFile(path.join(facultyDir, name)),
+        bytes: name.endsWith(".b64") ? Buffer.from((await readFile(path.join(facultyDir, name), "utf8")).trim(), "base64") : await readFile(path.join(facultyDir, name)),
         type: /\.webp$/i.test(name) ? "image/webp" : /\.png$/i.test(name) ? "image/png" : "image/jpeg"
       }
     ])

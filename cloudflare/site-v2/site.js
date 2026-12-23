@@ -126,8 +126,8 @@ if(enquiry){
   var current=enquiry.getAttribute("data-locale")||"en";
   var template={
    en:"Hello. I would like information about courses at TOEFL House and a free placement assessment.\nProgram: ",
-   fa:"سلام. می‌خواهم در مورد صنف‌های تافل هوس معلومات بگیرم و تعیین سطح رایگان انجام بدهم.\nبرنامه: ",
-   ps:"سلام. د تافل هوس د انګلیسي پروګرامونو په اړه معلومات او د سویې د وړیا ارزونې غوښتنه لرم.\nپروګرام: "
+   fa:"سلام. می‌خواهم در مورد صنف‌های تافل هاوس معلومات بگیرم و تعیین سطح رایگان انجام بدهم.\nبرنامه: ",
+   ps:"سلام. د تافل هاوس د انګلیسي پروګرامونو په اړه معلومات او د سویې د وړیا ارزونې غوښتنه لرم.\nپروګرام: "
   };
   var labels={
    en:["\nLearning format: ","\nPreferred time: ","\nPlease share class times and fees. Thank you."],

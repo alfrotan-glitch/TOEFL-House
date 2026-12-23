@@ -123,7 +123,9 @@ describe("Performance budgets and regression gates", () => {
       { path: "/assets/campus/intensive-announcement-540.webp", bytes: 63504 },
       { path: "/assets/campus/intensive-announcement-1080.webp", bytes: 124514 },
       { path: "/assets/faculty/mohammad-zia-jubran-arifi-288_47015b23.webp", bytes: 12840 },
-      { path: "/assets/faculty/mohammad-zia-jubran-arifi-og_5f6c2bdc.jpg", bytes: 74161 }
+      { path: "/assets/faculty/mohammad-zia-jubran-arifi-og_5f6c2bdc.jpg", bytes: 74161 },
+      { path: "/assets/faculty/hussaindad-ahmadi-288_ccb324a7.webp", bytes: 6740 },
+      { path: "/assets/faculty/hussaindad-ahmadi-og_0278aff8.jpg", bytes: 55071 }
     ];
     const clean = await evaluatePerformanceBudgets({
       routesOverride: ["/", "/fa/", "/ps/"],
@@ -131,7 +133,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140711); // +29 brotli bytes Facebook meta tag, +17 poster CSS classes replacing CSP-blocked inline styles (2026-12-21), +7 renewed ChatGPT verification token (2026-12-22)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140705); // measured 2026-12-23 after canonical pages + Dari brand correction
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],

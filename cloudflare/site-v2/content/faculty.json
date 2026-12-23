@@ -82,5 +82,85 @@
         }
       }
     }
+  },
+  {
+    "approved": true,
+    "id": "hussaindad-ahmadi",
+    "program": "academic-english",
+    "institution": "TOEFL House",
+    "photo": {
+      "src": "/assets/faculty/hussaindad-ahmadi-288_ccb324a7.webp",
+      "og": "/assets/faculty/hussaindad-ahmadi-og_0278aff8.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "affiliation": {
+      "type": "CollegeOrUniversity",
+      "name": "Kabul Polytechnic University"
+    },
+    "knowsAbout": [
+      "Academic English",
+      "English Speaking",
+      "English Grammar",
+      "Academic Writing",
+      "Placement Assessment",
+      "Study Plans"
+    ],
+    "locales": {
+      "en": {
+        "name": "Hussaindad Ahmadi",
+        "role": "English Instructor | Academic English, Speaking, Grammar and Writing",
+        "shortBio": [
+          "Hussaindad Ahmadi is an English instructor at TOEFL House in Dasht-e-Barchi, Kabul, with more than six years of teaching experience. His expertise covers Academic English, speaking, grammar and writing, as well as placement assessment and study plans."
+        ],
+        "fullProfile": [
+          "Hussaindad Ahmadi is an English instructor at TOEFL House in Dasht-e-Barchi, Kabul, with more than six years of teaching experience. His expertise covers Academic English, speaking, grammar and writing, as well as placement assessment and study plans.",
+          "He completed his schooling at Abdul Rahim Shaheed High School and is a Computer Science student at Kabul Polytechnic University.",
+          "At TOEFL House, he helps learners build accurate grammar, clearer writing and confident speaking, and guides new students through the free placement test so they start at the right level with a clear study plan.",
+          "Visit TOEFL House opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Saturday–Thursday 6:30 AM–5:10 PM, or contact admissions on WhatsApp +93 79 435 7509."
+        ],
+        "cta": {
+          "courses": "View English Courses",
+          "consultation": "Book a Free Placement Test",
+          "contact": "Contact TOEFL House"
+        }
+      },
+      "fa": {
+        "name": "حسین‌داد احمدی",
+        "role": "استاد زبان انگلیسی | انگلیسی اکادمیک، مکالمه، گرامر و نگارش",
+        "shortBio": [
+          "حسین‌داد احمدی استاد زبان انگلیسی در تافل هاوس، دشت برچی کابل است و بیش از شش سال تجربهٔ تدریس دارد. تخصص او انگلیسی اکادمیک، مکالمه، گرامر و نگارش، همچنان ارزیابی تعیین سطح و برنامهٔ مطالعاتی است."
+        ],
+        "fullProfile": [
+          "حسین‌داد احمدی استاد زبان انگلیسی در تافل هاوس، دشت برچی کابل است و بیش از شش سال تجربهٔ تدریس دارد. تخصص او انگلیسی اکادمیک، مکالمه، گرامر و نگارش، همچنان ارزیابی تعیین سطح و برنامهٔ مطالعاتی است.",
+          "او مکتب را در لیسهٔ عبدالرحیم شهید تمام کرده و دانشجوی علوم کمپیوتر در پوهنتون پولی‌تخنیک کابل است.",
+          "در تافل هاوس به زبان‌آموزان کمک می‌کند گرامر دقیق، نگارش روشن و مکالمهٔ بااعتماد بسازند و شاگردان جدید را در تست تعیین سطح رایگان راهنمایی می‌کند تا از سطح درست و با برنامهٔ مطالعاتی روشن آغاز کنند.",
+          "نشانی: مقابل مرکز جلیلی، ایستگاه مغازه، دشت برچی، کابل؛ شنبه تا پنج‌شنبه ۶:۳۰ صبح تا ۵:۱۰ عصر. واتس‌اپ بخش پذیرش: +93 79 435 7509."
+        ],
+        "cta": {
+          "courses": "مشاهدهٔ دوره‌ها",
+          "consultation": "تست تعیین سطح رایگان",
+          "contact": "تماس با تافل هاوس"
+        }
+      },
+      "ps": {
+        "name": "حسین‌داد احمدي",
+        "role": "د انګلیسي ښوونکی | اکاډمیکه انګلیسي، خبرې، ګرامر او لیکل",
+        "shortBio": [
+          "حسین‌داد احمدي په دشت برچي، کابل کې د تافل هاوس د انګلیسي ښوونکی دی او له شپږو کلونو زیاته تدریسي تجربه لري. تخصص یې اکاډمیکه انګلیسي، خبرې، ګرامر او لیکل، همدارنګه د سویې ارزونه او مطالعاتي پلان دی."
+        ],
+        "fullProfile": [
+          "حسین‌داد احمدي په دشت برچي، کابل کې د تافل هاوس د انګلیسي ښوونکی دی او له شپږو کلونو زیاته تدریسي تجربه لري. تخصص یې اکاډمیکه انګلیسي، خبرې، ګرامر او لیکل، همدارنګه د سویې ارزونه او مطالعاتي پلان دی.",
+          "هغه ښوونځی په عبدالرحیم شهید لیسه کې بشپړ کړی او د کابل پولی‌تخنیک پوهنتون د کمپیوټر ساینس زده‌کوونکی دی.",
+          "په تافل هاوس کې له زده‌کوونکو سره مرسته کوي چې کره ګرامر، روښانه لیکل او باوري خبرې جوړې کړي او نوي زده‌کوونکي د سویې په وړیا ازموینه کې لارښود کوي څو له سمې کچې او روښانه مطالعاتي پلان سره پیل وکړي.",
+          "پته: د جلیلي مرکز مخې ته، د مغازه تمځای، دشت برچي، کابل؛ شنبه تر پنجشنبې سهار ۶:۳۰ تر ماښام ۵:۱۰. د نوم‌لیکنې واټس‌اپ: +93 79 435 7509."
+        ],
+        "cta": {
+          "courses": "کورسونه وګورئ",
+          "consultation": "د سویې وړیا ازموینه",
+          "contact": "له تافل هاوس سره اړیکه"
+        }
+      }
+    }
   }
 ]

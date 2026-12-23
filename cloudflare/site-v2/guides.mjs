@@ -9,8 +9,8 @@ const V2_GUIDE_REFERENCES={
 };
 const V2_GUIDE_REFERENCE_COPY={
  en:["Further reading and practice","Independent learning resources; these links do not imply endorsement or accreditation of TOEFL House."],
- fa:["منابع برای مطالعه و تمرین بیشتر","این منابع آموزشی مستقل‌اند؛ معرفی آن‌ها به معنای تأیید یا اعتباردهی تافل هوس از سوی این نهادها نیست."],
- ps:["د لا زیاتې مطالعې او تمرین سرچینې","دا خپلواکې زده‌کړیزې سرچینې دي؛ لینکونه د دغو ادارو له خوا د تافل هوس د تایید یا اعتبار ورکولو معنا نه لري."]
+ fa:["منابع برای مطالعه و تمرین بیشتر","این منابع آموزشی مستقل‌اند؛ معرفی آن‌ها به معنای تأیید یا اعتباردهی تافل هاوس از سوی این نهادها نیست."],
+ ps:["د لا زیاتې مطالعې او تمرین سرچینې","دا خپلواکې زده‌کړیزې سرچینې دي؛ لینکونه د دغو ادارو له خوا د تافل هاوس د تایید یا اعتبار ورکولو معنا نه لري."]
 };
 function v2GuideReferences(locale,slug){
  const links=V2_GUIDE_REFERENCES[slug];if(!links)return "";
