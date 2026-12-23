@@ -132,14 +132,15 @@ for (const fileName of ["toefl-campus-640.webp", "toefl-campus-1536.webp", "inte
 
 // Stage approved owner-verified faculty portrait assets from local repository source
 const facultyFiles = (await readdir(facultyDir, { withFileTypes: true }).catch(() => []))
-  .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)$/i.test(d.name))
+  .filter((d) => d.isFile() && /\.(?:webp|jpe?g|png)(?:\.b64)?$/i.test(d.name))
   .map((d) => d.name)
   .sort();
 for (const fileName of facultyFiles) {
-  assert.match(fileName, /^[a-z0-9][a-z0-9._-]{1,120}\.(?:webp|jpe?g|png)$/, `Unsafe faculty asset name: ${fileName}`);
+  assert.match(fileName, /^[a-z0-9][a-z0-9._-]{1,120}\.(?:webp|jpe?g|png)(?:\.b64)?$/, `Unsafe faculty asset name: ${fileName}`);
   const srcPath = path.join(facultyDir, fileName);
-  const bytes = await readFile(srcPath);
-  const publicPath = `/assets/faculty/${fileName}`;
+  const raw = await readFile(srcPath);
+  const bytes = fileName.endsWith(".b64") ? Buffer.from(raw.toString("utf8").trim(), "base64") : raw;
+  const publicPath = `/assets/faculty/${fileName.replace(/\.b64$/, "")}`;
   const dest = path.join(stageDir, publicPath.slice(1));
   await mkdir(path.dirname(dest), { recursive: true });
   await writeFile(dest, bytes);
@@ -152,8 +153,8 @@ for (const fileName of facultyFiles) {
   });
 }
 
-assert.equal(facultyFiles.length, 2, `Expected 2 approved faculty assets staged, got ${facultyFiles.length}`);
-assert.equal(stagedAssets.length, 25, `Expected 25 total static assets staged, got ${stagedAssets.length}`);
+assert.equal(facultyFiles.length, 4, `Expected 4 approved faculty assets staged, got ${facultyFiles.length}`);
+assert.equal(stagedAssets.length, 27, `Expected 27 total static assets staged, got ${stagedAssets.length}`);
 const workerStat = await stat(path.join(stageDir, "_worker.js"));
 assert.equal(workerStat.size, workerBytes.byteLength);
 

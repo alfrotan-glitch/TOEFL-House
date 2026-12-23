@@ -82,7 +82,7 @@ for(const person of faculty){
   const ph=person.photo;
   if(!ph||typeof ph.src!=="string"||!/^\/assets\/faculty\/[a-z0-9][a-z0-9._-]{1,120}\.webp$/.test(ph.src)||typeof ph.og!=="string"||!/^\/assets\/faculty\/[a-z0-9][a-z0-9._-]{1,120}\.(?:jpe?g|webp|png)$/.test(ph.og)||!Number.isInteger(ph.width)||!Number.isInteger(ph.height)||ph.width<112||ph.width>4096||ph.height<112||ph.height>4096)throw Error("Invalid faculty photo: "+person.id);
   for(const assetPath of [ph.src,ph.og]){
-   const info=await stat(join(here,"faculty-assets",assetPath.slice("/assets/faculty/".length))).catch(()=>null);
+   const assetName=assetPath.slice("/assets/faculty/".length);const info=await stat(join(here,"faculty-assets",assetName)).catch(()=>stat(join(here,"faculty-assets",assetName+".b64")).catch(()=>null));
    if(!info||!info.isFile()||info.size<1024)throw Error("Missing faculty photo asset "+assetPath+" for "+person.id);
   }
  }
