@@ -1,0 +1,30 @@
+name = "toefl-house-ams"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-28"
+
+# Production only: bound to the production D1.
+[[d1_databases]]
+binding = "DB"
+database_name = "toefl-house-ams"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Set to the owner's email before first deploy. This user is created as admin
+# only after Cloudflare Access has authenticated that exact email.
+BOOTSTRAP_ADMIN_EMAIL = "REPLACE_WITH_OWNER_EMAIL"
+# Cloudflare Access application audience tag; the API verifies the
+# Cf-Access-Jwt-Assertion signature/aud/exp on every non-localhost request
+# and fails closed without it. Never set ALLOW_DEV_AUTH=1 in production.
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APP_AUD"
+ACCESS_TEAM_DOMAIN = "toeflhouse.cloudflareaccess.com"
+
+# Preview deployments must NEVER bind the production D1 or carry the
+# bootstrap admin email: preview URLs are not covered by Access.
+[env.preview.vars]
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APP_AUD"
+ACCESS_TEAM_DOMAIN = "toeflhouse.cloudflareaccess.com"
+
+# Custom domain: staff.toeflhouse.com (Access: owner only).
+# Pages project: toefl-house-ams. Delete old deployments after each deploy;
+# hash/preview hostnames are also rejected by the worker hostname allowlist.

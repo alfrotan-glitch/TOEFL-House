@@ -32,3 +32,15 @@ composer.phar
 
 visibility-results/
 measurement-results/
+
+# Secrets, dumps and local tooling — never publish (public repo).
+# One careless `git add .` after a backup/restore must not ship a database.
+.env.*
+!.env.example
+*.dump
+*.key
+*.pem
+node_modules/
+.wrangler/
+coverage/
+*.log
