@@ -1,1 +1,73 @@
-const CACHE='toefl-ams-v6';const ASSETS=['./','index.html','data.js','ams.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(ASSETS.map(u=>c.add(u)))).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==self.location.origin||url.pathname.includes('/api/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type==='basic'){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(async()=>{const hit=await caches.match(e.request,{ignoreSearch:true});if(hit)return hit;if(e.request.mode==='navigate')return caches.match('index.html');return Response.error()}))});
+/* TOEFL House AMS service worker.
+ * Only same-origin static application assets are cached. API responses and
+ * authenticated user data always stay on the network and are never cached.
+ */
+const CACHE = 'toefl-ams-static-v7';
+const ASSET_BASE = new URL('./', self.location.href);
+const assetUrl = (path) => new URL(path, ASSET_BASE).href;
+const ASSETS = [
+  './', 'index.html', 'styles.css', 'ams.js', 'data.js', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-512.png'
+].map(assetUrl);
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(ASSETS);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+async function networkFirst(request, fallback) {
+  try {
+    // Navigation responses are not cached: the install-time shell is enough for
+    // offline use, and authenticated responses never enter Cache Storage.
+    return await fetch(request);
+  } catch (error) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (fallback) {
+      const shell = await caches.match(fallback);
+      if (shell) return shell;
+    }
+    throw error;
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  const scopedApiPath = new URL('api/', ASSET_BASE).pathname;
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/') ||
+      url.pathname === scopedApiPath.slice(0, -1) || url.pathname.startsWith(scopedApiPath)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirst(request, assetUrl('index.html')));
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic') {
+        const cache = await caches.open(CACHE);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      if (cached) return cached;
+      throw error;
+    }
+  })());
+});

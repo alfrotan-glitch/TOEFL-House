@@ -1,31 +1,25 @@
 {
- "background_color": "#f7f6f2",
- "dir": "rtl",
- "display": "standalone",
- "icons": [
-  {
-   "purpose": "any maskable",
-   "sizes": "192x192",
-   "src": "icons/icon-192.png",
-   "type": "image/png"
-  },
-  {
-   "purpose": "any maskable",
-   "sizes": "512x512",
-   "src": "icons/icon-512.png",
-   "type": "image/png"
-  }
- ],
- "lang": "fa-AF",
- "name": "TOEFL House Academic Management System",
- "scope": "./",
- "short_name": "TOEFL AMS",
- "start_url": "./",
- "theme_color": "#ce3046",
- "id": "./",
- "description": "TOEFL House Academic Management System — حاضری استادان و شاگردان، تایم‌تیبل و گزارش‌ها",
- "categories": [
-  "education",
-  "productivity"
- ]
+  "background_color": "#f3f6f8",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any maskable",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en",
+  "name": "TOEFL House Academic Management System",
+  "scope": "./",
+  "short_name": "TOEFL AMS",
+  "start_url": "./",
+  "theme_color": "#0b2833"
 }
