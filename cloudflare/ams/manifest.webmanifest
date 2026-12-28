@@ -16,10 +16,16 @@
    "type": "image/png"
   }
  ],
- "lang": "fa",
+ "lang": "fa-AF",
  "name": "TOEFL House Academic Management System",
  "scope": "./",
  "short_name": "TOEFL AMS",
  "start_url": "./",
- "theme_color": "#ce3046"
+ "theme_color": "#ce3046",
+ "id": "./",
+ "description": "TOEFL House Academic Management System — حاضری استادان و شاگردان، تایم‌تیبل و گزارش‌ها",
+ "categories": [
+  "education",
+  "productivity"
+ ]
 }
