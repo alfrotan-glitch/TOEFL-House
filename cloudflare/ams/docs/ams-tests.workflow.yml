@@ -1,0 +1,25 @@
+name: TOEFL House AMS Tests
+on:
+  push:
+    paths: ['cloudflare/ams/**', '.github/workflows/ams-tests.yml']
+  pull_request:
+    paths: ['cloudflare/ams/**', '.github/workflows/ams-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: cloudflare/ams
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Decode PWA icons from .b64
+        run: node scripts/decode-icons.mjs
+      - name: Run AMS API tests
+        run: npm test
