@@ -98,6 +98,12 @@
     return globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : `op-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
   }
   function todayIso() {
+    // School operations run on Kabul time regardless of the device timezone.
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kabul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      const get = (type) => parts.find((part) => part.type === type)?.value;
+      if (get('year') && get('month') && get('day')) return `${get('year')}-${get('month')}-${get('day')}`;
+    } catch { /* fall through to device date */ }
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
@@ -216,6 +222,37 @@
     state.cacheOwner = normalized;
     loadCachedState(`${STORAGE_KEY}:${normalized}`);
     state.cacheOwner = normalized;
+    migrateLegacyQueue(normalized);
+  }
+  function migrateLegacyQueue(email) {
+    // v5 stored unsynced work under th-attendance-v1-queue with no owner.
+    // The first authenticated user on this device claims it so office ticks
+    // made offline before the upgrade are never lost.
+    const legacyQueue = readJSON(`${LEGACY_KEY}-queue`, []);
+    if (!Array.isArray(legacyQueue) || !legacyQueue.length) return;
+    const seen = new Set(state.queue.map((op) => op.clientOpId));
+    let migrated = 0;
+    legacyQueue.forEach((op) => {
+      if (!op || typeof op !== 'object' || op.demo) return;
+      const claimed = { ...op, clientOpId: op.clientOpId || uid(), ownerEmail: email };
+      if (seen.has(claimed.clientOpId)) return;
+      state.queue = state.queue.filter((item) => queueKey(item) !== queueKey(claimed));
+      state.queue.push(claimed);
+      seen.add(claimed.clientOpId);
+      migrated += 1;
+    });
+    if (migrated) {
+      const legacyRecords = readJSON(LEGACY_KEY, {});
+      if (legacyRecords && typeof legacyRecords === 'object') {
+        Object.entries(legacyRecords).forEach(([key, record]) => { if (!state.records[key]) state.records[key] = record; });
+      }
+      const legacyStudentRecords = readJSON(`${LEGACY_KEY}-student-records`, {});
+      if (legacyStudentRecords && typeof legacyStudentRecords === 'object') {
+        Object.entries(legacyStudentRecords).forEach(([key, record]) => { if (!state.studentRecords[key]) state.studentRecords[key] = record; });
+      }
+      try { localStorage.removeItem(`${LEGACY_KEY}-queue`); } catch { /* queue is already claimed in memory */ }
+      persist();
+    }
   }
   function initLocalState() {
     loadCachedState(storageKeyFor());
@@ -441,7 +478,7 @@
     state.syncing = true;
     state.lastSyncError = '';
     updateSyncStatus();
-    const ops = state.queue.filter((op) => !op.demo && (!op.ownerEmail || op.ownerEmail === state.serverUser.email)).slice(0, 100);
+    const ops = state.queue.filter((op) => !op.demo && !op.rejected && (!op.ownerEmail || op.ownerEmail === state.serverUser.email)).slice(0, 100);
     if (!ops.length) {
       state.syncing = false;
       if (manual) toast('No operations for this user are queued.');
@@ -476,6 +513,12 @@
           if (queued?.type === 'studentUpsert' || queued?.type === 'teacherUpsert') directoryChanged = true;
         } else {
           if (item.conflict && item.server && !state.conflict) state.conflict = { item, queued };
+          else if (!item.conflict && queued) {
+            // A rejected operation must not block the queue forever: park it
+            // for explicit review/deletion in Settings instead of retrying.
+            const parked = state.queue.find((op) => op.clientOpId === item.clientOpId);
+            if (parked) parked.rejected = item.error || 'Operation was rejected by the server';
+          }
           state.lastSyncError = item.error || 'Operation was not sent';
           if (manual) toast(state.lastSyncError, 'error');
         }
@@ -484,7 +527,7 @@
       state.lastSyncAt = new Date().toISOString();
       persist();
       if (directoryChanged) await refreshDirectory();
-      if (!state.lastSyncError && state.queue.some((op) => !op.demo)) setTimeout(() => syncNow(false), 0);
+      if (!state.lastSyncError && state.queue.some((op) => !op.demo && !op.rejected)) setTimeout(() => syncNow(false), 0);
       if (manual && !state.lastSyncError) toast(state.queue.some((op) => !op.demo) ? `Submitted; ${num(state.queue.filter((op) => !op.demo).length)} operations remaining.` : 'Sync complete.');
     } catch (error) {
       state.lastSyncError = error.message;
@@ -694,8 +737,8 @@
 
   function renderDashboard() {
     const f = state.filters;
-    const all = sessionsFor(f.date, f.day);
-    const formed = all.filter((s) => s.formed);
+    const all = sessionsFor(f.date, f.day).filter((s) => s.formed);
+    const formed = all;
     const c = counts(all, f.date);
     const formedClasses = classGroups().filter((g) => g.status === 'formed');
     const activeStudents = state.students.filter((s) => s.active).length;
@@ -714,7 +757,7 @@
     return `${heading('Operational Dashboard', `${formatDate(f.date)} · ${DAY_LABEL[f.day] || 'selected day'}`, actions)}
       ${statsCards([
         ['Active Classes', num(formedClasses.length), `from ${num(classGroups().length)} classes`, 'accent'],
-        ['Sessions for Selected Day', num(all.length), `${num(formed.length)} active sessions`],
+        ['Sessions for Selected Day', num(all.length), 'active (formed) sessions only'],
         ['Attendance Completion', `${num(completion)}%`, `${num(c.unmarked)} sessions unmarked`, completion === 100 ? 'green' : 'amber'],
         ['Students on Roster', num(activeStudents), `${num(activeTeachers)} active teachers`, 'green']
       ])}
@@ -1253,7 +1296,7 @@
     eachDate(month, (date) => {
       const day = dateDay(date);
       if (day === 'Fri') return;
-      sessionsFor(date, day).forEach((session) => {
+      sessionsFor(date, day).filter((session) => session.formed).forEach((session) => {
         const row = rowFor(session.teacher);
         const record = teacherRecord(session, date);
         row.scheduled += 1;
@@ -1278,7 +1321,7 @@
       eachDate(month, (date) => {
         if (dateDay(date) === 'Fri' || (student.joinedDate && date < student.joinedDate)) return;
         const code = classAtDate(student, date), day = dateDay(date);
-        state.sessions.filter((s) => s.active !== false && s.classCode === code && s.day === day && s.fromDate <= date && date <= s.toDate).forEach((session) => {
+        state.sessions.filter((s) => s.active !== false && s.formed && s.classCode === code && s.day === day && s.fromDate <= date && date <= s.toDate).forEach((session) => {
           row.scheduled += 1;
           const record = studentRecord(student.id, date, session.id);
           if (record.status && row[record.status] !== undefined) {
@@ -1304,7 +1347,7 @@
   }
   function dailyRows() {
     const date = state.filters.reportDate;
-    return sessionsFor(date, dateDay(date));
+    return sessionsFor(date, dateDay(date)).filter((s) => s.formed);
   }
   function dailyTable() {
     const list = dailyRows();
@@ -1343,10 +1386,11 @@
           <p class="note">${user ? `User: <span class="ltr">${esc(user.email)}</span><br>Role: ${esc(role)}` : 'For organizational use, Cloudflare Access and server roles are enabled.'}</p>
           <p class="note">Queued operations: <strong>${num(state.queue.length)}</strong>${state.lastSyncAt ? `<br>Last sync: ${esc(new Date(state.lastSyncAt).toLocaleString('en-US'))}` : ''}</p>
           ${state.lastSyncError ? `<p class="note" style="color:var(--red)">${esc(state.lastSyncError)}</p>` : ''}
+          ${state.queue.filter((op) => op.rejected).length ? `<div class="alert-list">${state.queue.filter((op) => op.rejected).map((op) => `<div class="alert-row danger"><span>●</span><div><strong>Rejected operation</strong><div class="small">${esc(op.type || 'teacher attendance')} · ${esc(op.date || '')} · ${esc(op.sessionId || op.student?.id || op.teacher?.id || '')}<br>${esc(op.rejected)}</div><div class="form-actions" style="margin:6px 0 0"><button class="button small secondary" type="button" data-action="retry-rejected" data-id="${esc(op.clientOpId)}">Retry</button><button class="button small danger" type="button" data-action="delete-rejected" data-id="${esc(op.clientOpId)}">Delete</button></div></div></div>`).join('')}</div>` : ''}
         </section>
         <section class="card"><div class="card-header"><div><h3>Security & Access</h3><p>Sign-in and roles are verified on the server</p></div></div><p class="note">The demo password and browser lock are not used for organizational access. Cloudflare Access allows only approved emails; administrator, academic coordinator, office coordinator, attendance coordinator, teacher, and viewer roles are applied separately.</p><p class="note">No financial or ERP data is stored in this AMS.</p></section>
       </div>
-      ${admin ? `<section class="card"><div class="card-header"><div><h3>Users & Audit Log</h3><p>Administrator access only</p></div><div class="form-actions" style="margin:0"><button class="button small secondary" type="button" data-action="new-user">+ Add User</button><button class="button small secondary" type="button" data-action="load-audit">Refresh Audit Log</button></div></div><div id="usersList">${(state.users || []).length ? `<div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th></tr></thead><tbody>${state.users.map((u) => `<tr><td class="ltr">${esc(u.email)}</td><td>${esc(ROLE_LABEL[u.role] || u.role)}</td><td>${u.active ? 'Active' : 'Inactive'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="note">Click Refresh to view users.</p>'}</div><div id="auditList" style="margin-top:14px">${(state.audit || []).length ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>User</th><th>Operations</th><th>Item</th></tr></thead><tbody>${state.audit.map((a) => `<tr><td>${esc(a.at)}</td><td class="ltr">${esc(a.actor_email)}</td><td>${esc(a.action)}</td><td class="ltr">${esc(a.entity_id)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div></section>` : ''}
+      ${admin ? `<section class="card"><div class="card-header"><div><h3>Users & Audit Log</h3><p>Administrator access only</p></div><div class="form-actions" style="margin:0"><button class="button small secondary" type="button" data-action="new-user">+ Add User</button><button class="button small secondary" type="button" data-action="load-audit">Refresh Audit Log</button></div></div><div id="usersList">${(state.users || []).length ? `<div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Linked Teacher</th><th>Status</th><th>Operations</th></tr></thead><tbody>${state.users.map((u) => `<tr><td class="ltr">${esc(u.email)}</td><td>${esc(ROLE_LABEL[u.role] || u.role)}</td><td>${esc(state.teachers.find((t) => t.id === u.teacher_id)?.name || u.teacher_id || '—')}</td><td>${u.active ? 'Active' : 'Inactive'}</td><td><button class="button small secondary" type="button" data-action="edit-user" data-id="${esc(u.email)}">Edit</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="note">Click Refresh to view users.</p>'}</div><div id="auditList" style="margin-top:14px">${(state.audit || []).length ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>User</th><th>Operations</th><th>Item</th></tr></thead><tbody>${state.audit.map((a) => `<tr><td>${esc(a.at)}</td><td class="ltr">${esc(a.actor_email)}</td><td>${esc(a.action)}</td><td class="ltr">${esc(a.entity_id)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div></section>` : ''}
       <div class="grid two">
         <section class="card"><div class="card-header"><div><h3>Local Data Backup</h3><p>Export JSON/CSV without changing the server</p></div></div><div class="form-actions"><button class="button secondary" type="button" data-action="export-backup">Download JSON</button><button class="button secondary" type="button" data-action="import-backup">Import JSON</button><input type="file" accept="application/json" data-backup-file class="is-hidden" aria-label="Import JSON backup file">${!state.demo && canAdmin() ? '<button class="button secondary" type="button" data-action="server-export" data-format="csv">Server CSV</button>' : ''}</div><p class="note">Importing a backup changes only the local cache and does not overwrite D1.</p></section>
         <section class="card"><div class="card-header"><div><h3>Install on Mobile</h3><p>Installable PWA over HTTPS</p></div></div><p class="note">Android: Chrome → Install app / Add to Home screen.<br>iPhone: Share → Add to Home Screen.</p>${!state.demo ? `<button class="button danger" type="button" data-action="reset-local" disabled title="Server data deletion is not allowed">Delete Server Data</button>` : '<button class="button danger" type="button" data-action="reset-local">Delete Local Demo Attendance</button>'}</section>
@@ -1365,16 +1409,19 @@
     }
     if (state.view === 'settings' || state.view === 'teachers') render();
   }
-  function openUserEditor() {
+  function openUserEditor(email = '') {
     if (!canAdmin() || state.demo) return toast('User management is available only on the server for administrators.', 'error');
-    const body = `<form data-form="user"><div class="form-grid">${field('email', 'Email', '', { type: 'email', required: true, full: true })}${field('name', 'Name', '', { required: true })}${selectField('role', 'Role', 'office', [['office', 'Office Coordinator'], ['academic', 'Academic Coordinator'], ['attendance', 'Attendance Coordinator'], ['teacher', 'Teacher'], ['viewer', 'Viewer'], ['admin', 'Administrator']], { required: true })}</div><div class="form-actions"><button class="button primary" type="submit">Save User</button><button class="button secondary" type="button" data-action="close-modal">Cancel</button></div></form>`;
-    openModal('Add / Edit User', body);
+    const existing = (state.users || []).find((u) => u.email === email) || {};
+    const teacherChoices = [['', 'No linked teacher'], ...state.teachers.map((t) => [t.id, `${t.name} (${t.id})`])];
+    const body = `<form data-form="user"><div class="form-grid">${field('email', 'Email', existing.email || '', { type: 'email', required: true, full: true })}${field('name', 'Name', existing.name || '', { required: true })}${selectField('role', 'Role', existing.role || 'office', [['office', 'Office Coordinator'], ['academic', 'Academic Coordinator'], ['attendance', 'Attendance Coordinator'], ['teacher', 'Teacher'], ['viewer', 'Viewer'], ['admin', 'Administrator']], { required: true })}${selectField('teacherId', 'Linked Teacher (required for Teacher role)', existing.teacher_id || '', teacherChoices)}<div class="field"><span class="field-label">Status</span><label class="checkbox"><input type="checkbox" name="active" ${existing.email ? (existing.active ? 'checked' : '') : 'checked'}> Active</label></div></div><p class="note">Uncheck Active to deactivate this user; deactivated users cannot sign in to the AMS.</p><div class="form-actions"><button class="button primary" type="submit">Save User</button><button class="button secondary" type="button" data-action="close-modal">Cancel</button></div></form>`;
+    openModal(existing.email ? 'Edit User' : 'Add User', body);
   }
   async function saveUserForm(form) {
     const data = Object.fromEntries(new FormData(form));
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) || !data.name.trim()) return toast('Enter an email and name.', 'error');
+    if (data.role === 'teacher' && !data.teacherId) return toast('Teacher role requires a linked teacher.', 'error');
     try {
-      await api('/users', { method: 'POST', body: JSON.stringify({ email: data.email.trim(), name: data.name.trim(), role: data.role, active: true }) });
+      await api('/users', { method: 'POST', body: JSON.stringify({ email: data.email.trim(), name: data.name.trim(), role: data.role, teacherId: data.teacherId || null, active: data.active === 'on' }) });
       closeModal(); await loadSettingsData(); toast('User saved.');
     } catch (error) { toast(error.message, 'error'); }
   }
@@ -1402,7 +1449,7 @@
   }
   function bulkPresent(scope) {
     if (!canWrite()) return toast('Your role does not allow attendance recording.', 'error');
-    const list = (scope === 'day' ? sessionsFor(state.filters.date, state.filters.day) : filteredSessions()).filter((s) => !teacherRecord(s).status);
+    const list = (scope === 'day' ? sessionsFor(state.filters.date, state.filters.day).filter((s) => s.formed) : filteredSessions()).filter((s) => !teacherRecord(s).status);
     if (!list.length) return toast('There are no unmarked sessions in this selection.');
     if (!confirm(`Mark ${num(list.length)} unmarked sessions ${scope === 'day' ? 'for this day' : 'in this list'} as present?`)) return;
     list.forEach((session) => {
@@ -1415,7 +1462,7 @@
   }
   function clearDay() {
     if (!canWrite()) return toast('Your role does not allow attendance editing.', 'error');
-    const list = sessionsFor(state.filters.date, state.filters.day).filter((s) => teacherRecord(s).status || teacherRecord(s).note || teacherRecord(s).actualStart || teacherRecord(s).actualEnd);
+    const list = sessionsFor(state.filters.date, state.filters.day).filter((s) => s.formed).filter((s) => teacherRecord(s).status || teacherRecord(s).note || teacherRecord(s).actualStart || teacherRecord(s).actualEnd);
     if (!list.length) return toast('No attendance has been recorded for this day.');
     if (!confirm(`Reset attendance for ${num(list.length)} sessions on this day to “Unmarked”? Times and notes will be preserved, and server records and audit history will remain.`)) return;
     list.forEach((session) => {
@@ -1469,7 +1516,7 @@
   }
   function exportDaily(date = state.filters.date) {
     const rows = [['date', 'day', 'slot', 'teacher', 'class', 'section', 'program', 'level', 'skill', 'room', 'start', 'end', 'status', 'actual_start', 'actual_end', 'substitute', 'note']];
-    sessionsFor(date, dateDay(date)).forEach((s) => {
+    sessionsFor(date, dateDay(date)).filter((s) => s.formed).forEach((s) => {
       const r = teacherRecord(s, date);
       rows.push([date, dateDay(date), s.slot, s.teacher, s.classCode, s.section, s.program, s.level, s.skill, s.room, s.start, s.end, r.status || 'unmarked', r.actualStart, r.actualEnd, r.substitute, r.note]);
     });
@@ -1572,6 +1619,8 @@
       case 'use-server-version': resolveServerVersion(); break;
       case 'retry-conflict': retryConflict(); break;
       case 'dismiss-conflict': dismissConflict(); break;
+      case 'retry-rejected': { const op = state.queue.find((item) => item.clientOpId === id); if (op) { delete op.rejected; state.lastSyncError = ''; persist(); render(); syncNow(true); } break; }
+      case 'delete-rejected': if (confirm('Delete this rejected operation permanently? The server never accepted it.')) { state.queue = state.queue.filter((item) => item.clientOpId !== id); if (!state.queue.some((item) => item.rejected)) state.lastSyncError = ''; persist(); render(); toast('Rejected operation deleted.'); } break;
       case 'export-daily': exportDaily(); break;
       case 'print': window.print(); break;
       case 'new-session': openSessionEditor(); break;
@@ -1592,6 +1641,7 @@
       case 'report-tab': state.filters.reportTab = element.dataset.tab; render(); break;
       case 'export-report': exportReport(); break;
       case 'new-user': openUserEditor(); break;
+      case 'edit-user': openUserEditor(id); break;
       case 'load-audit': await loadSettingsData(); toast('Audit log refreshed.'); break;
       case 'server-export': location.href = `/api/export?format=${encodeURIComponent(element.dataset.format || 'json')}`; break;
       case 'export-backup': exportBackup(); break;

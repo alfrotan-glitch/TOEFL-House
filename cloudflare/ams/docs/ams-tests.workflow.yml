@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: cloudflare/ams/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
       - name: Decode PWA icons from .b64
         run: node scripts/decode-icons.mjs
       - name: Run AMS API tests

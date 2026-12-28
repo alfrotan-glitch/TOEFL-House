@@ -14,6 +14,7 @@ function makeWorker() {
   const deleted = [];
   let claimed = false;
   const cache = {
+    async add(url) { entries.set(keyFor(url), response(`cached:${keyFor(url)}`)); },
     async addAll(urls) {
       for (const url of urls) entries.set(keyFor(url), response(`cached:${keyFor(url)}`));
     },

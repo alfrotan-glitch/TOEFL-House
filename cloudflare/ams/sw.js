@@ -2,7 +2,7 @@
  * Only same-origin static application assets are cached. API responses and
  * authenticated user data always stay on the network and are never cached.
  */
-const CACHE = 'toefl-ams-static-v7';
+const CACHE = 'toefl-ams-static-v8';
 const ASSET_BASE = new URL('./', self.location.href);
 const assetUrl = (path) => new URL(path, ASSET_BASE).href;
 const ASSETS = [
@@ -13,7 +13,8 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(ASSETS);
+    // One missing asset must not block installation of the whole shell.
+    await Promise.allSettled(ASSETS.map((asset) => cache.add(asset)));
     await self.skipWaiting();
   })());
 });
