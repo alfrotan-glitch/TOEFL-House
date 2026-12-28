@@ -1,0 +1,18 @@
+name = "toefl-house-ams"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "toefl-house-ams"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Set to the owner's email before first deploy. This user is created as admin
+# only after Cloudflare Access has authenticated that exact email.
+BOOTSTRAP_ADMIN_EMAIL = "REPLACE_WITH_OWNER_EMAIL"
+# Never set ALLOW_DEV_AUTH=1 in production.
+
+# Custom domain after owner Cloudflare login: staff.toeflhouse.com
+# Pages project: toefl-house-ams ; protect with Cloudflare Access (allowed emails only).
