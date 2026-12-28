@@ -1,0 +1,4 @@
+# Local development only. Copy to .dev.vars. Never deploy these values.
+ALLOW_DEV_AUTH=1
+DEV_ADMIN_EMAIL=owner@example.com
+BOOTSTRAP_ADMIN_EMAIL=owner@example.com

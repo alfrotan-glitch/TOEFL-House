@@ -1,0 +1,5 @@
+# Decoded from icons/*.png.b64 by scripts/decode-icons.mjs before deploy
+icons/*.png
+node_modules/
+.wrangler/
+.dev.vars
