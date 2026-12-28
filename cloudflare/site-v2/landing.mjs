@@ -663,63 +663,63 @@ async function v2Page(locale,content,campusDesign=false){
 }
 const V2_STUDENT_ACHIEVEMENTS={
  "en": {
-  "label": "STUDENT ACHIEVEMENTS",
-  "title": "TOEFL iBT results from our learners",
-  "intro": "Selected TOEFL iBT results from our students in 2026.",
+  "label": "ACHIEVEMENTS",
+  "title": "TOEFL iBT results",
+  "intro": "Selected 2026 results.",
   "cards": [
    [
     "110/120",
-    "Sabahat Jamali · 5.5/6 · CEFR C1",
-    "December 2026"
+    "Sabahat Jamali · 5.5/6 C1",
+    "Dec 2026"
    ],
    [
     "100/120",
-    "Ali Maisam Khalqi · CEFR C1",
-    "December 2026"
-   ]
+    "Ali Maisam Khalqi C1",
+    "Dec 2026"
+   ],["110/120","5.5/6 C1","July 2026"],["90/120","4.5/6 B2","Sep 2026"],["90/120","4.5/6 B2","2026"],["2026","Graduation","Dec"]
   ],
-  "course": "TOEFL iBT preparation"
+  "course": "TOEFL preparation"
  },
  "fa": {
-  "label": "دستاوردهای زبان‌آموزان",
-  "title": "نتایج آزمون TOEFL iBT شاگردان تافل هاوس",
-  "intro": "نمونه‌هایی از نتایج آزمون تافل شاگردان ما در سال ۲۰۲۶.",
+  "label": "دستاوردها",
+  "title": "نتایج TOEFL iBT",
+  "intro": "نتایج منتخب ۲۰۲۶.",
   "cards": [
    [
     "۱۱۰ از ۱۲۰",
-    "صباحت جمالی · ۵٫۵ از ۶ · سطح C1",
+    "صباحت جمالی · ۵٫۵/۶ C1",
     "دسامبر ۲۰۲۶"
    ],
    [
     "۱۰۰ از ۱۲۰",
     "علی میثم خالقی · سطح C1",
     "دسامبر ۲۰۲۶"
-   ]
+   ],["۱۱۰ از ۱۲۰","۵٫۵/۶ C1","جولای ۲۰۲۶"],["۹۰ از ۱۲۰","۴٫۵/۶ B2","سپتامبر ۲۰۲۶"],["۹۰ از ۱۲۰","۴٫۵/۶ B2","۲۰۲۶"],["۲۰۲۶","جشن فراغت","دسامبر"]
   ],
   "course": "دورۀ آمادگی تافل"
  },
  "ps": {
-  "label": "د زده‌کوونکو لاسته راوړنې",
-  "title": "د تافل هاوس د زده‌کوونکو د TOEFL iBT پایلې",
-  "intro": "د ۲۰۲۶ کال د TOEFL iBT په ازموینه کې زموږ د زده‌کوونکو د پایلو بېلګې.",
+  "label": "لاسته راوړنې",
+  "title": "د TOEFL iBT پایلې",
+  "intro": "د ۲۰۲۶ منتخبې پایلې.",
   "cards": [
    [
     "۱۱۰ له ۱۲۰",
-    "صباحت جمالی · ۵٫۵ له ۶ · C1 کچه",
+    "صباحت جمالی · ۵٫۵/۶ C1",
     "ډسمبر ۲۰۲۶"
    ],
    [
     "۱۰۰ له ۱۲۰",
-    "علي میثم خالقی · C1 کچه",
+    "علي میثم خالقی · C1",
     "ډسمبر ۲۰۲۶"
-   ]
+   ],["۱۱۰ له ۱۲۰","۵٫۵/۶ C1","جولای ۲۰۲۶"],["۹۰ له ۱۲۰","۴٫۵/۶ B2","سپتمبر ۲۰۲۶"],["۹۰ له ۱۲۰","۴٫۵/۶ B2","۲۰۲۶"],["۲۰۲۶","د فراغت جشن","ډسمبر"]
   ],
-  "course": "د TOEFL iBT چمتووالی"
+  "course": "د TOEFL چمتووالی"
  }
 };
 async function v2StudentAchievements(locale,content,hub=false){
  const c=(await v2LoadStudentAchievements())[locale],prefix=v2Prefix(locale);
- return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+(hub?c.cards:c.cards.slice(0,1)).map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+' <span aria-hidden="true">↗</span></a></p>'+(hub?await v2StudentPathways(locale,content):"")+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Explore student resources",fa:"دستاوردها و منابع شاگردان",ps:"د زده‌کوونکو سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
+ return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+(hub?c.cards:c.cards.slice(0,1)).map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+' <span aria-hidden="true">↗</span></a></p>'+(hub?await v2StudentPathways(locale,content):"")+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Student resources",fa:"منابع شاگردان",ps:"سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
 }
 async function v2StudentPathways(locale,content){
  const shifts=await v2ReviewedTimetable(content?.main?.timetable),hasSchedule=Array.isArray(shifts)&&shifts.length>0;
