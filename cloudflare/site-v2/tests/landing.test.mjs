@@ -1714,7 +1714,7 @@ test("Student achievements present selected results in concise first-party langu
     assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
     assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
     assert.equal((section.match(/<article class="journey-step">/g)||[]).length,1,url);
-    const localizedScores=prefix==="/"?["110/120","90/120","90/120"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰"]:["۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰"];
+    const localizedScores=prefix==="/"?["110/120","100/120"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۱۰۰ از ۱۲۰"]:["۱۱۰ له ۱۲۰","۱۰۰ له ۱۲۰"];
     assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores.slice(0,1),url);
     const hub=await (await worker.fetch(new Request(url+"students/"),env())).text();
     const full=hub.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
@@ -1916,7 +1916,7 @@ test("Public institution hubs use first-party copy without unnecessary audit lan
   assert.doesNotMatch(team,/Questions to ask before choosing a class|پیش از انتخاب صنف چه بپرسیم|د ټولګي له ټاکلو مخکې څه وپوښتئ|explicit written consent/i,prefix);
   assert.doesNotMatch(learners,/score-report excerpts|not been independently verified|منبع:|سرچینه:/i,prefix);
   const section=learners.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
-  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,3,prefix);
+  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,2,prefix);
   assert.doesNotMatch(section,/Reading 4\.0|Listening 3\.5|خواندن ۴، شنیدن|لوستل ۴، اورېدل/i,prefix);
  }
 });
