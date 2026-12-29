@@ -497,3 +497,14 @@ html[dir=rtl] .home-editorial .hero h1{font-size:clamp(32px,3.8vw,54px);line-hei
  .home-editorial .photo-label strong{font-size:16px}
  .home-editorial .stats-wrap>.shell{min-height:0;gap:14px}
 }
+#student-achievements .journey-step>p:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+#student-achievements .journey-step>p:first-child span{font:750 11px/1.5 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#student-achievements .journey-step>p:first-child strong{color:var(--red-dark);font-size:clamp(30px,4vw,46px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#student-achievements .journey-step h3{color:inherit;font-size:21px;line-height:1.45;margin:0 0 14px;overflow-wrap:anywhere}
+#student-achievements dl{margin:0}
+#student-achievements dl div{display:flex;justify-content:space-between;gap:16px;padding-block:8px;border-block-start:1px solid var(--line)}
+#student-achievements dt{color:var(--muted);font-size:13px}
+#student-achievements dd{margin:0;font-weight:750;text-align:end;overflow-wrap:anywhere}
+#student-achievements .rgrad{background:var(--sage)}
+#student-achievements .journey-step>p:first-child strong{white-space:nowrap}
+@media(max-width:640px){#student-achievements .journey-grid{grid-template-columns:1fr}#student-achievements .journey-step>p:first-child strong{font-size:38px}}

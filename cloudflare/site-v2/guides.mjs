@@ -7,6 +7,7 @@ const V2_GUIDE_REFERENCES={
  "english-for-beginners":[["British Council — LearnEnglish level test","https://learnenglish.britishcouncil.org/level"],["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
  "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]]
 };
+const V2_BOOK_NAMES={"got-it-series":"Got it! Series","active-skills-for-reading":"ACTIVE Skills for Reading","longman-academic-writing":"Longman Academic Writing Series","contemporary-topics":"Contemporary Topics"};
 const V2_GUIDE_REFERENCE_COPY={
  en:["Further reading and practice","Independent learning resources; these links do not imply endorsement or accreditation of TOEFL House."],
  fa:["منابع برای مطالعه و تمرین بیشتر","این منابع آموزشی مستقل‌اند؛ معرفی آن‌ها به معنای تأیید یا اعتباردهی تافل هاوس از سوی این نهادها نیست."],
@@ -33,7 +34,6 @@ function v2CreateGuideRenderer(content){
  const V2_BOOK_SLUGS=V2_PUBLIC_BOOK_GUIDES;
 for(const lang of ["en","fa","ps"])Object.assign(V2_GUIDE_DATA[lang],V2_BOOK_DATA[lang]);
 // Concise display names; localized descriptive titles remain in SEO metadata.
-const V2_BOOK_NAMES={"got-it-series":"Got it! Series","active-skills-for-reading":"ACTIVE Skills for Reading","longman-academic-writing":"Longman Academic Writing Series","contemporary-topics":"Contemporary Topics"};
 // Original, low-stakes feedback for the exercises above; no publisher text is reproduced.
 // V2_BOOK_FEEDBACK is compiled from content/guides.json.
 const V2_WRITING_EXAMPLE="Daily English practice helps me communicate. I learn useful words and use them in short conversations. Regular practice also helps me remember what I learn. For these reasons, I practise a little every day.";
