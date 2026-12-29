@@ -23,11 +23,12 @@ function packGlobal(source,name,key,loaderFn,normalize,singleLine=false){
  if(!matched)throw Error(name+" compression failed");
  return out;
 }
-function packJson(source,pattern,key,loaderFn){
+function packJson(source,pattern,key,loaderFn,eagerName){
  if(!pattern.test(source))throw Error("Compressed payload missing: "+key);
  return source.replace(pattern,(_,json)=>{
   dataBundle[key]=JSON.parse(json);
-  return loaderFn?"function "+loaderFn+"(){return v2LoadData().then(d=>d."+key+");}\n":"";
+  if(eagerName)eagerGlobals.push([eagerName,key]);
+  return (eagerName?"let "+eagerName+";\n":"")+(loaderFn?"function "+loaderFn+"(){return v2LoadData().then(d=>d."+key+");}\n":"");
  });
 }
 const B85_ALPHABET=Array.from({length:94},(_,i)=>33+i).filter(c=>c!==34&&c!==92&&c!==96).slice(0,85).map(c=>String.fromCharCode(c)).join("");
@@ -64,6 +65,7 @@ for(const [name,key,loader] of [["V2_SEMESTER","semester","v2LoadSemester"],["V2
 landing=packJson(landing,/const V2_REVIEWED_SUMMARIES=(\{[\s\S]*?\n\});/,"summaries","v2LoadReviewedSummaries");
 landing=packJson(landing,/const V2_TIMETABLE_CORRECTIONS=(\[.*?\]);/,"timetable","v2LoadTimetableCorrections");
 landing=landing.replace(/^const V2_COURSE_GLYPHS=\[([\s\S]*?)\n\];/m,(_,body)=>{dataBundle.glyphs=body.trim().split(/,\n/).map(s=>s.trim().slice(1,-1));eagerGlobals.push(["V2_COURSE_GLYPHS","glyphs"]);return "let V2_COURSE_GLYPHS;";});
+landing=packGlobal(landing,"V2_OG_LOCALE","ogLocale",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'),true);
 landing=packGlobal(landing,"V2_CAMPUS_ALT","campusAlt",null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'),true);
 for(const [n,k] of [["V2_HOME_PATHS","homePaths"],["V2_CAMPUS_DESIGN","campusDesign"]])landing=packGlobal(landing,n,k,null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'));
 landing=packGlobal(landing,"V2_INTENSIVE","intensive",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
@@ -122,6 +124,8 @@ detail=packGlobal(detail,"V2_ADMISSIONS_FACTS","admissionsFacts",null);
 detail=packGlobal(detail,"V2_SEARCH_EN_DESCRIPTIONS","searchEnDesc",null,null,true);
 let generalEnglish=packJson(await readFile(join(here,"general-english.mjs"),"utf8"),/const V2_GENERAL_ENGLISH=(\{[\s\S]*?\n\});/,"ge","v2LoadGeneralEnglish");
 generalEnglish=packGlobal(generalEnglish,"V2_GE_PRACTICE_UI","geUi",null,null,true);
+generalEnglish=packJson(generalEnglish,/const V2_GE_STAGE_IDS=(\[.*\]);/,"geStages",null,"V2_GE_STAGE_IDS");
+generalEnglish=packJson(generalEnglish,/const V2_GE_PRACTICE_QUESTIONS=(\[.*\]);/,"geQuestions",null,"V2_GE_PRACTICE_QUESTIONS");
 const studyTools=packJson(await readFile(join(here,"study-tools.mjs"),"utf8"),/const V2_STUDY_DATA\s*=\s*(\{[\s\S]*?\n\});/,"study",null);
 let llmsManifest=await readFile(join(here,"llms-manifest.mjs"),"utf8");
 {
@@ -244,7 +248,7 @@ if(!main.includes("function v2GeneralEnglish")||!main.includes("function v2Acade
 // hard <400 KB edge budget available for reviewed content. Injected sources
 // contain no multi-line templates or continued strings with meaningful leading
 // whitespace or "//" prefixes; `node --check`, tests, and route diffs verify.
-main=main.replace(/^[ \t]*\/\/.*$/gm,"").replace(/^[ \t]+/gm,"").replace(/\n{2,}/g,"\n");
+main=main.replace(/^\/\*[\s\S]*?\*\/\n?/gm,"").replace(/^[ \t]*\/\/.*$/gm,"").replace(/^[ \t]+/gm,"").replace(/\n{2,}/g,"\n");
 await mkdir(join(here,"dist"),{recursive:true});
 await writeFile(join(here,"dist/_worker.js"),main);
 console.log(JSON.stringify({output:"dist/_worker.js",bytes:Buffer.byteLength(main),assetRevision,buildDate,cssBytes:Buffer.byteLength(css),clientBytes:Buffer.byteLength(js),retiredOriginProxy:false}));

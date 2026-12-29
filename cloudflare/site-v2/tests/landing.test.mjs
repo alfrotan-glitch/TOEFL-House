@@ -1713,13 +1713,18 @@ test("Student achievements present selected results in concise first-party langu
     }
     assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
     assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
-    assert.equal((section.match(/<article class="journey-step">/g)||[]).length,1,url);
-    const localizedScores=prefix==="/"?["110/120","100/120","90/120","90/120","90/120","110/120","90/120","100/120","90/120","90/120","90/120","100/120","2026"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۲۰۲۶"]:["۱۱۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۲۰۲۶"];
-    const localizedNames=prefix==="/"?["Sabahat Jamali","Ali Maisam Khalqi","Qadria Mohammadi","Rahmatullah Ramzi","Setara Qasimi","Sayed Abulfazl Mosawi","Sohaila Behishti","Raouf Negarish","Zahra Mohammadi","Fahima Torabi","Moshtaq Hussain Azimi","Hiley Amiri"]:["صباحت جمالی","علی میثم خالقی","قدریه محمدی","رحمت الله رمزی","ستاره قاسمی","سید ابولفضل موسوی","سهیلا بهشتی","رئوف نگارش","زهرا محمدی","فهیمه ترابی","مشتاق حسین عظیمی","هیلی امیری"];
-    assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores.slice(0,1),url);
+    assert.equal((section.match(/<article class="journey-step /g)||[]).length,1,url);
+    const localizedScores=prefix==="/"?["110/120","100/120","90/120","90/120","90/120","110/120","90/120","100/120","90/120","90/120","100/120","90/120","2026"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۲۰۲۶"]:["۱۱۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۲۰۲۶"];
+    const localizedNames=prefix==="/"?["Sabahat Jamali","Ali Maisam Khalqi","Qadria Mohammadi","Rahmatullah Ramzi","Setara Qasimi","Sayed Abulfazl Mosawi","Sohaila Behishti","Raouf Negarish","Zahra Mohammadi","Fahima Torabi","Hiley Amiri","Moshtaq Hussain Azimi"]:["صباحت جمالی","علی میثم خالقی","قدریه محمدی","رحمت الله رمزی","ستاره قاسمی","سید ابولفضل موسوی","سهیلا بهشتی","رئوف نگارش","زهرا محمدی","فهیمه ترابی","هیلی امیری","مشتاق حسین عظیمی"];
+    assert.deepEqual([...section.matchAll(/<strong>([^<]+)<\/strong><\/p><h3>/g)].map(m=>m[1]),localizedScores.slice(0,1),url);
     const hub=await (await worker.fetch(new Request(url+"students/"),env())).text();
     const full=hub.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
-    assert.deepEqual([...full.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores,url);
+    assert.deepEqual([...full.matchAll(/<strong>([^<]+)<\/strong><\/p><h3>/g)].map(m=>m[1]),localizedScores,url);
+    assert.deepEqual([...full.matchAll(/<article class="journey-step [^"]*"><p><span>[^<]+<\/span><strong>[^<]+<\/strong><\/p><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),[...localizedNames,prefix==="/"?"Graduation":prefix==="/fa/"?"جشن فراغت":"د فراغت جشن"],url);
+    assert.deepEqual([...full.matchAll(/<time datetime="([^"]+)">/g)].map(m=>m[1]),["2026-12","2026-12","2026-09-26","2026-08-12","2026-08-12","2026-07-04","2026-06-17","2026-06-10","2026-04-25","2026-04-25","2025-12-03","2026-12"],url);
+    const fields=prefix==="/" ? ["Overall score","CEFR level","Test date","Skill highlight","Listening 6.0/6","Writing 5.0/6","Speaking 6.0/6","Date not provided"] : prefix==="/fa/" ? ["نمرهٔ کلی","سطح CEFR","تاریخ آزمون","مهارت برجسته","شنیدار ۶٫۰/۶","نوشتار ۵٫۰/۶","گفتار ۶٫۰/۶","تاریخ ارائه نشده است"] : ["ټوله نمره","د CEFR کچه","د ازموینې نېټه","ځانګړی مهارت","اورېدل ۶٫۰/۶","لیکنه ۵٫۰/۶","خبرې ۶٫۰/۶","نېټه نه ده ورکړل شوې"];
+    for(const field of fields)assert.ok(full.includes(field),url+" missing standard field "+field);
+    assert.equal(new Set(localizedNames).size,12,url+" duplicate named result");
     for(const name of localizedNames)assert.ok(full.includes(name),url+" missing "+name);
     assert.doesNotMatch(section,/class="student-pathways"/,url);
   }
@@ -1918,7 +1923,7 @@ test("Public institution hubs use first-party copy without unnecessary audit lan
   assert.doesNotMatch(team,/Questions to ask before choosing a class|پیش از انتخاب صنف چه بپرسیم|د ټولګي له ټاکلو مخکې څه وپوښتئ|explicit written consent/i,prefix);
   assert.doesNotMatch(learners,/score-report excerpts|not been independently verified|منبع:|سرچینه:/i,prefix);
   const section=learners.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
-  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,13,prefix);
+  assert.equal((section.match(/<article class="journey-step /g)||[]).length,13,prefix);
   assert.doesNotMatch(section,/Reading 4\.0|Listening 3\.5|خواندن ۴، شنیدن|لوستل ۴، اورېدل/i,prefix);
  }
 });
