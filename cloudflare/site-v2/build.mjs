@@ -31,7 +31,8 @@ function packJson(source,pattern,key,loaderFn){
  });
 }
 const B85_ALPHABET=Array.from({length:94},(_,i)=>33+i).filter(c=>c!==34&&c!==92&&c!==96).slice(0,85).map(c=>String.fromCharCode(c)).join("");
-const gzipB64=obj=>{const buf=gzipSync(Buffer.from(typeof obj==="string"?obj:JSON.stringify(obj)),{level:9});let out="";for(let i=0;i<buf.length;i+=4){const chunk=buf.subarray(i,i+4);let n=0;for(let j=0;j<4;j++)n=n*256+(chunk[j]||0);const chars=[];for(let j=0;j<5;j++){chars.unshift(B85_ALPHABET[n%85]);n=Math.floor(n/85);}out+=chars.slice(0,chunk.length+1).join("");}return out;};
+const b85Encode=buf=>{let out="";for(let i=0;i<buf.length;i+=4){const chunk=buf.subarray(i,i+4);let n=0;for(let j=0;j<4;j++)n=n*256+(chunk[j]||0);const chars=[];for(let j=0;j<5;j++){chars.unshift(B85_ALPHABET[n%85]);n=Math.floor(n/85);}out+=chars.slice(0,chunk.length+1).join("");}return out;};
+const gzipB64=obj=>b85Encode(gzipSync(Buffer.from(typeof obj==="string"?obj:JSON.stringify(obj)),{level:9}));
 function makeUnpackHelper(){
  const assign=eagerGlobals.map(([name,key])=>name+"=d."+key).join(",");
  return `function v2B64Bytes(b64){
@@ -66,6 +67,8 @@ landing=landing.replace(/^const V2_COURSE_GLYPHS=\[([\s\S]*?)\n\];/m,(_,body)=>{
 landing=packGlobal(landing,"V2_CAMPUS_ALT","campusAlt",null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'),true);
 for(const [n,k] of [["V2_HOME_PATHS","homePaths"],["V2_CAMPUS_DESIGN","campusDesign"]])landing=packGlobal(landing,n,k,null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'));
 landing=packGlobal(landing,"V2_INTENSIVE","intensive",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
+// Logo WebP: base85 instead of base64 saves ~1.1 KB of compiled worker.
+landing=landing.replace(/const V2_LOGO_DATA="([^"]+)";/,(_,b64)=>'const V2_LOGO_DATA="'+b85Encode(Buffer.from(b64,"base64"))+'";');
 const faculty=JSON.parse(await readFile(join(here,"content/faculty.json"),"utf8"));
 const facultyIds=new Set();
 const validParas=(arr,maxItems,maxLen)=>Array.isArray(arr)&&arr.length>=1&&arr.length<=maxItems&&arr.every(s=>typeof s==="string"&&s.trim().length>0&&s.length<=maxLen&&!/@/.test(s));
@@ -214,7 +217,7 @@ const render=[
 '      if(page)return v2WebAnalytics(page);',
 '    }',
 '    if(url.pathname==="/__th/v2/brand.webp"){',
-'      const image=staticResponse(request,v2B64Bytes(V2_LOGO_DATA),"image/webp",V2_LOGO_REV);',
+'      const image=staticResponse(request,v2B85Bytes(V2_LOGO_DATA),"image/webp",V2_LOGO_REV);',
 '      if(!noindex(url.hostname))image.headers.delete("X-Robots-Tag");',
 '      return image;',
 '    }',

@@ -1714,11 +1714,13 @@ test("Student achievements present selected results in concise first-party langu
     assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
     assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
     assert.equal((section.match(/<article class="journey-step">/g)||[]).length,1,url);
-    const localizedScores=prefix==="/"?["110/120","100/120","110/120","90/120","90/120","2026"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۱۰۰ از ۱۲۰","۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۲۰۲۶"]:["۱۱۰ له ۱۲۰","۱۰۰ له ۱۲۰","۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۲۰۲۶"];
+    const localizedScores=prefix==="/"?["110/120","100/120","90/120","90/120","90/120","110/120","90/120","100/120","90/120","90/120","90/120","100/120","2026"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۲۰۲۶"]:["۱۱۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۲۰۲۶"];
+    const localizedNames=prefix==="/"?["Sabahat Jamali","Ali Maisam Khalqi","Qadria Mohammadi","Rahmatullah Ramzi","Setara Qasimi","Sayed Abulfazl Mosawi","Sohaila Behishti","Raouf Negarish","Zahra Mohammadi","Fahima Torabi","Moshtaq Hussain Azimi","Hiley Amiri"]:["صباحت جمالی","علی میثم خالقی","قدریه محمدی","رحمت الله رمزی","ستاره قاسمی","سید ابولفضل موسوی","سهیلا بهشتی","رئوف نگارش","زهرا محمدی","فهیمه ترابی","مشتاق حسین عظیمی","هیلی امیری"];
     assert.deepEqual([...section.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores.slice(0,1),url);
     const hub=await (await worker.fetch(new Request(url+"students/"),env())).text();
     const full=hub.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
     assert.deepEqual([...full.matchAll(/<article class="journey-step"><h3>([^<]+)<\/h3>/g)].map(m=>m[1]),localizedScores,url);
+    for(const name of localizedNames)assert.ok(full.includes(name),url+" missing "+name);
     assert.doesNotMatch(section,/class="student-pathways"/,url);
   }
 });
@@ -1916,7 +1918,7 @@ test("Public institution hubs use first-party copy without unnecessary audit lan
   assert.doesNotMatch(team,/Questions to ask before choosing a class|پیش از انتخاب صنف چه بپرسیم|د ټولګي له ټاکلو مخکې څه وپوښتئ|explicit written consent/i,prefix);
   assert.doesNotMatch(learners,/score-report excerpts|not been independently verified|منبع:|سرچینه:/i,prefix);
   const section=learners.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
-  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,6,prefix);
+  assert.equal((section.match(/<article class="journey-step">/g)||[]).length,13,prefix);
   assert.doesNotMatch(section,/Reading 4\.0|Listening 3\.5|خواندن ۴، شنیدن|لوستل ۴، اورېدل/i,prefix);
  }
 });

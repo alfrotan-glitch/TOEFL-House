@@ -662,63 +662,15 @@ async function v2Page(locale,content,campusDesign=false){
  +'</main>'+v2Footer(c,locale,content)+'</body></html>';
 }
 const V2_STUDENT_ACHIEVEMENTS={
- "en": {
-  "label": "ACHIEVEMENTS",
-  "title": "TOEFL iBT results",
-  "intro": "Selected 2026 results.",
-  "cards": [
-   [
-    "110/120",
-    "Sabahat Jamali · 5.5/6 C1",
-    "Dec 2026"
-   ],
-   [
-    "100/120",
-    "Ali Maisam Khalqi C1",
-    "Dec 2026"
-   ],["110/120","5.5/6 C1","July 2026"],["90/120","4.5/6 B2","Sep 2026"],["90/120","4.5/6 B2","2026"],["2026","Graduation","Dec"]
-  ],
-  "course": "TOEFL preparation"
- },
- "fa": {
-  "label": "دستاوردها",
-  "title": "نتایج TOEFL iBT",
-  "intro": "نتایج منتخب ۲۰۲۶.",
-  "cards": [
-   [
-    "۱۱۰ از ۱۲۰",
-    "صباحت جمالی · ۵٫۵/۶ C1",
-    "دسامبر ۲۰۲۶"
-   ],
-   [
-    "۱۰۰ از ۱۲۰",
-    "علی میثم خالقی · سطح C1",
-    "دسامبر ۲۰۲۶"
-   ],["۱۱۰ از ۱۲۰","۵٫۵/۶ C1","جولای ۲۰۲۶"],["۹۰ از ۱۲۰","۴٫۵/۶ B2","سپتامبر ۲۰۲۶"],["۹۰ از ۱۲۰","۴٫۵/۶ B2","۲۰۲۶"],["۲۰۲۶","جشن فراغت","دسامبر"]
-  ],
-  "course": "دورۀ آمادگی تافل"
- },
- "ps": {
-  "label": "لاسته راوړنې",
-  "title": "د TOEFL iBT پایلې",
-  "intro": "د ۲۰۲۶ منتخبې پایلې.",
-  "cards": [
-   [
-    "۱۱۰ له ۱۲۰",
-    "صباحت جمالی · ۵٫۵/۶ C1",
-    "ډسمبر ۲۰۲۶"
-   ],
-   [
-    "۱۰۰ له ۱۲۰",
-    "علي میثم خالقی · C1",
-    "ډسمبر ۲۰۲۶"
-   ],["۱۱۰ له ۱۲۰","۵٫۵/۶ C1","جولای ۲۰۲۶"],["۹۰ له ۱۲۰","۴٫۵/۶ B2","سپتمبر ۲۰۲۶"],["۹۰ له ۱۲۰","۴٫۵/۶ B2","۲۰۲۶"],["۲۰۲۶","د فراغت جشن","ډسمبر"]
-  ],
-  "course": "د TOEFL چمتووالی"
- }
+"rows":"110|Sabahat Jamali|صباحت جمالی|5.5/6 C1|2026-12|;100|Ali Maisam Khalqi|علی میثم خالقی|C1|2026-12|;90|Qadria Mohammadi|قدریه محمدی|4.5/6 B2|2026-09-26|w;90|Rahmatullah Ramzi|رحمت الله رمزی|4.5/6 B2|2026-08-12|;90|Setara Qasimi|ستاره قاسمی|4.5/6 B2|2026-08-12|;110|Sayed Abulfazl Mosawi|سید ابولفضل موسوی|5.5/6 C1|2026-07-04|;90|Sohaila Behishti|سهیلا بهشتی|4.5/6 B2|2026-06-17|;100|Raouf Negarish|رئوف نگارش|5.0/6 C1|2026-06-10|;90|Zahra Mohammadi|زهرا محمدی|4.5/6 B2|2026-04-25|;90|Fahima Torabi|فهیمه ترابی|4.5/6 B2|2026-04-25|;90|Moshtaq Hussain Azimi|مشتاق حسین عظیمی|4.5/6 B2||s;100|Hiley Amiri|هیلی امیری|5.0/6 C1|2025-12-03|",
+"en":{"label":"ACHIEVEMENTS","title":"TOEFL iBT results","intro":"Selected results, 2025–2026.","course":"TOEFL preparation","suffix":"/120","months":{"4":"Apr","6":"Jun","7":"Jul","8":"Aug","9":"Sep","12":"Dec"},"extra":{"s":"Speaking 6.0/6","w":"Writing 5.0/6"},"grad":["2026","Graduation","Dec 2026"]},
+"fa":{"label":"دستاوردها","title":"نتایج TOEFL iBT","intro":"نتایج منتخب ۲۰۲۵–۲۰۲۶.","course":"دورۀ آمادگی تافل","suffix":" از ۱۲۰","months":{"4":"اپریل","6":"جون","7":"جولای","8":"آگست","9":"سپتامبر","12":"دسامبر"},"extra":{"s":"گفتار ۶٫۰/۶","w":"نوشتار ۵٫۰/۶"},"grad":["۲۰۲۶","جشن فراغت","دسامبر ۲۰۲۶"]},
+"ps":{"label":"لاسته راوړنې","title":"د TOEFL iBT پایلې","intro":"د ۲۰۲۵–۲۰۲۶ منتخبې پایلې.","course":"د TOEFL چمتووالی","suffix":" له ۱۲۰","months":{"4":"اپرېل","6":"جون","7":"جولای","8":"اګست","9":"سپتمبر","12":"ډسمبر"},"extra":{"s":"خبرې ۶٫۰/۶","w":"لیکنه ۵٫۰/۶"},"grad":["۲۰۲۶","د فراغت جشن","ډسمبر ۲۰۲۶"]}
 };
 async function v2StudentAchievements(locale,content,hub=false){
- const c=(await v2LoadStudentAchievements())[locale],prefix=v2Prefix(locale);
+ const data=await v2LoadStudentAchievements(),c=data[locale],prefix=v2Prefix(locale);
+ const dig=v=>locale==="en"?String(v):String(v).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
+ c.cards=data.rows.split(";").map(r=>{const[score,en,fa,band,date,extra]=r.split("|"),p=date?date.split("-"):[];return[dig(score)+c.suffix,(locale==="en"?en:fa)+" · "+band.replace(/^[\d.\/]+/,dig)+(extra?" · "+c.extra[extra]:""),date?(p[2]?dig(+p[2])+" ":"")+c.months[+p[1]]+" "+dig(p[0]):""];}).concat([c.grad]);
  return '<section class="journey-section section" id="student-achievements" aria-labelledby="student-achievements-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="student-achievements-title">'+v2T(c.title)+'</h2></div><p class="section-intro">'+v2T(c.intro)+'</p></div><div class="journey-grid">'+(hub?c.cards:c.cards.slice(0,1)).map(([score,level,details])=>'<article class="journey-step"><h3>'+v2T(score)+'</h3><div class="step-line"></div><p><strong>'+v2T(level)+'</strong></p><p>'+v2T(details)+'</p></article>').join("")+'</div><p><a class="text-link" href="'+prefix+'courses/toefl-preparation/">'+v2T(c.course)+' <span aria-hidden="true">↗</span></a></p>'+(hub?await v2StudentPathways(locale,content):"")+(hub?"":'<p><a class="text-link" href="'+prefix+'students/">'+v2T({en:"Student resources",fa:"منابع شاگردان",ps:"سرچینې"}[locale])+' ↗</a></p>')+'</div></section>';
 }
 async function v2StudentPathways(locale,content){
