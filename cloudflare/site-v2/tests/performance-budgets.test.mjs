@@ -133,7 +133,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 131905); // measured 2026-12-30 after owner-approved GA4 gtag install (+105 B brotli homepage HTML, inside all budgets)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 131885); // measured 2026-12-30 after owner-approved GA4 gtag + conversion events in engagement JS (inside all budgets)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
