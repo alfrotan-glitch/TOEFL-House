@@ -71,7 +71,8 @@ const V2_RELATED_GUIDES={
  'got-it-series':['speaking-practice','active-skills-for-reading'],
  'active-skills-for-reading':['academic-reading-writing','contemporary-topics'],
  'longman-academic-writing':['active-skills-for-reading','contemporary-topics'],
- 'contemporary-topics':['active-skills-for-reading','longman-academic-writing']
+ 'contemporary-topics':['active-skills-for-reading','longman-academic-writing'],
+ 'diploma-vs-eap-toefl':['english-courses-kabul','academic-reading-writing']
 };
 // V2_GUIDE_NAV is compiled from content/guides.json.
 function v2GuideSections(item,locale){
@@ -84,7 +85,7 @@ function v2GuideSections(item,locale){
 const V2_LEARNING_PATHS={
  start:['english-for-beginners','english-courses-kabul','intensive-english-course','daily-english-study-plan','learn-english-online'],
  skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english','grammar-before-speaking','how-long-to-speak-english-fluently'],
- academic:['academic-reading-writing','toefl-ibt-2026'],
+ academic:['academic-reading-writing','diploma-vs-eap-toefl','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };
 function v2LibrarySearch(locale,groups,copy){
@@ -160,11 +161,11 @@ async function renderGuide(request,env,locale,slug){
   const course=available&&!item.publisher?'<a class="guide-course" href="'+p+'courses/'+item.program+'/">'+v2T(nav.course)+' <span aria-hidden="true">↗</span></a>':'';
   const kabulLinks=slug==='english-courses-kabul'?(()=>{
    const copy={
-    en:["Explore programs compared in this guide",[["general-english","General English · From Zero (AFN 500/mo)"],["special-speaking","Special Speaking (AFN 2,000)"],["academic-english","Academic English · EAP (AFN 1,000/mo)"],["toefl-preparation","2026 TOEFL iBT Preparation"]]],
-    fa:["مشاهدهٔ برنامه‌های معرفی‌شده در این رهنما",[["general-english","انگلیسی عمومی · از صفر (ماهانه ۵۰۰ افغانی)"],["special-speaking","مکالمهٔ ویژه (۲٬۰۰۰ افغانی)"],["academic-english","انگلیسی اکادمیک · EAP (ماهانه ۱٬۰۰۰ افغانی)"],["toefl-preparation","آمادگی TOEFL iBT ۲۰۲۶"]]],
-    ps:["په دې لارښود کې معرفي شوي پروګرامونه وګورئ",[["general-english","عمومي انګلیسي · له صفره (۵۰۰ افغانۍ)"],["special-speaking","ځانګړې خبرې (۲٬۰۰۰ افغانۍ)"],["academic-english","اکاډمیکه انګلیسي · EAP (۱٬۰۰۰ افغانۍ)"],["toefl-preparation","د ۲۰۲۶ TOEFL iBT چمتووالی"]]]
+    en:["Explore programs compared in this guide",[["general-english","General English · From Zero (AFN 500/mo)"],["special-speaking","Special Speaking (AFN 2,000)"],["academic-english","Academic English · EAP (AFN 1,000/mo)"],["toefl-preparation","2026 TOEFL iBT Preparation (AFN 7,000)"],["fees/","Course fees"],["placement-test/","Free placement test"],["admissions/","Admissions"]]],
+    fa:["مشاهدهٔ برنامه‌های معرفی‌شده در این رهنما",[["general-english","انگلیسی عمومی · از صفر (ماهانه ۵۰۰ افغانی)"],["special-speaking","مکالمهٔ ویژه (۲٬۰۰۰ افغانی)"],["academic-english","انگلیسی اکادمیک · EAP (ماهانه ۱٬۰۰۰ افغانی)"],["toefl-preparation","آمادگی TOEFL iBT ۲۰۲۶ (۷٬۰۰۰ افغانی)"],["fees/","فیس دوره‌ها"],["placement-test/","تعیین سطح رایگان"],["admissions/","پذیرش و ثبت‌نام"]]],
+    ps:["په دې لارښود کې معرفي شوي پروګرامونه وګورئ",[["general-english","عمومي انګلیسي · له صفره (۵۰۰ افغانۍ)"],["special-speaking","ځانګړې خبرې (۲٬۰۰۰ افغانۍ)"],["academic-english","اکاډمیکه انګلیسي · EAP (۱٬۰۰۰ افغانۍ)"],["toefl-preparation","د ۲۰۲۶ TOEFL iBT چمتووالی (۷٬۰۰۰ افغانۍ)"],["fees/","د کورسونو فیسونه"],["placement-test/","د سویې وړیا ارزونه"],["admissions/","نوم‌لیکنه"]]]
    }[locale];
-   return '<nav class="guide-pathway-links" aria-label="'+v2T(copy[0])+'"><p><strong>'+v2T(copy[0])+'</strong></p><ul>'+copy[1].map(([id,label])=>'<li><a href="'+p+'courses/'+id+'/">'+v2T(label)+' <span aria-hidden="true">↗</span></a></li>').join('')+'</ul></nav>';
+   return '<nav class="guide-pathway-links" aria-label="'+v2T(copy[0])+'"><p><strong>'+v2T(copy[0])+'</strong></p><ul>'+copy[1].map(([id,label])=>'<li><a href="'+p+(id.includes('/')?id:'courses/'+id+'/')+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a></li>').join('')+'</ul></nav>';
   })():'';
   const official=slug==='toefl-ibt-2026'?'<p><a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026" rel="noopener noreferrer">'+v2T(nav.ets)+' <span aria-hidden="true">↗</span></a></p>':'';
   const related=V2_RELATED_GUIDES[slug];

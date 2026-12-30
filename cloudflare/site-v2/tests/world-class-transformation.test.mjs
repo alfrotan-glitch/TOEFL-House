@@ -522,8 +522,8 @@ test("Beginner messaging is actionable, factual and does not imply a compulsory 
  assert.match(full,/Completing every program is not a prerequisite/);
 });
 
-test("Guide discovery metadata matches all 21 visible guide links in every locale",async()=>{
- const ids=["english-for-beginners","english-courses-kabul","intensive-english-course","daily-english-study-plan","learn-english-online","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","academic-reading-writing","toefl-ibt-2026","everyday-english-conversation","english-job-interview","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
+test("Guide discovery metadata matches all 22 visible guide links in every locale",async()=>{
+ const ids=["english-for-beginners","english-courses-kabul","intensive-english-course","daily-english-study-plan","learn-english-online","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","academic-reading-writing","diploma-vs-eap-toefl","toefl-ibt-2026","everyday-english-conversation","english-job-interview","got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
  const origin="https://toeflhouse.com";
  const records=html=>[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>[JSON.parse(m[1])].flat());
  for(const prefix of ["/","/fa/","/ps/"]){

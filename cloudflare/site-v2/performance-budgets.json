@@ -378,17 +378,17 @@
       "requireFontPreload": false,
       "requireHeroImagePreload": true,
       "baseline": {
-        "htmlRawMax": 36258,
-        "htmlGzip9Max": 8498,
-        "htmlBrotli11Max": 6973,
+        "htmlRawMax": 43966,
+        "htmlGzip9Max": 10297,
+        "htmlBrotli11Max": 8374,
         "initialTransferKnownGzip9Max": 48943,
         "initialTransferKnownBrotli11Max": 43368,
         "initialTransferWithUpstreamBrotli11Max": 139746
       },
       "html": {
-        "maxRaw": 40500,
-        "maxGzip9": 9600,
-        "maxBrotli11": 8000
+        "maxRaw": 44500,
+        "maxGzip9": 10500,
+        "maxBrotli11": 8550
       },
       "initialCss": {
         "maxRaw": 118000,
@@ -425,7 +425,7 @@
         "maxLazyImages": 3,
         "maxVideos": 1
       },
-      "rationale": "English homepage with 2 deferred 1P scripts, no RTL font, eager hero WebP preloaded with fetchpriority=high, and lazy campus/video assets excluded from initial total. Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero)."
+      "rationale": "English homepage with 2 deferred 1P scripts, no RTL font, eager hero WebP preloaded with fetchpriority=high, and lazy campus/video assets excluded from initial total. Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero). 2026-12-30 owner-ordered SEO/GEO FAQ expansion (3 fee/path/evidence Q&As, visible + FAQPage schema) raised measured homepage HTML to 43,966 B raw / 10,297 B gzip9 / 8,374 B brotli11, above the prior 40,500/9,600/8,000 ceilings; ceilings raised to 44,500/10,500/8,550 with this rationale (before: ceilings only, baseline stale at 36,258 raw from pre-redesign)."
     },
     {
       "id": "homepage-fa",
@@ -435,16 +435,16 @@
       "requireFontPreload": true,
       "requireHeroImagePreload": true,
       "baseline": {
-        "htmlRawMax": 43409,
-        "htmlGzip9Max": 9456,
+        "htmlRawMax": 51350,
+        "htmlGzip9Max": 11157,
         "htmlBrotli11Max": 7964,
         "initialTransferKnownGzip9Max": 161053,
         "initialTransferKnownBrotli11Max": 155511,
         "initialTransferWithUpstreamBrotli11Max": 251889
       },
       "html": {
-        "maxRaw": 48500,
-        "maxGzip9": 10800,
+        "maxRaw": 52500,
+        "maxGzip9": 11600,
         "maxBrotli11": 9200
       },
       "initialCss": {
@@ -482,7 +482,7 @@
         "maxLazyImages": 3,
         "maxVideos": 1
       },
-      "rationale": "Dari homepage includes preloaded pinned Vazirmatn-33.003.woff2 (111,152 B) and multi-byte UTF-8 Perso-Arabic HTML (~10-12% headroom over baseline). Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero)."
+      "rationale": "Dari homepage includes preloaded pinned Vazirmatn-33.003.woff2 (111,152 B) and multi-byte UTF-8 Perso-Arabic HTML (~10-12% headroom over baseline). Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero). 2026-12-30 owner-ordered SEO/GEO FAQ expansion (3 fee/path/evidence Q&As, visible + FAQPage schema) raised measured homepage HTML to 51,350 B raw / 11,157 B gzip9, above prior 48,500/10,800 ceilings; ceilings raised to 52,500/11,600 with this rationale."
     },
     {
       "id": "homepage-ps",
@@ -492,16 +492,16 @@
       "requireFontPreload": true,
       "requireHeroImagePreload": true,
       "baseline": {
-        "htmlRawMax": 43476,
-        "htmlGzip9Max": 9527,
+        "htmlRawMax": 51631,
+        "htmlGzip9Max": 11293,
         "htmlBrotli11Max": 8005,
         "initialTransferKnownGzip9Max": 161124,
         "initialTransferKnownBrotli11Max": 155552,
         "initialTransferWithUpstreamBrotli11Max": 251930
       },
       "html": {
-        "maxRaw": 48500,
-        "maxGzip9": 10800,
+        "maxRaw": 52500,
+        "maxGzip9": 11600,
         "maxBrotli11": 9200
       },
       "initialCss": {
@@ -539,7 +539,7 @@
         "maxLazyImages": 3,
         "maxVideos": 1
       },
-      "rationale": "Pashto homepage mirrors homepage-fa with preloaded Vazirmatn-33.003.woff2. Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero)."
+      "rationale": "Pashto homepage mirrors homepage-fa with preloaded Vazirmatn-33.003.woff2. Owner intensive-announcement poster added as a third lazy image (responsive WebP, below hero). 2026-12-30 owner-ordered SEO/GEO FAQ expansion (3 fee/path/evidence Q&As, visible + FAQPage schema) raised measured homepage HTML to 51,631 B raw / 11,293 B gzip9, above prior 48,500/10,800 ceilings; ceilings raised to 52,500/11,600 with this rationale."
     },
     {
       "id": "course-en",
@@ -1094,14 +1094,14 @@
       "requireFontPreload": true,
       "requireHeroImagePreload": false,
       "baseline": {
-        "htmlRawMax": 35381,
+        "htmlRawMax": 40796,
         "htmlGzip9Max": 7741,
         "htmlBrotli11Max": 6351,
         "initialTransferKnownGzip9Max": 161739,
         "initialTransferKnownBrotli11Max": 155958
       },
       "html": {
-        "maxRaw": 40500,
+        "maxRaw": 41200,
         "maxGzip9": 9000,
         "maxBrotli11": 7500
       },
@@ -1140,7 +1140,7 @@
         "maxLazyImages": 0,
         "maxVideos": 0
       },
-      "rationale": "Dari guides index with preloaded Vazirmatn font and study-tools.js."
+      "rationale": "Dari guides index with preloaded Vazirmatn font and study-tools.js. 2026-12-30: new diploma-vs-eap-toefl guide card raised measured raw HTML to 40,796 B, above prior 40,500 ceiling; ceiling raised to 41,200 with this rationale."
     },
     {
       "id": "guides-hub-ps",

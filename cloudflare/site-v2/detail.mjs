@@ -54,14 +54,19 @@ const V2_SEARCH_TITLES={
   "Longman Academic Writing: اکاډمیکه لیکنه | تافل هاوس"
  ],
  "guides/english-courses-kabul/": [
-  "How to Choose English Courses in Kabul & Barchi | TOEFL House",
-  "انتخاب کورس انگلیسی در کابل و دشت برچی | تافل هاوس",
-  "په کابل او برچي کې د انګلیسي کورس ټاکل | تافل هاوس"
+  "Best English Course in Kabul | Choose the Right Course | TOEFL House",
+  "بهترین کورس انگلیسی در کابل | راهنمای انتخاب کورس مناسب | تافل هاوس",
+  "په کابل کې غوره انګلیسي کورس | د مناسب کورس ټاکلو لارښود | تافل هاوس"
  ],
  "guides/intensive-english-course/": [
-  "Intensive English Course in Kabul — Starts 1 Jadi | TOEFL House",
-  "صنف فشردهٔ انگلیسی در کابل؛ آغاز از اول جدی | تافل هاوس",
-  "په کابل کې د انګلیسي فشرده کورس؛ پیل له لومړي جدي | تافل هاوس"
+  "Intensive English Course in Kabul — 4 Months, 2 Hours a Day | TOEFL House",
+  "کورس فشردهٔ انگلیسی در کابل؛ چهار ماه، روزانه دو ساعت | تافل هاوس",
+  "په کابل کې فشرده انګلیسي کورس؛ څلور میاشتې، هره ورځ دوه ساعته | تافل هاوس"
+ ],
+ "guides/diploma-vs-eap-toefl/": [
+  "Diploma (DEL) or EAP + TOEFL? Choosing an English Path | TOEFL House",
+  "کورس دیپلوم (DEL) یا مسیر اکادمیک EAP و تافل؟ | تافل هاوس",
+  "ډیپلوم (DEL) که اکاډمیکه لار EAP او TOEFL؟ | تافل هاوس"
  ],
  "guides/english-for-beginners/": [
   "Learn English from Zero in Kabul: Beginner Guide | TOEFL House",
@@ -161,7 +166,7 @@ async function v2CoursePage(locale,cms,id){
  const specificDescriptions={
   "professional-writing":{fa:"تقویت نگارش انگلیسی برای مقاله‌های اکادمیک، درخواست‌های تحصیلی و ارتباطات کاری؛ برنامۀ نگارش تافل هاوس در کابل.",ps:"د اکاډمیکو مقالو، تحصیلي غوښتنلیکونو او کاري اړیکو لپاره د انګلیسي لیکنې مهارتونه په تافل هاوس کې پیاوړي کړئ."},
   "teacher-training":{fa:"برنامۀ تربیۀ استاد انگلیسی در تافل هاوس؛ روش تدریس، طرح درس، مدیریت صنف و تمرین تدریس.",ps:"په تافل هاوس کې د انګلیسي ښوونکو روزنه؛ د تدریس لارې، درسي پلان، د ټولګي مدیریت او عملي تمرین."},
-  "online-individual-zoom":{fa:"صنف خصوصی آنلاین انگلیسی از طریق Google Meet؛ برنامۀ یک‌به‌یک متناسب با سطح، هدف و زمان شما.",ps:"د Google Meet له لارې د انګلیسي انفرادي آنلاین ټولګي؛ ستاسو د سویې، موخې او وخت سره سم."}
+  "online-individual-zoom":{fa:"صنف آنلاین انفرادی انگلیسی و تافل از طریق Google Meet برای بانوان و متقاضیان داخل و خارج از افغانستان؛ یک‌به‌یک، متناسب با سطح، هدف و زمان شما.",ps:"د Google Meet له لارې د انګلیسي انفرادي آنلاین ټولګي؛ ستاسو د سویې، موخې او وخت سره سم."}
  };
  const meta=ge?{title:ge.seoTitle,description:ge.seoDescription}:null;
  const localizedDescription=specificDescriptions[id]?.[locale];
