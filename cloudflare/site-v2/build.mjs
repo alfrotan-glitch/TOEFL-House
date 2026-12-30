@@ -169,6 +169,7 @@ const revisionRoutes=PUBLIC_PATHS;
 const reviewedDates=reviewedRevisions(JSON.parse(await readFile(join(here,"content/seo-revisions.json"),"utf8")),revisionRoutes,buildDate);
 const entry="const thEdgeHandler = {\n  async fetch(request,env,ctx){";
 const matching="    const url=new URL(request.url);";
+// GA4 direct gtag injected below: owner-approved 2026-12-30, production HTML only, no GTM container.
 const render=[
 '    const publicRedirect=publicMigrationRedirect(request,url);',
 '    if(publicRedirect)return publicRedirect;',
@@ -177,7 +178,8 @@ const render=[
 "      if(!isProductionHost(url.hostname)||request.method!==\"GET\"||page.status!==200||!/^text\\/html\\b/i.test(page.headers.get(\"Content-Type\")||\"\"))return page;",
 "      const html=await page.text();",
 "      const beacon=\"<script defer src=\\\"https://static.cloudflareinsights.com/beacon.min.js\\\" data-cf-beacon='{\\\"token\\\":\\\"f63742f84d8c4d899732c8faed7f5f73\\\"}'></script>\";",
-"      const output=/data-cf-beacon\\s*=/i.test(html)?html:html.replace(\"</head>\",beacon+\"</head>\");",
+"      const ga4=\"<script async src=\\\"https://www.googletagmanager.com/gtag/js?id=G-6P10S2QEQ7\\\"></script><script>dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date);gtag('config','G-6P10S2QEQ7')</script>\";",
+"      const output=/data-cf-beacon\\s*=/i.test(html)?html:html.replace(\"</head>\",beacon+ga4+\"</head>\");",
 "      const headers=new Headers(page.headers);",
 "      headers.delete(\"Content-Length\");",
 "      return new Response(output,{status:page.status,statusText:page.statusText,headers});",

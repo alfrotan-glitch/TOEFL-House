@@ -292,18 +292,20 @@
   },
   "thirdPartyPolicy": {
     "allowedScriptHosts": [
-      "static.cloudflareinsights.com"
+      "static.cloudflareinsights.com",
+      "www.googletagmanager.com"
     ],
     "allowedScripts": [
-      "https://static.cloudflareinsights.com/beacon.min.js"
+      "https://static.cloudflareinsights.com/beacon.min.js",
+      "https://www.googletagmanager.com/gtag/js"
     ],
-    "maxInitialThirdPartyScriptsProduction": 1,
+    "maxInitialThirdPartyScriptsProduction": 2,
     "maxInitialThirdPartyScriptsPreview": 0,
     "maxThirdPartyTransferBytes": 25000,
-    "maxInlineExecutableScripts": 0,
+    "maxInlineExecutableScripts": 1,
     "maxRenderBlockingStylesheets": 1,
     "maxRenderBlockingScripts": 0,
-    "rationale": "Only Cloudflare Web Analytics beacon (defer) is permitted on canonical production HTML; previews inject zero third-party scripts."
+    "rationale": "Cloudflare Web Analytics beacon (defer) plus GA4 direct gtag.js (async, measurement ID G-6P10S2QEQ7, one inline config script pinned by CSP sha256 hash) on canonical production HTML only; previews inject zero third-party scripts. Owner approved this narrow exception 2026-12-30; no GTM container, no other third-party script."
   },
   "deferredMediaPolicy": {
     "allowedVideoHosts": [
@@ -1157,7 +1159,7 @@
         "initialTransferKnownBrotli11Max": 155816
       },
       "html": {
-        "maxRaw": 40000,
+        "maxRaw": 40200,
         "maxGzip9": 8800,
         "maxBrotli11": 7400
       },
@@ -1196,7 +1198,7 @@
         "maxLazyImages": 0,
         "maxVideos": 0
       },
-      "rationale": "Pashto guides index with preloaded Vazirmatn font and study-tools.js."
+      "rationale": "Pashto guides index with preloaded Vazirmatn font and study-tools.js. 2026-12-30: HTML raw cap 40,000->40,200 for owner-approved GA4 tag (measured 40,113 with tag; owner approved this cap 2026-12-30)."
     },
     {
       "id": "guide-article-en",
@@ -1270,8 +1272,8 @@
       },
       "html": {
         "maxRaw": 38500,
-        "maxGzip9": 8800,
-        "maxBrotli11": 7400
+        "maxGzip9": 8950,
+        "maxBrotli11": 7500
       },
       "initialCss": {
         "maxRaw": 118000,
@@ -1308,7 +1310,7 @@
         "maxLazyImages": 2,
         "maxVideos": 0
       },
-      "rationale": "Covers all 17 Dari guides & book guides with preloaded Vazirmatn font."
+      "rationale": "Covers all 17 Dari guides & book guides with preloaded Vazirmatn font. 2026-12-30: HTML brotli cap 7,400->7,500 for owner-approved GA4 tag (measured 7,449 with tag); HTML gzip cap 8,800->8,950 for the same tag (measured 8,911 on /fa/guides/grammar-before-speaking/; owner approved this cap 2026-12-30)."
     },
     {
       "id": "guide-article-ps",

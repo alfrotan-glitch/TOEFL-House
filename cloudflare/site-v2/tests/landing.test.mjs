@@ -1266,15 +1266,22 @@ test("Web Analytics tracks canonical public pages once and excludes previews and
   const csp=response.headers.get('Content-Security-Policy');
   assert.match(csp,/script-src[^;]*https:\/\/static\.cloudflareinsights\.com/);
   assert.match(csp,/connect-src[^;]*https:\/\/cloudflareinsights\.com/);
+  assert.match(csp,/script-src[^;]*https:\/\/www\.googletagmanager\.com/);
   const html=await response.text();
   assert.equal(html.split(beacon).length-1,1,path);
   assert.equal(html.split(token).length-1,1,path);
   assert.match(html,/data-cf-beacon=/);
+  // GA4 direct gtag, owner-approved 2026-12-30: once per canonical page, no GTM container.
+  assert.equal(html.split('https://www.googletagmanager.com/gtag/js?id=G-6P10S2QEQ7').length-1,1,path);
+  assert.equal(html.split("gtag('config','G-6P10S2QEQ7')").length-1,1,path);
+  assert.doesNotMatch(html,/GTM-[A-Z0-9]+/,path);
  }
  for(const path of ['/', '/fa/', '/ps/', '/admissions/']){
   const response=await worker.fetch(new Request(preview+path),env());
   assert.equal(response.status,200,path);
-  assert.ok(!(await response.text()).includes(token),path);
+  const previewHtml=await response.text();
+  assert.ok(!previewHtml.includes(token),path);
+  assert.ok(!previewHtml.includes('G-6P10S2QEQ7'),path);
  }
  for(const path of ['/api/content','/sitemap.xml','/__th/v2/site.js','/not-a-real-route/']){
   const response=await worker.fetch(new Request(canonical+path),env());
