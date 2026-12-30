@@ -386,6 +386,7 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 }
 
 /* Institutional navigation: accessible page links, not hidden tab panels. */
+.hub-link-title{font-size:1.17em;margin:1em 0}
 .hub-nav-wrap{padding-block:16px;border-block-end:1px solid #e5e1e1}
 .hub-nav{display:flex;flex-wrap:wrap;gap:8px}
 .hub-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #e5e1e1;border-radius:8px;color:#242427;font-weight:700}

@@ -133,7 +133,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 132777); // measured 2026-12-30 after owner-ordered SEO/GEO FAQ expansion and 320px logo re-encode (net lower transfer, inside all budgets)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 131800); // measured 2026-12-30 after owner-ordered SEO/GEO FAQ expansion, TOEFL-page fee/links and 224px logo re-encode (net lower transfer, inside all budgets)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],

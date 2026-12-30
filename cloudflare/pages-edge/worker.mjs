@@ -58,7 +58,7 @@ function publicMigrationRedirect(request,url){
   const normalized=path.endsWith("/")?path:path+"/";
   const isPublic=["","/fa","/ps"].some(prefix=>V2_PUBLIC_ROUTES.some(route=>normalized===prefix+route));
   if(url.hostname===CANONICAL&&(!isPublic||path===normalized))return null;
-  const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
+  const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt")||/^\/[\da-f]{32}\.txt$/.test(path);
   if(!isPublic&&!isDiscovery)return null;
   // Concatenate only fixed trusted origin with an allowlisted path and its query.
   return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+(isPublic?normalized:path)+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});

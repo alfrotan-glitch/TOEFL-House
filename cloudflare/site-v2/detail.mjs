@@ -29,9 +29,9 @@ const V2_SEARCH_TITLES={
   "Special Speaking په کابل کې | تافل هاوس"
  ],
  "courses/toefl-preparation/": [
-  "TOEFL iBT Preparation in Kabul | TOEFL House",
-  "آمادگی TOEFL iBT در کابل | تافل هاوس",
-  "د TOEFL iBT چمتووالی په کابل کې | تافل هاوس"
+  "TOEFL iBT Preparation Course in Kabul | AFN 7,000 | TOEFL House",
+  "کورس آمادگی TOEFL iBT در کابل | فیس ۷٬۰۰۰ افغانی | تافل هاوس",
+  "په کابل کې د TOEFL iBT چمتووالي کورس | ۷٬۰۰۰ افغانۍ | تافل هاوس"
  ],
  "guides/active-skills-for-reading/": [
   "ACTIVE Skills for Reading | TOEFL House",
@@ -179,7 +179,7 @@ const V2_ADMISSIONS_FACTS={
  "en": {
   "general-english": "Start from zero in Pre-Starter (1 month, AFN 500) or study Starter to Prep Three (2 months each, AFN 500 per month / AFN 1,000 per stage) with 2 instructors.",
   "academic-english": "Four levels, 2 months each. Tuition: AFN 1,000 per month (AFN 2,000 per level).",
-  "toefl-preparation": "Four-month preparation for the 2026 TOEFL iBT. Confirm tuition, class times and current enrollment.",
+  "toefl-preparation": "Four-month preparation for the 2026 TOEFL iBT. Total fee AFN 7,000; free placement assessment.",
   "special-speaking": "Two-month semester with a 16-lesson Grammar book and the Master Speaking schedule. Semester tuition: AFN 2,000; book cost is confirmed separately.",
   "professional-writing": "Two-month course. Please confirm tuition, teaching materials and current class times.",
   "teacher-training": "Two-month teacher-training course. Confirm tuition, practical requirements and available shifts.",
@@ -188,7 +188,7 @@ const V2_ADMISSIONS_FACTS={
  "fa": {
   "general-english": "شروع از صفر در Pre-Starter (یک ماه، ۵۰۰ افغانی) یا Starter تا Prep Three (هر سطح دو ماه، ماهانه ۵۰۰ افغانی / هر سمستر ۱٬۰۰۰ افغانی) با ۲ استاد.",
   "academic-english": "چهار سطح؛ هر سطح دو ماه. فیس ماهانه ۱٬۰۰۰ افغانی (هر سطح ۲٬۰۰۰ افغانی).",
-  "toefl-preparation": "دورهٔ چهارماهه مطابق ساختار TOEFL iBT سال ۲۰۲۶. فیس و تقسیم اوقات را با پذیرش تأیید کنید.",
+  "toefl-preparation": "دورهٔ چهارماهه مطابق ساختار TOEFL iBT سال ۲۰۲۶؛ فیس مجموعی ۷٬۰۰۰ افغانی و تعیین سطح رایگان.",
   "special-speaking": "سمستر دوماهه؛ کتاب Grammar (۱۶ درس) و برنامهٔ Master Speaking. فیس سمستر ۲٬۰۰۰ افغانی است؛ هزینهٔ کتاب جداگانه تأیید می‌شود.",
   "professional-writing": "دورهٔ دوماههٔ نگارش مسلکی. فیس، کتاب‌های درسی و تقسیم اوقات را از پذیرش بپرسید.",
   "teacher-training": "دورهٔ دوماههٔ تربیهٔ استاد. فیس، شرایط تمرین عملی و وقت صنف را با پذیرش تأیید کنید.",
@@ -197,7 +197,7 @@ const V2_ADMISSIONS_FACTS={
  "ps": {
   "general-english": "په Pre-Starter کې له صفره پیل (یوه میاشت، ۵۰۰ افغانۍ) یا له Starter تر Prep Three (هره کچه دوه میاشتې، میاشتنی فیس ۵۰۰ افغانۍ / سمستر ۱٬۰۰۰ افغانۍ) له ۲ ښوونکو سره.",
   "academic-english": "څلور کچې، هره کچه دوه میاشتې. میاشتنی فیس ۱٬۰۰۰ افغانۍ (د هرې کچې فیس ۲٬۰۰۰ افغانۍ).",
-  "toefl-preparation": "د ۲۰۲۶ TOEFL iBT له نوې بڼې سره سم څلور میاشتنی چمتووالی. فیس او مهالویش له ادارې سره تایید کړئ.",
+  "toefl-preparation": "د ۲۰۲۶ TOEFL iBT له نوې بڼې سره سم څلور میاشتنی چمتووالی؛ ټول فیس ۷٬۰۰۰ افغانۍ او وړیا سویه ارزونه.",
   "special-speaking": "دوه میاشتنی سمستر؛ د Grammar ۱۶ درسي کتاب او د Master Speaking مهالویش. د سمستر فیس ۲٬۰۰۰ افغانۍ دی؛ د کتاب بیه جلا تاییدېږي.",
   "professional-writing": "د مسلکي لیکنې دوه میاشتنی کورس. فیس، درسي کتابونه او مهالویش له ادارې وپوښتئ.",
   "teacher-training": "د ښوونکو د روزنې دوه میاشتنی کورس. فیس، عملي شرایط او موجود وختونه تایید کړئ.",

@@ -837,7 +837,7 @@ test("Home publishes six genuine localized courses in valid search structured da
  }
 });
 
-test("Admissions displays the actual verified fee and never invents TOEFL tuition",async()=>{
+test("Admissions displays the actual verified fee and states the published TOEFL tuition",async()=>{
  const checks=[
   ["/",["AFN 500","AFN 1,000","AFN 2,000","Four-month preparation"]],
   ["/fa/",["۵۰۰ افغانی","۱٬۰۰۰ افغانی","۲٬۰۰۰ افغانی","چهارماهه"]],
@@ -851,7 +851,7 @@ test("Admissions displays the actual verified fee and never invents TOEFL tuitio
   for(const term of terms)assert.ok(body.includes(term),root+" missing "+term);
   const toe=body.match(/<option value="toefl-preparation" data-summary="([^"]+)"/);
   assert.ok(toe,root+" missing TOEFL program");
-  assert.ok(!/AFN [0-9]|فیس [۰-۹]|فیس: [۰-۹]/.test(toe[1]),root+" must not invent TOEFL tuition");
+  assert.ok(/AFN 7,000|۷٬۰۰۰/.test(toe[1]),root+" must state the published TOEFL tuition");
   assert.ok(body.includes('value="special-speaking" data-summary="'),root+" speaking facts missing");
  }
 });
@@ -1062,12 +1062,12 @@ test("Public design system uses only approved red, white and neutral colors",asy
 });
 
 test("Shared logo preserves exact artwork, versioned caching and preview indexing rules",async()=>{
- const url="https://toeflhouse.com/__th/v2/brand.webp?v=cef389f0cbf6";
+ const url="https://toeflhouse.com/__th/v2/brand.webp?v=63b5d145bb83";
  for(const root of ["/","/fa/","/ps/"])for(const route of [root,root+"admissions/"]){
   const response=await worker.fetch(new Request("https://toeflhouse.com"+route),env());
   const html=await response.text();
-  assert.ok(html.includes('rel="icon" href="/__th/v2/brand.webp?v=cef389f0cbf6"'),route);
-  assert.ok(html.includes('src="/__th/v2/brand.webp?v=cef389f0cbf6"'),route);
+  assert.ok(html.includes('rel="icon" href="/__th/v2/brand.webp?v=63b5d145bb83"'),route);
+  assert.ok(html.includes('src="/__th/v2/brand.webp?v=63b5d145bb83"'),route);
   assert.ok(!html.includes("data:image/webp;base64,"),route);
  }
  const logo=await worker.fetch(new Request(url),env());
@@ -1076,11 +1076,11 @@ test("Shared logo preserves exact artwork, versioned caching and preview indexin
  assert.match(logo.headers.get("cache-control"),/max-age=31536000/);
  assert.equal(logo.headers.get("x-robots-tag"),null);
  const bytes=Buffer.from(await logo.arrayBuffer());
- assert.equal(bytes.length,5646); // 256px-wide re-encode of the same artwork (displayed at 48px); frees worker bytes for reviewed content
- assert.equal(createHash("sha256").update(bytes).digest("hex"),"cef389f0cbf65f45d1441fa21c9c68a593c0419db2fbd006954e72aa360cc49b");
+ assert.equal(bytes.length,4656); // 224px-wide re-encode of the same artwork (displayed at 48px); frees worker bytes for reviewed content
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),"63b5d145bb833a34bc1b1c6f57b8bd178ce58e402a82db3c916e4d23ea0ff268");
  const head=await worker.fetch(new Request(url,{method:"HEAD"}),env());
  assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
- const old=await worker.fetch(new Request(url.replace("cef389f0cbf6","stale")),env());
+ const old=await worker.fetch(new Request(url.replace("63b5d145bb83","stale")),env());
  assert.match(old.headers.get("cache-control"),/max-age=3600/);
  const preview=await worker.fetch(new Request(url.replace("https://toeflhouse.com","https://test-preview.toeflhouse.pages.dev")),env());
  assert.match(preview.headers.get("x-robots-tag"),/noindex/);
@@ -1542,6 +1542,8 @@ test("Domain migration: all 126 public pages redirect only from exact aliases an
  assert.equal(oldRobots.status,200);assert.match(await oldRobots.text(),/Allow: \//);
  const wwwRobots=await worker.fetch(new Request(www+"/robots.txt"),env());
  assert.equal(wwwRobots.status,301);assert.equal(wwwRobots.headers.get("Location"),origin+"/robots.txt");
+ const keyPath="/"+("a".repeat(32))+".txt"; // IndexNow key-file shape; value never asserted here
+ for(const host of [legacy,www]){const r=await worker.fetch(new Request(host+keyPath),env());assert.equal(r.status,301,host);assert.equal(r.headers.get("Location"),origin+keyPath);}
  for(const host of ["https://preview.toeflhouse.pages.dev","https://toeflhouse.com.evil.example"]){
   const r=await worker.fetch(new Request(host+"/"),env());
   assert.equal(r.status,200);assert.match(r.headers.get("X-Robots-Tag")||"",/noindex/i);
