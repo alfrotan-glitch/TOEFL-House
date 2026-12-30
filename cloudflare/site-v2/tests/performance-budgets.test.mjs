@@ -133,7 +133,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 140966); // measured 2026-12-29 after owner TOEFL results list
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 141027); // measured 2026-12-29 after owner-ordered premium redesign (+61 B brotli, inside all budgets)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
