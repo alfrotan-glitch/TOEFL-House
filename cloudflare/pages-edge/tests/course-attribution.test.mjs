@@ -8,7 +8,7 @@ assert.equal(resp.status,200);
 const script=await resp.text();
 
 function eventFrom({pathname="/fa/admissions/",search="",selected=null,href="https://wa.me/93794357509",expectedEvents=1}){
- const handlers={},sent=[];
+ const handlers={},sent=[],ga=[];
  const ElementClass=class {
   closest(selector){return selector==="a[href]"?{getAttribute(){return href;}}:null;}
  };
@@ -27,6 +27,7 @@ function eventFrom({pathname="/fa/admissions/",search="",selected=null,href="htt
   },
   navigator:{sendBeacon:()=>false},
   fetch:(url,options)=>{sent.push(JSON.parse(options.body));return Promise.resolve({ok:true});},
+  gtag:(...args)=>ga.push(args),
   URL,URLSearchParams,Blob,Element:ElementClass,
   Date,JSON
  };
@@ -34,12 +35,13 @@ function eventFrom({pathname="/fa/admissions/",search="",selected=null,href="htt
  assert.equal(typeof handlers.click,"function");
  handlers.click({target:new ElementClass()});
  assert.equal(sent.length,expectedEvents);
+ if(sent[0])sent[0].ga=ga;
  return sent[0];
 }
 
 test("Selected admissions program wins over old URL query on WhatsApp intent",()=>{
  const e=eventFrom({selected:"special-speaking",search:"?program=toefl-preparation&utm_source=facebook&utm_campaign=nov_2026"});
- assert.deepEqual(JSON.parse(JSON.stringify(e)),{action:"whatsapp",source:"facebook",campaign:"nov_2026",course:"special-speaking"});
+ const {ga,...rest}=e;assert.deepEqual(JSON.parse(JSON.stringify(rest)),{action:"whatsapp",source:"facebook",campaign:"nov_2026",course:"special-speaking"});assert.deepEqual(JSON.parse(JSON.stringify(ga)),[["event","whatsapp_click",{source:"facebook",campaign:"nov_2026",course:"special-speaking"}]]);
 });
 test("Admissions URL program query is used when form is not yet selected",()=>{
  const e=eventFrom({selected:null,search:"?program=toefl-preparation&utm_source=instagram"});
@@ -52,7 +54,7 @@ test("The actual course page takes precedence over admissions controls",()=>{
 });
 test("No personal form values or visitor identifiers are sent to analytics",()=>{
  const e=eventFrom({selected:"teacher-training"});
- assert.deepEqual(Object.keys(e).sort(),["action","campaign","course","source"]);
+ assert.deepEqual(Object.keys(e).sort(),["action","campaign","course","ga","source"]);
  assert.equal(e.course,"teacher-training");
 });
 
@@ -64,4 +66,16 @@ test("Real course-to-admissions CTA remains counted once",()=>{
  const e=eventFrom({pathname:"/ps/courses/toefl-preparation/",href:"/ps/admissions/?program=toefl-preparation",expectedEvents:1});
  assert.equal(e.action,"admissions");
  assert.equal(e.course,"toefl-preparation");
+});
+
+test("GA4 conversion events fire once per click with no extra page_view",()=>{
+ const wa=eventFrom({href:"https://wa.me/93794357509"});
+ assert.deepEqual(wa.ga.map(a=>a[1]),["whatsapp_click"]);
+ const tel=eventFrom({href:"tel:+93794357509"});
+ assert.equal(tel.action,"phone");
+ assert.deepEqual(tel.ga.map(a=>a[1]),["phone_click"]);
+ const adm=eventFrom({pathname:"/courses/toefl-preparation/",href:"/admissions/",selected:null});
+ assert.equal(adm.action,"admissions");
+ assert.deepEqual(adm.ga.map(a=>a[1]),["admissions_click"]);
+ for(const e of [wa,tel,adm])assert.ok(!e.ga.some(a=>a[1]==="page_view"));
 });
