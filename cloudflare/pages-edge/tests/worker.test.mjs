@@ -165,8 +165,12 @@ test("IndexNow verification is exact-host, read-only and not a search landing pa
   assert.match(r.headers.get("X-Robots-Tag"),/noindex/);
   assert.equal(await r.text(),method==="GET"?key:"");
  }
- for(const host of [preview,"https://www.toeflhouse.com","https://toeflhouse.pages.dev","https://lookalike.example"]){
+ for(const host of [preview,"https://lookalike.example"]){
   const r=await worker.fetch(new Request(host+path),{});assert.equal(r.status,404);
+ }
+ // www/legacy key-file requests permanently redirect to the canonical apex key file (OpenSEO www check).
+ for(const host of ["https://www.toeflhouse.com","https://toeflhouse.pages.dev"]){
+  const r=await worker.fetch(new Request(host+path),{});assert.equal(r.status,301,host);assert.equal(r.headers.get("Location"),canonical+path);
  }
  assert.equal((await worker.fetch(new Request(canonical+path,{method:"POST"}),{})).status,405);
  const robots=await worker.fetch(new Request(canonical+"/robots.txt"),{});

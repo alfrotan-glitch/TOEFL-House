@@ -1,15 +1,15 @@
 {
   "/guides/intensive-english-course/": {
-    "date": "2026-12-18",
-    "evidence": "New Intensive English article (owner-confirmed 18 Dec 2026): Intensive Academic AFN 2,000/month and Intensive General AFN 1,000/month, both four months, two hours of teaching per day, starting 1 Jadi; free placement test."
+    "date": "2026-12-30",
+    "evidence": "Evergreen revision (30 Dec 2026): removed stale 1 Jadi start date; intensive = 4 months, 2 hours/day, 6 days/week, separate teacher each hour except Starter Intensive; Intensive Academic AFN 2,000/month, Intensive General AFN 1,000/month; next intake confirmed with admissions."
   },
   "/fa/guides/intensive-english-course/": {
-    "date": "2026-12-18",
-    "evidence": "New Intensive English article (owner-confirmed 18 Dec 2026): Intensive Academic AFN 2,000/month and Intensive General AFN 1,000/month, both four months, two hours of teaching per day, starting 1 Jadi; free placement test."
+    "date": "2026-12-30",
+    "evidence": "Evergreen revision (30 Dec 2026): removed stale 1 Jadi start date; intensive = 4 months, 2 hours/day, 6 days/week, separate teacher each hour except Starter Intensive; Intensive Academic AFN 2,000/month, Intensive General AFN 1,000/month; next intake confirmed with admissions."
   },
   "/ps/guides/intensive-english-course/": {
-    "date": "2026-12-18",
-    "evidence": "New Intensive English article (owner-confirmed 18 Dec 2026): Intensive Academic AFN 2,000/month and Intensive General AFN 1,000/month, both four months, two hours of teaching per day, starting 1 Jadi; free placement test."
+    "date": "2026-12-30",
+    "evidence": "Evergreen revision (30 Dec 2026): removed stale 1 Jadi start date; intensive = 4 months, 2 hours/day, 6 days/week, separate teacher each hour except Starter Intensive; Intensive Academic AFN 2,000/month, Intensive General AFN 1,000/month; next intake confirmed with admissions."
   },
   "/guides/english-courses-kabul/": {
     "date": "2026-12-07",
@@ -214,5 +214,17 @@
   "/ps/faculty/hussaindad-ahmadi/": {
     "date": "2026-12-23",
     "evidence": "New owner-supplied Hussaindad Ahmadi faculty profile, corrected to verified facts, published 23 Dec 2026."
+  },
+  "/guides/diploma-vs-eap-toefl/": {
+    "date": "2026-12-30",
+    "evidence": "New guide (owner order 30 Dec 2026): honest DEL/diploma vs EAP+TOEFL comparison; no claim that an internal certificate replaces an official TOEFL score; TOEFL House stages/fees as published (GE AFN 500/mo, EAP AFN 1,000/mo, TOEFL AFN 7,000/4 months)."
+  },
+  "/fa/guides/diploma-vs-eap-toefl/": {
+    "date": "2026-12-30",
+    "evidence": "New guide (owner order 30 Dec 2026): honest DEL/diploma vs EAP+TOEFL comparison; no claim that an internal certificate replaces an official TOEFL score; TOEFL House stages/fees as published (GE AFN 500/mo, EAP AFN 1,000/mo, TOEFL AFN 7,000/4 months)."
+  },
+  "/ps/guides/diploma-vs-eap-toefl/": {
+    "date": "2026-12-30",
+    "evidence": "New guide (owner order 30 Dec 2026): honest DEL/diploma vs EAP+TOEFL comparison; no claim that an internal certificate replaces an official TOEFL score; TOEFL House stages/fees as published (GE AFN 500/mo, EAP AFN 1,000/mo, TOEFL AFN 7,000/4 months)."
   }
 }

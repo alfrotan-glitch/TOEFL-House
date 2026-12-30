@@ -292,6 +292,7 @@ const guides = [
   "english-vocabulary-practice",
   "english-pronunciation-practice",
   "academic-reading-writing",
+  "diploma-vs-eap-toefl",
   "english-listening-practice",
   "english-job-interview",
   "everyday-english-conversation",

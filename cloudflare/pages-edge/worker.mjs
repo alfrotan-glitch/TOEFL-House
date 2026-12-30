@@ -47,7 +47,7 @@ const GUIDE_A11Y_STYLE='a[href="#content"][style*="-9999px"]{left:0!important;to
 function noindex(host){return !isProductionHost(host);}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
-const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
+const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","diploma-vs-eap-toefl","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
 const V2_PUBLIC_FACULTY=["mohammad-zia-jubran-arifi","hussaindad-ahmadi"];
 const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/","/faculty/","/students/","/programs/","/about/","/contact/","/fees/","/timetable/","/placement-test/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/"),...V2_PUBLIC_FACULTY.map(id=>"/faculty/"+id+"/")];
 // Only published public URLs migrate; previews never redirect.
@@ -58,7 +58,7 @@ function publicMigrationRedirect(request,url){
   const normalized=path.endsWith("/")?path:path+"/";
   const isPublic=["","/fa","/ps"].some(prefix=>V2_PUBLIC_ROUTES.some(route=>normalized===prefix+route));
   if(url.hostname===CANONICAL&&(!isPublic||path===normalized))return null;
-  const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt");
+  const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt")||/^\/[\da-f]{32}\.txt$/.test(path);
   if(!isPublic&&!isDiscovery)return null;
   // Concatenate only fixed trusted origin with an allowlisted path and its query.
   return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+(isPublic?normalized:path)+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});

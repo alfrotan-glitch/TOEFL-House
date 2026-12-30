@@ -38,7 +38,7 @@ test("Recovery preview live routes, CMS and safe tools isolation", async (t) => 
     // The pinned historical recovery deployment predates shared logo delivery.
     if(new URL(base).hostname==="recovery-final-preview-20261.toeflhouse.pages.dev"){
      if(path==="/"&&!body.includes('href="data:image/'))failures.push("historical homepage favicon missing");
-    }else if(!body.includes('rel="icon" href="/__th/v2/brand.webp?v=753895f6e945"'))failures.push(path+" shared favicon missing");
+    }else if(!body.includes('rel="icon" href="/__th/v2/brand.webp?v=63b5d145bb83"'))failures.push(path+" shared favicon missing");
    }catch(e){failures.push(path+" "+String(e))}
   }
   const [api,css,js,admin,adminApi,campus,poster,tools,sitemap,robots]=await Promise.all([

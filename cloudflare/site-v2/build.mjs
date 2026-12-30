@@ -150,7 +150,7 @@ let specialPrograms=packJson(await readFile(join(here,"special-programs.mjs"),"u
 specialPrograms=packGlobal(specialPrograms,"V2_SPECIAL_UI","specialUi",null,null,true);
 
 // Bundle editorial.css into published V2_CSS so homepages and guides require only one render-blocking stylesheet.
-const minifyCss=src=>src.replace(/\/\*[\s\S]*?\*\//g,"").split("\n").map(line=>line.trim()).join("");
+const minifyCss=src=>src.replace(/\/\*[\s\S]*?\*\//g,"").split("\n").map(line=>line.trim()).join("").replace(/\s*([{}:;,>~])\s*/g,"$1").replace(/;}/g,"}");
 const editionCssMin=minifyCss(editorialCss);
 const css=minifyCss(await readFile(join(here,"site.css"),"utf8"))+editionCssMin;
 // The bundled CSS already ends with the exact editorial asset; avoid embedding it twice.

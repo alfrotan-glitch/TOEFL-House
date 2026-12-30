@@ -112,7 +112,7 @@
           }));
           assert.fail(root + " horizontal overflow @" + width + " " + JSON.stringify(geometry));
         }
-        assert.equal(domCheck.heroBackground,"rgb(255, 255, 255)",root+" editorial hero surface");
+        assert.equal(domCheck.heroBackground,"rgba(0, 0, 0, 0)",root+" premium dark hero surface (owner-approved redesign 2026-12-29)");
         assert.ok(domCheck.heroPrimaryBottom<=844,root+" primary admission action below initial viewport @"+width+" bottom="+domCheck.heroPrimaryBottom);
         if(width>=1280)assert.ok(domCheck.heroImageTop<240,root+" campus image not prominent");
         assert.match(domCheck.heroSource,/\/assets\/aistudio\/campus-(640_c222a08a|960_85648e8f)\.webp$/);
@@ -267,7 +267,7 @@
       await search.fill("zzzz-no-such-resource-12345");
       assert.equal(await page.locator(".growth-card:visible").count(),0,guidesRoute+" no-match state");
       await page.locator("[data-library-clear]").click();
-      assert.equal(await page.locator(".growth-card:visible").count(),21,guidesRoute+" reset");
+      assert.equal(await page.locator(".growth-card:visible").count(),22,guidesRoute+" reset");
       await page.locator("#library-topic").selectOption("book-library-title");
       assert.equal(await page.locator(".growth-card:visible").count(),4,guidesRoute+" textbook filter");
       await page.locator("[data-library-clear]").click();

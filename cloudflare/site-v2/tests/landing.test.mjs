@@ -837,7 +837,7 @@ test("Home publishes six genuine localized courses in valid search structured da
  }
 });
 
-test("Admissions displays the actual verified fee and never invents TOEFL tuition",async()=>{
+test("Admissions displays the actual verified fee and states the published TOEFL tuition",async()=>{
  const checks=[
   ["/",["AFN 500","AFN 1,000","AFN 2,000","Four-month preparation"]],
   ["/fa/",["۵۰۰ افغانی","۱٬۰۰۰ افغانی","۲٬۰۰۰ افغانی","چهارماهه"]],
@@ -851,7 +851,7 @@ test("Admissions displays the actual verified fee and never invents TOEFL tuitio
   for(const term of terms)assert.ok(body.includes(term),root+" missing "+term);
   const toe=body.match(/<option value="toefl-preparation" data-summary="([^"]+)"/);
   assert.ok(toe,root+" missing TOEFL program");
-  assert.ok(!/AFN [0-9]|فیس [۰-۹]|فیس: [۰-۹]/.test(toe[1]),root+" must not invent TOEFL tuition");
+  assert.ok(/AFN 7,000|۷٬۰۰۰/.test(toe[1]),root+" must state the published TOEFL tuition");
   assert.ok(body.includes('value="special-speaking" data-summary="'),root+" speaking facts missing");
  }
 });
@@ -974,8 +974,8 @@ test("Sitemap lists canonical URLs, reciprocal language alternates without inven
  assert.equal([...xml.matchAll(/<lastmod>/g)].length,Object.keys(revisions).length,"No extra or duplicate lastmod tags");
  assert.doesNotMatch(xml,/<changefreq>/);
  const entries=[...xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g)];
- assert.equal(entries.length,123);
- assert.equal(new Set(entries.map(m=>m[1])).size,123);
+ assert.equal(entries.length,126);
+ assert.equal(new Set(entries.map(m=>m[1])).size,126);
  for(const [,loc,links] of entries){
   const path=new URL(loc).pathname.replace(/^\/(?:fa|ps)(?=\/)/,"");
   const expected=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"],["x-default",""]];
@@ -1062,12 +1062,12 @@ test("Public design system uses only approved red, white and neutral colors",asy
 });
 
 test("Shared logo preserves exact artwork, versioned caching and preview indexing rules",async()=>{
- const url="https://toeflhouse.com/__th/v2/brand.webp?v=753895f6e945";
+ const url="https://toeflhouse.com/__th/v2/brand.webp?v=63b5d145bb83";
  for(const root of ["/","/fa/","/ps/"])for(const route of [root,root+"admissions/"]){
   const response=await worker.fetch(new Request("https://toeflhouse.com"+route),env());
   const html=await response.text();
-  assert.ok(html.includes('rel="icon" href="/__th/v2/brand.webp?v=753895f6e945"'),route);
-  assert.ok(html.includes('src="/__th/v2/brand.webp?v=753895f6e945"'),route);
+  assert.ok(html.includes('rel="icon" href="/__th/v2/brand.webp?v=63b5d145bb83"'),route);
+  assert.ok(html.includes('src="/__th/v2/brand.webp?v=63b5d145bb83"'),route);
   assert.ok(!html.includes("data:image/webp;base64,"),route);
  }
  const logo=await worker.fetch(new Request(url),env());
@@ -1076,11 +1076,11 @@ test("Shared logo preserves exact artwork, versioned caching and preview indexin
  assert.match(logo.headers.get("cache-control"),/max-age=31536000/);
  assert.equal(logo.headers.get("x-robots-tag"),null);
  const bytes=Buffer.from(await logo.arrayBuffer());
- assert.equal(bytes.length,13814);
- assert.equal(createHash("sha256").update(bytes).digest("hex"),"753895f6e9453eb62d4ee6feab020570d0c4113ac8263a417e6588fe55560e1e");
+ assert.equal(bytes.length,4656); // 224px-wide re-encode of the same artwork (displayed at 48px); frees worker bytes for reviewed content
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),"63b5d145bb833a34bc1b1c6f57b8bd178ce58e402a82db3c916e4d23ea0ff268");
  const head=await worker.fetch(new Request(url,{method:"HEAD"}),env());
  assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
- const old=await worker.fetch(new Request(url.replace("753895f6e945","stale")),env());
+ const old=await worker.fetch(new Request(url.replace("63b5d145bb83","stale")),env());
  assert.match(old.headers.get("cache-control"),/max-age=3600/);
  const preview=await worker.fetch(new Request(url.replace("https://toeflhouse.com","https://test-preview.toeflhouse.pages.dev")),env());
  assert.match(preview.headers.get("x-robots-tag"),/noindex/);
@@ -1341,7 +1341,7 @@ test("Editorial search snippets are unique, localized and review access is volun
  const r=await worker.fetch(new Request("https://toeflhouse.com/sitemap.xml"),env());
  assert.equal(r.status,200);
  const xml=await r.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,123);
+ assert.equal(urls.length,126);
  const seen=new Set();
  for(const url of urls){
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
@@ -1357,7 +1357,7 @@ test("Diagnostic plain-text sitemap matches XML exactly, including HEAD and prev
  const origin="https://toeflhouse.com";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,123);
+ const r=await worker.fetch(new Request(origin+"/sitemap.txt"),env());assert.equal(r.status,200);assert.match(r.headers.get("Content-Type"),/^text\/plain; charset=utf-8$/i);assert.equal(r.headers.get("X-Robots-Tag"),null);const body=await r.text();assert.equal(body,urls.join("\n")+"\n");assert.equal(new Set(urls).size,126);
  const h=await worker.fetch(new Request(origin+"/sitemap.txt",{method:"HEAD"}),env());assert.equal(h.status,200);assert.equal(await h.text(),"");assert.equal(h.headers.get("Content-Type"),r.headers.get("Content-Type"));
  const preview=await worker.fetch(new Request("https://preview.toeflhouse.pages.dev/sitemap.txt"),env());assert.equal(preview.status,200);assert.match(preview.headers.get("X-Robots-Tag"),/noindex/);assert.equal(await preview.text(),body);
 });
@@ -1484,7 +1484,7 @@ test("Learning library offers complete, distinct goal pathways without JavaScrip
  const origin="https://toeflhouse.com",groups={
   start:["english-for-beginners","english-courses-kabul","intensive-english-course","daily-english-study-plan","learn-english-online"],
   skills:["english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","english-listening-practice","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently"],
-  academic:["academic-reading-writing","toefl-ibt-2026"],
+  academic:["academic-reading-writing","diploma-vs-eap-toefl","toefl-ibt-2026"],
   life:["everyday-english-conversation","english-job-interview"]
  };
  for(const root of ["/","/fa/","/ps/"]){
@@ -1493,9 +1493,9 @@ test("Learning library offers complete, distinct goal pathways without JavaScrip
   const html=await response.text();
   const practical=html.match(/<section aria-labelledby="practical-guides-title">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(practical,root);
-  assert.equal((practical.match(/class="growth-card"/g)||[]).length,17,root);
+  assert.equal((practical.match(/class="growth-card"/g)||[]).length,18,root);
   assert.equal((practical.match(/<h3>/g)||[]).length,4,root);
-  assert.equal((practical.match(/<h4>/g)||[]).length,17,root);
+  assert.equal((practical.match(/<h4>/g)||[]).length,18,root);
   for(const [group,ids] of Object.entries(groups)){
    assert.ok(practical.includes('href="#learning-'+group+'"'),root+group);
    const start=practical.indexOf('id="learning-'+group+'"'),end=practical.indexOf('<div class="learning-path"',start);
@@ -1513,12 +1513,12 @@ test("Learning library offers complete, distinct goal pathways without JavaScrip
 });
 
 
-test("Domain migration: all 123 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
+test("Domain migration: all 126 public pages redirect only from exact aliases and retain query; private routes remain isolated",async()=>{
  const origin="https://toeflhouse.com",legacy="https://toeflhouse.pages.dev",www="https://www.toeflhouse.com";
  const sitemap=await worker.fetch(new Request(origin+"/sitemap.xml"),env());
  assert.equal(sitemap.status,200);
  const xml=await sitemap.text(),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,123);assert.equal(new Set(urls).size,123);
+ assert.equal(urls.length,126);assert.equal(new Set(urls).size,126);
  assert.ok(urls.every(url=>new URL(url).origin===origin));
  for(const url of urls){
   const path=new URL(url).pathname;
@@ -1542,6 +1542,8 @@ test("Domain migration: all 123 public pages redirect only from exact aliases an
  assert.equal(oldRobots.status,200);assert.match(await oldRobots.text(),/Allow: \//);
  const wwwRobots=await worker.fetch(new Request(www+"/robots.txt"),env());
  assert.equal(wwwRobots.status,301);assert.equal(wwwRobots.headers.get("Location"),origin+"/robots.txt");
+ const keyPath="/"+("a".repeat(32))+".txt"; // IndexNow key-file shape; value never asserted here
+ for(const host of [legacy,www]){const r=await worker.fetch(new Request(host+keyPath),env());assert.equal(r.status,301,host);assert.equal(r.headers.get("Location"),origin+keyPath);}
  for(const host of ["https://preview.toeflhouse.pages.dev","https://toeflhouse.com.evil.example"]){
   const r=await worker.fetch(new Request(host+"/"),env());
   assert.equal(r.status,200);assert.match(r.headers.get("X-Robots-Tag")||"",/noindex/i);
@@ -1600,11 +1602,11 @@ test("redundant admissions defaults redirect to each canonical locale, preservin
  }
 });
 
-test("all 123 canonical public pages have parseable linked data and stable institution identity",async()=>{
+test("all 126 canonical public pages have parseable linked data and stable institution identity",async()=>{
  const origin="https://toeflhouse.com";
  const xml=await (await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,123);
+ assert.equal(urls.length,126);
  for(const url of urls){
   const response=await worker.fetch(new Request(url),env());assert.equal(response.status,200,url);
   const html=await response.text();
@@ -1843,7 +1845,7 @@ test("Student and article navigation is localized and resources lead to existing
  }
 });
 
-test("Localized library search is progressive and preserves all 21 resource links",async()=>{
+test("Localized library search is progressive and preserves all 22 resource links",async()=>{
  const origin="https://toeflhouse.com";
  for(const p of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request(origin+p+"guides/"),env())).text();
@@ -1851,7 +1853,7 @@ test("Localized library search is progressive and preserves all 21 resource link
   assert.match(html,/<label for="library-query">/);
   assert.match(html,/<label for="library-topic">/);
   assert.match(html,/role="status" aria-live="polite" data-library-status/);
-  assert.equal((html.match(/class="growth-card" href=/g)||[]).length,21,p);
+  assert.equal((html.match(/class="growth-card" href=/g)||[]).length,22,p);
   for(const group of ["learning-start","learning-skills","learning-academic","learning-life","book-library-title"])assert.ok(html.includes('value="'+group+'"'),group);
   const article=await (await worker.fetch(new Request(origin+p+"guides/speaking-practice/"),env())).text();
   assert.doesNotMatch(article,/data-library-search/);
@@ -1981,7 +1983,7 @@ test("Document titles carry the localized brand suffix on every Dari and Pashto 
  const origin="https://toeflhouse.com";
  const sitemap=await(await worker.fetch(new Request(origin+"/sitemap.xml"),env())).text();
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>/\/(fa|ps)\//.test(new URL(u).pathname));
- assert.equal(urls.length,82,"expected 82 Dari/Pashto sitemap URLs");
+ assert.equal(urls.length,84,"expected 84 Dari/Pashto sitemap URLs");
  for(const url of urls){
   const r=await worker.fetch(new Request(url),env());assert.equal(r.status,200,url);
   const html=await r.text(),title=html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -1994,12 +1996,12 @@ test("Document titles carry the localized brand suffix on every Dari and Pashto 
   assert.doesNotMatch(title,/· Kabul/,"English locale suffix leaked into localized title: "+url+" => "+title);
  }
   const exact={
-   "/programs/":"<title>English programs | TOEFL House</title>",
+   "/programs/":"<title>English courses in Kabul | TOEFL House</title>",
    "/about/":"<title>About TOEFL House</title>",
   "/fa/about/":"<title>دربارۀ تافل هاوس</title>",
   "/ps/about/":"<title>د تافل هاوس په اړه</title>",
-  "/fa/programs/":"<title>برنامه‌های آموزشی | تافل هاوس</title>",
-  "/ps/programs/":"<title>ښوونیز پروګرامونه | تافل هاوس</title>",
+  "/fa/programs/":"<title>کورس‌های زبان انگلیسی در کابل | تافل هاوس</title>",
+  "/ps/programs/":"<title>په کابل کې د انګلیسي کورسونه | تافل هاوس</title>",
   "/fa/faculty/":"<title>استادان و تیم آموزشی تافل هاوس</title>",
   "/ps/faculty/":"<title>د تافل هاوس استادان او ښوونیز ټیم</title>",
   "/fa/students/":"<title>دستاوردها و منابع شاگردان | تافل هاوس</title>",
