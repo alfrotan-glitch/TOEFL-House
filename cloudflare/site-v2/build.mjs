@@ -150,7 +150,7 @@ let specialPrograms=packJson(await readFile(join(here,"special-programs.mjs"),"u
 specialPrograms=packGlobal(specialPrograms,"V2_SPECIAL_UI","specialUi",null,null,true);
 
 // Bundle editorial.css into published V2_CSS so homepages and guides require only one render-blocking stylesheet.
-const minifyCss=src=>src.replace(/\/\*[\s\S]*?\*\//g,"").split("\n").map(line=>line.trim()).join("").replace(/\s*([{}:;,>~])\s*/g,"$1").replace(/;}/g,"}");
+const minifyCss=src=>src.replace(/\/\*[\s\S]*?\*\//g,"").split("\n").map(line=>line.trim()).join("").replace(/\s*([{}:;,>~])\s*/g,"$1").replace(/;}/g,"}").replace(/(?<![\d.])0px\b/g,"0").replace(/#ffffff\b/gi,"#fff");
 const editionCssMin=minifyCss(editorialCss);
 const css=minifyCss(await readFile(join(here,"site.css"),"utf8"))+editionCssMin;
 // The bundled CSS already ends with the exact editorial asset; avoid embedding it twice.
@@ -186,13 +186,13 @@ const render=[
 "    };",
 '    if(noindex(url.hostname)&&!["GET","HEAD","OPTIONS"].includes(request.method))return new Response("Preview is read-only",{status:403,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});',
 '    if(url.pathname==="/llms.txt"||url.pathname==="/llms-full.txt"){',
-'      if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
+'      if(!isRead(request))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 '      const llmsHeaders={"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Cross-Origin-Opener-Policy":"same-origin","X-Content-Type-Options":"nosniff"};',
 '      if(noindex(url.hostname))llmsHeaders["X-Robots-Tag"]="noindex, nofollow, noarchive";',
 '      await v2LoadData();const llmsBody=v2LlmsManifest(url.pathname==="/llms-full.txt");',
 '      return new Response(request.method==="HEAD"?null:llmsBody,{status:200,headers:llmsHeaders});',
 '    }',
-'    if(url.pathname==="/api/content"&&["GET","HEAD"].includes(request.method)){',
+'    if(url.pathname==="/api/content"&&isRead(request)){',
 '      return v2PublicContent(request,env);',
 '    }',
 '    const homeLocale=url.pathname==="/"?"en":url.pathname==="/fa/"?"fa":url.pathname==="/ps/"?"ps":null;',
@@ -233,7 +233,7 @@ const render=[
 '    if(url.pathname==="/__th/v2/site.css") return staticResponse(request,(await v2LoadAssets()).css,"text/css; charset=utf-8",V2_REV);',
 '    if(url.pathname==="/__th/v2/site.js") return staticResponse(request,(await v2LoadAssets()).siteJs,"application/javascript; charset=utf-8",V2_REV);',
 '    if(url.pathname===JS_PATH) return staticResponse(request,CLIENT_JS,"application/javascript; charset=utf-8",V2_ENG_REV);',
-'    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!["GET","HEAD"].includes(request.method))',
+'    if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname)&&!isRead(request))',
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");

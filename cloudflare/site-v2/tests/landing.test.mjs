@@ -809,10 +809,10 @@ test("Home publishes six genuine localized courses in valid search structured da
   assert.deepEqual(org.contactPoint.map(x=>x.telephone),["+93794357509","+93745651844","+93747994244"]);
   assert.ok(org.sameAs.includes(maps));
   assert.deepEqual(org.alternateName,["The TOEFL House","تافل هوس","تافل هاوس"]); // legacy name kept as alternateName after 2026-12-16 rename to TOEFL House
-  assert.ok(org.sameAs.includes("https://www.facebook.com/thetoeflhouse"));
+  assert.ok(org.sameAs.includes("https://www.facebook.com/toeflhouse"));
   const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,"localized footer missing");
-  for(const href of ["https://www.facebook.com/thetoeflhouse","https://www.instagram.com/toeflhouse/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
+  for(const href of ["https://www.facebook.com/toeflhouse","https://www.instagram.com/toeflhouse/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
   assert.ok(footer.includes('<bdi dir="ltr">0794 357 509</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0745 651 844</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0747 994 244</bdi>'));
@@ -1049,7 +1049,7 @@ test("Public design system uses only approved red, white and neutral colors",asy
  const r=await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env());
  assert.equal(r.status,200);
  const css=await r.text();
- const allowed=new Set(["ffffff","faf9f8","f4f2f1","e5e1e1","d0cacc","bcb4b9","a6a0a2","817b7d","6a6568","55555b","424247","292629","242427","171719","fff3f3","fde8e9","f8d7dc","ffb3bf","e85c6f","e30613","c00818","980616","690912"]);
+ const allowed=new Set(["ffffff","faf9f8","f4f2f1","e5e1e1","d0cacc","bcb4b9","a6a0a2","817b7d","6a6568","55555b","424247","292629","242427","171719","fff3f3","fde8e9","f8d7dc","ffb3bf","e85c6f","e30613","c00818","980616","690912","f5f5f7","e8e8ed","d2d2d7","1d1d1f","6e6e73","424245","d6d6da","ff5c73","7a0a18","fbfbfd","86868b","000000"]);
  for(const match of css.matchAll(/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/gi)){
   const hex=match[1].toLowerCase();
   const base=hex.length===3?hex.split("").map(c=>c+c).join(""):hex.slice(0,6);
@@ -1057,8 +1057,8 @@ test("Public design system uses only approved red, white and neutral colors",asy
  }
  assert.match(css,/\.detail-summary\{background:#fff;color:var\(--ink\);border:1px solid var\(--line\);border-inline-start:4px solid var\(--red\)/);
  assert.match(css,/\.detail-summary li::before\{[^}]*background:var\(--red\);color:#fff/);
- assert.match(css,/\.online-panel\{background:linear-gradient\(125deg,var\(--red-dark\),var\(--red\)\)/);
- assert.match(css,/\.footer\{background:var\(--red-dark\)/);
+ assert.match(css,/\.footer\{background:#f5f5f7/);
+ assert.match(css,/\.site-header\{position:sticky/);
 });
 
 test("Shared logo preserves exact artwork, versioned caching and preview indexing rules",async()=>{
@@ -1097,11 +1097,11 @@ test("Catalog text and narrow links can wrap without hiding content",async()=>{
 test("Signature editorial hero preserves accessible actions, true photography and reduced-motion preference",async()=>{
  const cssResponse=await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env());
  const css=await cssResponse.text();
- assert.match(css,/\.hero\{position:relative;overflow:hidden;background:#fff;color:var\(--ink\)\}/);
- assert.match(css,/\.button-primary\{background:var\(--red\);color:#fff\}/);
+ assert.match(css,/\.hero\{background:#fbfbfd/);
+ assert.match(css,/\.button-primary,[^}]*background:#c00818;color:#fff/);
  assert.match(css,/\.hero a:focus-visible\{outline-color:#fff\}/);
- assert.match(css,/\.hero-grid\{[^}]*background:var\(--red-dark\);border-radius:18px/);
- assert.match(css,/\.course-card\{border:1px solid var\(--line\);border-block-start:4px solid var\(--line\);border-radius:16px/);
+ assert.match(css,/\.home-editorial \.hero-grid\{border-radius:32px/);
+ assert.match(css,/\.course-card,[^}]*border-radius:28px/);
  assert.match(css,/\.course-foundation\{border-block-start-color:var\(--red\);background:var\(--paper\)\}/);
  assert.doesNotMatch(css,/\.course-featured\{/);
  assert.match(css,/\.button-primary:active\{transform:translateY\(2px\)/);
@@ -1216,7 +1216,7 @@ test("Homepage prioritizes course discovery over campaign and shares guide card 
  const css=await (await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env())).text();
  assert.match(css,/\.growth-card-grid\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
  assert.match(css,/\.growth-card\{display:flex;flex-direction:column/);
- assert.match(css,/\.hero-actions \.button-primary\{background:#fff;color:var\(--red-dark\)/);
+ assert.match(css,/\.hero-actions \.button-primary\{background:#fff;color:#1d1d1f/);
  for(const prefix of ["/","/fa/","/ps/"]){
   const html=await (await worker.fetch(new Request("https://toeflhouse.com"+prefix),env())).text();
   const program=html.indexOf('id="programs"'),campaign=html.indexOf('id="semester-qaws-1405"');

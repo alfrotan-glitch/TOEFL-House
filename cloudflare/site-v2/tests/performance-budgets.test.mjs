@@ -125,7 +125,9 @@ describe("Performance budgets and regression gates", () => {
       { path: "/assets/faculty/mohammad-zia-jubran-arifi-288_47015b23.webp", bytes: 12840 },
       { path: "/assets/faculty/mohammad-zia-jubran-arifi-og_5f6c2bdc.jpg", bytes: 74161 },
       { path: "/assets/faculty/hussaindad-ahmadi-288_ccb324a7.webp", bytes: 6740 },
-      { path: "/assets/faculty/hussaindad-ahmadi-og_0278aff8.jpg", bytes: 55071 }
+      { path: "/assets/faculty/hussaindad-ahmadi-og_0278aff8.jpg", bytes: 55071 },
+      { path: "/links.html", bytes: 11999 },
+      { path: "/_redirects", bytes: 559 }
     ];
     const clean = await evaluatePerformanceBudgets({
       routesOverride: ["/", "/fa/", "/ps/"],
@@ -133,7 +135,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 131885); // measured 2026-12-30 after owner-approved GA4 gtag + conversion events in engagement JS (inside all budgets)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 131790); // measured 2026-12-30 after canonical Facebook footer URL + short-links routing (inside all budgets)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
