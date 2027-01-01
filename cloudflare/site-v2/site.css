@@ -331,7 +331,7 @@ html[dir=rtl]
 .semester-video-cover[hidden]{display:none}
 .semester-video-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .semester-cover-shade{position:absolute;inset:0;background:linear-gradient(0deg,#1d1d1f7d,transparent 60%);pointer-events:none}
-.play-glyph{font-size:24px;line-height:1}.semester-play-circle{display:grid;place-items:center;position:relative;z-index:1;width:78px;height:78px;border-radius:50%;border:2px solid #ffffffdb;background:#c00818eb;color:#fff;box-shadow:0 0 0 12px #ffffff29,0 16px 45px #1d1d1f80;transition:transform .24s var(--ease),background .2s}
+.semester-play-circle{display:grid;place-items:center;font-size:24px;position:relative;z-index:1;width:78px;height:78px;border-radius:50%;border:2px solid #ffffffdb;background:#c00818eb;color:#fff;box-shadow:0 0 0 12px #ffffff29,0 16px 45px #1d1d1f80;transition:transform .24s var(--ease),background .2s}
 .semester-video-cover:hover .semester-play-circle{transform:scale(1.08);background:#c00818}
 .semester-video-cover:focus-visible{outline:4px solid #f8d7dc;outline-offset:-9px}
 .semester-play-caption{position:absolute;z-index:1;inset-block-end:38px;inset-inline:15px;text-align:center;color:#fff;font-size:14px;line-height:1.75;font-weight:800;text-shadow:0 2px 9px #1d1d1fba}
