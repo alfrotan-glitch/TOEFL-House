@@ -460,13 +460,14 @@ body{background:#fbfbfd;color:#1d1d1f;-webkit-font-smoothing:antialiased}
 .ifacts li:last-child{border:0;padding-bottom:0}
 .ifacts strong{font-size:22px;line-height:1.35}
 .ifacts span{font-size:13px;color:#f8d7dc;line-height:1.7}
-.cmeta span{flex-basis:100%;font-weight:400}
+.cmeta{display:flex;flex-wrap:wrap;gap:2px 8px}
+.cmeta span{flex-basis:100%}
 .cmeta strong{color:#980616;white-space:nowrap}
 /* Design system 2027-01-01 */
 
 .section{padding:clamp(56px,8vw,96px) 0}
 html[dir=rtl] .eyebrow{letter-spacing:0;font-size:13px}
-.site-header{background:#ffffffe6;border-bottom:1px solid var(--line);box-shadow:none}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
 .button{min-height:50px;padding:10px 26px;font-size:15px;font-weight:600;border-radius:999px}
 .button-primary{background:var(--red);color:#fff;box-shadow:0 8px 20px #c0081833}
 .button-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
