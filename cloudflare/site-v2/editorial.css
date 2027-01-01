@@ -499,7 +499,7 @@ body{background:#fbfbfd;color:#1d1d1f;-webkit-font-smoothing:antialiased;}
 .topline{background:#f5f5f7;color:#6e6e73;border-bottom:1px solid #e8e8ed;font-size:12px;font-weight:500}
 .site-header{position:sticky;top:0;z-index:80;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(20px);border:0;border-bottom:1px solid #00000014;box-shadow:none}
 .header-inner{height:64px;gap:26px}.site-header .brand img{width:112px;height:52px}.main-nav{gap:26px}.main-nav a{font-size:13px;font-weight:500;color:#1d1d1f;opacity:.88}.main-nav a:hover{opacity:1;color:#c00818}
-.language-links{display:flex;gap:3px;background:#e8e8ed;padding:3px;border-radius:999px}.language-links a{font-size:12px;font-weight:600;color:#6e6e73}.language-links a.is-active{background:#fff;color:#1d1d1f;box-shadow:0 1px 4px #0000001f}
+.language-links{display:flex;gap:3px;background:#e8e8ed;padding:3px;border-radius:999px}.language-links a{font-size:12px;font-weight:600;color:#424245}.language-links a.is-active{background:#fff;color:#1d1d1f;box-shadow:0 1px 4px #0000001f}
 .button,.desktop-apply,.mobile-quick-apply{border-radius:999px;font-weight:600;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
 .button-primary,.desktop-apply,.mobile-quick-apply{background:#c00818;color:#fff;border:0;box-shadow:none}.button-primary:hover,.desktop-apply:hover{background:#980616;transform:scale(1.02)}
 .button-quiet{background:#e8e8ed;color:#1d1d1f;border:0}
