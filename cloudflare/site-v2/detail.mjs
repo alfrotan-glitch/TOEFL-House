@@ -9,8 +9,8 @@ const V2_DETAIL_LABELS={
 // Editorial metadata for stable, publicly described routes. Keep localized page content and CMS untouched.
 const V2_SEARCH_TITLES={
  "admissions/": [
-  "English Course Admissions in Kabul | TOEFL House",
-  "ثبت‌نام کورس انگلیسی و تعیین سطح رایگان | تافل هاوس کابل",
+  "Admissions in Kabul | TOEFL House",
+  "ثبت‌نام کورس انگلیسی | تافل هاوس",
   "نوم‌لیکنه او د سویې وړیا ارزونه | تافل هاوس"
  ],
  "courses/academic-english/": [
@@ -29,7 +29,7 @@ const V2_SEARCH_TITLES={
   "Special Speaking په کابل کې | تافل هاوس"
  ],
  "courses/toefl-preparation/": [
-  "TOEFL iBT Preparation Course in Kabul | AFN 7,000 | TOEFL House",
+  "TOEFL iBT Preparation in Kabul | AFN 7,000 | TOEFL House",
   "کورس آمادگی TOEFL iBT در کابل | فیس ۷٬۰۰۰ افغانی | تافل هاوس",
   "په کابل کې د TOEFL iBT چمتووالي کورس | ۷٬۰۰۰ افغانۍ | تافل هاوس"
  ],
@@ -54,27 +54,27 @@ const V2_SEARCH_TITLES={
   "Longman Academic Writing: اکاډمیکه لیکنه | تافل هاوس"
  ],
  "guides/english-courses-kabul/": [
-  "Best English Course in Kabul | Choose the Right Course | TOEFL House",
+  "Best English Course in Kabul | TOEFL House",
   "بهترین کورس انگلیسی در کابل | راهنمای انتخاب کورس مناسب | تافل هاوس",
-  "په کابل کې غوره انګلیسي کورس | د مناسب کورس ټاکلو لارښود | تافل هاوس"
+  "په کابل کې غوره انګلیسي کورس | تافل هاوس"
  ],
  "guides/intensive-english-course/": [
-  "Intensive English Course in Kabul — 4 Months, 2 Hours a Day | TOEFL House",
-  "کورس فشردهٔ انگلیسی در کابل؛ چهار ماه، روزانه دو ساعت | تافل هاوس",
-  "په کابل کې فشرده انګلیسي کورس؛ څلور میاشتې، هره ورځ دوه ساعته | تافل هاوس"
+  "Intensive English Course in Kabul | TOEFL House",
+  "کورس فشردهٔ انگلیسی در کابل | تافل هاوس",
+  "په کابل کې فشرده انګلیسي کورس | تافل هاوس"
  ],
  "guides/what-is-eap/": [
-  "What Is Academic English (EAP)? Complete Guide | TOEFL House",
+  "What Is Academic English (EAP)? | TOEFL House",
   "انگلیسی اکادمیک چیست؟ راهنمای جامع EAP | تافل هاوس",
   "اکاډمیکه انګلیسي څه ده؟ د EAP بشپړ لارښود | تافل هاوس"
  ],
  "guides/diploma-vs-eap-toefl/": [
-  "Diploma (DEL) or EAP + TOEFL? Choosing an English Path | TOEFL House",
+  "Diploma (DEL) or EAP + TOEFL? | TOEFL House",
   "کورس دیپلوم (DEL) یا مسیر اکادمیک EAP و تافل؟ | تافل هاوس",
   "ډیپلوم (DEL) که اکاډمیکه لار EAP او TOEFL؟ | تافل هاوس"
  ],
  "guides/english-for-beginners/": [
-  "Learn English from Zero in Kabul: Beginner Guide | TOEFL House",
+  "Learn English from Zero in Kabul | TOEFL House",
   "آموزش زبان انگلیسی از صفر در کابل | رهنمای مبتدیان تافل هاوس",
   "په کابل کې له صفره د انګلیسي زده‌کړه | تافل هاوس"
  ],
@@ -84,19 +84,19 @@ const V2_SEARCH_TITLES={
   "د انګلیسي آنلاین زده‌کړه | تافل هاوس"
  ],
  "guides/why-learners-cannot-speak-english/": [
-  "Why Learners Know Grammar but Cannot Speak | TOEFL House",
+  "Know Grammar but Cannot Speak? | TOEFL House",
   "چرا زبان‌آموز گرامر می‌داند اما مکالمه نمی‌تواند؟ | تافل هاوس",
   "ولې زده‌کوونکی ګرامر پېژني خو خبرې نه شي کولی؟ | تافل هاوس"
  ],
  "guides/grammar-before-speaking/": [
-  "Do You Need to Master Grammar Before Speaking English? | TOEFL House",
-  "آیا برای صحبت‌کردن به انگلیسی باید اول گرامر را کامل یاد بگیریم؟ | تافل هاوس",
-  "ایا د انګلیسي خبرو لپاره باید لومړی ګرامر بشپړ زده کړو؟ | تافل هاوس"
+  "Grammar Before Speaking English? | TOEFL House",
+  "برای صحبت‌کردن اول گرامر کامل لازم است؟ | تافل هاوس",
+  "د خبرو لپاره لومړی ګرامر بشپړ زده کړو؟ | تافل هاوس"
  ],
  "guides/how-long-to-speak-english-fluently/": [
-  "How Long Does It Take to Speak English Fluently? An Honest Answer | TOEFL House",
-  "چقدر طول می‌کشد تا انگلیسی را روان صحبت کنیم؟ پاسخ صادقانه | تافل هاوس",
-  "څومره وخت نیسي چې انګلیسي روانې خبرې وکړو؟ رښتینی ځواب | تافل هاوس"
+  "How Long to Speak English Fluently? Honest Answer | TOEFL House",
+  "چقدر طول می‌کشد انگلیسی روان صحبت کنیم؟ | تافل هاوس",
+  "څومره وخت نیسي چې انګلیسي روانې خبرې وکړو؟ | تافل هاوس"
  ],
  "guides/speaking-practice/": [
   "Build English Speaking Habits | TOEFL House",
