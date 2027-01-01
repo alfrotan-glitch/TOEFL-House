@@ -38,10 +38,6 @@ const V2_GENERAL_ENGLISH={
   ],
   "foundation": "1 month",
   "semester": "2 months / semester",
-  "pacing": "Stage duration",
-  "tuition": "Tuition",
-  "monthlyRate": "500 AFN per month",
-  "semesterRate": "1,000 AFN per semester",
   "twoTitle": "Two instructors, one shared purpose",
   "twoText": "The core syllabus and the additional Speaking chapter complement each other in a program taught by two instructors. Confirm the teachers and class timetable with admissions.",
   "oxfordLabel": "LEARNING MATERIALS",
@@ -120,8 +116,6 @@ const V2_GENERAL_ENGLISH={
     "2026 TOEFL iBT Preparation"
    ]
   ],
-  "sourcesTitle": "Textbook information and references",
-  "sourcesNote": "Book details are based on Oxford University Press bibliographic and catalogue information. Teaching with a published Oxford textbook does not mean the institute is endorsed or accredited by Oxford University Press.",
   "cta": "Request a free placement assessment",
   "ctaSub": "Request your free placement assessment, then confirm your class, timetable and materials with admissions.",
   "heroTitle": "General English",
@@ -147,7 +141,6 @@ const V2_GENERAL_ENGLISH={
    "Prepare for your next challenge"
   ],
   "roadmapLink": "Explore the five stages",
-  "roadmapNote": "Start where you are. Progress at your own pace.",
   "ctaTitle": "Find your starting level.",
   "skillTitle": "Four skills. One connected learning experience.",
   "skillIntro": "From understanding a conversation to writing a clear message, each skill supports the others. Vocabulary, grammar and pronunciation provide the foundation for all four.",
@@ -203,10 +196,6 @@ const V2_GENERAL_ENGLISH={
   ],
   "foundation": "۱ ماه",
   "semester": "۲ ماه / یک سمستر",
-  "pacing": "مدت دوره",
-  "tuition": "فیس دوره",
-  "monthlyRate": "۵۰۰ افغانی برای یک ماه",
-  "semesterRate": "۱٬۰۰۰ افغانی برای هر سمستر",
   "twoTitle": "دو استاد، یک هدف مشترک",
   "twoText": "در این برنامه که دو استاد آن را تدریس می‌کنند، درس‌های اصلی و چپتر تکمیلی Speaking مکمل یکدیگرند. نام استادان و تقسیم اوقات صنف را از پذیرش بپرسید.",
   "oxfordLabel": "منابع آموزشی",
@@ -285,8 +274,6 @@ const V2_GENERAL_ENGLISH={
     "آمادگی TOEFL iBT ۲۰۲۶"
    ]
   ],
-  "sourcesTitle": "مراجع معلومات کتاب‌ها",
-  "sourcesNote": "معلومات کتاب‌های Got it! بر اساس منابع کتاب‌شناسی و فهرست نشرات Oxford University Press تهیه شده است. استفاده از کتاب‌های Oxford به معنی تأیید رسمی یا اعتباردهی این ناشر به تافل هاوس نیست.",
   "cta": "درخواست تعیین سطح رایگان",
   "ctaSub": "درخواست تعیین سطح رایگان بدهید و سپس صنف، تقسیم اوقات و کتاب‌های درسی را با پذیرش تأیید کنید.",
   "heroTitle": "انگلیسی عمومی",
@@ -312,7 +299,6 @@ const V2_GENERAL_ENGLISH={
    "آمادگی برای گام بعدی"
   ],
   "roadmapLink": "مسیر پنج‌سطحی را ببینید",
-  "roadmapNote": "از سطح خود آغاز کنید؛ گام‌به‌گام پیش بروید.",
   "ctaTitle": "سطح مناسب خود را پیدا کنید.",
   "skillTitle": "چهار مهارت؛ یک تجربهٔ آموزشی پیوسته",
   "skillIntro": "از درک مکالمه تا نوشتن یک پیام روشن، هر مهارت دیگری را تقویت می‌کند. لغات، گرامر و تلفظ، پایهٔ مشترک این چهار مهارت‌اند.",
@@ -368,10 +354,6 @@ const V2_GENERAL_ENGLISH={
   ],
   "foundation": "۱ میاشت",
   "semester": "۲ میاشتې / یو سمستر",
-  "pacing": "موده",
-  "tuition": "فیس",
-  "monthlyRate": "۵۰۰ افغانۍ د یوې میاشتې",
-  "semesterRate": "۱٬۰۰۰ افغانۍ د هر سمستر",
   "twoTitle": "دوه ښوونکي، یوه ګډه موخه",
   "twoText": "په دې پروګرام کې دوه ښوونکي تدریس کوي. اصلي درسونه او د Speaking اضافي څپرکی یو بل بشپړوي. د ښوونکو او مهالوېش په اړه له ادارې معلومات واخلئ.",
   "oxfordLabel": "درسي سرچینې",
@@ -450,8 +432,6 @@ const V2_GENERAL_ENGLISH={
     "د ۲۰۲۶ TOEFL iBT چمتووالی"
    ]
   ],
-  "sourcesTitle": "د کتابونو باوري سرچینې",
-  "sourcesNote": "د Got it! د کتابونو معلومات د Oxford University Press د کتاب‌پېژندنې او خپرونو پر بنسټ دي. د Oxford له کتابونو ګټه اخیستل د دې معنا نه لري چې دغه خپرندوی تافل هاوس ته رسمي تایید ورکړی دی.",
   "cta": "د سویې د وړیا ارزونې غوښتنه",
   "ctaSub": "د سویې وړیا ارزونه وغواړئ او بیا ټولګی، مهالوېش او درسي مواد له ادارې سره تایید کړئ.",
   "heroTitle": "عمومي انګلیسي",
@@ -477,7 +457,6 @@ const V2_GENERAL_ENGLISH={
    "راتلونکي ګام ته چمتووالی"
   ],
   "roadmapLink": "د پنځو کچو بهیر وګورئ",
-  "roadmapNote": "له خپلې کچې پیل وکړئ؛ ګام په ګام پرمختګ وکړئ.",
   "ctaTitle": "د پیل مناسبه کچه ومومئ.",
   "skillTitle": "څلور مهارتونه؛ یوه تړلې زده‌کړه",
   "skillIntro": "د خبرو له درک څخه تر روښانه پیغام لیکلو پورې، هر مهارت بل پیاوړی کوي. لغتونه، ګرامر او تلفظ د څلورو مهارتونو ګډ بنسټ دی.",

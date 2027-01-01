@@ -1397,8 +1397,8 @@ test("Admissions copy is independent of the homepage and every course CTA retain
    const r=await worker.fetch(new Request("https://toeflhouse.com"+root+"courses/"+id+"/"),env());assert.equal(r.status,200,root+id);const page=await r.text();
    const href=root+"admissions/?program="+id+(id==="online-individual-zoom"?"&amp;format=online":"");
    for(const cls of ["desktop-apply","mobile-quick-apply","mobile-apply","footer-cta"]){const link=[...page.matchAll(/<a class="([^"]+)" href="([^"]+)"/g)].find(m=>m[1].split(" ").includes(cls));assert.equal(link?.[2],href,root+id+" "+cls);}
-   const main=page.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1];assert.ok(main);const links=[...main.matchAll(/href="([^"]*admissions\/\?program=[^"]*)"/g)].map(m=>m[1]);assert.ok(links.length>=2);assert.ok(links.every(x=>x===href),root+id+" context lost");
-   if(["professional-writing","teacher-training","online-individual-zoom"].includes(id))assert.equal(links.length,2,root+id+" redundant CTA");
+   const main=page.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1];assert.ok(main);const links=[...main.matchAll(/href="([^"]*admissions\/\?program=[^"]*)"/g)].map(m=>m[1]);assert.ok(links.length>=1);assert.ok([...page.matchAll(/href="([^"]*admissions\/\?program=[^"]*)"/g)].length>=2,root+id+" sticky CTA");assert.ok(links.every(x=>x===href),root+id+" context lost");
+   if(["professional-writing","teacher-training","online-individual-zoom"].includes(id))assert.equal(links.length,1,root+id+" redundant CTA");
   }
  }
 });

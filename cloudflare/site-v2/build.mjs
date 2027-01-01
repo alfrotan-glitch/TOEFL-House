@@ -38,12 +38,7 @@ const b85Encode=buf=>{let b=0,n=0,out="";for(const byte of buf){b|=byte<<n;n+=8;
 const gzipB64=obj=>b85Encode(gzipSync(Buffer.from(typeof obj==="string"?obj:JSON.stringify(obj)),{level:9,memLevel:9}));
 function makeUnpackHelper(){
  const assign=eagerGlobals.map(([name,key])=>name+"=d."+key).join(",");
- return `function v2B64Bytes(b64){
-const s=atob(b64),b=new Uint8Array(s.length);
-for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
-return b;
-}
-const V2_B85=${JSON.stringify(B85_ALPHABET)};
+ return `const V2_B85=${JSON.stringify(B85_ALPHABET)};
 function v2B85Bytes(str){
 const out=[];let b=-1,v=0,n=0;
 for(const ch of str){const c=V2_B85.indexOf(ch);if(c<0)continue;if(b<0)b=c;else{const x=b+c*91;v|=x<<n;n+=(x&8191)>88?13:14;while(n>7){out.push(v&255);v>>=8;n-=8;}b=-1;}}
