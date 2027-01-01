@@ -6,54 +6,54 @@
 const V2_STUDY_DATA = {
  "compare": {
   "en": {
-   "summary": "Compare all programs side by side",
-   "hint": "Levels · duration · verified AFN tuition · format",
-   "caption": "Verified program structure at TOEFL House. Initial placement assessment is free; confirm current intake schedules and book arrangements with admissions.",
+   "summary": "Compare programs",
+   "hint": "Duration · tuition · format",
+   "caption": "Verified TOEFL House programs. Placement is free; confirm intake and books with admissions. *Starter Intensive: one instructor both hours.",
    "cols": ["Program", "Levels & Structure", "Duration", "Tuition", "Format"],
    "rows": [
-    ["general-english", "General English", "Start from zero: 5 stages (Pre-Starter, Starter, Prep One–Three) · Oxford Got it! selected lessons · 2 instructors", "Pre-Starter: 1 mo · Other levels: 2 mo", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul); 1:1 online by arrangement"],
-    ["academic-english", "Academic English (EAP)", "4 levels (EAP 1–EAP 4) · ACTIVE Skills for Reading, Contemporary Topics, Longman Academic Writing · 3 instructors", "2 months / level", "AFN 1,000 / month (AFN 2,000 / level)", "In person (Kabul); 1:1 online by arrangement"],
+    ["general-english", "General English", "From zero: 5 stages · Oxford Got it! · 2 instructors", "Pre-Starter: 1 mo · Other levels: 2 mo", "AFN 500 / month (AFN 1,000 / 2-mo stage)", "In person (Kabul); 1:1 online by arrangement"],
+    ["academic-english", "Academic English (EAP)", "4 levels · ACTIVE, Contemporary Topics, Longman Writing · 3 instructors", "2 months / level", "AFN 1,000 / month (AFN 2,000 / level)", "In person (Kabul); 1:1 online by arrangement"],
     ["toefl-preparation", "TOEFL iBT Preparation", "4 skills · updated post-Jan-2026 tasks & 1–6 scale", "4 months", "AFN 7,000 full course", "In person (Kabul); 1:1 online by arrangement"],
     ["special-speaking", "Special Speaking", "Master Speaking (8 units) + 16-lesson Grammar book", "2 months (1 semester)", "AFN 2,000 full semester", "In person (Kabul); 1:1 online by arrangement"],
-    ["professional-writing", "Professional Writing", "Sentences, emails, essays, CV & Statement of Purpose", "2 months", "Confirm with admissions", "In person (Kabul); 1:1 online by arrangement"],
+    ["professional-writing", "Professional Writing", "Emails, essays, CV & SOP", "2 months", "Confirm with admissions", "In person (Kabul); 1:1 online by arrangement"],
     ["teacher-training", "Teacher Training (TTC)", "Methodology, lesson planning & micro-teaching", "2 months", "Confirm with admissions", "In person (Kabul)"],
-    ["online-individual-zoom", "Private Online Classes", "1-to-1 custom study plan for learners worldwide", "Flexible by arrangement", "Confirm with admissions", "Live 1:1 Google Meet"]
+    ["online-individual-zoom", "Private Online Classes", "1-to-1 custom plan, worldwide", "Flexible by arrangement", "Confirm with admissions", "Live 1:1 Google Meet"]
    ],
-   "note": "Need help choosing? Explore our informal starting-point advisor in the learning library or message admissions on WhatsApp.",
+   "note": "Need help choosing? Try the advisor or message admissions.",
    "advisorLink": "Try the starting-point advisor"
   },
   "fa": {
-   "summary": "مقایسهٔ یک‌جای تمام برنامه‌های آموزشی",
-   "hint": "سطح‌ها · مدت دوره · فیس تأییدشده · شیوهٔ برگزاری",
-   "caption": "ساختار تأییدشدهٔ برنامه‌های تافل هاوس. تعیین سطح اولیه رایگان است؛ تقسیم اوقات و جزئیات کتاب‌ها را پیش از ثبت‌نام با پذیرش تأیید کنید.",
+   "summary": "مقایسهٔ برنامه‌ها",
+   "hint": "مدت · فیس · شیوهٔ برگزاری",
+   "caption": "برنامه‌های تأییدشدهٔ تافل هاوس. تعیین سطح رایگان است؛ شروع و کتاب‌ها را با پذیرش تأیید کنید. *Starter Intensive: هر دو ساعت یک استاد.",
    "cols": ["برنامهٔ آموزشی", "سطح‌ها و ساختار", "مدت دوره", "فیس آموزشی", "شیوهٔ برگزاری"],
    "rows": [
-    ["general-english", "انگلیسی عمومی", "شروع از صفر: ۵ سطح (Pre-Starter، Starter، Prep One تا Prep Three) · درس‌های منتخب Oxford Got it! · ۲ استاد", "Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه", "۵۰۰ افغانی در ماه (۱٬۰۰۰ افغانی هر سمستر دوماهه)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
-    ["academic-english", "انگلیسی اکادمیک (EAP)", "۴ سطح (EAP 1 تا EAP 4) · ACTIVE Skills for Reading، Contemporary Topics، Longman Academic Writing · ۳ استاد", "۲ ماه در هر سطح", "۱٬۰۰۰ افغانی در ماه (۲٬۰۰۰ افغانی هر سطح)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["general-english", "انگلیسی عمومی", "از صفر: ۵ سطح · Oxford Got it! · ۲ استاد", "Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه", "۵۰۰ افغانی در ماه (۱٬۰۰۰ افغانی هر سمستر دوماهه)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["academic-english", "انگلیسی اکادمیک (EAP)", "۴ سطح · ACTIVE، Contemporary Topics، Longman Writing · ۳ استاد", "۲ ماه در هر سطح", "۱٬۰۰۰ افغانی در ماه (۲٬۰۰۰ افغانی هر سطح)", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
     ["toefl-preparation", "آمادگی TOEFL iBT", "۴ مهارت · ساختار جدید ۲۰۲۶ و مقیاس ۱ تا ۶", "۴ ماه", "۷٬۰۰۰ افغانی تمام دوره", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
     ["special-speaking", "مکالمهٔ ویژه", "کتاب Master Speaking (۸ واحد) + کتاب ۱۶ درس گرامر", "۲ ماه (یک سمستر کامل)", "۲٬۰۰۰ افغانی تمام سمستر", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
-    ["professional-writing", "نگارش حرفه‌ای و اکادمیک", "جمله‌سازی، ایمیل رسمی، مقاله، CV و انگیزه‌نامه", "۲ ماه", "از پذیرش بپرسید", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
+    ["professional-writing", "نگارش حرفه‌ای و اکادمیک", "ایمیل، مقاله، CV و انگیزه‌نامه", "۲ ماه", "از پذیرش بپرسید", "حضوری در کابل؛ ۱‌به‌۱ آنلاین با هماهنگی"],
     ["teacher-training", "تربیت معلم (TTC)", "روش تدریس، طرح درس، مدیریت صنف و تدریس عملی", "۲ ماه", "از پذیرش بپرسید", "حضوری در کابل"],
-    ["online-individual-zoom", "صنف‌های آنلاین انفرادی", "برنامهٔ اختصاصی یک‌به‌یک برای زبان‌آموزان در سراسر جهان", "منعطف با هماهنگی", "از پذیرش بپرسید", "آنلاین زنده ۱‌به‌۱ در Google Meet"]
+    ["online-individual-zoom", "صنف‌های آنلاین انفرادی", "برنامهٔ یک‌به‌یک، سراسر جهان", "منعطف با هماهنگی", "از پذیرش بپرسید", "آنلاین زنده ۱‌به‌۱ در Google Meet"]
    ],
-   "note": "در انتخاب مسیر مردد هستید؟ از رهنمای انتخاب مسیر در بخش رهنمودهای آموزشی استفاده کنید یا در واتساپ از پذیرش بپرسید.",
+   "note": "در انتخاب مردد هستید؟ از رهنما استفاده کنید یا از پذیرش بپرسید.",
    "advisorLink": "رهنمای انتخاب مسیر آغاز"
   },
   "ps": {
-   "summary": "د ټولو ښوونیزو پروګرامونو پرتله",
-   "hint": "کچې · موده · تایید شوی فیس · د زده‌کړې بڼه",
-   "caption": "په تافل هاوس کې د پروګرامونو تایید شوی جوړښت. لومړنۍ سویه ارزونه وړیا ده؛ د ټولګیو مهالوېش او کتابونه له نوم‌لیکنې مخکې له ادارې سره تایید کړئ.",
+   "summary": "د پروګرامونو پرتله",
+   "hint": "موده · فیس · بڼه",
+   "caption": "د تافل هاوس تایید شوي پروګرامونه. سویه ارزونه وړیا ده؛ پیل او کتابونه له ادارې سره تایید کړئ. *Starter Intensive: دواړه ساعته یو ښوونکی.",
    "cols": ["ښوونیز پروګرام", "کچې او جوړښت", "موده", "درسي فیس", "بڼه"],
    "rows": [
-    ["general-english", "عمومي انګلیسي", "له صفره پیل: ۵ کچې (Pre-Starter، Starter، Prep One تر Prep Three) · د Oxford Got it! غوره درسونه · ۲ ښوونکي", "Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې", "میاشتنی ۵۰۰ افغانۍ (دوه میاشتنی ۱٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
-    ["academic-english", "اکاډمیکه انګلیسي (EAP)", "۴ کچې (EAP 1 تر EAP 4) · ACTIVE Skills for Reading، Contemporary Topics، Longman Academic Writing · ۳ ښوونکي", "په هره کچه ۲ میاشتې", "میاشتنی ۱٬۰۰۰ افغانۍ (هره کچه ۲٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["general-english", "عمومي انګلیسي", "له صفره: ۵ کچې · Oxford Got it! · ۲ ښوونکي", "Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې", "میاشتنی ۵۰۰ افغانۍ (دوه میاشتنی ۱٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["academic-english", "اکاډمیکه انګلیسي (EAP)", "۴ کچې · ACTIVE، Contemporary Topics، Longman Writing · ۳ ښوونکي", "په هره کچه ۲ میاشتې", "میاشتنی ۱٬۰۰۰ افغانۍ (هره کچه ۲٬۰۰۰ افغانۍ)", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
     ["toefl-preparation", "د TOEFL iBT چمتووالی", "۴ مهارتونه · د ۲۰۲۶ نوې بڼه او د ۱ تر ۶ نومرو سیستم", "۴ میاشتې", "ټول کورس ۷٬۰۰۰ افغانۍ", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
     ["special-speaking", "ځانګړې خبرې", "Master Speaking (۸ واحدونه) + د ۱۶ درسونو ګرامر کتاب", "۲ میاشتې (بشپړ سمستر)", "۲٬۰۰۰ افغانۍ بشپړ سمستر", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
-    ["professional-writing", "مسلکي او اکاډمیکه لیکنه", "جملې، رسمي ایمیلونه، مقالې، CV او SOP لیکنه", "۲ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
+    ["professional-writing", "مسلکي او اکاډمیکه لیکنه", "ایمیلونه، مقالې، CV او SOP", "۲ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري؛ ۱‌په۱ آنلاین د همغږۍ له مخې"],
     ["teacher-training", "د ښوونکو روزنه (TTC)", "د تدریس تګلارې، درسي پلان، د ټولګي مدیریت او عملي درس", "۲ میاشتې", "له ادارې وپوښتئ", "په کابل کې حضوري"],
-    ["online-individual-zoom", "انفرادي آنلاین ټولګي", "له ټولې نړۍ زده‌کوونکو ته یو په یو ځانګړی پلان", "د همغږۍ له مخې انعطاف‌منونکی", "له ادارې وپوښتئ", "ژوندۍ ۱‌په۱ آنلاین په Google Meet کې"]
+    ["online-individual-zoom", "انفرادي آنلاین ټولګي", "یو په یو ځانګړی پلان، ټوله نړۍ", "د همغږۍ له مخې انعطاف‌منونکی", "له ادارې وپوښتئ", "ژوندۍ ۱‌په۱ آنلاین په Google Meet کې"]
    ],
-   "note": "د مناسب پروګرام په ټاکلو کې مرسته غواړئ؟ د زده‌کړې په لارښودونو کې د پیل لارښود وکاروئ یا په واټس‌اپ کې له ادارې وپوښتئ.",
+   "note": "د ټاکلو لپاره مرسته غواړئ؟ لارښود وکاروئ یا له ادارې وپوښتئ.",
    "advisorLink": "د پیل لارې لارښود وګورئ"
   }
  },
@@ -504,8 +504,11 @@ async function v2ProgramComparison(locale) {
  if (!data) return "";
  const p = v2Prefix(locale);
  const head = data.cols.map(c => '<th scope="col">' + v2T(c) + '</th>').join("");
- const rows = data.rows.map(([id, name, levels, duration, fee, format]) =>
-  '<tr><th scope="row"><a href="' + p + 'courses/' + id + '/">' + v2T(name) + '</a></th><td>' + v2T(levels) + '</td><td>' + v2T(duration) + '</td><td><strong>' + v2T(fee) + '</strong></td><td>' + v2T(format) + '</td></tr>'
+ const intensive={en:[["Intensive General","AFN 1,000/mo"],["Intensive Academic","AFN 2,000/mo"],"2 hrs/day · 6 days/week","4 months","In person"],fa:[["عمومی فشرده","۱٬۰۰۰ افغانی/ماه"],["اکادمیک فشرده","۲٬۰۰۰ افغانی/ماه"],"روزانه ۲ ساعت · هفته‌ای ۶ روز","۴ ماه","حضوری"],ps:[["فشرده عمومي","۱٬۰۰۰ افغانۍ/میاشت"],["فشرده اکاډمیکه","۲٬۰۰۰ افغانۍ/میاشت"],"هره ورځ ۲ ساعته · اونۍ ۶ ورځې","۴ میاشتې","حضوري"]}[locale];
+ const all=[...data.rows];
+ all.splice(1,0,...intensive.slice(0,2).map(([n,f],i)=>["guides/intensive-english-course/",n,intensive[2]+(i?"":"*"),intensive[3],f,intensive[4]]));
+ const rows = all.map(([id, name, levels, duration, fee, format]) =>
+  '<tr><th scope="row"><a href="' + p + (id.startsWith("guides/") ? id : 'courses/' + id + '/') + '">' + v2T(name) + '</a></th><td>' + v2T(levels) + '</td><td>' + v2T(duration) + '</td><td><strong>' + v2T(fee) + '</strong></td><td>' + v2T(format) + '</td></tr>'
  ).join("");
  return '<details class="program-compare-details"><summary>' + v2T(data.summary) + '<span>' + v2T(data.hint) + '</span></summary><div class="program-compare-wrap" tabindex="0" role="region" aria-label="' + v2T(data.summary) + '"><table class="program-compare-table"><caption>' + v2T(data.caption) + '</caption><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table><p class="program-compare-note">' + v2T(data.note) + ' <a class="text-link" href="' + p + 'guides/#pathway-advisor">' + v2T(data.advisorLink) + ' <span aria-hidden="true">↗</span></a></p></div></details>';
 }
