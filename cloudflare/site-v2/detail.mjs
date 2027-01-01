@@ -225,7 +225,7 @@ const V2_COURSE_DESC={
 function v2CourseStats(locale,id){
  const i=V2_COURSE_IDS.indexOf(id),fa=locale==="fa",ps=locale==="ps";
  const num=n=>fa||ps?n.toLocaleString("en-US").replace(/,/g,"٬").replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):n.toLocaleString("en-US");
- const dur=i===0?(fa?"۱ تا ۲ ماه برای هر سطح":ps?"د هرې کچې لپاره ۱ تر ۲ میاشتو":"1–2 months per stage"):i<0?(fa?"با هماهنگی قبلی":ps?"د همغږۍ له مخې":"By arrangement"):num([9,8,4,2,2,2][i])+(fa?" ماه":ps?" میاشتې":" months");
+ const dur=i===0?(fa?"۱ تا ۲ ماه برای هر سطح":ps?"د هرې کچې لپاره ۱ تر ۲ میاشتو":"1–2 months per stage"):i<0?(fa?"با هماهنگی قبلی":ps?"د همغږۍ له مخې":"Flexible"):num([9,8,4,2,2,2][i])+(fa?" ماه":ps?" میاشتې":" months");
  const fee=[500,1000,7000,2000,0,0][i]||0;
  const feeTxt=fee?(fa?num(fee)+" افغانی":ps?num(fee)+" افغانۍ":"AFN "+num(fee))+(i<2?(fa?" / ماه":ps?" / میاشت":" / month"):i===2?(fa?" مجموعی":ps?" ټول":" total"):(fa?" / سمستر":ps?" / سمستر":" / semester")):(fa?"از پذیرش بپرسید":ps?"له ادارې وپوښتئ":"Ask admissions");
  const mode=i<0?"Online · Google Meet":i<2?num(2+i)+(fa?" استاد · حضوری":ps?" ښوونکي · حضوري":" teachers · in person"):(fa?"حضوری":ps?"حضوري":"In person");
