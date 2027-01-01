@@ -63,6 +63,11 @@ const V2_SEARCH_TITLES={
   "کورس فشردهٔ انگلیسی در کابل؛ چهار ماه، روزانه دو ساعت | تافل هاوس",
   "په کابل کې فشرده انګلیسي کورس؛ څلور میاشتې، هره ورځ دوه ساعته | تافل هاوس"
  ],
+ "guides/what-is-eap/": [
+  "What Is Academic English (EAP)? Complete Guide | TOEFL House",
+  "انگلیسی اکادمیک چیست؟ راهنمای جامع EAP | تافل هاوس",
+  "اکاډمیکه انګلیسي څه ده؟ د EAP بشپړ لارښود | تافل هاوس"
+ ],
  "guides/diploma-vs-eap-toefl/": [
   "Diploma (DEL) or EAP + TOEFL? Choosing an English Path | TOEFL House",
   "کورس دیپلوم (DEL) یا مسیر اکادمیک EAP و تافل؟ | تافل هاوس",

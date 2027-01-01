@@ -3,6 +3,8 @@ const CANONICAL="toeflhouse.com";
 const INDEXNOW_KEY="031eae0168934a01bd08407a30b4a739";
 const INDEXNOW_PATH="/"+INDEXNOW_KEY+".txt";
 const LEGACY_PUBLIC_HOST="toeflhouse.pages.dev";
+const isRead=r=>["GET","HEAD"].includes(r.method);
+const TP="text/plain; charset=utf-8";
 function isProductionHost(host){return host===CANONICAL||host===LEGACY_PUBLIC_HOST;}
 const JS_PATH="/__th/engagement-v1.js";
 const CSS_PATH="/__th/engagement-v1.css";
@@ -14,7 +16,7 @@ const DARI_FONT_SHA256="4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8
 const DARI_FONT_ETAG='"4e3fa217d38fdafc"';
 let cachedDariFont=null,cachedFontFetcher=null;
 async function serveDariFont(request){
- if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
+ if(!isRead(request))return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
  const fontHeaders={"Content-Type":"font/woff2","Cache-Control":"public,max-age=31536000,immutable","ETag":DARI_FONT_ETAG,"Cross-Origin-Resource-Policy":"same-origin","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"};
  if(cachedDariFont&&cachedFontFetcher===globalThis.fetch){
   if(request.headers.get("if-none-match")===DARI_FONT_ETAG)return new Response(null,{status:304,headers:fontHeaders});
@@ -42,12 +44,12 @@ const GUIDE_A11Y_STYLE='a[href="#content"][style*="-9999px"]{left:0!important;to
 function noindex(host){return !isProductionHost(host);}
 const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
-const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","diploma-vs-eap-toefl","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
+const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","what-is-eap","diploma-vs-eap-toefl","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
 const V2_PUBLIC_FACULTY=["mohammad-zia-jubran-arifi","hussaindad-ahmadi"];
 const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/","/faculty/","/students/","/programs/","/about/","/contact/","/fees/","/timetable/","/placement-test/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/"),...V2_PUBLIC_FACULTY.map(id=>"/faculty/"+id+"/")];
 // Only published public URLs migrate; previews never redirect.
 function publicMigrationRedirect(request,url){
-  if(!["GET","HEAD"].includes(request.method))return null;
+  if(!isRead(request))return null;
   if(![CANONICAL,LEGACY_PUBLIC_HOST,"www.toeflhouse.com"].includes(url.hostname))return null;
   const path=url.pathname;
   const normalized=path.endsWith("/")?path:path+"/";
@@ -63,7 +65,7 @@ const CAMPUS_PUBLIC_PATHS=new Set(["toefl-campus-640","toefl-campus-1536","inten
 async function campusPublicAsset(request,env){
  const url=new URL(request.url);
  if(!CAMPUS_PUBLIC_PATHS.has(url.pathname))return null;
- if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{"Allow":"GET, HEAD","Cache-Control":"no-store"}});
+ if(!isRead(request))return new Response(null,{status:405,headers:{"Allow":"GET, HEAD","Cache-Control":"no-store"}});
  const clean=new Request(new URL(url.pathname,url.origin),{method:request.method});
  for(const store of [env?.CAMPUS_ASSETS,env?.ASSETS]){
   if(!store)continue;
@@ -88,7 +90,7 @@ function v2PublicSitemap(request,format="xml"){
   const locales=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"]];
   // Alternate diagnostic format supported by Google. Both formats use exactly the same routes.
   if(format==="text"){
-    const headers={"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
+    const headers={"Content-Type":TP,"Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
     if(noindex(new URL(request.url).hostname))headers["X-Robots-Tag"]="noindex, nofollow, noarchive";
     const body=routes.flatMap(route=>locales.map(([,prefix])=>CANONICAL_ORIGIN+prefix+route)).join("\n")+"\n";
     return new Response(request.method==="HEAD"?null:body,{status:200,headers});
@@ -105,12 +107,12 @@ function v2PublicSitemap(request,format="xml"){
 function v2PublicRobots(request){
   const preview=noindex(new URL(request.url).hostname);
   const rules=preview?"User-agent: *\nDisallow: /\n":"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /cms/\nDisallow: /login\nDisallow: /logout\nDisallow: /dashboard/\nDisallow: /api/\nDisallow: /tools/\nDisallow: /fa/tools/\nDisallow: /ps/tools/\nSitemap: "+CANONICAL_ORIGIN+"/sitemap.xml\n";
-  const headers={"Content-Type":"text/plain; charset=utf-8","Cache-Control":preview?"private, no-store":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
+  const headers={"Content-Type":TP,"Cache-Control":preview?"private, no-store":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
   if(preview)headers["X-Robots-Tag"]="noindex, nofollow, noarchive";
   return new Response(request.method==="HEAD"?null:rules,{status:200,headers});
 }
 async function v2ServeLegacyTools(request,env){
-  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
+  if(!isRead(request))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
   if(!env?.ASSETS)return new Response("Student tools are temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"}});
   const url=new URL(request.url);
   const assetPath=url.pathname.startsWith("/fa/")?"/fa/index.html":url.pathname.startsWith("/ps/")?"/ps/index.html":"/index.html";
@@ -134,7 +136,7 @@ async function v2ServeLegacyTools(request,env){
 const CANONICAL_ORIGIN="https://"+CANONICAL;
 
 function staticResponse(request,content,type,revision){
-  if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
+  if(!isRead(request))return new Response("Method not allowed",{status:405,headers:{Allow:"GET, HEAD"}});
   return new Response(request.method==="HEAD"?null:content,{status:200,headers:{
     "Content-Type":type,
     "Cache-Control":revision&&new URL(request.url).searchParams.get("v")===revision?"public, max-age=31536000, immutable":"public, max-age=3600",
@@ -154,7 +156,7 @@ function thHarden(request,response){
  const publicCampus=CAMPUS_PUBLIC_PATHS.has(url.pathname)&&response.status===200&&/^image\/webp\b/i.test(h.get("Content-Type")||"");
  if(!h.has("X-Content-Type-Options"))h.set("X-Content-Type-Options","nosniff");
  if(!h.has("Referrer-Policy"))h.set("Referrer-Policy","strict-origin-when-cross-origin");
- if(sensitive||!["GET","HEAD"].includes(request.method)||(!publicCampus&&(request.headers.has("Authorization")||request.headers.has("Cookie")))||h.has("Set-Cookie")||response.status>=400||(url.search&&!versioned&&!publicCampus)){
+ if(sensitive||!isRead(request)||(!publicCampus&&(request.headers.has("Authorization")||request.headers.has("Cookie")))||h.has("Set-Cookie")||response.status>=400||(url.search&&!versioned&&!publicCampus)){
   const cc=h.get("Cache-Control")||"";
   if(!/\bno-store\b/i.test(cc)||/\b(?:public|s-maxage)\b/i.test(cc))h.set("Cache-Control","private, no-store");
   for(const n of ["CDN-Cache-Control","Cloudflare-CDN-Cache-Control","Surrogate-Control","Expires"])h.delete(n);
@@ -170,20 +172,23 @@ const thEdgeHandler = {
     if(noindex(url.hostname)&&!["GET","HEAD","OPTIONS"].includes(request.method)){
       return new Response("Preview is read-only",{status:403,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
     }
+    const sp=url.pathname.replace(/\/$/,""),st={"/wa":"https://wa.me/93794357509","/fb":"https://www.facebook.com/toeflhouse","/ig":"https://www.instagram.com/toeflhouse/","/map":"https://www.google.com/maps/search/?api=1&query=TOEFL+House%2C+Maghaza+Station%2C+Dasht-e-Barchi%2C+Kabul"}[sp];
+    if(st&&isRead(request))return Response.redirect(st,302);
+    if(sp==="/links"&&isRead(request)&&env?.ASSETS){const r=await env.ASSETS.fetch(new Request(url.origin+"/links.html"));if(r.ok)return r;}
     if(url.pathname===INDEXNOW_PATH){
-      if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{Allow:"GET, HEAD","X-Robots-Tag":"noindex"}});
+      if(!isRead(request))return new Response(null,{status:405,headers:{Allow:"GET, HEAD","X-Robots-Tag":"noindex"}});
       if(url.hostname!==CANONICAL)return new Response(null,{status:404,headers:{"X-Robots-Tag":"noindex","Cache-Control":"no-store"}});
-      return new Response(request.method==="HEAD"?null:INDEXNOW_KEY,{status:200,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"}});
+      return new Response(request.method==="HEAD"?null:INDEXNOW_KEY,{status:200,headers:{"Content-Type":TP,"Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"}});
     }
-    if(url.pathname==="/robots.txt"&&["GET","HEAD"].includes(request.method))return v2PublicRobots(request);
-    if(url.pathname==="/sitemap.xml"&&["GET","HEAD"].includes(request.method))return v2PublicSitemap(request);
-    if(url.pathname==="/sitemap.txt"&&["GET","HEAD"].includes(request.method))return v2PublicSitemap(request,"text");
+    if(url.pathname==="/robots.txt"&&isRead(request))return v2PublicRobots(request);
+    if(url.pathname==="/sitemap.xml"&&isRead(request))return v2PublicSitemap(request);
+    if(url.pathname==="/sitemap.txt"&&isRead(request))return v2PublicSitemap(request,"text");
     if(["/tools","/tools/","/fa/tools","/fa/tools/","/ps/tools","/ps/tools/"].includes(url.pathname))return v2ServeLegacyTools(request,env);
     const legacyCmsPath=/^\/(?:admin|api\/admin|api\/owner\/setup|owner\/setup|owner\/setup\.js)(?:\/|$)/i.test(url.pathname);
     const legacyMediaPath=url.pathname.startsWith("/media/");
     if(CAMPUS_PUBLIC_PATHS.has(url.pathname))return campusPublicAsset(request,env);
     const legacyAssetPath=url.pathname.startsWith("/assets/");
-    if(legacyAssetPath&&["GET","HEAD"].includes(request.method)&&env?.ASSETS){
+    if(legacyAssetPath&&isRead(request)&&env?.ASSETS){
       try{
         const asset=await env.ASSETS.fetch(request);
         if(asset.ok){
@@ -197,7 +202,7 @@ const thEdgeHandler = {
       }catch(error){console.error("Pages static asset lookup failed",String(error));}
     }
     if(legacyCmsPath||legacyMediaPath||legacyAssetPath){
-      if(!env.LEGACY_CMS)return new Response("The CMS service is temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","Retry-After":"300","X-Robots-Tag":"noindex, nofollow, noarchive","X-Content-Type-Options":"nosniff","Content-Type":"text/plain; charset=utf-8"}});
+      if(!env.LEGACY_CMS)return new Response("The CMS service is temporarily unavailable.",{status:503,headers:{"Cache-Control":"no-store","Retry-After":"300","X-Robots-Tag":"noindex, nofollow, noarchive","X-Content-Type-Options":"nosniff","Content-Type":TP}});
       const legacyResponse=await env.LEGACY_CMS.fetch(request);
       const headers=new Headers(legacyResponse.headers);
       if(legacyCmsPath){headers.set("Cache-Control","private, no-store");headers.set("X-Robots-Tag","noindex, nofollow, noarchive");}
@@ -212,7 +217,7 @@ const thEdgeHandler = {
     if(url.pathname===TOOLS_BRAND_PATH)return staticResponse(request,TOOLS_BRAND_JS,"application/javascript; charset=utf-8");
     if(url.pathname==="/__th/health")return staticResponse(request,JSON.stringify({service:"toefl-house-edge-upgrade",version:1,pinned:"2026-11-09"}),"application/json; charset=utf-8");
     // Serve unchanged hashed static files locally; never proxy binary/font assets unnecessarily.
-    if(["GET","HEAD"].includes(request.method)&&env&&env.ASSETS&&(
+    if(isRead(request)&&env&&env.ASSETS&&(
       url.pathname.startsWith("/assets/")||url.pathname==="/default-content.json"||
       /^\/(?:fa\/|ps\/)?(?:index|404)\.html$/.test(url.pathname)
     )){
@@ -222,8 +227,8 @@ const thEdgeHandler = {
     // Never proxy to the retired Pages origin. Unknown paths now fail locally and predictably.
     // In the composed worker, browser requests get the branded 404 page; API and
     // non-GET requests, and the raw edge worker, keep the plain local 404.
-    if(["GET","HEAD"].includes(request.method)&&typeof v2NotFound==="function")return v2NotFound(request);
-    return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex","Content-Type":"text/plain; charset=utf-8"}});
+    if(isRead(request)&&typeof v2NotFound==="function")return v2NotFound(request);
+    return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex","Content-Type":TP}});
   }
 };
 

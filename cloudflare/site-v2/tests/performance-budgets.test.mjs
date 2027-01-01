@@ -135,7 +135,7 @@ describe("Performance budgets and regression gates", () => {
     });
     assert.equal(clean.ok, true, JSON.stringify(clean.failures));
     assert.deepEqual(clean.unmeasuredUpstreamAssets, []);
-    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 131790); // measured 2026-12-30 after canonical Facebook footer URL + short-links routing (inside all budgets)
+    assert.equal(clean.profileSummaries["homepage-en"].maxObserved.initialTransferWithUpstreamBrotli11, 129820); // measured 2026-12-31 after EAP pillar + payload packing (inside all budgets)
 
     const dirty = await evaluatePerformanceBudgets({
       routesOverride: ["/"],
