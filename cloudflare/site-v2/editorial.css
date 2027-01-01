@@ -504,7 +504,7 @@ body{background:#fbfbfd;color:#1d1d1f;-webkit-font-smoothing:antialiased;}
 .button-primary,.desktop-apply,.mobile-quick-apply{background:#c00818;color:#fff;border:0;box-shadow:none}.button-primary:hover,.desktop-apply:hover{background:#980616;transform:scale(1.02)}
 .button-quiet{background:#e8e8ed;color:#1d1d1f;border:0}
 .section{padding:88px 0}.eyebrow{color:#c00818;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}.eyebrow::before,.eyebrow-rule{display:none}
-.section-head h2,.final-inner h2{font-size:clamp(34px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em;color:#1d1d1f}
+.section-head h2,.final-inner h2{font-size:clamp(34px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em;color:#1d1d1f}.final-cta .final-inner h2{color:#fff}
 .hero{background:#fbfbfd;padding:22px 0 8px}.home-editorial .hero-grid{border-radius:32px;background:radial-gradient(900px 520px at 85% -10%,#7a0a18 0,#1d1d1f 52%,#000 100%);box-shadow:0 30px 80px -40px #0000008c;overflow:hidden}
 .hero-copy{padding:clamp(34px,5vw,64px);background:transparent;color:#fff}.eyebrow-hero{background:transparent!important;border:0!important;color:#f5f5f7!important;padding:0;font-size:12px;letter-spacing:.08em}
 .semester-hero-pill{background:#ffffff1f!important;border:1px solid #ffffff38!important;color:#fff!important;border-radius:999px;backdrop-filter:blur(12px)}
