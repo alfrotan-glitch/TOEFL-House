@@ -1,4 +1,3 @@
-// TOEFL House edge worker: anonymous aggregate CTA tracking only; no second CMS, no staff-auth changes.
 const CANONICAL="toeflhouse.com";
 const INDEXNOW_KEY="031eae0168934a01bd08407a30b4a739";
 const INDEXNOW_PATH="/"+INDEXNOW_KEY+".txt";
@@ -8,8 +7,6 @@ const TP="text/plain; charset=utf-8";
 function isProductionHost(host){return host===CANONICAL||host===LEGACY_PUBLIC_HOST;}
 const JS_PATH="/__th/engagement-v1.js";
 const CSS_PATH="/__th/engagement-v1.css";
-// Self-origin font endpoint. The file itself is pinned, checksum-verified and
-// cached at Cloudflare's edge; original CMS assets and D1 are untouched.
 const DARI_FONT_PATH="/__th/v2/font/vazirmatn-33.003.woff2";
 const DARI_FONT_SOURCE="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2";
 const DARI_FONT_SHA256="4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92";
@@ -38,7 +35,7 @@ async function serveDariFont(request){
 const TOOLS_BRAND_PATH="/__th/tools-brand-v1.js";
 const TOOLS_BRAND_JS="(function(){\n\"use strict\";\nvar p=location.pathname;\nif(![\"/tools\",\"/tools/\",\"/fa/tools\",\"/fa/tools/\",\"/ps/tools\",\"/ps/tools/\"].includes(p))return;\nvar former=\"خانه موفقیت\",current=\"تافل هاوس\";\nfunction cleanText(node){\n if(!node||node.nodeType!==3||!node.nodeValue||!node.nodeValue.includes(former))return;\n var parent=node.parentElement;\n if(parent&&parent.closest(\"script,style,noscript,textarea,option,[contenteditable]\"))return;\n node.nodeValue=node.nodeValue.split(former).join(current);\n}\nfunction scan(node){\n if(!node)return;\n if(node.nodeType===3){cleanText(node);return;}\n if(node.nodeType!==1)return;\n if(node.matches(\"script,style,noscript,textarea,option,[contenteditable]\"))return;\n var walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),item;\n while((item=walk.nextNode()))cleanText(item);\n}\nfunction fixTitle(){\n if(document.title.includes(former))document.title=document.title.split(former).join(current);\n}\nfunction start(){\n fixTitle();scan(document.body);\n var watcher=new MutationObserver(function(changes){\n  for(var change of changes){\n   if(change.type===\"characterData\")cleanText(change.target);\n   if(change.type===\"childList\")for(var node of change.addedNodes)scan(node);\n  }\n  fixTitle();\n });\n watcher.observe(document.body,{subtree:true,childList:true,characterData:true});\n}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",start,{once:true});\nelse start();\n})();";
 const CLIENT_JS="(function(){\n\"use strict\";\nif(location.hostname!==\"toeflhouse.com\"&&location.hostname!==\"toeflhouse.pages.dev\") return;\nvar endpoint=\"https://toefl-house-conversions.alfrotan2.workers.dev/e\";\nfunction clean(v,d,max){return /^[a-z0-9][a-z0-9_-]*$/.test(v||\"\")&&v.length<=max?v:d;}\nvar params=new URLSearchParams(location.search);\nvar refer=\"\";\ntry{refer=new URL(document.referrer).hostname;}catch(_){}\nvar aiHosts={\"chatgpt.com\":\"chatgpt\",\"www.chatgpt.com\":\"chatgpt\",\"chat.openai.com\":\"chatgpt\",\"gemini.google.com\":\"gemini\",\"perplexity.ai\":\"perplexity\",\"www.perplexity.ai\":\"perplexity\",\"copilot.microsoft.com\":\"copilot\",\"claude.ai\":\"claude\",\"www.claude.ai\":\"claude\"};\nvar aiSource=Object.prototype.hasOwnProperty.call(aiHosts,refer)?aiHosts[refer]:\"\";\nvar fallback=aiSource||(/(^|\\.)facebook\\.com$/.test(refer)?\"facebook\":/(^|\\.)instagram\\.com$/.test(refer)?\"instagram\":/(^|\\.)google\\./.test(refer)?\"google\":\"website\");\nvar sourceParam=params.get(\"utm_source\")||params.get(\"s\");\nvar sourceAlias=Object.prototype.hasOwnProperty.call(aiHosts,(sourceParam||\"\").toLowerCase())?aiHosts[sourceParam.toLowerCase()]:sourceParam;\nvar source=clean(sourceAlias,fallback,32);\nvar campaign=clean(params.get(\"utm_campaign\")||params.get(\"c\"),\"organic_site\",48);\ntry{\n  if(params.has(\"utm_source\")||params.has(\"utm_campaign\")||params.has(\"s\")||params.has(\"c\")){\n    sessionStorage.setItem(\"th_campaign\",JSON.stringify({source:source,campaign:campaign}));\n  }else{\n    var old=JSON.parse(sessionStorage.getItem(\"th_campaign\")||\"null\");\n    if(old){source=clean(old.source,fallback,32);campaign=clean(old.campaign,\"organic_site\",48);}\n  }\n}catch(_){}\nfunction course(){\n  var match=location.pathname.match(/\\/courses\\/([a-z0-9-]+)\\/?$/);\n  var selected=document.querySelector(\"#v2-program\");\n  var fromForm=selected&&selected.value;\n  var fromQuery=new URLSearchParams(location.search).get(\"program\");\n  return clean((match&&match[1])||fromForm||fromQuery,\"all\",48);\n}\nvar recent={};\nfunction record(action,identity){\n  var now=Date.now(),key=action+\":\"+identity;\n  if(now-(recent[key]||0)<1100)return;\n  recent[key]=now;\n  var c=course();try{gtag(\"event\",action+\"_click\",{source,campaign,course:c});}catch(_){}\n  var body=JSON.stringify({action,source,campaign,course:c});\n  try{\n    if(navigator.sendBeacon){\n      if(navigator.sendBeacon(endpoint,new Blob([body],{type:\"text/plain\"})))return;\n    }\n  }catch(_){}\n  try{fetch(endpoint,{method:\"POST\",mode:\"cors\",keepalive:true,headers:{\"Content-Type\":\"text/plain\"},body:body}).catch(function(){});}catch(_){}\n}\ndocument.addEventListener(\"click\",function(event){\n  var el=event.target instanceof Element?event.target.closest(\"a[href]\"):null;\n  if(!el)return;\n  var href=el.getAttribute(\"href\")||\"\";\n  if(!href)return;\n  if(/^tel:/i.test(href)){record(\"phone\",href);return;}\n  try{\n    var url=new URL(href,location.href);\n    if((/^(?:www\\.)?wa\\.me$/.test(url.hostname)||url.hostname===\"api.whatsapp.com\")&&url.protocol===\"https:\"){\n      record(\"whatsapp\",url.pathname);return;\n    }\n    if(url.origin===location.origin){\n      var p=url.pathname;\n      if(p===\"/go/whatsapp\"){record(\"whatsapp\",p);return;}\n      if(p.endsWith(\"/admissions/\")||p.endsWith(\"/admissions\")||[\"#start\",\"#advisor\"].includes(url.hash)){\n        if((p.endsWith(\"/admissions/\")||p.endsWith(\"/admissions\"))&&(location.pathname.endsWith(\"/admissions/\")||location.pathname.endsWith(\"/admissions\")))return;\n        record(\"admissions\",p+url.hash);\n      }\n    }\n  }catch(_){}\n},true);\ndocument.addEventListener(\"submit\",function(event){\n  var form=event.target;\n  if(form&&form.tagName===\"FORM\"&&typeof form.checkValidity===\"function\"&&form.checkValidity()){\n    record(\"admissions\",\"form:\"+location.pathname);\n  }\n},true);\n})();";
-const STYLE=":where(a,button,input,select,textarea,[role=\"button\"]):focus-visible{outline:3px solid #D51F3E;outline-offset:3px}\n:target{scroll-margin-top:6.5rem}\n@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}\n";
+const STYLE=":where(a,button,input,select,textarea):focus-visible{outline:3px solid #D51F3E;outline-offset:3px}\n:target{scroll-margin-top:6.5rem}\n@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}\n";
 
 const GUIDE_A11Y_STYLE='a[href="#content"][style*="-9999px"]{left:0!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}a[href="#content"][style*="-9999px"]:focus{position:fixed!important;left:16px!important;top:16px!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important;z-index:9999!important;padding:12px 18px!important;background:#fff!important;color:#112c35!important}';
 function noindex(host){return !isProductionHost(host);}
@@ -47,7 +44,6 @@ const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longma
 const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","what-is-eap","diploma-vs-eap-toefl","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
 const V2_PUBLIC_FACULTY=["mohammad-zia-jubran-arifi","hussaindad-ahmadi"];
 const V2_PUBLIC_ROUTES=["/","/admissions/","/guides/","/faculty/","/students/","/programs/","/about/","/contact/","/fees/","/timetable/","/placement-test/",...V2_PUBLIC_COURSES.map(id=>"/courses/"+id+"/"),...V2_PUBLIC_GUIDES.map(id=>"/guides/"+id+"/"),...V2_PUBLIC_FACULTY.map(id=>"/faculty/"+id+"/")];
-// Only published public URLs migrate; previews never redirect.
 function publicMigrationRedirect(request,url){
   if(!isRead(request))return null;
   if(![CANONICAL,LEGACY_PUBLIC_HOST,"www.toeflhouse.com"].includes(url.hostname))return null;
@@ -57,11 +53,9 @@ function publicMigrationRedirect(request,url){
   if(url.hostname===CANONICAL&&(!isPublic||path===normalized))return null;
   const isDiscovery=["/sitemap.xml","/sitemap.txt","/llms.txt","/llms-full.txt"].includes(path)||(url.hostname==="www.toeflhouse.com"&&path==="/robots.txt")||/^\/[\da-f]{32}\.txt$/.test(path);
   if(!isPublic&&!isDiscovery)return null;
-  // Concatenate only fixed trusted origin with an allowlisted path and its query.
   return new Response(null,{status:301,headers:{"Location":CANONICAL_ORIGIN+(isPublic?normalized:path)+url.search,"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
 }
 const CAMPUS_PUBLIC_PATHS=new Set(["toefl-campus-640","toefl-campus-1536","intensive-announcement-540","intensive-announcement-1080"].map(n=>"/assets/campus/"+n+".webp"));
-// Exact public assets only.
 async function campusPublicAsset(request,env){
  const url=new URL(request.url);
  if(!CAMPUS_PUBLIC_PATHS.has(url.pathname))return null;
@@ -84,18 +78,14 @@ async function campusPublicAsset(request,env){
  return new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
 }
 function v2PublicSitemap(request,format="xml"){
-  // Use the same canonical locale URLs for every alternate, including self.
-  // Do not claim a modification date merely because an unrelated build ran.
   const routes=V2_PUBLIC_ROUTES;
   const locales=[["en",""],["fa-AF","/fa"],["ps-AF","/ps"]];
-  // Alternate diagnostic format supported by Google. Both formats use exactly the same routes.
   if(format==="text"){
     const headers={"Content-Type":TP,"Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff"};
     if(noindex(new URL(request.url).hostname))headers["X-Robots-Tag"]="noindex, nofollow, noarchive";
     const body=routes.flatMap(route=>locales.map(([,prefix])=>CANONICAL_ORIGIN+prefix+route)).join("\n")+"\n";
     return new Response(request.method==="HEAD"?null:body,{status:200,headers});
   }
-  // Only editorially reviewed, route-specific substantive revision dates are emitted.
   const xml='<?xml version="1.0" encoding="UTF-8"?>'+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+routes.flatMap(route=>{
     const links=[...locales,["x-default",""]].map(([lang,prefix])=>'<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+CANONICAL_ORIGIN+prefix+route+'"/>').join("");
     return locales.map(([,prefix])=>{const path=prefix+route,date=typeof V2_REVIEWED_DATES==="undefined"?null:V2_REVIEWED_DATES[path];return '<url><loc>'+CANONICAL_ORIGIN+path+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+links+'</url>';});
@@ -168,13 +158,12 @@ const thEdgeHandler = {
     const url=new URL(request.url);
     const migration=publicMigrationRedirect(request,url);
     if(migration)return migration;
-    // Preview deployments are strictly read-only; enforce before every route, including internal CMS.
     if(noindex(url.hostname)&&!["GET","HEAD","OPTIONS"].includes(request.method)){
       return new Response("Preview is read-only",{status:403,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
     }
     const sp=url.pathname.replace(/\/$/,""),st={"/wa":"https://wa.me/93794357509","/fb":"https://www.facebook.com/toeflhouse","/ig":"https://www.instagram.com/toeflhouse/","/map":"https://www.google.com/maps/search/?api=1&query=TOEFL+House%2C+Maghaza+Station%2C+Dasht-e-Barchi%2C+Kabul"}[sp];
     if(st&&isRead(request))return Response.redirect(st,302);
-    if(sp==="/links"&&isRead(request)&&env?.ASSETS){const r=await env.ASSETS.fetch(new Request(url.origin+"/links.html"));if(r.ok)return r;}
+    if(sp==="/links"&&isRead(request)&&env?.ASSETS){const r=await env.ASSETS.fetch(new Request(url.origin+"/links.html"));if(r.ok){return new Response((await r.text()).replace(/هوس/g,"هاوس"),r);}}
     if(url.pathname===INDEXNOW_PATH){
       if(!isRead(request))return new Response(null,{status:405,headers:{Allow:"GET, HEAD","X-Robots-Tag":"noindex"}});
       if(url.hostname!==CANONICAL)return new Response(null,{status:404,headers:{"X-Robots-Tag":"noindex","Cache-Control":"no-store"}});
@@ -216,7 +205,6 @@ const thEdgeHandler = {
     if(url.pathname===CSS_PATH)return staticResponse(request,STYLE+GUIDE_A11Y_STYLE,"text/css; charset=utf-8");
     if(url.pathname===TOOLS_BRAND_PATH)return staticResponse(request,TOOLS_BRAND_JS,"application/javascript; charset=utf-8");
     if(url.pathname==="/__th/health")return staticResponse(request,JSON.stringify({service:"toefl-house-edge-upgrade",version:1,pinned:"2026-11-09"}),"application/json; charset=utf-8");
-    // Serve unchanged hashed static files locally; never proxy binary/font assets unnecessarily.
     if(isRead(request)&&env&&env.ASSETS&&(
       url.pathname.startsWith("/assets/")||url.pathname==="/default-content.json"||
       /^\/(?:fa\/|ps\/)?(?:index|404)\.html$/.test(url.pathname)
@@ -224,9 +212,7 @@ const thEdgeHandler = {
       const asset=await env.ASSETS.fetch(request);
       if(asset.ok)return asset;
     }
-    // Never proxy to the retired Pages origin. Unknown paths now fail locally and predictably.
-    // In the composed worker, browser requests get the branded 404 page; API and
-    // non-GET requests, and the raw edge worker, keep the plain local 404.
+    // Never proxy to the retired Pages origin.
     if(isRead(request)&&typeof v2NotFound==="function")return v2NotFound(request);
     return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex","Content-Type":TP}});
   }
