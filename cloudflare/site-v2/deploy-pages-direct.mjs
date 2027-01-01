@@ -154,7 +154,19 @@ for (const fileName of facultyFiles) {
 }
 
 assert.equal(facultyFiles.length, 4, `Expected 4 approved faculty assets staged, got ${facultyFiles.length}`);
-assert.equal(stagedAssets.length, 27, `Expected 27 total static assets staged, got ${stagedAssets.length}`);
+// Stage the canonical all-links page and short-link redirects from repo source.
+for (const fileName of ["links.html", "_redirects"]) {
+  const bytes = await readFile(path.join(__dirname, fileName));
+  await writeFile(path.join(stageDir, fileName), bytes);
+  stagedAssets.push({
+    path: "/" + fileName,
+    bytes: bytes.byteLength,
+    manifestHash: "repo-canonical-links",
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+    sourceHost: "local:cloudflare/site-v2/" + fileName
+  });
+}
+assert.equal(stagedAssets.length, 29, `Expected 29 total static assets staged, got ${stagedAssets.length}`);
 const workerStat = await stat(path.join(stageDir, "_worker.js"));
 assert.equal(workerStat.size, workerBytes.byteLength);
 
@@ -292,6 +304,7 @@ const guides = [
   "english-vocabulary-practice",
   "english-pronunciation-practice",
   "academic-reading-writing",
+  "what-is-eap",
   "diploma-vs-eap-toefl",
   "english-listening-practice",
   "english-job-interview",

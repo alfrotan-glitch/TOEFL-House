@@ -5,7 +5,8 @@ const V2_GUIDE_REFERENCES={
  "english-courses-kabul":[["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
  "toefl-ibt-2026":[["ETS — TOEFL iBT test content and structure","https://www.eu.ets.org/toefl/institutions/ibt/about/content-structure.html"],["ETS — TOEFL iBT score scale update","https://www.eu.ets.org/toefl/institutions/ibt/score-scale-update.html"]],
  "english-for-beginners":[["British Council — LearnEnglish level test","https://learnenglish.britishcouncil.org/level"],["Council of Europe — CEFR self-assessment grid","https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid"]],
- "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]]
+ "english-job-interview":[["British Council — You're Hired","https://learnenglish.britishcouncil.org/free-resources/business/youre-hired"]],
+ "what-is-eap":[["EAP Foundation — What is EAP?","https://www.eapfoundation.com/about/whatiseap/"],["BALEAP — Accreditation Scheme handbook (approach to EAP)","https://www.baleap.org/downloads/bas/bas-accreditation-hbook-v10b-june-2026.pdf"]]
 };
 const V2_BOOK_NAMES={"got-it-series":"Got it! Series","active-skills-for-reading":"ACTIVE Skills for Reading","longman-academic-writing":"Longman Academic Writing Series","contemporary-topics":"Contemporary Topics"};
 const V2_GUIDE_REFERENCE_COPY={
@@ -64,7 +65,8 @@ const V2_RELATED_GUIDES={
  'english-grammar-practice':['english-vocabulary-practice','english-for-beginners'],
  'english-vocabulary-practice':['english-grammar-practice','daily-english-study-plan'],
  'english-pronunciation-practice':['speaking-practice','english-vocabulary-practice'],
- 'academic-reading-writing':['active-skills-for-reading','longman-academic-writing'],
+ 'academic-reading-writing':['what-is-eap','active-skills-for-reading'],
+ 'what-is-eap':['academic-reading-writing','english-courses-kabul'],
  'english-listening-practice':['everyday-english-conversation','contemporary-topics'],
  'english-job-interview':['speaking-practice','english-pronunciation-practice'],
  'everyday-english-conversation':['english-listening-practice','english-job-interview'],
@@ -72,7 +74,7 @@ const V2_RELATED_GUIDES={
  'active-skills-for-reading':['academic-reading-writing','contemporary-topics'],
  'longman-academic-writing':['active-skills-for-reading','contemporary-topics'],
  'contemporary-topics':['active-skills-for-reading','longman-academic-writing'],
- 'diploma-vs-eap-toefl':['english-courses-kabul','academic-reading-writing']
+ 'diploma-vs-eap-toefl':['english-courses-kabul','what-is-eap']
 };
 // V2_GUIDE_NAV is compiled from content/guides.json.
 function v2GuideSections(item,locale){
@@ -85,7 +87,7 @@ function v2GuideSections(item,locale){
 const V2_LEARNING_PATHS={
  start:['english-for-beginners','english-courses-kabul','intensive-english-course','daily-english-study-plan','learn-english-online'],
  skills:['english-grammar-practice','english-vocabulary-practice','english-pronunciation-practice','english-listening-practice','speaking-practice','why-learners-cannot-speak-english','grammar-before-speaking','how-long-to-speak-english-fluently'],
- academic:['academic-reading-writing','diploma-vs-eap-toefl','toefl-ibt-2026'],
+ academic:['what-is-eap','academic-reading-writing','diploma-vs-eap-toefl','toefl-ibt-2026'],
  life:['everyday-english-conversation','english-job-interview']
 };
 function v2LibrarySearch(locale,groups,copy){
@@ -128,7 +130,7 @@ function v2GuideCollectionSchema(locale,p,canon){
 }
 function v2GuideCards(ids,locale,p,heading='h3'){
  const ui=V2_GUIDE_UI[locale];
- return '<div class="growth-card-grid">'+ids.map(id=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?v2T(card.publisher):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small>'+v2GuideMeta(id,locale,card)+'<'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
+ return '<div class="growth-card-grid">'+ids.map(id=>{const card=V2_GUIDE_DATA[locale][id],label=V2_BOOK_NAMES[id]?v2T(card.publisher):v2T(ui.section);return '<a class="growth-card" href="'+p+'guides/'+id+'/"><small>'+label+'</small>'+v2GuideMeta(id,locale,card)+'<'+heading+'>'+v2GuideText(V2_BOOK_NAMES[id]||card.title,locale)+'</'+heading+'><p>'+v2GuideText(card.description.length>92?card.description.slice(0,92).trimEnd()+'…':card.description,locale)+'</p><span class="growth-arrow">'+v2T(ui.open)+' ↗</span></a>';}).join('')+'</div>';
 }
 async function renderGuide(request,env,locale,slug){
  if(slug&&!V2_GUIDE_SLUGS.includes(slug))return null;
@@ -167,13 +169,14 @@ async function renderGuide(request,env,locale,slug){
    }[locale];
    return '<nav class="guide-pathway-links" aria-label="'+v2T(copy[0])+'"><p><strong>'+v2T(copy[0])+'</strong></p><ul>'+copy[1].map(([id,label])=>'<li><a href="'+p+(id.includes('/')?id:'courses/'+id+'/')+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a></li>').join('')+'</ul></nav>';
   })():'';
+  const eapLinks=slug==='what-is-eap'?(()=>{const copy={en:["Next steps after this guide",[["courses/academic-english/","Academic English (EAP) program"],["fees/","Course fees"],["placement-test/","Free placement test"],["guides/english-courses-kabul/","Choosing an English course in Kabul"]]],fa:["گام‌های بعدی پس از این رهنما",[["courses/academic-english/","برنامهٔ انگلیسی اکادمیک (EAP)"],["fees/","فیس دوره‌ها"],["placement-test/","تعیین سطح رایگان"],["guides/english-courses-kabul/","انتخاب کورس انگلیسی در کابل"]]],ps:["له دې لارښود وروسته راتلونکي ګامونه",[["courses/academic-english/","د اکاډمیکې انګلیسي (EAP) پروګرام"],["fees/","د کورسونو فیسونه"],["placement-test/","د سویې وړیا ارزونه"],["guides/english-courses-kabul/","په کابل کې د انګلیسي کورس ټاکل"]]]}[locale];return '<nav class="guide-pathway-links" aria-label="'+v2T(copy[0])+'"><p><strong>'+v2T(copy[0])+'</strong></p><ul>'+copy[1].map(([id,label])=>'<li><a href="'+p+id+'">'+v2T(label)+' <span aria-hidden="true">↗</span></a></li>').join('')+'</ul></nav>';})():'';
   const official=slug==='toefl-ibt-2026'?'<p><a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026" rel="noopener noreferrer">'+v2T(nav.ets)+' <span aria-hidden="true">↗</span></a></p>':'';
   const related=V2_RELATED_GUIDES[slug];
   if(!related||related.some(id=>!V2_GUIDE_SLUGS.includes(id)||id===slug))throw Error('Invalid related guides: '+slug);
   const guideTool=slug==='toefl-ibt-2026'?await v2ToeflBandPlanner(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>':'';
   const faqHtml=Array.isArray(item.faq)&&item.faq.length?'<section class="guide-faq"><h2>'+v2T({en:'Frequently asked questions',fa:'سوالات متداول',ps:'ډېرې پوښتل کېدونکې پوښتنې'}[locale])+'</h2>'+item.faq.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+v2GuideText(q,locale,220)+'</summary><p>'+v2GuideText(a,locale,680)+'</p></details>').join('')+'</section>':'';
   const grammarLinks=(slug==='grammar-before-speaking'||slug==='how-long-to-speak-english-fluently')?'<nav class="guide-pathway-links"><ul><li><a href="'+p+'guides/intensive-english-course/">'+v2T({en:'Intensive English classes at TOEFL House',fa:'صنف‌های فشرده انگلیسی در TOEFL House',ps:'په TOEFL House کې د انګلیسي فشرده ټولګي'}[locale])+' <span aria-hidden="true">↗</span></a></li>'+(slug==='how-long-to-speak-english-fluently'?'<li><a href="'+p+'guides/grammar-before-speaking/">'+v2T({en:'Must grammar come before speaking?',fa:'آیا برای صحبت‌کردن باید اول گرامر را کامل یاد بگیریم؟',ps:'ایا د خبرو لپاره باید لومړی ګرامر بشپړ زده کړو؟'}[locale])+' <span aria-hidden="true">↗</span></a></li>':'')+'<li><a href="https://toeflhouse.com/wa" rel="noopener noreferrer">WhatsApp +93 79 435 7509 <span aria-hidden="true">↗</span></a></li></ul></nav>':'';
-  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+grammarLinks+faqHtml+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+kabulLinks+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
+  body='<div class="guide-layout">'+contents+'<article class="growth-article"><p>'+v2GuideText(item.intro,locale,900)+'</p>'+v2GuideSections(item,locale)+grammarLinks+faqHtml+v2BookFeedback(locale,slug)+refs+official+v2GuideReferences(locale,slug)+kabulLinks+eapLinks+course+'<div class="growth-cta"><div><strong>'+v2T(ui.ctaTitle)+'</strong><p>'+v2T(ui.ctaText)+'</p></div><a class="growth-action" href="'+target+'">'+v2T(ui.start)+'</a></div></article></div>'+guideTool+'<section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-related-head"><div><h2 id="guide-related-title">'+v2T(nav.related)+'</h2><p>'+v2T(nav.relatedIntro)+'</p></div><a href="'+p+'guides/">'+v2T(nav.all)+' <span aria-hidden="true">↗</span></a></div>'+v2GuideCards(related,locale,p,'h3')+'</section>';
  }else{
   const advisorHtml=await v2PathwayAdvisor(locale)+'<script defer src="/__th/v2/study-tools.js?v='+V2_STUDY_REV+'"></script>';
   body=v2LibraryPaths(locale,p)+'<section class="book-library" aria-labelledby="book-library-title"><h2 id="book-library-title">'+v2T(V2_BOOK_UI[locale].heading)+'</h2>'+v2GuideCards(V2_BOOK_SLUGS,locale,p)+'</section>'+advisorHtml;

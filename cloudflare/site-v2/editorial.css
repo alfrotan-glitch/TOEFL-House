@@ -14,7 +14,7 @@
 .beyond-borders .ge-heading { grid-column: 1; grid-row: 2 / span 4; margin: 0; }
 .beyond-borders .ge-heading h2 { margin: 0; font-size: clamp(2.1rem, 4.25vw, 4.2rem); line-height: 1.12; text-wrap: balance; }
 [dir=rtl] .beyond-borders .ge-heading h2 { line-height: 1.55; }
-.beyond-borders-card > p:not(.eyebrow), .beyond-borders-card > details, .beyond-borders-actions { grid-column: 2; }
+.beyond-borders-card > p:not(.eyebrow), .beyond-borders-card > details { grid-column: 2; }
 .beyond-borders-card p { max-width: 67ch; font-size: 1rem; line-height: 1.8; }
 [dir=rtl] .beyond-borders-card p { line-height: 2.05; }
 .beyond-borders-card .beyond-borders-lead { margin-block: 0 .4rem; color: #1d1d1f; font-size: 1.2rem; font-weight: 650; }
@@ -22,8 +22,6 @@
 .beyond-borders-card summary, .book-feedback summary { color: #980616; cursor: pointer; min-height: 44px; padding-block: .65rem; font-weight: 650; }
 .beyond-borders-card details p { margin-block: .85rem; }
 .beyond-borders-card .beyond-borders-signature { color: #980616; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
-.beyond-borders .beyond-borders-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
-.beyond-borders-actions .button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: .65rem 1.05rem; border-radius: .4rem; }
 .guide-layout { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 2.7fr); align-items: start; gap: clamp(24px, 5vw, 72px); }
 .guide-contents { padding: 1.2rem; border-block-start: 3px solid #c00818; background: #fff; }
 .guide-contents p, .guide-related h2, .book-library h2 { color: #1d1d1f; }
@@ -44,8 +42,6 @@
   .guide-contents { margin-block-end: 1.5rem; }
 }
 @media (max-width: 460px) {
-  .beyond-borders .beyond-borders-actions { display: grid; }
-  .beyond-borders-actions .button { width: 100%; }
 }
 .library-entry { margin-inline-start: 1.1rem; }
 

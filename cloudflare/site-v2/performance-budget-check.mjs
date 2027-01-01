@@ -443,7 +443,9 @@ export async function evaluatePerformanceBudgets({
       "/assets/campus/toefl-campus-1536.webp",
       "/assets/campus/intensive-announcement-540.webp",
       "/assets/campus/intensive-announcement-1080.webp",
-      ...Object.keys(facultyMap)
+      ...Object.keys(facultyMap),
+      "/links.html",
+      "/_redirects"
     ]);
     let staticTotal = 0;
     const seen = new Set();

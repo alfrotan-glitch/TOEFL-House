@@ -31,9 +31,11 @@ function packJson(source,pattern,key,loaderFn,eagerName){
   return (eagerName?"let "+eagerName+";\n":"")+(loaderFn?"function "+loaderFn+"(){return v2LoadData().then(d=>d."+key+");}\n":"");
  });
 }
-const B85_ALPHABET=Array.from({length:94},(_,i)=>33+i).filter(c=>c!==34&&c!==92&&c!==96).slice(0,85).map(c=>String.fromCharCode(c)).join("");
-const b85Encode=buf=>{let out="";for(let i=0;i<buf.length;i+=4){const chunk=buf.subarray(i,i+4);let n=0;for(let j=0;j<4;j++)n=n*256+(chunk[j]||0);const chars=[];for(let j=0;j<5;j++){chars.unshift(B85_ALPHABET[n%85]);n=Math.floor(n/85);}out+=chars.slice(0,chunk.length+1).join("");}return out;};
-const gzipB64=obj=>b85Encode(gzipSync(Buffer.from(typeof obj==="string"?obj:JSON.stringify(obj)),{level:9}));
+// basE91 (91 printable chars, excluding quote/backslash/backtick): denser than
+// base85, keeps the gzip payloads inside the worker budget as content grows.
+const B85_ALPHABET=Array.from({length:94},(_,i)=>33+i).filter(c=>c!==34&&c!==92&&c!==96).map(c=>String.fromCharCode(c)).join("");
+const b85Encode=buf=>{let b=0,n=0,out="";for(const byte of buf){b|=byte<<n;n+=8;if(n>13){let v=b&8191;if(v>88){b>>=13;n-=13;}else{v=b&16383;b>>=14;n-=14;}out+=B85_ALPHABET[v%91]+B85_ALPHABET[Math.floor(v/91)];}}if(n){out+=B85_ALPHABET[b%91];if(n>7||b>90)out+=B85_ALPHABET[Math.floor(b/91)];}return out;};
+const gzipB64=obj=>b85Encode(gzipSync(Buffer.from(typeof obj==="string"?obj:JSON.stringify(obj)),{level:9,memLevel:9}));
 function makeUnpackHelper(){
  const assign=eagerGlobals.map(([name,key])=>name+"=d."+key).join(",");
  return `function v2B64Bytes(b64){
@@ -43,8 +45,9 @@ return b;
 }
 const V2_B85=${JSON.stringify(B85_ALPHABET)};
 function v2B85Bytes(str){
-const out=[];
-for(let i=0;i<str.length;i+=5){const chunk=str.slice(i,i+5);let n=0;for(let j=0;j<5;j++)n=n*85+(j<chunk.length?V2_B85.indexOf(chunk[j]):84);const bytes=[Math.floor(n/16777216)%256,Math.floor(n/65536)%256,Math.floor(n/256)%256,n%256];out.push(...bytes.slice(0,chunk.length-1));}
+const out=[];let b=-1,v=0,n=0;
+for(const ch of str){const c=V2_B85.indexOf(ch);if(c<0)continue;if(b<0)b=c;else{const x=b+c*91;v|=x<<n;n+=(x&8191)>88?13:14;while(n>7){out.push(v&255);v>>=8;n-=8;}b=-1;}}
+if(b>=0)out.push((v|b<<n)&255);
 return new Uint8Array(out);
 }
 function v2UnpackGzipJson(b85){
@@ -68,6 +71,7 @@ landing=landing.replace(/^const V2_COURSE_GLYPHS=\[([\s\S]*?)\n\];/m,(_,body)=>{
 landing=packGlobal(landing,"V2_OG_LOCALE","ogLocale",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'),true);
 landing=packGlobal(landing,"V2_CAMPUS_ALT","campusAlt",null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'),true);
 for(const [n,k] of [["V2_HOME_PATHS","homePaths"],["V2_CAMPUS_DESIGN","campusDesign"]])landing=packGlobal(landing,n,k,null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'));
+landing=packGlobal(landing,"V2_OFFICIAL_INTRO","officialIntro",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
 landing=packGlobal(landing,"V2_INTENSIVE","intensive",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
 // Logo WebP: base85 instead of base64 saves ~1.1 KB of compiled worker.
 landing=landing.replace(/const V2_LOGO_DATA="([^"]+)";/,(_,b64)=>'const V2_LOGO_DATA="'+b85Encode(Buffer.from(b64,"base64"))+'";');
@@ -237,10 +241,11 @@ const render=[
 '      return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});',
 ].join("\n")+"\n";
 if(!main.includes(entry)||!main.includes(matching))throw Error("Original Worker changed: abort unsafe build");
-const dataGz=gzipB64(dataBundle);
+const dataSorted=Object.fromEntries(Object.entries(dataBundle).sort((x,y)=>JSON.stringify(y[1]).length-JSON.stringify(x[1]).length));
+const dataGz=[gzipB64(dataBundle),gzipB64(dataSorted)].sort((x,y)=>x.length-y.length)[0];
 const assetsGz=gzipB64({css,siteJs:js,studyJs,practiceJs});
 const unpackHelper=makeUnpackHelper();
-main=main.replace(entry,()=>unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_ENG_REV="+JSON.stringify(engagementRev)+";\nconst V2_BUILD_DATE="+JSON.stringify(buildDate)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_DATA_GZ="+JSON.stringify(dataGz)+";\nconst V2_ASSETS_GZ="+JSON.stringify(assetsGz)+";\n"+entry);
+main=main.replace(entry,()=>unpackHelper+landing+"\n"+studyTools+"\n"+llmsManifest+"\n"+generalEnglish+"\n"+academicEnglish+"\n"+specialPrograms+"\n"+detail+"\n"+guides+"\n"+publicContent+"\nconst V2_REV="+JSON.stringify(assetRevision)+";\nconst V2_ENG_REV="+JSON.stringify(engagementRev)+";\nconst V2_REVIEWED_DATES="+JSON.stringify(reviewedDates)+";\nconst V2_EDITION_CSS_LENGTH="+JSON.stringify(editionCssLength)+";\nconst V2_DATA_GZ="+JSON.stringify(dataGz)+";\nconst V2_ASSETS_GZ="+JSON.stringify(assetsGz)+";\n"+entry);
 const at=main.lastIndexOf(matching);
 if(at<0)throw Error("fetch entry missing");
 main=main.slice(0,at+matching.length)+"\n"+render+main.slice(at+matching.length);

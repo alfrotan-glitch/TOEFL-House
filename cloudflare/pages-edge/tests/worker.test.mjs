@@ -214,3 +214,28 @@ test("immutable preview robots are private, uncached and deny all crawling",asyn
  assert.equal(live.headers.get("x-robots-tag"),null);
  assert.match(await live.text(),/^Allow: \/$/m);
 });
+
+test("canonical short links redirect and /links serves the all-links asset",async()=>{
+  const expected={
+    "/wa":"https://wa.me/93794357509",
+    "/fb":"https://www.facebook.com/toeflhouse",
+    "/ig":"https://www.instagram.com/toeflhouse/",
+    "/map":"https://www.google.com/maps/search/?api=1&query=TOEFL+House%2C+Maghaza+Station%2C+Dasht-e-Barchi%2C+Kabul"
+  };
+  for(const [path,target] of Object.entries(expected)){
+    for(const variant of [path,path+"/"]){
+      const r=await worker.fetch(new Request(canonical+variant),{});
+      assert.equal(r.status,302,variant);
+      assert.equal(r.headers.get("location"),target,variant);
+    }
+  }
+  const env={ASSETS:{fetch:async request=>{
+    assert.equal(new URL(request.url).pathname,"/links.html");
+    return new Response("<html>links</html>",{headers:{"Content-Type":"text/html; charset=utf-8"}});
+  }}};
+  for(const variant of ["/links","/links/"]){
+    const r=await worker.fetch(new Request(canonical+variant),env);
+    assert.equal(r.status,200,variant);
+    assert.ok((await r.text()).includes("links"));
+  }
+});

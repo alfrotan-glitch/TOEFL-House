@@ -104,7 +104,6 @@ html[dir=rtl] .course-card h3{font-weight:700}
 .step-line::before{content:"";position:absolute;inset-inline-start:0;top:-3px;background:#c00818;width:7px;height:7px;border-radius:100%}
 .journey-step h3{font-size:clamp(19px,1.8vw,23px);margin:0 0 10px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
 .journey-step p{margin:0;font-size:15px;line-height:1.9;overflow-wrap:anywhere}
-.tools-content .eyebrow{margin-bottom:4px;font-size:10px}
 .text-link{font-weight:800;color:#c00818;font-size:12px;white-space:normal;display:inline-flex;align-items:center;gap:7px}
 .text-link:hover{text-decoration:underline;text-underline-offset:6px}
 .faq-section{background:#f5f5f7}
@@ -510,7 +509,6 @@ html[dir=rtl] .eap-level li li,html[dir=rtl] .eap-book li{line-height:2}
 html[dir=rtl] .guide-hero h1{font-size:clamp(35px,4.5vw,57px);letter-spacing:0;line-height:1.65}
 .guide-hero p:not(.eyebrow){font-size:18px;line-height:1.9;color:#6e6e73;max-width:790px;margin:0}
 .guide-body{padding:70px 0 95px}
-.editorial-guides .growth-main,.editorial-guides .growth-wrap{width:auto;max-width:none;margin:0;padding:0}
 .growth-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .growth-card{display:flex;flex-direction:column;gap:12px;min-width:0;background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:clamp(18px,2.6vw,30px);min-height:220px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .growth-card:hover,.growth-card:focus-visible{border-color:#c00818;box-shadow:0 8px 24px #1d1d1f16}
