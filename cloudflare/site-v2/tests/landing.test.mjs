@@ -813,7 +813,7 @@ test("Home publishes six genuine localized courses in valid search structured da
   const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,"localized footer missing");
   for(const href of ["https://www.facebook.com/toeflhouse","https://www.instagram.com/toeflhouse/","tel:+93794357509","tel:+93745651844","tel:+93747994244"])assert.ok(footer.includes('href="'+href+'"'),href);
-  assert.ok(footer.includes('<bdi dir="ltr">0794 357 509</bdi>'));
+  assert.ok(footer.includes('<bdi dir="ltr">+93 79 435 7509</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0745 651 844</bdi>'));
   assert.ok(footer.includes('<bdi dir="ltr">0747 994 244</bdi>'));
   assert.ok(org.logo.startsWith("https://toeflhouse.com/__th/v2/brand.webp"));
@@ -1722,10 +1722,10 @@ test("Student achievements present selected results in concise first-party langu
     }
     assert.doesNotMatch(section,/score-report excerpts|not been independently verified|منبع:|سرچینه:|حریم خصوصی|محرمیت/i,url);
     assert.doesNotMatch(section,/@[a-z0-9.-]+\.[a-z]{2,}/i,url);
-    assert.equal((section.match(/<article class="journey-step /g)||[]).length,1,url);
+    assert.equal((section.match(/<article class="journey-step /g)||[]).length,2,url);
     const localizedScores=prefix==="/"?["110/120","100/120","90/120","90/120","90/120","110/120","90/120","100/120","90/120","90/120","100/120","90/120","2026"]:prefix==="/fa/"?["۱۱۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۱۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۹۰ از ۱۲۰","۱۰۰ از ۱۲۰","۹۰ از ۱۲۰","۲۰۲۶"]:["۱۱۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۱۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۹۰ له ۱۲۰","۱۰۰ له ۱۲۰","۹۰ له ۱۲۰","۲۰۲۶"];
     const localizedNames=prefix==="/"?["Sabahat Jamali","Ali Maisam Khalqi","Qadria Mohammadi","Rahmatullah Ramzi","Setara Qasimi","Sayed Abulfazl Mosawi","Sohaila Behishti","Raouf Negarish","Zahra Mohammadi","Fahima Torabi","Hiley Amiri","Moshtaq Hussain Azimi"]:["صباحت جمالی","علی میثم خالقی","قدریه محمدی","رحمت الله رمزی","ستاره قاسمی","سید ابولفضل موسوی","سهیلا بهشتی","رئوف نگارش","زهرا محمدی","فهیمه ترابی","هیلی امیری","مشتاق حسین عظیمی"];
-    assert.deepEqual([...section.matchAll(/<strong>([^<]+)<\/strong><\/p><h3>/g)].map(m=>m[1]),localizedScores.slice(0,1),url);
+    assert.deepEqual([...section.matchAll(/<strong>([^<]+)<\/strong><\/p><h3>/g)].map(m=>m[1]),localizedScores.slice(0,2),url);
     const hub=await (await worker.fetch(new Request(url+"students/"),env())).text();
     const full=hub.match(/id="student-achievements"[^]*?<\/section>/)?.[0]||"";
     assert.deepEqual([...full.matchAll(/<strong>([^<]+)<\/strong><\/p><h3>/g)].map(m=>m[1]),localizedScores,url);

@@ -1,8 +1,7 @@
-/* TOEFL House V2: tiny progressive enhancement; no cookies and no PII. */
+/* TOEFL House V2 progressive enhancement. */
 (function(){
 "use strict";
-// Preserve anonymous campaign attribution across same-tab course navigation,
-// including previews where production analytics are intentionally disabled.
+// Preserve anonymous campaign attribution in-tab.
 var safeSource="",safeCampaign="";
 try{
  var utm=new URLSearchParams(location.search);
@@ -15,8 +14,7 @@ try{
   sessionStorage.setItem("th_campaign",JSON.stringify({source:safeSource||"website",campaign:safeCampaign||"site_cta"}));
  }
 }catch(_){}
-// Only migrate documented retired homepage anchors. Unknown fragments may
-// belong to campaigns, third-party links or future content: do not hijack them.
+// Migrate only documented retired homepage anchors.
 var known="";
 if(location.hash){try{known=decodeURIComponent(location.hash.slice(1));}catch(_){known="";}}
 var isHome=["/","/fa/","/ps/"].includes(location.pathname);
@@ -57,8 +55,7 @@ if(enquiry){
  var courseChoice=enquiry.querySelector("#v2-program");
  var timeChoice=enquiry.querySelector("#v2-when");
  var formatChoice=enquiry.querySelector("#v2-format");
- // Carry only the chosen public program/format/time across language switches.
- // Never use a visitor name, phone number, email, token or draft message in URLs.
+ // Only public program/format/time cross languages; never PII in URLs.
  function allowed(select,value){
   return !!select && typeof value==="string" &&
    value.length<=64 && /^[a-z0-9-]+$/.test(value) &&
@@ -135,6 +132,10 @@ if(enquiry){
    ps:["\nد زده‌کړې بڼه: ","\nوخت: ","\nمهرباني وکړئ د ټولګي وختونه او فیس راسره شریک کړئ. مننه."]
   };
   var l=labels[current]||labels.en;
+  var addField=function(id,lab,max){var f=enquiry.querySelector(id);if(f&&f.value.trim())values[2]+="\n"+lab+f.value.trim().slice(0,max);};
+  addField("#v2-name",current==="fa"?"نام: ":current==="ps"?"نوم: ":"Name: ",80);
+  addField("#v2-phone",current==="en"?"Phone/WhatsApp: ":"شمارهٔ تماس: ",24);
+  try{window.gtag&&gtag("event","placement_request_submit",{program:chosen.value});}catch(_){}
   var message=(template[current]||template.en)+values[0]+l[0]+values[1]+l[1]+values[2]+l[2];
   // Carry only approved, anonymous campaign labels into the student's own WhatsApp
   // draft. This lets reception reconcile real conversations without a shadow CRM.
@@ -175,8 +176,6 @@ if(enquiry){
  if(fields && contact){fields.hidden=false;contact.hidden=true;}
 }
 
-
-/* Accessible, click-to-play semester poster; native video controls remain as fallback. */
 var semesterVideo=document.querySelector(".semester-video");
 var semesterCover=document.querySelector(".semester-video-cover");
 if(semesterVideo&&semesterCover){

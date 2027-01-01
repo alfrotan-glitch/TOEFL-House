@@ -184,8 +184,8 @@ html[dir=rtl] .admissions-copy h1{line-height:1.75;letter-spacing:-.015em}
 .admissions-formbox h2{font-size:27px;margin:14px 0 24px;line-height:1.5;letter-spacing:-.02em}
 .admissions-formbox form{display:flex;flex-direction:column}
 .admissions-formbox label{color:#424245;font-weight:800;margin:8px 0 9px}
-.admissions-formbox select{width:100%;appearance:auto;color:#1d1d1f;background:#f5f5f7;border:1px solid #e8e8ed;border-radius:5px;padding:12px 16px;outline-offset:3px;margin-bottom:16px}
-.admissions-formbox select:focus{outline:2px solid #c00818}
+.admissions-formbox select,.admissions-formbox input{width:100%;appearance:auto;color:#1d1d1f;background:#f5f5f7;border:1px solid #e8e8ed;border-radius:5px;padding:12px 16px;outline-offset:3px;margin-bottom:16px}
+.admissions-formbox select:focus,.admissions-formbox input:focus{outline:2px solid #c00818}
 .admissions-formbox select option{background:#fff}
 .admissions-formbox .form-submit{margin-top:16px;min-height:55px;width:100%;border:0;cursor:pointer;font-size:13px}
 .form-privacy{font-size:11px;line-height:1.8;margin:15px 0}
@@ -479,7 +479,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .admissions-copy>p:not(.eyebrow){font-size:17px;line-height:1.9;color:#6e6e73}
 .admissions-benefits span,.form-privacy{font-size:14px;line-height:1.85}
 .admissions-formbox label{font-size:15px}
-.admissions-formbox select{min-height:52px;font-size:16px}
+.admissions-formbox select,.admissions-formbox input{min-height:52px;font-size:16px}
 .form-submit{min-height:52px;font-size:15px}
 .eap-lead,.eap-mission-grid>p,.eap-teachers p:not(.eyebrow){font-size:17px;line-height:1.95}
 .eap-goal p,.eap-level p,.eap-book p{font-size:15px;line-height:1.85}
