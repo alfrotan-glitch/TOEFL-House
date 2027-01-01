@@ -431,7 +431,7 @@ test("Semester Qaws 1405 video announcement is visible, accessible and localised
   assert.match(html,/class="semester-video" controls playsinline preload="none" poster="\/assets\/aistudio\/campus-640_c222a08a\.webp/);
   assert.match(html,/type="video\/mp4"/);
   assert.match(html,/src="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/user_[^"]+\.mp4"/);
-  assert.match(html,/href="\/(?:fa\/|ps\/)?admissions\/\?utm_source=website&amp;utm_campaign=qaws_1405_semester"/);
+  assert.doesNotMatch(html,/utm_source=website/);
   assert.match(html,/href="#programs"/);
   assert.doesNotMatch(html,/<video[^>]+autoplay/);
   assert.match(r.headers.get("Content-Security-Policy"),/media-src 'self' https:\/\/d2ol7oe51mr4n9\.cloudfront\.net/);
@@ -509,7 +509,7 @@ test("New semester billboard promotes the EAP page directly on all three homepag
   assert.ok(html.includes("2,000")||html.includes("۲٬۰۰۰"));
   assert.match(html,/id="semester-qaws-1405"/);
   assert.match(html,/class="semester-video" controls playsinline preload="none"/);
-  assert.match(html,/href="\/(?:fa\/|ps\/)?admissions\/\?utm_source=website&amp;utm_campaign=qaws_1405_semester"/);
+  assert.doesNotMatch(html,/utm_source=website/);
  }
 });
 
@@ -1321,7 +1321,7 @@ test("Facebook domain verification is present exactly once in canonical homepage
  }
  for(const path of ["/","/fa/","/ps/"]){
   const home=await (await worker.fetch(new Request(origin+path),env())).text();
-  assert.match(home,/<figure class="semester-media"><a class="poster-link"[^>]*><img[^>]*class="poster-image"/,path+" poster must use stylesheet classes");
+  assert.ok(home.includes('class="ifacts"'),path+" intensive fact panel must use stylesheet classes");
   assert.doesNotMatch(home,/<(?:figure|a|img)[^>]*style=/,path+" poster inline styles violate CSP and break aspect ratio");
  }
 });
@@ -2038,4 +2038,22 @@ test("About hub publishes AboutPage structured data without a duplicate generic 
   const programs=await(await worker.fetch(new Request(origin+root+"programs/"),env())).text();
   assert.ok(records(programs).some(x=>x["@type"]==="CollectionPage"),root+" programs hub schema");
  }
+});
+
+test("Design system: semester cards keep brand surface, no duplicated intensive guide link, categorized course cards",async()=>{
+ const css=await(await worker.fetch(new Request("https://toeflhouse.com/__th/v2/site.css"),env())).text();
+ assert.doesNotMatch(css,/\.journey-step,\.semester-card,/,"semester-card must not be forced onto the white card surface (white-on-white regression)");
+ assert.match(css,/\.semester-card\{[^}]*background:linear-gradient\(132deg,#c00818/);
+ assert.match(css,/\.ccat\{/);
+ for(const root of ["/","/fa/","/ps/"]){
+  const html=await(await worker.fetch(new Request("https://toeflhouse.com"+root),env())).text();
+  assert.equal((html.match(/class="ccat"/g)||[]).length,6,root+" six categorized course cards");
+  assert.equal((html.match(/class="cmeta"/g)||[]).length,6,root+" six course meta lists");
+  assert.ok(!html.includes("intensive-announcement-540"),root+" stale duplicated poster removed");
+  assert.ok(html.includes('class="ifacts"'),root+" intensive fact panel present");
+  assert.doesNotMatch(html,/utm_/i,root+" no UTM parameters");
+ }
+ const en=await(await worker.fetch(new Request("https://toeflhouse.com/"),env())).text();
+ assert.equal((en.match(/>Intensive course guide /g)||[]).length,1,"visible intensive guide link appears once");
+ assert.ok(en.includes("AFN 7,000 total")&&en.includes("Ask admissions"),"known fee shown, unknown fee not invented");
 });
