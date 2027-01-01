@@ -11,8 +11,8 @@ const V2_GENERAL_ENGLISH={
   "intro": "A structured curriculum, taught by two instructors, combines selected Got it! lessons from Oxford University Press with a dedicated Speaking chapter.",
   "facts": [
    [
-    "2 instructors",
-    "Core lessons and speaking practice"
+    "From zero",
+    "Pre-Starter for absolute beginners"
    ],
    [
     "5 stages",
@@ -169,8 +169,8 @@ const V2_GENERAL_ENGLISH={
   "intro": "در یک برنامهٔ منظم با تدریس دو استاد، درس‌های منتخب Got it! انتشارات Oxford University Press با چپتر اختصاصی Speaking تکمیل می‌شوند.",
   "facts": [
    [
-    "۲ استاد",
-    "درس‌های اصلی و تمرین مکالمه"
+    "از صفر",
+    "Pre-Starter برای مبتدیان کامل"
    ],
    [
     "۵ سطح",
@@ -327,8 +327,8 @@ const V2_GENERAL_ENGLISH={
   "intro": "د دوو ښوونکو په منظم پروګرام کې د Oxford University Press د Got it! ټاکلي درسونه د Speaking له ځانګړي څپرکي سره بشپړېږي.",
   "facts": [
    [
-    "۲ ښوونکي",
-    "اصلي درسونه او د خبرو تمرین"
+    "له صفره",
+    "Pre-Starter د بشپړو پیل‌کوونکو لپاره"
    ],
    [
     "۵ کچې",
