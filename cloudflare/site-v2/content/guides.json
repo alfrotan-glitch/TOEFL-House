@@ -35,7 +35,7 @@
     "en": {
       "english-courses-kabul": {
         "title": "The best English course in Kabul: how to choose the right one",
-        "description": "Choose the best English course in Kabul by clear criteria: placement, staged curriculum, teaching quality, transparent fees and TOEFL preparation in Dasht-e-Barchi.",
+        "description": "Choose an English course in Kabul: placement, curriculum, teaching quality, transparent fees, TOEFL prep in Barchi.",
         "intro": "The right English course is not necessarily the highest-named level—it is the class that matches your current ability, schedule and next goal, whether you are starting from zero in Pre-Starter or preparing for university.",
         "program": "general-english",
         "sections": [
@@ -108,7 +108,10 @@
               "Established in 2013, TOEFL House operates at its current campus opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, and reports more than 6,000 graduates since 2013. It offers six in-person programs, a free placement assessment, seven daily 70-minute shifts Saturday–Thursday (with separate men’s and women’s timings) and private 1-to-1 Google Meet classes by arrangement.",
               "Complete beginners start in General English (Pre-Starter, AFN 500/month), spoken-fluency learners join two-month Special Speaking (AFN 2,000), university-bound students study four-level EAP (AFN 1,000/month) and exam candidates take four-month 2026 TOEFL iBT Preparation. Confirm current shifts, fees and seat availability with admissions; these are the institute’s own published facts, not an independent ranking of Kabul language centers."
             ],
-            "bullets": []
+            "bullets": [
+              "Intensive: 4 months, 2 hrs/day; General AFN 1,000/mo, Academic 2,000/mo.",
+              "Sabahat Jamali 110, Ali Maisam Khalqi 100 (TOEFL iBT)."
+            ]
           }
         ],
         "faq": [
@@ -127,12 +130,16 @@
           [
             "Where is there an English course in Dasht-e-Barchi, Kabul?",
             "TOEFL House is opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul; classes run Saturday to Thursday, 06:40–17:00, Friday closed. Programmes: General English, EAP, Special Speaking, TOEFL Preparation, Professional Writing and Teacher Training, with a free placement test."
+          ],
+          [
+            "Where is an English course in Barchi, and what are the fees?",
+            "Opposite Jalili Center, Maghaza Station, Barchi; Sat–Thu 06:40–17:00. General AFN 500/mo, EAP 1,000/mo, Speaking 2,000, TOEFL 7,000 total; free placement."
           ]
         ]
       },
       "intensive-english-course": {
-        "title": "Intensive English classes at TOEFL House | Faster learning for busy people",
-        "description": "TOEFL House intensive English classes in Dasht-e Barchi, Kabul: two hours a day, six days a week, one-month semesters for English, TOEFL preparation and academic and career goals. Free placement test.",
+        "title": "Intensive English classes at TOEFL House | Learn faster",
+        "description": "Intensive English in Dasht-e-Barchi, Kabul: 2 hours a day, 6 days a week, four one-month semesters. Free placement test.",
         "intro": "TOEFL House intensive English courses in Dasht-e-Barchi, Kabul run as four one-month semesters (four months in total): Intensive Academic AFN 2,000/month and Intensive General AFN 1,000/month; two hours of teaching a day, six days a week, a separate teacher for each hour (except Starter Intensive), and a free placement test. Confirm the next intake and class times with admissions.",
         "sections": [
           {
@@ -217,7 +224,7 @@
       },
       "toefl-ibt-2026": {
         "title": "Is the New TOEFL Actually Easier?",
-        "description": "Understand the 2026 TOEFL iBT changes, adaptive sections and new score scale—and join TOEFL House in Kabul for an educational session on 17 December.",
+        "description": "The 2026 TOEFL iBT changes, adaptive sections and new 1–6 score scale, and how to prepare in Dasht-e-Barchi, Kabul.",
         "intro": "The updated TOEFL iBT is not automatically easier or harder. Since 21 January 2026, the test has used updated task types, adaptive Reading and Listening sections, and a 1–6 score scale. The important question is how well you understand the current test and prepare for what it measures.",
         "program": "toefl-preparation",
         "sections": [
@@ -306,7 +313,7 @@
       },
       "english-for-beginners": {
         "title": "How to start learning English from zero in Kabul",
-        "description": "A step-by-step beginner guide to starting English from zero in Pre-Starter, building daily speaking habits and choosing a class in Dasht-e-Barchi, Kabul.",
+        "description": "Start English from zero in Pre-Starter: beginner guide, daily speaking habits and choosing a class in Barchi, Kabul.",
         "intro": "Starting English from zero feels manageable when your first month focuses on clear sounds, high-frequency words and short spoken sentences rather than heavy grammar theory.",
         "program": "general-english",
         "sections": [
@@ -659,7 +666,7 @@
       },
       "why-learners-cannot-speak-english": {
         "title": "Why Learners Know Grammar but Cannot Speak English | TOEFL House",
-        "description": "Why Afghan English learners often know grammar rules yet freeze in conversation — little speaking practice, fear of mistakes, mental translation and no real use — and what actually fixes it.",
+        "description": "Why learners know grammar yet freeze in conversation, and the practical steps that fix it.",
         "intro": "Many Afghan English learners know grammar rules and score well on written tests, yet pause and fall silent in conversation. That is not a lack of ability: knowing a rule and using it in real-time speech are two different skills.",
         "sections": [
           {
@@ -716,7 +723,7 @@
       },
       "grammar-before-speaking": {
         "title": "Do You Need to Master Grammar Before Speaking English? | TOEFL House",
-        "description": "Many people study grammar for years yet cannot speak English. Why does this happen, and what is the solution? A practical guide to learning English at TOEFL House.",
+        "description": "Many study grammar for years yet cannot speak. Why, and what is the practical solution? Guide from TOEFL House.",
         "intro": "Why do many learners still struggle to speak English after years of studying grammar? The short answer is: no, you do not need to master all grammar first — but that does not make grammar unimportant.",
         "sections": [
           {
@@ -860,8 +867,8 @@
         ]
       },
       "how-long-to-speak-english-fluently": {
-        "title": "How Long Does It Take to Speak English Fluently? An Honest Answer | TOEFL House",
-        "description": "Can you speak English fluently in three months? An honest answer based on level, practice hours and method, with a realistic timeline.",
+        "title": "How Long to Speak English Fluently? An Honest Answer | TOEFL House",
+        "description": "Can you speak English fluently in three months? An honest answer by level, practice hours and method, with a timeline.",
         "intro": "“How long will it take me to learn English?” As the Afghan proverb says, everything has its price. The honest answer: your timeline depends on three things — your starting point, your real weekly practice hours, and your method.",
         "sections": [
           {
@@ -947,7 +954,7 @@
       },
       "diploma-vs-eap-toefl": {
         "title": "Diploma (DEL) or EAP + TOEFL? Choosing the right English path",
-        "description": "Diploma (DEL) general English versus the academic EAP and TOEFL path: what each is for, what universities actually require, and the stages, duration and fees at TOEFL House in Kabul.",
+        "description": "Diploma (DEL) versus academic EAP + TOEFL: what each is for, what universities require, stages, duration and fees.",
         "intro": "Many learners in Kabul hesitate between a diploma course and the academic path. The right answer depends on your goal: everyday English for life and work, or academic English and an official TOEFL score for university and applications.",
         "program": "academic-english",
         "sections": [
@@ -991,8 +998,8 @@
         ]
       },
       "what-is-eap": {
-        "title": "What Is Academic English (EAP)? A Complete Guide for Afghan Students",
-        "description": "What EAP is, how it differs from General English, the four academic skills with practice, and the four-level EAP path at TOEFL House.",
+        "title": "What Is Academic English (EAP)? Guide for Afghan Students",
+        "description": "What EAP is, how it differs from General English, the four academic skills, and the four-level EAP path at TOEFL House.",
         "intro": "Academic English (EAP) is the English needed to study and do research: reading academic texts, following lectures, discussion and organised writing.",
         "program": "academic-english",
         "sections": [
@@ -1062,7 +1069,7 @@
     "fa": {
       "english-courses-kabul": {
         "title": "بهترین کورس انگلیسی در کابل؛ چگونه کورس مناسب انتخاب کنیم؟",
-        "description": "برای انتخاب بهترین کورس انگلیسی در کابل با معیارهای مهم آشنا شوید: تعیین سطح، نصاب مرحله‌ای، کیفیت تدریس، فیس شفاف و آمادگی TOEFL در دشت برچی.",
+        "description": "انتخاب بهترین کورس انگلیسی در کابل: تعیین سطح، نصاب مرحله‌ای، کیفیت تدریس، فیس شفاف و آمادگی TOEFL در دشت برچی.",
         "intro": "بهترین کورس الزاماً پیشرفته‌ترین نام را ندارد؛ برنامه‌ای است که با سطح فعلی، وقت روزانه و هدف واقعی شما هماهنگ باشد—چه بخواهید کاملاً از صفر در Pre-Starter شروع کنید و چه هدف دانشگاهی داشته باشید.",
         "program": "general-english",
         "sections": [
@@ -1135,7 +1142,10 @@
               "تافل هاوس در سال ۲۰۱۳ تأسیس شده و بر اساس آمار منتشرشدهٔ خود مرکز، بیش از ۶٬۰۰۰ فارغ‌التحصیل و ۵۰۰+ داوطلب تافل را رهنمایی کرده است. نشانی مرکز در کابل، دشت برچی، ایستگاه مغازه، روبه‌روی مرکز جلیلی است و شش برنامهٔ حضوری، تعیین سطح رایگان، صنف‌ها شنبه تا پنج‌شنبه ۶:۴۰ صبح تا ۵:۰۰ عصر (جمعه تعطیل) و صنف‌های آنلاین انفرادی از طریق Google Meet ارائه می‌کند.",
               "افراد مبتدی از انگلیسی عمومی (ماهانه ۵۰۰ افغانی) آغاز می‌کنند؛ برای تقویت گفتار دورهٔ دوماههٔ Special Speaking (۲٬۰۰۰ افغانی)، برای تحصیل در دانشگاه چهار سطح EAP (ماهانه ۱٬۰۰۰ افغانی) و برای آزمون بین‌المللی دورهٔ چهارماههٔ TOEFL iBT ۲۰۲۶ در دسترس است. این معلومات مشخصات رسمی خود مرکز است و به معنای رتبه‌بندی مستقل کورس‌های کابل نیست."
             ],
-            "bullets": []
+            "bullets": [
+              "فشرده: چهار ماه، روزانه دو ساعت؛ عمومی ماهانه ۱٬۰۰۰، اکادمیک ۲٬۰۰۰ افغانی.",
+              "صباحت جمالی ۱۱۰ و علی میثم خالقی ۱۰۰ در TOEFL iBT."
+            ]
           }
         ],
         "faq": [
@@ -1154,12 +1164,16 @@
           [
             "در دشت برچی کابل کورس انگلیسی کجاست؟",
             "تافل هاوس مقابل مرکز جلیلی، ایستگاه مغازه، دشت برچی، کابل است؛ صنف‌ها شنبه تا پنج‌شنبه ۶:۴۰ صبح تا ۵:۰۰ عصر و جمعه تعطیل است. برنامه‌ها: انگلیسی عمومی، EAP، مکالمهٔ ویژه، آمادگی تافل، نگارش مسلکی و تربیهٔ استاد، با تعیین سطح رایگان."
+          ],
+          [
+            "کورس زبان انگلیسی در برچی کجا است و فیس آن چقدر است؟",
+            "مقابل مرکز جلیلی، ایستگاه مغازه، دشت برچی؛ شنبه تا پنج‌شنبه ۶:۴۰ تا ۵:۰۰. عمومی ماهانه ۵۰۰، EAP ماهانه ۱٬۰۰۰، مکالمه ۲٬۰۰۰، TOEFL مجموعی ۷٬۰۰۰ افغانی؛ تعیین سطح رایگان."
           ]
         ]
       },
       "intensive-english-course": {
-        "title": "صنف‌های فشرده انگلیسی در TOEFL House | یادگیری سریع‌تر برای افراد پرمشغله",
-        "description": "صنف‌های فشرده انگلیسی TOEFL House در دشت برچی کابل؛ روزانه دو ساعت آموزش، شش روز در هفته و سمسترهای یک‌ماهه برای تقویت زبان انگلیسی، آمادگی TOEFL و اهداف تحصیلی و شغلی. تعیین سطح رایگان.",
+        "title": "صنف‌های فشرده انگلیسی در تافل هاوس | یادگیری سریع‌تر",
+        "description": "صنف‌های فشرده انگلیسی در دشت برچی کابل؛ روزانه دو ساعت، شش روز در هفته، چهار سمستر یک‌ماهه. تعیین سطح رایگان در تافل هاوس.",
         "intro": "کورس‌های فشردهٔ انگلیسی تافل هاوس در دشت برچی کابل چهار سمستر یک‌ماهه (مجموع چهار ماه) است: فشردهٔ اکادمیک ماهانه ۲٬۰۰۰ افغانی و فشردهٔ عمومی ماهانه ۱٬۰۰۰ افغانی؛ روزانه دو ساعت تدریس، شش روز در هفته، هر ساعت با استاد جداگانه (به‌جز Starter Intensive) و تعیین سطح رایگان. تاریخ شروع دورهٔ بعدی و تقسیم اوقات را با بخش پذیرش تأیید کنید.",
         "sections": [
           {
@@ -1371,7 +1385,7 @@
       },
       "toefl-ibt-2026": {
         "title": "آیا تافل جدید واقعاً آسان‌تر است؟ حقیقت نمره‌گیری بلند",
-        "description": "تغییرات TOEFL iBT سال ۲۰۲۶، بخش‌های تطبیقی و مقیاس جدید نمره‌دهی را بشناسید و در نشست آموزشی تافل هاوس در کابل اشتراک کنید.",
+        "description": "تغییرات TOEFL iBT ۲۰۲۶، بخش‌های تطبیقی و مقیاس جدید نمره‌دهی؛ و آمادگی آن در تافل هاوس، دشت برچی.",
         "intro": "نسخهٔ جدید TOEFL iBT لزوماً آسان‌تر یا دشوارتر نشده است. از ۲۱ جنوری ۲۰۲۶، نوع وظایف آزمون تغییر کرده، بخش‌های Reading و Listening ساختار تطبیقی دارند و مقیاس تازهٔ نمره‌دهی از ۱ تا ۶ است. پرسش مهم این است که آزمون فعلی را چقدر می‌شناسید و برای مهارت‌هایی که ارزیابی می‌شوند چگونه آمادگی می‌گیرید.",
         "program": "toefl-preparation",
         "sections": [
@@ -1460,7 +1474,7 @@
       },
       "english-for-beginners": {
         "title": "چگونه زبان انگلیسی را در کابل از صفر آغاز کنیم؟",
-        "description": "رهنمای گام‌به‌گام شروع زبان انگلیسی از صفر در سطح Pre-Starter، تمرین روزانهٔ مکالمه و انتخاب صنف مناسب در دشت برچی، کابل.",
+        "description": "شروع انگلیسی از صفر در Pre-Starter، تمرین روزانهٔ مکالمه و انتخاب صنف مناسب در دشت برچی، کابل.",
         "intro": "شروع یادگیری انگلیسی از صفر زمانی نتیجه‌بخش و آرامش‌بخش است که ماه نخست بر صداهای پایه، واژگان پرکاربرد و جمله‌های کوتاه گفتاری استوار باشد، نه حفظ قواعد سنگین گرامر.",
         "program": "general-english",
         "sections": [
@@ -1671,7 +1685,7 @@
       },
       "academic-reading-writing": {
         "title": "از انگلیسی مکتب تا انگلیسی پوهنتون؛ مهارت‌هایی که هر محصل نیاز دارد",
-        "description": "چرا انگلیسی عمومی برای تحصیلات عالی کافی نیست؟ رهنمای انگلیسی اکادمیک: خواندن متون علمی، درک لکچر، نوشتن و ارائهٔ علمی برای محصلان افغانستان.",
+        "description": "چرا انگلیسی عمومی برای دانشگاه کافی نیست؟ خواندن علمی، درک لکچر، نوشتن و ارائه برای محصلان افغانستان.",
         "intro": "بسیاری از کتاب‌های تخصصی، مقالات علمی و لکچرهای پوهنتونی به انگلیسی‌اند. اما دانستن گرامر و حفظ لغات برای موفقیت در پوهنتون کافی نیست؛ محصل به انگلیسی اکادمیک (Academic English) نیاز دارد: مهارت استفاده از زبان در آموزش و تحقیق.",
         "program": "academic-english",
         "sections": [
@@ -1833,7 +1847,7 @@
       },
       "why-learners-cannot-speak-english": {
         "title": "چرا زبان‌آموز گرامر می‌داند اما مکالمه نمی‌تواند؟ | تافل هاوس",
-        "description": "تحلیل علت‌های ناتوانی در مکالمه با وجود دانستن گرامر: تمرین گفتاری کم، ترس از اشتباه، ترجمهٔ ذهنی و نبود کاربرد واقعی؛ و قدم‌های عملی برای اصلاح آن.",
+        "description": "چرا با دانستن گرامر مکالمه نمی‌توانیم؟ تمرین گفتاری کم، ترس از اشتباه و ترجمهٔ ذهنی؛ و قدم‌های عملی اصلاح آن.",
         "intro": "بسیاری از زبان‌آموزان افغانستان قاعدهٔ گرامر را می‌دانند و در امتحان نمرهٔ خوب می‌گیرند، اما در گفت‌وگو مکث می‌کنند و سکوت می‌کنند. این نشانهٔ کم‌هوشی نیست؛ دانستن قاعده با توانایی استفاده از آن در لحظهٔ گفت‌وگو دو مهارت متفاوت است.",
         "sections": [
           {
@@ -1889,8 +1903,8 @@
         ]
       },
       "grammar-before-speaking": {
-        "title": "آیا برای صحبت‌کردن به انگلیسی باید اول گرامر را کامل یاد بگیریم؟ | تافل هاوس",
-        "description": "بسیاری سال‌ها گرامر می‌خوانند اما نمی‌توانند انگلیسی صحبت کنند. دلیل این مشکل چیست و راه‌حل آن کجاست؟ راهنمای عملی یادگیری زبان در TOEFL House.",
+        "title": "برای صحبت‌کردن اول گرامر کامل لازم است؟ | تافل هاوس",
+        "description": "بسیاری سال‌ها گرامر می‌خوانند اما صحبت نمی‌توانند؛ دلیل و راه‌حل عملی آن در این رهنمای تافل هاوس.",
         "intro": "چرا بسیاری از زبان‌آموزان با وجود سال‌ها مطالعه گرامر، هنوز نمی‌توانند به‌آسانی انگلیسی صحبت کنند؟ پاسخ کوتاه این است: خیر، لازم نیست اول تمام گرامر را کامل یاد بگیریم؛ اما این به معنای بی‌اهمیت‌بودن گرامر نیست.",
         "sections": [
           {
@@ -2040,8 +2054,8 @@
         ]
       },
       "how-long-to-speak-english-fluently": {
-        "title": "چقدر طول می‌کشد تا انگلیسی را روان صحبت کنیم؟ پاسخ صادقانه | تافل هاوس",
-        "description": "آیا می‌شود در سه ماه انگلیسی روان صحبت کرد؟ پاسخ صادقانه بر اساس سطح، ساعات تمرین و روش یادگیری — همراه با جدول زمان‌بندی واقعی.",
+        "title": "چقدر طول می‌کشد انگلیسی روان صحبت کنیم؟ | تافل هاوس",
+        "description": "آیا در سه ماه می‌شود انگلیسی روان صحبت کرد؟ پاسخ صادقانه بر اساس سطح، ساعات تمرین و روش یادگیری.",
         "intro": "«چقدر طول می‌کشد تا انگلیسی یاد بگیرم؟» افغان‌ها گفته‌اند: «هرچیز به قیمت خود». پاسخ صادقانه این است: زمان یادگیری به سه چیز بستگی دارد — نقطهٔ شروع شما، ساعات تمرین واقعی در هفته و روش یادگیری. هر وعده‌ای بدون این سه عامل، کامل نیست.",
         "sections": [
           {
@@ -2126,8 +2140,8 @@
         ]
       },
       "diploma-vs-eap-toefl": {
-        "title": "کورس دیپلوم (DEL) یا مسیر اکادمیک EAP و تافل؟ کدام برای دانشگاه و اپلای مناسب است؟",
-        "description": "تفاوت کورس دیپلوم زبان (DEL) با مسیر انگلیسی اکادمیک EAP و آمادگی TOEFL: هرکدام برای چه هدفی است، دانشگاه‌ها چه می‌خواهند و در تافل هاوس کابل مسیر، مدت و فیس هر مرحله چقدر است.",
+        "title": "کورس دیپلوم (DEL) یا EAP و تافل؟ کدام مناسب دانشگاه است؟",
+        "description": "تفاوت دیپلوم (DEL) با EAP و TOEFL: هرکدام برای چه هدفی است، دانشگاه‌ها چه می‌خواهند، مدت و فیس هر مرحله.",
         "intro": "بسیاری از زبان‌آموزان در کابل میان «کورس دیپلوم» و مسیر اکادمیک مرددند. پاسخ درست به هدف شما بستگی دارد: انگلیسی عمومی برای زندگی و کار، یا انگلیسی اکادمیک و نمرهٔ رسمی تافل برای دانشگاه و اپلای. این رهنما تفاوت عملی هر دو را روشن می‌کند.",
         "program": "academic-english",
         "sections": [
@@ -2184,7 +2198,7 @@
       },
       "what-is-eap": {
         "title": "انگلیسی اکادمیک چیست؟ راهنمای جامع EAP برای محصلان افغانستان",
-        "description": "EAP یا انگلیسی اکادمیک چیست و چه تفاوتی با انگلیسی عمومی دارد؟ چهار مهارت علمی، مسیر ورود و ساختار چهار سطح EAP در تافل هاوس.",
+        "description": "انگلیسی اکادمیک (EAP) چیست و چه تفاوتی با انگلیسی عمومی دارد؟ چهار مهارت علمی و ساختار چهار سطح در تافل هاوس.",
         "intro": "انگلیسی اکادمیک یا EAP انگلیسیِ مورد نیاز برای تحصیل و تحقیق است: خواندن متون علمی، فهم لکچر، بحث و نگارش منظم.",
         "program": "academic-english",
         "sections": [
@@ -2254,7 +2268,7 @@
     "ps": {
       "english-courses-kabul": {
         "title": "په کابل کې غوره انګلیسي کورس؛ مناسب کورس څنګه وټاکو؟",
-        "description": "په کابل کې د غوره انګلیسي کورس ټاکلو لپاره مهم معیارونه وپېژنئ: د سویې ارزونه، پړاویز نصاب، د تدریس کیفیت، روښانه فیس او په دشت برچي کې د TOEFL چمتووالی.",
+        "description": "په کابل کې د انګلیسي کورس ټاکلو معیارونه: ارزونه، پړاویز نصاب، تدریس، روښانه فیس او په دشت برچي کې TOEFL چمتووالی.",
         "intro": "تر ټولو مناسب کورس حتمي نه ده چې تر ټولو لوړه کچه ولري؛ غوره پروګرام هغه دی چې ستاسو له اوسنۍ کچې، ورځني وخت او موخې سره برابر وي—که له صفره په Pre-Starter کې پیل کوئ او که پوهنتون ته چمتو کېږئ.",
         "program": "general-english",
         "sections": [
@@ -2325,6 +2339,10 @@
               "په دشت برچي او کابل کې د ژبې مرکزونو د پرتله کولو پر مهال له صفره د پیل، وړیا سویه ارزونې، درسي نصاب، د ښوونکو شمېر، ورځنیو شفټونو او د سمستر د ټول فیس په اړه پوښتنه وکړئ.",
               "تافل هاوس په ۲۰۱۳ کال کې جوړ شوی او د مرکز د خپرو شویو شمېرو له مخې تر ۶٬۰۰۰ ډېر فارغان لري. پته یې په کابل، دشت برچي، مغازه تمځای، د جلیلي مرکز مخامخ ده او شپږ حضوري پروګرامونه، وړیا سویه ارزونه، له شنبې تر پنجشنبې اووه ۷۰ دقیقه‌یي شفټونه او په Google Meet کې انفرادي آنلاین درسونه وړاندې کوي.",
               "پیل کوونکي له عمومي انګلیسي (میاشتنی ۵۰۰ افغانۍ) څخه پیل کوي؛ د خبرو لپاره دوه میاشتنی Special Speaking (۲٬۰۰۰ افغانۍ)، د پوهنتون لپاره څلورکچیز EAP (میاشتنی ۱٬۰۰۰ افغانۍ) او د ازموینې لپاره څلور میاشتنی ۲۰۲۶ TOEFL iBT چمتووالی شته. دا د مرکز خپل رسمي معلومات دي، نه د کابل د کورسونو خپلواکه درجه‌بندي."
+            ],
+            "bullets": [
+              "فشرده: څلور میاشتې، هره ورځ دوه ساعته؛ عمومي ۱٬۰۰۰، اکاډمیکه ۲٬۰۰۰ افغانۍ.",
+              "صباحت جمالي ۱۱۰، علي میثم خالقي ۱۰۰ (TOEFL iBT)."
             ]
           }
         ],
@@ -2344,12 +2362,16 @@
           [
             "په دشت برچي، کابل کې انګلیسي کورس چیرته دی؟",
             "تافل هاوس د جلیلي مرکز مخامخ، مغازه تمځای، دشت برچي، کابل کې دی؛ ټولګي شنبه تر پنجشنبې سهار ۶:۴۰ تر ماښام ۵:۰۰ دي، جمعه رخصت ده. پروګرامونه: عمومي انګلیسي، EAP، ځانګړې خبرې، د TOEFL چمتووالی، مسلکي لیکنه او د ښوونکو روزنه، له وړیا ارزونې سره."
+          ],
+          [
+            "په برچي کې د انګلیسي کورس چیرته دی او فیس یې څومره دی؟",
+            "د جلیلي مرکز مخامخ، مغازه تمځای، برچي؛ شنبه تر پنجشنبې ۶:۴۰ تر ۵:۰۰. عمومي میاشتنی ۵۰۰، EAP ۱٬۰۰۰، خبرې ۲٬۰۰۰، TOEFL ټول ۷٬۰۰۰ افغانۍ؛ وړیا ارزونه."
           ]
         ]
       },
       "intensive-english-course": {
-        "title": "په TOEFL House کې د انګلیسي فشرده ټولګي | د بوختو خلکو لپاره چټکه زده‌کړه",
-        "description": "د TOEFL House فشرده انګلیسي ټولګي په دشت برچي، کابل کې: هره ورځ دوه ساعته، په اوونۍ کې شپږ ورځې او یو میاشتني سمسترونه د انګلیسي، TOEFL چمتووالي او علمي او کاري موخو لپاره. وړیا د کچې ټاکنه.",
+        "title": "په تافل هاوس کې فشرده انګلیسي ټولګي | چټکه زده‌کړه",
+        "description": "په دشت برچي، کابل کې فشرده انګلیسي: هره ورځ دوه ساعته، شپږ ورځې، څلور یو میاشتني سمسترونه. وړیا ارزونه.",
         "intro": "په دشت برچي، کابل کې د تافل هاوس فشرده انګلیسي کورسونه څلور یو میاشتنی سمسترونه (ټولټال څلور میاشتې) دي: فشرده اکاډمیک میاشتنی ۲٬۰۰۰ افغانۍ او فشرده عمومي میاشتنی ۱٬۰۰۰ افغانۍ؛ هره ورځ دوه ساعته تدریس، په اوونۍ کې شپږ ورځې، هر ساعت له جلا ښوونکي سره (پرته له Starter Intensive) او وړیا د کچې ټاکنه. د راتلونکي پیل نېټه او مهالوېش له ادارې سره تایید کړئ.",
         "sections": [
           {
@@ -2434,7 +2456,7 @@
       },
       "toefl-ibt-2026": {
         "title": "ایا نوی TOEFL رښتیا هم اسانه شوی؟ د لوړې نمرې حقیقت",
-        "description": "د ۲۰۲۶ TOEFL iBT بدلونونه، تطبیقي برخې او د نمرو نوې کچه وپېژنئ او په کابل کې د تافل هاوس په ښوونیزه غونډه کې ګډون وکړئ.",
+        "description": "د ۲۰۲۶ TOEFL iBT بدلونونه، تطبیقي برخې او د نمرو نوې کچه؛ او په دشت برچي کې یې چمتووالی.",
         "intro": "نوی TOEFL iBT په خپله نه اسانه شوی او نه هم حتمي سخت شوی دی. د ۲۰۲۶ کال د جنورۍ له ۲۱مې راهیسې د ازموینې دندې بدلې شوې، د Reading او Listening برخې تطبیقي جوړښت لري او د نمرو نوې کچه له ۱ تر ۶ پورې ده. مهمه پوښتنه دا ده چې اوسنی ازمېښت څومره پېژنئ او د ارزول کېدونکو مهارتونو لپاره څنګه چمتووالی نیسئ.",
         "program": "toefl-preparation",
         "sections": [
@@ -2876,7 +2898,7 @@
       },
       "why-learners-cannot-speak-english": {
         "title": "ولې زده‌کوونکی ګرامر پېژني خو خبرې نه شي کولی؟ | تافل هاوس",
-        "description": "د ګرامر له پوهې سره سره په خبرو کې د ناتوانۍ لاملونه: لږ د خبرو تمرین، له تېروتنې وېره، ذهني ژباړه او د ریښتیني کارونې نشتوالی؛ او عملي حل لارې.",
+        "description": "ولې زده‌کوونکی ګرامر پېژني خو خبرې نه شي کولی؟ لږ تمرین او له تېروتنې وېره؛ او عملي حل لارې.",
         "intro": "ډېر افغان انګلیسي زده‌کوونکي د ګرامر قواعد پېژني او په لیکلي ازموینه کې ښې نمرې اخلي، خو په خبرو کې درېږي او چوپ کېږي. دا د ناتوانۍ نښه نه ده؛ د قاعدې پېژندل او په خبرو کې یې کارول دوه بېل مهارتونه دي.",
         "sections": [
           {
@@ -3164,7 +3186,7 @@
       },
       "diploma-vs-eap-toefl": {
         "title": "ډیپلوم (DEL) که اکاډمیکه لار EAP او TOEFL؟ سم انتخاب کوم دی؟",
-        "description": "د ژبې ډیپلوم (DEL) او د اکاډمیکې EAP او TOEFL لارې توپیر: هر یو د څه لپاره دی، پوهنتونونه څه غواړي، او په کابل کې د تافل هاوس پړاوونه، موده او فیسونه.",
+        "description": "د ډیپلوم (DEL) او اکاډمیکې EAP او TOEFL لارې توپیر: هر یو د څه لپاره دی، پوهنتونونه څه غواړي، پړاوونه، موده او فیسونه.",
         "intro": "په کابل کې ډېر زده‌کوونکي د ډیپلوم کورس او اکاډمیکې لارې ترمنځ دوه زړي وي. سم ځواب ستاسو په موخه پورې اړه لري: د ژوند او کار لپاره ورځنۍ انګلیسي، که د پوهنتون او اپلای لپاره اکاډمیکه انګلیسي او رسمي TOEFL نمره.",
         "program": "academic-english",
         "sections": [
