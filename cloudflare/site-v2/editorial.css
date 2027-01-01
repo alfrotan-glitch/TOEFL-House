@@ -440,3 +440,5 @@ body{background:#fbfbfd;color:#1d1d1f;-webkit-font-smoothing:antialiased;}
 .cmeta{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #e8e8ed;font-size:13px;color:#6e6e73;line-height:1.7}
 .cmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:600}.cmeta span{flex-basis:100%;font-weight:400}
 .cmeta strong{color:#980616;white-space:nowrap}
+
+/* Design system pass merged in PR #202; retrigger production publish after Lighthouse flake. */
