@@ -357,7 +357,7 @@ html[dir=rtl] .eap-hero-copy h1{font-size:clamp(35px,4vw,55px);letter-spacing:-.
 .eap-actions{display:flex;gap:10px;flex-wrap:wrap}
 .eap-hero-note{font-size:12px;line-height:1.95;color:#6e6e73;display:flex;gap:10px;align-items:flex-start;margin:25px 0 0;max-width:650px}
 .eap-hero-note span{color:#c00818;font-size:18px}
-.eap-hero-visual{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:385px;aspect-ratio:1;background:radial-gradient(circle at 75% 20%,#e85c6f 0,#c00818 35%,#690912 100%);border-radius:24px;box-shadow:0 30px 65px #98061627;overflow:hidden;color:#fff}
+.eap-hero-visual{max-width:100%;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:385px;aspect-ratio:1;background:radial-gradient(circle at 75% 20%,#e85c6f 0,#c00818 35%,#690912 100%);border-radius:24px;box-shadow:0 30px 65px #98061627;overflow:hidden;color:#fff}
 .eap-visual-orbit{position:absolute;inset:auto -145px -185px auto;width:440px;height:440px;border:1px solid #ffffff4a;border-radius:50%;box-shadow:0 0 0 44px #ffffff0d,0 0 0 88px #ffffff08;pointer-events:none}
 .eap-visual-kicker,.eap-visual-small{position:relative;z-index:1;font-family:var(--ui);font-size:10px;letter-spacing:.17em;text-align:center;font-weight:800;color:#fff}
 .eap-hero-visual>strong{position:relative;z-index:1;font-family:var(--ui);font-size:clamp(96px,11vw,158px);line-height:1.2;letter-spacing:-.09em;color:#fff;text-shadow:0 10px 32px #69091240}
