@@ -231,11 +231,11 @@ test("canonical short links redirect and /links serves the all-links asset",asyn
   }
   const env={ASSETS:{fetch:async request=>{
     assert.equal(new URL(request.url).pathname,"/links.html");
-    return new Response("<html>links</html>",{headers:{"Content-Type":"text/html; charset=utf-8"}});
+    return new Response("<html><title>ارتباط با تافل هوس</title>links</html>",{headers:{"Content-Type":"text/html; charset=utf-8"}});
   }}};
   for(const variant of ["/links","/links/"]){
     const r=await worker.fetch(new Request(canonical+variant),env);
     assert.equal(r.status,200,variant);
-    assert.ok((await r.text()).includes("links"));
+    const body=await r.text();assert.ok(body.includes("links"));assert.ok(body.includes("تافل هاوس"));assert.ok(!body.includes("تافل هوس"));
   }
 });
