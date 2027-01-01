@@ -993,13 +993,13 @@
       "what-is-eap": {
         "title": "What Is Academic English (EAP)? A Complete Guide for Afghan Students",
         "description": "What EAP is, how it differs from General English, the four academic skills with practice, and the four-level EAP path at TOEFL House.",
-        "intro": "Academic English (EAP) is the English needed to study and do research: reading academic texts, following lectures, discussion and organised writing. This guide covers the definition, the difference from General English, practice for each skill and the entry path.",
+        "intro": "Academic English (EAP) is the English needed to study and do research: reading academic texts, following lectures, discussion and organised writing.",
         "program": "academic-english",
         "sections": [
           {
             "heading": "What exactly is EAP?",
             "paragraphs": [
-              "EAP is language teaching for a specific purpose: preparing learners to use English at university, not only in daily conversation. Students separate claims from evidence, take lecture notes, state views with reasons and write coherently."
+              "EAP prepares learners to use English at university, not only in daily conversation: separating claims from evidence, lecture notes, reasoned views and coherent writing."
             ],
             "bullets": [
               "Critical reading: main idea, evidence and the writer's position",
@@ -1027,26 +1027,26 @@
           {
             "heading": "How to learn academic vocabulary",
             "paragraphs": [
-              "Academic words recur across subjects: analyse, evidence, significant. Learn each with an example and its partners — strong evidence, analyse data — and use ten new words a week in your own paragraph."
+              "Academic words recur across subjects: analyse, evidence, significant. Learn each with an example and partners — strong evidence, analyse data — and use ten a week in a paragraph."
             ]
           },
           {
             "heading": "Why it matters for Afghan students",
             "paragraphs": [
-              "Many university books and articles are in English. EAP strengthens understanding of academic texts, asking questions in class and writing assignments in an organised way. It builds a base for further study; it does not guarantee admission or a scholarship."
+              "Many university books and articles are in English. EAP strengthens reading academic texts, asking questions and organised writing — a base for further study, not a guarantee of admission or a scholarship."
             ]
           },
           {
             "heading": "Entry path and EAP at TOEFL House",
             "paragraphs": [
-              "Beginners start in General English; the free placement assessment then identifies the right EAP level — EAP 1 is not compulsory for everyone. At TOEFL House, EAP is four two-month levels (eight months), three instructors per level, AFN 1,000 per month. Books: ACTIVE Skills for Reading, Contemporary Topics and Longman Academic Writing."
+              "Beginners start in General English; free placement then identifies the right EAP level. At TOEFL House, EAP is four two-month levels (eight months), three instructors per level, AFN 1,000 per month. Books: ACTIVE Skills for Reading, Contemporary Topics and Longman Academic Writing."
             ]
           }
         ],
         "faq": [
           [
             "Must I finish General English before starting EAP?",
-            "It depends on your current level. The free placement assessment shows whether to start in General English or enter an EAP level directly."
+            "It depends on your level; the free placement assessment shows where to start."
           ],
           [
             "How long is EAP at TOEFL House and what does it cost?",
@@ -2185,7 +2185,7 @@
       "what-is-eap": {
         "title": "انگلیسی اکادمیک چیست؟ راهنمای جامع EAP برای محصلان افغانستان",
         "description": "EAP یا انگلیسی اکادمیک چیست و چه تفاوتی با انگلیسی عمومی دارد؟ چهار مهارت علمی، مسیر ورود و ساختار چهار سطح EAP در تافل هاوس.",
-        "intro": "انگلیسی اکادمیک یا EAP انگلیسیِ مورد نیاز برای تحصیل و تحقیق است: خواندن متون علمی، فهم لکچر، بحث و نگارش منظم. این رهنما تعریف، تفاوت با انگلیسی عمومی، تمرین چهار مهارت و مسیر ورود را روشن می‌کند.",
+        "intro": "انگلیسی اکادمیک یا EAP انگلیسیِ مورد نیاز برای تحصیل و تحقیق است: خواندن متون علمی، فهم لکچر، بحث و نگارش منظم.",
         "program": "academic-english",
         "sections": [
           {
@@ -2238,7 +2238,7 @@
         "faq": [
           [
             "آیا برای شروع EAP باید انگلیسی عمومی را تمام کرده باشم؟",
-            "به سطح فعلی شما بستگی دارد. تعیین سطح رایگان مشخص می‌کند از انگلیسی عمومی شروع کنید یا مستقیم وارد یکی از سطح‌های EAP شوید."
+            "به سطح فعلی شما بستگی دارد؛ تعیین سطح رایگان نقطهٔ شروع را مشخص می‌کند."
           ],
           [
             "EAP در تافل هاوس چقدر طول می‌کشد و فیس آن چقدر است؟",
@@ -3210,7 +3210,7 @@
       "what-is-eap": {
         "title": "اکاډمیکه انګلیسي څه ده؟ د EAP بشپړ لارښود",
         "description": "EAP څه دی او له عمومي انګلیسي سره څه توپیر لري؟ څلور علمي مهارتونه، د ننوتلو لار او په تافل هاوس کې د EAP څلور کچې.",
-        "intro": "اکاډمیکه انګلیسي (EAP) د زده‌کړې او څېړنې لپاره اړینه انګلیسي ده: علمي متنونه، لکچر، بحث او منظم لیکل. دا لارښود تعریف، له عمومي انګلیسي سره توپیر، د مهارتونو تمرین او د ننوتلو لار روښانوي.",
+        "intro": "اکاډمیکه انګلیسي (EAP) د زده‌کړې او څېړنې لپاره اړینه انګلیسي ده: علمي متنونه، لکچر، بحث او منظم لیکل.",
         "program": "academic-english",
         "sections": [
           {
@@ -3263,7 +3263,7 @@
         "faq": [
           [
             "ایا تر EAP مخکې باید عمومي انګلیسي بشپړه کړم؟",
-            "ستاسو په اوسنۍ کچه پورې اړه لري. د سویې وړیا ارزونه ښيي چې له عمومي انګلیسي پیل وکړئ که مستقیم EAP کچې ته ننوځئ."
+            "ستاسو په کچه پورې اړه لري؛ د سویې وړیا ارزونه پیل ټاکي."
           ],
           [
             "په تافل هاوس کې EAP څومره وخت نیسي او فیس یې څومره دی؟",

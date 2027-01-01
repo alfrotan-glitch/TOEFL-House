@@ -119,15 +119,16 @@ html[dir=rtl] .course-card h3{font-weight:700}
 .faq-plus::after{transform:rotate(90deg)}
 .faq-list details[open] .faq-plus::after{transform:rotate(0)}
 .faq-list details p{font-size:13px;line-height:2;margin:0 0 26px;max-width:570px}
-.final-cta{color:#fff;padding:62px 0;position:relative;overflow:hidden}
+.final-cta{color:#fff;background:#690912;padding:62px 0;position:relative;overflow:hidden}
 .final-cta::after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff40;border-radius:100%;inset-inline-end:-100px;inset-block-start:-180px}
+
 .final-inner{display:flex;justify-content:space-between;align-items:center;gap:35px;position:relative;z-index:2}
 .final-inner .eyebrow{margin:0 0 9px}
 .final-inner h2{font-size:clamp(26px,3.1vw,40px);font-weight:700;margin:0 0 7px;line-height:1.4;letter-spacing:-.03em}
 .final-inner p:not(.eyebrow){font-size:12px;margin:0}
 .footer-main{display:flex;justify-content:space-between;gap:44px;padding:52px 0 40px}
 .footer-brand{max-width:550px}
-.footer-brand .eyebrow{color:#fff}
+.footer-brand .eyebrow{color:#980616}
 .footer-brand h2{margin:0 0 10px;font-size:27px;line-height:1.4;letter-spacing:-.035em}
 .footer-brand p{line-height:2;margin:0 0 15px}
 
@@ -297,13 +298,14 @@ html[dir=rtl] .ge-stage h4{text-align:right}
 .semester-mini-dot,.semester-dot{width:8px;height:8px;border-radius:50%;background:#e30613;flex:none}
 .semester-section{position:relative;padding:72px 0 78px;background:#fff;overflow:hidden}
 .semester-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(285px,.74fr);align-items:center;gap:46px;padding:62px clamp(30px,5vw,77px);border-radius:25px;background:linear-gradient(132deg,#c00818 0%,#980616 52%,#690912 100%);box-shadow:0 24px 65px #98061623}
-.semester-card:before{content:"";position:absolute;z-index:-1;width:650px;height:650px;border:1px solid #ffffff20;border-radius:50%;inset-inline-end:-220px;inset-block-start:-210px;box-shadow:0 0 0 80px #ffffff06,0 0 0 165px #ffffff05}
+.semester-card{background-color:#980616}.semester-card:before{content:"";position:absolute;z-index:-1;width:650px;height:650px;border:1px solid #ffffff20;border-radius:50%;inset-inline-end:-220px;inset-block-start:-210px;box-shadow:0 0 0 80px #ffffff06,0 0 0 165px #ffffff05}
+
 .semester-copy{position:relative;z-index:2;min-width:0;color:#fff}
 .semester-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 21px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em}
 html[dir=rtl] .semester-eyebrow{letter-spacing:0;font-size:13px}
 .semester-dot{background:#fff;box-shadow:0 0 0 5px #ffffff2a}
 .semester-title{margin:0 0 21px;max-width:710px;color:#fff;font-size:clamp(34px,3.8vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.24;text-wrap:balance}
-.semester-title span{display:block;color:#f8d7dc}
+.semester-title span{display:block;color:#f8d7dc;background:#980616}
 html[dir=rtl] .semester-title{font-weight:600;letter-spacing:-.015em;line-height:1.58;font-size:clamp(31px,3.4vw,49px)}
 .semester-lead{font-size:14px;line-height:1.95;color:#fff;margin:0 0 20px;max-width:590px}
 html[dir=rtl] .semester-lead{line-height:2.05}
@@ -644,7 +646,7 @@ html[dir=rtl] .journey-step h3{letter-spacing:0;line-height:1.65}
 .detail-intro h1,.guide-hero h1,.admissions-copy h1,.faculty-hero h1,.institution-hub h1{font-size:clamp(38px,5.4vw,64px);line-height:1.08;letter-spacing:-.035em;color:#1d1d1f}
 .hub-nav{flex-wrap:nowrap;overflow-x:auto;display:inline-flex;gap:4px;background:#e8e8ed;border:0;border-radius:999px;padding:4px}.hub-nav a{border:0;border-radius:999px;padding:9px 18px;font-weight:600;color:#424245}.hub-nav a.is-active,.hub-nav a[aria-current]{background:#fff;color:#1d1d1f;box-shadow:0 1px 5px #00000024}
 .detail-body p,.guide-body p,.detail-longcopy{font-size:17px;line-height:1.75;color:#424245}.guide-contents{padding:26px}.guide-contents a{color:#1d1d1f;text-decoration:none}
-.final-inner .button{background:#c00818}.footer{background:#f5f5f7;color:#6e6e73;border-top:1px solid #e8e8ed}.footer-brand h2{color:#1d1d1f;letter-spacing:-.02em}.footer-links a{color:#424245;font-weight:500}.footer-bottom{border-top:1px solid #d2d2d7;color:#86868b}
+.final-inner .button{background:#fff}.footer{background:#f5f5f7;color:#6e6e73;border-top:1px solid #e8e8ed}.footer-brand h2{color:#1d1d1f;letter-spacing:-.02em}.footer-links a{color:#424245;font-weight:500}.footer-bottom{border-top:1px solid #d2d2d7;color:#424245}
 @media(max-width:760px){.shell{width:calc(100% - 36px)}.header-inner{height:60px}.site-header .brand img{width:96px;height:46px}.section{padding:56px 0}.hero{padding-top:14px}.home-editorial .hero-grid{border-radius:26px}.hero-copy{padding:30px 24px}.hero h1{font-size:40px}.hero-lead{font-size:17px}.detail-hero,.guide-hero,.admissions-hero,.faculty-hero{padding:44px 0}.stats-wrap>.shell{padding:24px;border-radius:24px}.course-card{padding:25px;border-radius:24px}.hub-nav a{white-space:nowrap;padding-inline:14px}.hub-nav a{white-space:nowrap}}
 .course-card,.growth-card,.journey-step,.semester-card,.faculty-card-link,.related-course,.detail-summary,.admissions-formbox,.goal-finder,.guide-contents,.library-entry,.book-library,.beyond-borders-card{background:#fff;border:1px solid #0000000a;border-top:1px solid #0000000a;border-radius:28px;box-shadow:0 4px 24px #0000000d}
 .course-card{padding:30px}.course-card:hover,.growth-card:hover,.journey-step:hover,.faculty-card-link:hover{transform:translateY(-4px);box-shadow:0 20px 44px -24px #00000047;border-color:#0000000f}
