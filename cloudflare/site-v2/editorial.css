@@ -1,10 +1,10 @@
 .beyond-borders .beyond-borders-card {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
-  column-gap: clamp(30px, 6vw, 96px);
+  column-gap: 48px;
   align-items: start;
   max-width: none;
-  padding: clamp(26px, 5vw, 72px);
+  padding: 48px;
   border: 1px solid #e8e8ed;
   border-block-start: 5px solid #c00818;
   border-radius: 3px;
@@ -12,9 +12,9 @@
 }
 .beyond-borders .eyebrow { grid-column: 1 / -1; margin-block: 0 1.8rem; color: #980616; }
 .beyond-borders .ge-heading { grid-column: 1; grid-row: 2 / span 4; margin: 0; }
-.beyond-borders .ge-heading h2 { margin: 0; font-size: clamp(2.1rem, 4.25vw, 4.2rem); line-height: 1.12; text-wrap: balance; }
+.beyond-borders .ge-heading h2 { margin: 0; font-size: clamp(2rem,4vw,4rem); line-height: 1.12; text-wrap: balance; }
 [dir=rtl] .beyond-borders .ge-heading h2 { line-height: 1.55; }
-.beyond-borders-card > p:not(.eyebrow), .beyond-borders-card > details { grid-column: 2; }
+
 .beyond-borders-card p { max-width: 67ch; font-size: 1rem; line-height: 1.8; }
 [dir=rtl] .beyond-borders-card p { line-height: 2.05; }
 .beyond-borders-card .beyond-borders-lead { margin-block: 0 .4rem; color: #1d1d1f; font-size: 1.2rem; font-weight: 650; }
@@ -23,15 +23,13 @@
 .beyond-borders-card details p { margin-block: .85rem; }
 .beyond-borders-card .beyond-borders-signature { color: #980616; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
 .guide-layout { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 2.7fr); align-items: start; gap: clamp(24px, 5vw, 72px); }
-.guide-contents { padding: 1.2rem; border-block-start: 3px solid #c00818; background: #fff; }
+.guide-contents { padding: 1.2rem; background: #fff; border-radius: 24px; }
 .guide-contents p, .guide-related h2, .book-library h2 { color: #1d1d1f; }
-.guide-contents ol { padding-inline-start: 1.25rem; }
 .guide-contents a, .guide-course, .guide-back { display: inline-block; padding-block: .45rem; text-decoration: underline; text-underline-offset: .2em; }
 .guide-layout .growth-article { margin: 0; min-width: 0; }
 .guide-related, .book-library { margin-block-end: 3rem; }
 .guide-related { margin-block-start: 3rem; }
-.book-library .growth-card { border-inline-start: 5px solid #980616; border-radius: .25rem .6rem .6rem .25rem; }
-.book-library .growth-card small { color: #980616; }
+.book-library .growth-card { border-radius: 24px; }
 .book-exercise label { display: block; font-weight: 650; }
 .book-exercise textarea { display: block; width: 100%; min-height: 7rem; resize: vertical; background: #fff; color: #1d1d1f; font: inherit; padding: .8rem; border: 1px solid #6a6568; border-radius: .35rem; }
 .book-feedback { padding: .6rem 1rem; border-inline-start: 3px solid #c00818; background: #f5f5f7; }
@@ -41,28 +39,18 @@
   .beyond-borders .ge-heading { margin-block-end: 1.4rem; }
   .guide-contents { margin-block-end: 1.5rem; }
 }
-@media (max-width: 460px) {
-}
-.library-entry { margin-inline-start: 1.1rem; }
-
-/* Goal-based library navigation; native anchors work without JavaScript. */
 .guide-index-nav { margin-block: 1.25rem 2rem; }
 .guide-index-nav ul { display: flex; flex-wrap: wrap; gap: .65rem; list-style: none; padding: 0; margin: 0; }
 .guide-index-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .9rem; border: 1px solid currentColor; border-radius: 1.5rem; color: #980616; text-decoration: none; font-weight: 600; }
 .guide-index-nav a:hover { text-decoration: underline; }
 .learning-path { margin-block: 2rem 3rem; }
 .learning-path > h3 { color: #1d1d1f; margin-block-end: .5rem; }
-.learning-path > p { margin-block: 0 1.1rem; }
 .learning-path .growth-card h4 { margin: 0; color: #1d1d1f; font-size: 1.05rem; line-height: 1.55; }
-
-/* Owner-supplied campus composition: preserve the complete architectural view. */
-.campus-showcase figure { margin: 0; border: 1px solid #e8e8ed; border-block-start: 4px solid #c00818; background: #fff; border-radius: 4px; overflow: hidden; }
+.campus-showcase figure { margin: 0; border: 1px solid #e8e8ed; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 4px 24px #0000000d; }
 .campus-showcase img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
 .campus-showcase figcaption { padding: clamp(14px, 2vw, 24px); font-size: 1rem; line-height: 1.8; color: #1d1d1f; }
 .campus-showcase .section-head { margin-block-end: clamp(18px, 3vw, 36px); }
-
-/* Program comparison matrix & interactive academic study tools (approved Red/White/Neutral palette). */
-.program-compare-details { margin-top: 28px; border: 1px solid #e8e8ed; border-inline-start: 4px solid #c00818; border-radius: 14px; background: #fff; overflow: hidden; }
+.program-compare-details { margin-top: 28px; border: 1px solid #e8e8ed; border-radius: 20px; background: #fff; overflow: hidden; }
 .program-compare-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 22px; font-size: 15px; font-weight: 800; color: #1d1d1f; }
 .program-compare-details > summary::-webkit-details-marker { display: none; }
 .program-compare-details > summary span { color: #980616; font-size: 13px; font-weight: 750; }
@@ -75,8 +63,7 @@
 .program-compare-table tbody th { font-weight: 800; color: #1d1d1f; width: 22%; }
 .program-compare-table tbody th a { color: #980616; text-decoration: underline; text-underline-offset: 3px; }
 .program-compare-note { margin: 12px 4px 0; font-size: 13px; color: #6e6e73; line-height: 1.75; }
-
-.study-tool-card { margin-block: 36px; padding: clamp(22px, 3.5vw, 36px); border: 1px solid #f8d7dc; border-block-start: 4px solid #c00818; border-radius: 14px; background: #fff; box-shadow: 0 8px 28px #1d1d1f0d; }
+.study-tool-card { margin-block: 36px; padding: 28px; border: 1px solid #f8d7dc; border-radius: 20px; background: #fff;  }
 .study-tool-card h2, .study-tool-card h3 { margin: 6px 0 12px; color: #1d1d1f; line-height: 1.4; }
 html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-height: 1.65; }
 .study-tool-lead { margin: 0 0 18px; color: #6e6e73; font-size: 15px; line-height: 1.85; max-width: 72ch; }
@@ -87,7 +74,7 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 .study-tool-field select:focus-visible { outline: 3px solid #c00818; outline-offset: 3px; border-color: #c00818; }
 .study-tool-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; align-items: center; }
 .study-tool-presets button { min-height: 44px; padding: 8px 14px; border: 1px solid #f8d7dc; border-radius: 8px; background: #f5f5f7; color: #980616; font-weight: 800; font-size: 13px; cursor: pointer; }
-.study-tool-presets button:hover, .study-tool-presets button:focus-visible, .study-tool-presets button[aria-pressed="true"] { background: #f5f5f7; border-color: #c00818; }
+.study-tool-presets button[aria-pressed="true"] { border-color: #c00818; }
 .study-tool-output { padding: 18px 20px; border: 1px solid #f8d7dc; border-inline-start: 4px solid #980616; border-radius: 10px; background: #f5f5f7; margin: 14px 0; }
 .study-tool-output strong { display: block; font-size: 20px; color: #690912; line-height: 1.45; margin-bottom: 6px; }
 .study-tool-output p { margin: 0; font-size: 14px; color: #424245; line-height: 1.8; }
@@ -101,18 +88,10 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
   .study-tool-grid { grid-template-columns: minmax(0, 1fr); }
   .program-compare-details > summary { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
-@media (forced-colors: active) {
-  .study-tool-card, .study-tool-output, .program-compare-details { border: 1px solid CanvasText; }
-}
-
-/* Keep guide cards, long reference labels and native advisor controls within the content column. */
 .editorial-guides .growth-card-grid { min-width: 0; }
 .editorial-guides .growth-card, .editorial-guides .guide-index-nav a, .guide-references a { overflow-wrap: anywhere; }
 .editorial-guides .guide-index-nav li, .editorial-guides .study-tool-card { min-width: 0; max-width: 100%; }
 @media (max-width: 760px) { .editorial-guides .growth-card-grid { grid-template-columns: minmax(0, 1fr); } }
-
-/* Trilingual program-pathway layouts: General English / EAP spotlight pair,
-   beginner enrollment grid, next-step links, and guide-route strip. */
 .semester-spotlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin-block-start: 16px; }
 .semester-spotlights .semester-eap-spotlight { margin-top: 0; min-width: 0; max-width: 100%; }
 .semester-spotlights .semester-eap-copy, .semester-spotlights .semester-eap-link { min-width: 0; overflow-wrap: anywhere; }
@@ -125,8 +104,6 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
   .programs-section .section-head > *, .journey-step { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   .programs-section .course-bottom > * { max-width: 100%; overflow-wrap: anywhere; }
 }
-
-/* Beginner-facing enrollment grid on the General English page. */
 .ge-enroll-block { padding-block: clamp(28px, 5vw, 56px); border-block-start: 1px solid #e8e8ed; }
 .ge-enroll-block .ge-section-intro { max-width: 70ch; }
 .ge-enroll-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin-block: clamp(20px, 3vw, 30px); }
@@ -135,13 +112,9 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 .ge-enroll-grid .ge-fact p { line-height: 1.7; color: #424245; }
 @media (max-width: 760px) { .ge-enroll-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (forced-colors: active) { .ge-enroll-grid .ge-fact { border: 1px solid CanvasText; } }
-
-/* Localized next-step guide links on General English and study-tools pages. */
 .ge-next-links { margin-block: clamp(20px, 3vw, 30px) 0; font-size: 14px; line-height: 1.8; color: #424245; overflow-wrap: anywhere; }
 .ge-next-links a { color: #980616; text-decoration: underline; text-underline-offset: .25em; }
 .ge-next-links a:focus-visible { outline: 3px solid #c00818; outline-offset: 3px; border-radius: 2px; }
-
-/* Four-program pathway strip on the "Choosing English Courses in Kabul" guide. */
 .guide-pathway-links { margin-block: clamp(18px, 3vw, 28px); padding: clamp(16px, 3vw, 24px); border: 1px solid #d0cacc; border-inline-start: 4px solid #c00818; border-radius: 6px; background: #fff; }
 .guide-pathway-links p { margin: 0 0 .7rem; font-size: 13px; letter-spacing: .04em; color: #424245; }
 .guide-pathway-links ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); column-gap: clamp(14px, 2vw, 22px); margin: 0; padding: 0; list-style: none; }
@@ -150,22 +123,15 @@ html[dir=rtl] .study-tool-card h2, html[dir=rtl] .study-tool-card h3 { line-heig
 .guide-pathway-links a:hover, .guide-pathway-links a:focus-visible { border-color: #c00818; background: #f5f5f7; }
 html[dir=rtl] .guide-pathway-links a { line-height: 1.75; }
 @media (max-width: 760px) { .guide-pathway-links ul { grid-template-columns: minmax(0, 1fr); } }
-
-/* Pathway labels must shrink within their flex link; the arrow remains visible in LTR and RTL. */
 .home-paths .goal-finder-links, .home-paths .goal-finder-links a { min-width: 0; max-width: 100%; }
 .home-paths .goal-finder-links a .home-path-label { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .home-paths .goal-finder-links a > [aria-hidden="true"] { flex: 0 0 auto; }
-
-/* Guide topic and estimated reading time; bundled with the existing stylesheet. */
 .editorial-guides .th-guide-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.85rem;line-height:1.65;margin-block:.25rem .65rem;color:#6e6e73}
 .editorial-guides .th-guide-topic{background:var(--sage);color:#980616;border-radius:6px;padding:3px 9px;font-weight:700}
 .editorial-guides .th-guide-time{font-variant-numeric:tabular-nums}
 .editorial-guides .growth-card{min-width:0;overflow-wrap:anywhere}
 .editorial-guides .growth-card:focus-visible{outline-offset:4px}
-
 #teaching-team .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px}#teaching-team .journey-step{border:0;border-inline-start:3px solid #c00818;background:#f5f5f7;border-radius:0}#teaching-team .journey-step p{font-size:16px;line-height:1.85}#teaching-team .section-head .section-intro{max-width:48ch}#teaching-team .text-link{min-height:44px;font-size:15px}@media(max-width:760px){#teaching-team .journey-grid{grid-template-columns:1fr}}
-
-/* Shared motion and surface tokens for the academic experience. */
 :root{--th-motion-fast:160ms;--th-motion-ui:240ms;--th-motion-entry:560ms;--th-motion-ease:cubic-bezier(.22,1,.36,1);--th-radius-card:10px;--th-shadow-lift:0 10px 24px #1d1d1f14}
 .home-editorial .course-card,.growth-card,.ge-fact{border-radius:var(--th-radius-card)}
 .home-editorial .hero h1,.detail-page h1,.editorial-guides h1{text-wrap:balance}
@@ -175,17 +141,10 @@ html[dir=rtl] :is(h1,h2,h3){letter-spacing:normal}
 .growth-card h3,.growth-card h4{text-wrap:balance}
 #student-achievements .journey-step h3{font-variant-numeric:tabular-nums}
 @media(min-width:1000px){.guide-contents{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}}
-/* Excellence: restrained motion, editorial hierarchy, compact mobile layout.
-   Content remains readable before animation and with scripting disabled. */
 .home-editorial .section-head{align-items:start;gap:clamp(18px,4vw,64px)}
 .home-editorial .section-head h2{max-width:20ch;text-wrap:balance}
 .home-editorial .section-head .section-intro{max-width:48ch;font-size:clamp(15px,1.2vw,17px);line-height:1.8}
 html[dir=rtl] .home-editorial .section-head .section-intro{line-height:1.95}
-
-
-
-
-
 .home-editorial .course-card{box-shadow:none;min-height:0}
 .home-editorial .course-foundation{background:#f5f5f7}
 .home-editorial .course-top{margin-bottom:16px}
@@ -222,27 +181,22 @@ html[dir=rtl] #student-achievements .journey-step h3{letter-spacing:0}
  #why-us .journey-step{padding-inline:0}
 }
 @media(prefers-reduced-motion:no-preference){
-
  .home-editorial .button:active{transform:translateY(1px)}
  .home-editorial .faq-plus::after{transition:transform var(--th-motion-fast) var(--th-motion-ease)}
  @media(hover:hover) and (pointer:fine){
   .home-editorial .course-card{transition:transform var(--th-motion-ui) var(--th-motion-ease),border-color var(--th-motion-fast),box-shadow var(--th-motion-ui)}
   .home-editorial .course-card:hover{transform:translateY(-3px);box-shadow:var(--th-shadow-lift)}
-  .home-editorial .course-mark{transition:transform var(--th-motion-ui) var(--th-motion-ease),background var(--th-motion-fast)}
+  .home-editorial 
   .home-editorial .text-link span{transition:transform var(--th-motion-fast) var(--th-motion-ease)}
   .home-editorial .text-link:hover span{transform:translateY(-2px)}
  }
-
 }
 @media(prefers-reduced-motion:reduce){
- .home-editorial .button,.home-editorial .course-card,.home-editorial .course-mark,.home-editorial .section-head>div,.home-editorial .text-link span{animation:none!important;transform:none!important;transition:none!important}
+ .home-editorial .button,.home-editorial .course-card,.home-editorial .home-editorial .section-head>div,.home-editorial .text-link span{animation:none!important;transform:none!important;transition:none!important}
 }
 @media(forced-colors:active){
  .home-editorial .course-card:focus-within,.home-editorial .growth-card:focus-within{outline-color:Highlight}
 }
-
-
-/* Shared academic page rhythm, without new fonts or third-party scripts. */
 .detail-page .detail-intro h1,.ge-heading h2,.eap-heading h2,.growth-article h1{text-wrap:balance}
 .detail-page .detail-intro>p,.growth-article p{max-width:70ch;line-height:1.85}
 html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-height:2}
@@ -266,8 +220,6 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
  .growth-card,.semester-hero-pill,.main-nav a::after,.faq-plus::after,.detail-page .detail-intro h1,.editorial-guides .guide-hero h1{animation:none!important;transition:none!important}
  .growth-card:hover,.semester-hero-pill:hover{transform:none!important}
 }
-
-/* Faculty: a factual teaching-model directory, not unverified profile cards. */
 #teaching-team{scroll-margin-top:112px;background:#fff}
 #teaching-team .journey-grid{gap:clamp(16px,2.5vw,28px)}
 #teaching-team .journey-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(22px,3vw,36px);border:1px solid #e8e8ed;border-block-start:4px solid #c00818;border-radius:14px;background:#f5f5f7}
@@ -276,7 +228,6 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 .faculty-course{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block-start:auto;color:#980616;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 #teaching-team .journey-step:focus-within{border-color:#980616}
 @media(max-width:760px){#teaching-team .journey-step{padding:22px}.faculty-mark{width:50px;height:50px;font-size:26px}}
-/* Tablet: desktop navigation is hidden here, so retain a keyboard-operable disclosure. */
 @media(min-width:761px) and (max-width:1199px){
  .mobile-menu{display:block;position:relative;flex:none}
  .main-nav{display:none}.header-actions{margin-inline-start:auto}
@@ -288,8 +239,6 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
  .mobile-menu .mobile-language{display:none}
  .mobile-menu .mobile-apply{background:#c00818;color:#fff;border-radius:9px;justify-content:center;margin-block-start:8px}
 }
-
-/* Student success and article discovery: one accessible, responsive editorial system. */
 #student-achievements,#learning-habits,.learning-path,#book-library-title{scroll-margin-top:112px}
 .student-pathways{margin-block-start:clamp(26px,5vw,54px);border-block-start:1px solid #e8e8ed;padding-block-start:26px}
 .student-pathways h3{font-size:clamp(21px,2.6vw,29px);margin:0}
@@ -306,8 +255,6 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 .editorial-guides .guide-index-nav a:hover,.editorial-guides .guide-index-nav a:focus-visible{color:#980616;border-color:#980616}
 .editorial-guides .learning-path{border-block-start:1px solid #e8e8ed;padding-block-start:24px}
 .editorial-guides .learning-path:target>h3{color:#980616}
-
-/* Search controls enhance the already-crawlable resource directory. */
 .library-search{margin-block:1.5rem 0;padding:clamp(16px,2.7vw,28px);border:1px solid #e8e8ed;border-radius:14px;background:#fff}
 .library-search-fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end}
 .library-search-fields>div{min-width:0}
@@ -318,16 +265,9 @@ html[dir=rtl] .detail-page .detail-intro>p,html[dir=rtl] .growth-article p{line-
 .library-search p[role=status]{margin-block:14px 0;color:#6e6e73;font-size:.9rem}
 .library-search[hidden],.editorial-guides .growth-card[hidden],.editorial-guides .learning-path[hidden],.editorial-guides .book-library[hidden]{display:none!important}
 @media(max-width:760px){.library-search-fields{grid-template-columns:minmax(0,1fr)}}
-
 .institution-hub .hub-next{background:#f5f5f7}.institution-hub .hub-next .student-path-grid{margin-block:20px 28px}.institution-hub .hub-next article{padding:24px;border:1px solid #e8e8ed;border-radius:12px;background:#fff}.institution-hub .hub-next article h3{margin:0 0 8px}.institution-hub .hub-next article p{margin:0;color:#6e6e73}
-
-/* Signature visual language: shared editorial rhythm, real campus imagery and restrained motion. */
 :root{--th-section-space:clamp(48px,7vw,96px);--th-surface-radius:16px}
 .home-editorial .section,.institution-hub .section{padding-block:var(--th-section-space)}
-
-
-
-
 .home-editorial .stat-item strong{font-variant-numeric:tabular-nums}
 .home-editorial .section-head h2,.institution-hub h2{letter-spacing:-.035em}
 html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2{letter-spacing:0}
@@ -337,14 +277,9 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .institution-hub .hub-next article{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){:root{--th-section-space:40px}.institution-hub .hub-next .student-path-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){
-
-
-
  @media(hover:hover) and (pointer:fine){.institution-hub .hub-next article{transition:border-color var(--th-motion-fast) ease}.institution-hub .hub-next article:hover{border-color:#c00818}}
 }
 @media(prefers-reduced-motion:reduce){.home-editorial .photo-frame>img,.home-editorial .hero-lead,.home-editorial .hero-actions{animation:none!important;transform:none!important}}
-
-/* Editorial navigation and reading experience: hierarchy over decoration. */
 .main-nav a[aria-current="page"],.main-nav a.nav-section-active{color:#980616}
 .main-nav a[aria-current="page"]::after,.main-nav a.nav-section-active::after{transform:scaleX(1)}
 .mobile-menu nav a[aria-current="page"],.mobile-menu nav a.nav-section-active{background:#f5f5f7;color:#980616;border-inline-start:3px solid #c00818}
@@ -359,8 +294,6 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
 .editorial-guides .growth-article a:not(.growth-cta a){text-underline-offset:3px}
 @media(max-width:760px){.editorial-guides .growth-card{padding:22px;min-height:0}.editorial-guides .growth-card :is(h3,h4){font-size:20px}}
 @media(forced-colors:active){.main-nav a[aria-current="page"],.main-nav a.nav-section-active{outline:1px solid LinkText}}
-
-/* Student results: score, proficiency and date only. Compact, readable on mobile. */
 #student-achievements .journey-grid{gap:12px}
 #student-achievements .journey-step{min-height:0;padding:clamp(16px,2.2vw,26px);border-block-start-width:3px}
 #student-achievements .journey-step h3{margin:0;font-size:clamp(25px,3.4vw,44px);line-height:1.3}
@@ -373,8 +306,6 @@ html[dir=rtl] .home-editorial .section-head h2,html[dir=rtl] .institution-hub h2
  #student-achievements .journey-step h3{font-size:clamp(21px,5.4vw,30px)}
  #student-achievements .journey-step p{font-size:.85rem}
 }
-
-/* Institutional navigation: accessible page links, not hidden tab panels. */
 .hub-link-title{font-size:1.17em;margin:1em 0}
 .hub-nav-wrap{padding-block:16px;border-block-end:1px solid #e8e8ed}
 .hub-nav{display:flex;flex-wrap:wrap;gap:8px}
@@ -423,16 +354,12 @@ html[dir=rtl] .faculty-bio p{line-height:2.05}
 .home-editorial #student-achievements .journey-grid{grid-template-columns:minmax(0,1fr)}
 .home-editorial #student-achievements .journey-step{max-width:520px}
 @media(max-width:760px){.faculty-directory{grid-template-columns:minmax(0,1fr)}.faculty-card-body{padding:20px}.faculty-hero-photo :is(img,svg){aspect-ratio:4/3}.faculty-card-photo :is(img,svg){aspect-ratio:4/3}.faculty-cta-actions{display:grid}.faculty-cta-actions .button{width:100%}.hub-nav a{padding-inline:12px;font-size:.9rem}}
-
-/* One coherent course entry surface: four paths, equally accessible. */
 .home-paths .goal-finder{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 24px}
 .home-paths .goal-finder-intro{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px}
 .home-paths .goal-finder-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-paths .goal-finder-links a{min-height:76px;padding:12px 14px}
 @media(max-width:960px){.home-paths .goal-finder-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.home-paths .goal-finder{padding:16px}.home-paths .goal-finder-links{grid-template-columns:1fr}.home-paths .goal-finder-links a{min-height:60px}}
-
-/* Native catalog disclosures: ordinary links, keyboard usable without JS. */
 .nav-disclosure{position:relative;min-width:0}
 .nav-disclosure>summary{cursor:pointer;list-style:none;font-weight:700;color:#1d1d1f;display:flex;align-items:center;gap:4px;min-height:44px;font-size:13px}
 .nav-disclosure>summary::-webkit-details-marker{display:none}
@@ -448,11 +375,7 @@ html[dir=rtl] .faculty-bio p{line-height:2.05}
 .mobile-menu .nav-panel{padding-inline-start:12px}
 .mobile-menu .nav-panel a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-block-end:1px solid #e8e8ed;font-size:13px}
 @media(min-width:1200px){.main-nav{gap:clamp(10px,1.2vw,18px)}.header-inner{gap:16px}}
-
-/* Applicant-first editorial composition. Preserve the photograph, reduce visual
-   mass, and make the admissions action discoverable at ordinary viewport sizes. */
 .home-editorial .hero-grid{border-radius:var(--th-surface-radius);grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);background:#fff;border:1px solid #e8e8ed;box-shadow:none}
-
 .home-editorial .eyebrow-hero{color:#980616;font-size:12px;margin-block-end:12px}
 .home-editorial .semester-hero-pill{margin-block-end:14px;min-height:44px;background:#f5f5f7;border-color:#e8e8ed}
 .home-editorial .hero h1{font-size:clamp(36px,4.1vw,60px);line-height:1.09;letter-spacing:-.045em;max-width:22ch;text-wrap:wrap;margin-block-end:18px}
@@ -509,3 +432,11 @@ body{background:#fbfbfd;color:#1d1d1f;-webkit-font-smoothing:antialiased;}
 .hero-copy{padding:clamp(34px,5vw,64px);background:transparent;color:#fff}.eyebrow-hero{background:transparent!important;border:0!important;color:#f5f5f7!important;padding:0;font-size:12px;letter-spacing:.08em}
 .semester-hero-pill{background:#ffffff1f!important;border:1px solid #ffffff38!important;color:#fff!important;border-radius:999px;backdrop-filter:blur(12px)}
 .hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.035em}.hero h1 span{background:linear-gradient(92deg,#ffb3bf,#ff5c73);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ifacts{list-style:none;margin:0;padding:24px;width:min(100%,340px);background:#ffffff14;border:1px solid #ffffff38;border-radius:22px}
+.ifacts li{display:grid;gap:2px;padding:13px 4px;border-bottom:1px solid #ffffff2b;color:#fff}
+.ifacts li:first-child{padding-top:0}.ifacts li:last-child{border:0;padding-bottom:0}
+.ifacts strong{font-size:22px;line-height:1.35}.ifacts span{font-size:13px;color:#f8d7dc;line-height:1.7}
+.ccat{padding:6px 12px;border-radius:999px;background:#f8d7dc;color:#980616;font-size:11px;font-weight:750;white-space:nowrap}
+.cmeta{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #e8e8ed;font-size:13px;color:#6e6e73;line-height:1.7}
+.cmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:600}.cmeta span{flex-basis:100%;font-weight:400}
+.cmeta strong{color:#980616;white-space:nowrap}

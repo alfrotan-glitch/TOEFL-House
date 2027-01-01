@@ -86,26 +86,13 @@ const V2_SEMESTER={
   "title": "A new semester.",
   "accent": "A stronger start to your English journey.",
   "lead": "Start from zero in General English (Pre-Starter) or advance in conversation, university EAP, professional writing and 2026 TOEFL iBT preparation. Explore six programs and begin with a free placement assessment.",
-  "chips": [
-   "General English · From Zero",
-   "Academic English · EAP",
-   "Special Speaking"
-  ],
   "cta": "Request a free placement assessment",
   "secondary": "Explore all six programs",
   "videoLabel": "Watch our new semester announcement",
   "play": "Play the new semester video",
   "playText": "Watch the video",
   "videoCaption": "New semester announcement · 36-second video",
-  "videoFallback": "Watch the semester video",
-  "geLabel": "GENERAL ENGLISH · FROM ZERO",
-  "geTeaser": "Five stages (Pre-Starter to Prep Three) · Two instructors & Speaking chapter",
-  "geDetail": "AFN 500 monthly · AFN 1,000 per two-month stage",
-  "geLink": "Explore General English",
-  "eapLabel": "ACADEMIC ENGLISH · EAP",
-  "eapTeaser": "Four levels · Three instructors and three books per level",
-  "eapDetail": "AFN 1,000 monthly · AFN 2,000 per two-month level",
-  "eapLink": "Explore the EAP pathway"
+  "videoFallback": "Watch the semester video"
  },
  "fa": {
   "heroTeaser": "ثبت‌نام سمستر قوس ۱۴۰۵",
@@ -113,26 +100,13 @@ const V2_SEMESTER={
   "title": "سمستر جدید؛",
   "accent": "آغاز یک مسیر روشن برای یادگیری انگلیسی.",
   "lead": "از سطح صفر در انگلیسی عمومی (Pre-Starter) آغاز کنید یا در مکالمهٔ ویژه، انگلیسی اکادمیک (EAP)، نگارش مسلکی و آمادگی TOEFL ۲۰۲۶ پیش بروید. تعیین سطح در تافل هاوس رایگان است.",
-  "chips": [
-   "General English · از صفر",
-   "Academic English · EAP",
-   "Special Speaking"
-  ],
   "cta": "درخواست تعیین سطح رایگان",
   "secondary": "دیدن تمام شش برنامه",
   "videoLabel": "ویدیوی معرفی سمستر جدید تافل هاوس",
   "play": "پخش ویدیوی معرفی سمستر جدید",
   "playText": "ویدیو را تماشا کنید",
   "videoCaption": "معرفی سمستر جدید · ویدیوی ۳۶ ثانیه‌ای",
-  "videoFallback": "تماشای ویدیوی سمستر",
-  "geLabel": "انگلیسی عمومی · شروع از صفر",
-  "geTeaser": "۵ سطح (از Pre-Starter تا Prep Three) · ۲ استاد و بخش اختصاصی مکالمه",
-  "geDetail": "فیس ماهانه ۵۰۰ افغانی · هر سمستر دوماهه ۱٬۰۰۰ افغانی",
-  "geLink": "معرفی کامل انگلیسی عمومی",
-  "eapLabel": "انگلیسی اکادمیک · EAP",
-  "eapTeaser": "۴ سطح · ۳ استاد و ۳ کتاب درسی در هر سطح",
-  "eapDetail": "فیس ماهانه ۱٬۰۰۰ افغانی · هر سطح دوماهه ۲٬۰۰۰ افغانی",
-  "eapLink": "معرفی کامل برنامهٔ EAP"
+  "videoFallback": "تماشای ویدیوی سمستر"
  },
  "ps": {
   "heroTeaser": "د قوس ۱۴۰۵ نوي سمستر نوم‌لیکنه",
@@ -140,32 +114,19 @@ const V2_SEMESTER={
   "title": "نوی سمستر؛",
   "accent": "د انګلیسي زده‌کړې لپاره روښانه پیل.",
   "lead": "په عمومي انګلیسي (Pre-Starter) کې له صفره پیل وکړئ یا په خبرو، اکاډمیکې انګلیسي (EAP)، مسلکي لیکنې او ۲۰۲۶ TOEFL چمتووالي کې پرمختګ وکړئ. د سویې ارزونه وړیا ده.",
-  "chips": [
-   "General English · له صفره",
-   "Academic English · EAP",
-   "Special Speaking"
-  ],
   "cta": "د سویې د وړیا ارزونې غوښتنه",
   "secondary": "ټول شپږ پروګرامونه وګورئ",
   "videoLabel": "د تافل هاوس د نوي سمستر معرفي ویډیو",
   "play": "د نوي سمستر ویډیو پلې کړئ",
   "playText": "ویډیو وګورئ",
   "videoCaption": "د نوي سمستر پېژندنه · ۳۶ ثانیې ویډیو",
-  "videoFallback": "د سمستر ویډیو وګورئ",
-  "geLabel": "عمومي انګلیسي · له صفره پیل",
-  "geTeaser": "۵ کچې (له Pre-Starter تر Prep Three) · ۲ ښوونکي او د خبرو څپرکی",
-  "geDetail": "میاشتنی فیس ۵۰۰ افغانۍ · دوه میاشتنۍ کچه ۱٬۰۰۰ افغانۍ",
-  "geLink": "د عمومي انګلیسي بشپړ معلومات",
-  "eapLabel": "اکاډمیکه انګلیسي · EAP",
-  "eapTeaser": "۴ کچې · په هره کچه کې ۳ ښوونکي او ۳ کتابونه",
-  "eapDetail": "میاشتنی فیس ۱٬۰۰۰ افغانۍ · د دوه میاشتنې کچې فیس ۲٬۰۰۰ افغانۍ",
-  "eapLink": "د EAP بشپړ معلومات"
+  "videoFallback": "د سمستر ویډیو وګورئ"
  }
 };
 function v2SemesterCampaign(locale,semester){
  const p=v2Prefix(locale),c=semester[locale];
- const signup=p+"admissions/?utm_source=website&amp;utm_campaign=qaws_1405_semester";
- return '<section class="semester-section" id="semester-qaws-1405" aria-labelledby="semester-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.eyebrow)+'</p><h2 id="semester-heading" class="semester-title">'+v2T(c.title)+' <span>'+v2T(c.accent)+'</span></h2><p class="semester-lead">'+v2T(c.lead)+'</p><ul class="semester-chips">'+c.chips.map(x=>'<li>'+v2T(x)+'</li>').join("")+'</ul><div class="semester-actions"><a class="button semester-primary" href="'+signup+'">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="#programs">'+v2T(c.secondary)+'</a></div></div><div class="semester-media"><div class="semester-video-frame"><video class="semester-video" controls playsinline preload="none" poster="'+V2_HERO_IMAGE+'" width="720" height="1280" aria-label="'+v2T(c.videoLabel)+'"><source src="'+V2_SEMESTER_VIDEO+'" type="video/mp4">'+v2T(c.videoFallback)+'</video><button class="semester-video-cover" type="button" hidden aria-label="'+v2T(c.playText)+' — '+v2T(c.play)+'"><img src="'+V2_HERO_IMAGE+'" width="640" height="480" loading="lazy" fetchpriority="low" decoding="async" alt=""><span class="semester-cover-shade" aria-hidden="true"></span><span class="semester-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.6c0-.8.9-1.3 1.6-.9L20 11.2c.6.4.6 1.2 0 1.6L9.6 19.3C8.9 19.7 8 19.2 8 18.4V5.6z"/></svg></span><span class="semester-play-caption" aria-hidden="true">'+v2T(c.playText)+'</span></button><span class="semester-filmmark" aria-hidden="true">TOEFL HOUSE · 00:36</span></div><p class="semester-video-caption">'+v2T(c.videoCaption)+'</p></div></div><div class="semester-spotlights"><a class="semester-eap-spotlight semester-ge-spotlight" href="'+p+'courses/general-english/"><span class="semester-eap-mark" dir="ltr">GE</span><span class="semester-eap-copy"><small>'+v2T(c.geLabel)+'</small><strong>'+v2T(c.geTeaser)+'</strong><span>'+v2T(c.geDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.geLink)+' <span aria-hidden="true">↗</span></span></a><a class="semester-eap-spotlight" href="'+p+'courses/academic-english/"><span class="semester-eap-mark" dir="ltr">EAP</span><span class="semester-eap-copy"><small>'+v2T(c.eapLabel)+'</small><strong>'+v2T(c.eapTeaser)+'</strong><span>'+v2T(c.eapDetail)+'</span></span><span class="semester-eap-link">'+v2T(c.eapLink)+' <span aria-hidden="true">↗</span></span></a></div></div></section>';
+ const signup=p+"admissions/";
+ return '<section class="semester-section" id="semester-qaws-1405" aria-labelledby="semester-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.eyebrow)+'</p><h2 id="semester-heading" class="semester-title">'+v2T(c.title)+' <span>'+v2T(c.accent)+'</span></h2><p class="semester-lead">'+v2T(c.lead)+'</p><div class="semester-actions"><a class="button semester-primary" href="'+signup+'">'+v2T(c.cta)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="#programs">'+v2T(c.secondary)+'</a></div></div><div class="semester-media"><div class="semester-video-frame"><video class="semester-video" controls playsinline preload="none" poster="'+V2_HERO_IMAGE+'" width="720" height="1280" aria-label="'+v2T(c.videoLabel)+'"><source src="'+V2_SEMESTER_VIDEO+'" type="video/mp4">'+v2T(c.videoFallback)+'</video><button class="semester-video-cover" type="button" hidden aria-label="'+v2T(c.playText)+' — '+v2T(c.play)+'"><img src="'+V2_HERO_IMAGE+'" width="640" height="480" loading="lazy" fetchpriority="low" decoding="async" alt=""><span class="semester-cover-shade" aria-hidden="true"></span><span class="semester-play-circle" aria-hidden="true"><span aria-hidden="true" style="font-size:24px;line-height:1">▶</span></span><span class="semester-play-caption" aria-hidden="true">'+v2T(c.playText)+'</span></button><span class="semester-filmmark" aria-hidden="true">TOEFL HOUSE · 00:36</span></div><p class="semester-video-caption">'+v2T(c.videoCaption)+'</p></div></div></div></section>';
 }
 // Keep the legacy online program ID and URL stable; normalize only its public editorial fields.
 function v2OnlineProgramCopy(locale){
@@ -297,6 +258,12 @@ function v2HomeQuickPaths(locale){
  const c=V2_HOME_PATHS[locale],p=v2Prefix(locale),ids=["general-english","special-speaking","academic-english","toefl-preparation"];
  return '<div class="shell home-paths"><nav class="goal-finder" aria-label="'+v2T(c.label)+'"><div class="goal-finder-intro"><strong>'+v2T(c.label)+'</strong><span>'+v2T(c.hint)+'</span></div><div class="goal-finder-links">'+ids.map((id,i)=>'<a href="'+p+'courses/'+id+'/">'+'<span class="home-path-label"><small lang="en" dir="ltr">'+["GENERAL ENGLISH","SPEAKING","EAP","TOEFL iBT"][i]+'</small><strong>'+v2T(c.links[i])+'</strong></span><span aria-hidden="true">↗</span></a>').join("")+'</div></nav></div>';
 }
+// Catalogue metadata: verified facts only; unknown fees stay "ask admissions".
+const V2_COURSE_META={
+ en:["Fee","Ask admissions",["Foundation|AFN 500/month|2 instructors · Got it! + Speaking chapter","Academic|AFN 1,000/month|3 instructors · 3 textbook series","Exam preparation|AFN 7,000 total|Reading · Listening · Speaking · Writing","Speaking|AFN 2,000 total|Master Speaking + conversation grammar","Professional||Formal letters, reports and workplace writing","Professional||Teaching methods, planning and classroom practice"]],
+ fa:["فیس","از پذیرش بپرسید",["بنیادی|ماهانه ۵۰۰ افغانی|دو استاد · Got it! و بخش مکالمه","اکادمیک|ماهانه ۱٬۰۰۰ افغانی|سه استاد · سه مجموعهٔ درسی","آمادگی آزمون|مجموعی ۷٬۰۰۰ افغانی|خواندن · شنیدن · گفتن · نوشتن","مکالمه|مجموعی ۲٬۰۰۰ افغانی|Master Speaking و گرامر مکالمه","مسلکی||مکتوب رسمی، گزارش و نگارش کاری","مسلکی||روش تدریس، پلان‌گذاری و تمرین صنفی"]],
+ ps:["فیس","له ادارې وپوښتئ",["بنسټیز|میاشتنی ۵۰۰ افغانۍ|دوه ښوونکي · Got it!","اکاډمیک|میاشتنی ۱٬۰۰۰ افغانۍ|درې ښوونکي · درې لړۍ","د ازموینې چمتووالی|ټولټال ۷٬۰۰۰ افغانۍ|لوستل · اورېدل · خبرې · لیکنه","خبرې|ټولټال ۲٬۰۰۰ افغانۍ|Master Speaking او د خبرو ګرامر","مسلکي||رسمي لیکونه او راپورونه","مسلکي||د تدریس لارې او پلان جوړونه"]]
+};
 function v2RenderCourseCard(c,src,locale,prefix,id,i,summaries){
   const program=src.find(x=>x.id===id)||{};
   let duration=program.duration;
@@ -309,7 +276,8 @@ function v2RenderCourseCard(c,src,locale,prefix,id,i,summaries){
   let desc=program.summary||program.subtitle||"";
   // Owner-confirmed program facts take precedence over older CMS summaries.
   if(summaries[locale]?.[id])desc=summaries[locale][id];
-  return '<article id="course-'+id+'" class="course-card '+(id==="general-english"?"course-foundation":"")+'"><div class="course-top"><span class="course-number">'+v2CourseGlyph(i)+'</span><span class="course-mark" aria-hidden="true">↗</span></div><h3>'+v2T(c.courseNames[i]||program.title||id)+'</h3>'+(id==="academic-english"?'<bdi class="course-full-name" lang="en" dir="ltr">EAP (English for Academic Purposes)</bdi>':"")+'<p class="course-copy">'+v2Short(desc,160)+'</p><div class="course-bottom"><span><small>'+v2T(c.courseDuration)+'</small><strong>'+v2Short(duration||"",85)+'</strong></span><a aria-label="'+v2T(c.courseDetail+' — '+(program.title||c.courseNames[i]))+'" href="'+prefix+'courses/'+id+'/">'+v2T(c.courseDetail)+' <span aria-hidden="true">↗</span></a></div></article>';
+  const meta=V2_COURSE_META[locale],row=(meta[2][i]||"||").split("|");
+  return '<article id="course-'+id+'" class="course-card '+(id==="general-english"?"course-foundation":"")+'"><div class="course-top"><span class="course-number">'+v2CourseGlyph(i)+'</span><span class="ccat">'+v2T(row[0])+'</span></div><h3>'+v2T(c.courseNames[i]||program.title||id)+'</h3>'+(id==="academic-english"?'<bdi class="course-full-name" lang="en" dir="ltr">EAP (English for Academic Purposes)</bdi>':"")+'<p class="course-copy">'+v2Short(desc,160)+'</p><p class="cmeta">'+v2T(meta[0])+' <strong>'+v2T(row[1]||meta[1])+'</strong><span>'+v2T(row[2])+'</span></p><div class="course-bottom"><span><small>'+v2T(c.courseDuration)+'</small><strong>'+v2Short(duration||"",85)+'</strong></span><a aria-label="'+v2T(c.courseDetail+' — '+(program.title||c.courseNames[i]))+'" href="'+prefix+'courses/'+id+'/">'+v2T(c.courseDetail)+' <span aria-hidden="true">↗</span></a></div></article>';
 }
 
 async function v2Programs(c,content,locale,compareHtml=""){
@@ -615,12 +583,12 @@ function v2HomeHero(c,locale,prefix,semester){
 }
 
 const V2_INTENSIVE={
- en:{e:"OFFICIAL ANNOUNCEMENT · INTENSIVE COURSES",t:"Intensive English courses in Kabul — four months, two hours a day",l:"Two intensive pathways at TOEFL House, Dasht-e-Barchi, Kabul — four months, two hours daily, with a free placement test. Opposite Jalili Center, Maghaza Station.",a:["Intensive Academic","4 months · 2 hours daily · AFN 2,000/month"],g:["Intensive General","4 months · 2 hours daily · AFN 1,000/month"],guide:"Intensive course guide",alt:"TOEFL House intensive English courses poster",wa:"WhatsApp admissions",s:"TOEFL House — learning today, opportunities tomorrow."},
- fa:{e:"اعلان رسمی · دوره‌های فشرده",t:"کورس‌های فشردهٔ انگلیسی در کابل؛ چهار ماه، روزانه دو ساعت",l:"دو مسیر فشرده در تافل هاوس، دشت برچی کابل — چهار ماه، روزانه دو ساعت تدریس، با تست تعیین سطح رایگان. مقابل مرکز جلیلی، ایستگاه مغازه.",a:["دورهٔ فشردهٔ اکادمیک","چهار ماه · روزانه دو ساعت · ماهانه ۲٬۰۰۰ افغانی"],g:["دورهٔ فشردهٔ عمومی","چهار ماه · روزانه دو ساعت · ماهانه ۱٬۰۰۰ افغانی"],guide:"راهنمای دوره‌های فشرده",alt:"پوستر دوره‌های فشردهٔ انگلیسی تافل هاوس",wa:"واتساپ پذیرش",s:"TOEFL House؛ آموزش امروز، فرصت‌های فردا"},
- ps:{e:"رسمي اعلان · ګړندي کورسونه",t:"په کابل کې فشرده انګلیسي کورسونه؛ څلور میاشتې، هره ورځ دوه ساعته",l:"په تافل هاوس، دشت برچي، کابل کې دوه ګړندۍ لارې — څلور میاشتې، هره ورځ دوه ساعته، د سویې له وړیا ازموینې سره. د جلیلي مرکز مخامخ، مغازه تمځای.",a:["ګړندی اکاډمیک","څلور میاشتې · هره ورځ دوه ساعته · میاشتنی ۲٬۰۰۰ افغانۍ"],g:["ګړندی عمومي","څلور میاشتې · هره ورځ دوه ساعته · میاشتنی ۱٬۰۰۰ افغانۍ"],guide:"د ګړندیو کورسونو لارښود",alt:"د تافل هاوس د ګړندیو انګلیسي کورسونو پوستر — ژمني سمسترونه د جدي له لومړۍ پیلېږي",wa:"د نوم‌لیکنې واټساپ",s:"TOEFL House؛ نن زده‌کړه، سبا فرصتونه"}
+ en:{e:"OFFICIAL ANNOUNCEMENT · INTENSIVE COURSES",t:"Intensive English courses in Kabul — four months, two hours a day",l:"Two intensive pathways in Dasht-e-Barchi, Kabul, with a free placement test. Opposite Jalili Center, Maghaza Station.",a:["Intensive Academic","4 months · 2 hours daily · AFN 2,000/month"],g:["Intensive General","4 months · 2 hours daily · AFN 1,000/month"],k:"INTENSIVE · 4 MONTHS",f:"4 months|Four one-month semesters;2 hours daily|Six days a week;Free placement|Start at your level",guide:"Intensive course guide",wa:"WhatsApp admissions"},
+ fa:{e:"اعلان رسمی · دوره‌های فشرده",t:"کورس‌های فشردهٔ انگلیسی در کابل؛ چهار ماه، روزانه دو ساعت",l:"دو مسیر فشرده در دشت برچی کابل، با تعیین سطح رایگان. مقابل مرکز جلیلی، ایستگاه مغازه.",a:["دورهٔ فشردهٔ اکادمیک","چهار ماه · روزانه دو ساعت · ماهانه ۲٬۰۰۰ افغانی"],g:["دورهٔ فشردهٔ عمومی","چهار ماه · روزانه دو ساعت · ماهانه ۱٬۰۰۰ افغانی"],k:"فشرده · چهار ماه",f:"چهار ماه|چهار سمستر یک‌ماهه;روزانه دو ساعت|شش روز در هفته;تعیین سطح رایگان|شروع از سطح واقعی شما",guide:"راهنمای دوره‌های فشرده",wa:"واتساپ پذیرش"},
+ ps:{e:"رسمي اعلان · ګړندي کورسونه",t:"په کابل کې فشرده انګلیسي کورسونه؛ څلور میاشتې، هره ورځ دوه ساعته",l:"په دشت برچي، کابل کې دوه ګړندۍ لارې، د سویې له وړیا ازموینې سره. د جلیلي مرکز مخامخ، مغازه تمځای.",a:["ګړندی اکاډمیک","څلور میاشتې · هره ورځ دوه ساعته · میاشتنی ۲٬۰۰۰ افغانۍ"],g:["ګړندی عمومي","څلور میاشتې · هره ورځ دوه ساعته · میاشتنی ۱٬۰۰۰ افغانۍ"],k:"ګړندی · څلور میاشتې",f:"څلور میاشتې|څلور یو میاشتني سمسترونه;هره ورځ دوه ساعته|په اوونۍ کې شپږ ورځې;د سویې وړیا ارزونه|له خپلې کچې پیل وکړئ",guide:"د ګړندیو کورسونو لارښود",wa:"د نوم‌لیکنې واټساپ"}
 };
-function v2IntensiveAnnouncement(locale){const c=V2_INTENSIVE[locale],p=v2Prefix(locale),spot=(m,x)=>'<a class="semester-eap-spotlight" href="'+p+'guides/intensive-english-course/"><span class="semester-eap-mark" dir="ltr">'+m+'</span><span class="semester-eap-copy"><small>'+v2T(c.e)+'</small><strong>'+v2T(x[0])+'</strong><span>'+v2T(x[1])+'</span></span><span class="semester-eap-link">'+v2T(c.guide)+' <span aria-hidden="true">↗</span></span></a>';
- return '<section class="semester-section" id="intensive-courses" aria-labelledby="intensive-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.e)+'</p><h2 id="intensive-heading" class="semester-title">'+v2T(c.t)+'</h2><p class="semester-lead">'+v2T(c.l)+'</p><div class="semester-actions"><a class="button semester-primary" href="'+p+'guides/intensive-english-course/">'+v2T(c.guide)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+' <bdi dir="ltr">+93 79 435 7509</bdi></a></div><p class="semester-lead">'+v2T(c.s)+'</p></div><figure class="semester-media"><a class="poster-link" href="'+p+'guides/intensive-english-course/" aria-label="'+v2T(c.guide)+'"><img src="/assets/campus/intensive-announcement-540.webp" srcset="/assets/campus/intensive-announcement-540.webp 540w, /assets/campus/intensive-announcement-1080.webp 1080w" sizes="(max-width:760px) min(82vw,340px), 340px" width="1080" height="1350" loading="lazy" decoding="async" class="poster-image" alt="'+v2T(c.alt)+'"></a></figure></div><div class="semester-spotlights">'+spot("IA",c.a)+spot("IG",c.g)+'</div></div></section>';}
+function v2IntensiveAnnouncement(locale){const c=V2_INTENSIVE[locale],p=v2Prefix(locale),spot=(m,x)=>'<a class="semester-eap-spotlight" href="'+p+'guides/intensive-english-course/" aria-label="'+v2T(x[0])+' — '+v2T(c.guide)+'"><span class="semester-eap-mark" dir="ltr">'+m+'</span><span class="semester-eap-copy"><small>'+v2T(c.k)+'</small><strong>'+v2T(x[0])+'</strong><span>'+v2T(x[1])+'</span></span><span class="semester-eap-link" aria-hidden="true">↗</span></a>';
+ return '<section class="semester-section" id="intensive-courses" aria-labelledby="intensive-heading"><div class="shell"><div class="semester-card"><div class="semester-copy"><p class="semester-eyebrow"><span class="semester-dot" aria-hidden="true"></span>'+v2T(c.e)+'</p><h2 id="intensive-heading" class="semester-title">'+v2T(c.t)+'</h2><p class="semester-lead">'+v2T(c.l)+'</p><div class="semester-actions"><a class="button semester-primary" href="'+p+'guides/intensive-english-course/">'+v2T(c.guide)+' <span aria-hidden="true">↗</span></a><a class="button semester-secondary" href="https://wa.me/93794357509" rel="noopener noreferrer">'+v2T(c.wa)+' <bdi dir="ltr">+93 79 435 7509</bdi></a></div></div><div class="semester-media"><ul class="ifacts">'+c.f.split(';').map(x=>{const[a,b]=x.split('|');return'<li><strong>'+v2T(a)+'</strong><span>'+v2T(b)+'</span></li>';}).join("")+'</ul></div></div><div class="semester-spotlights">'+spot("IA",c.a)+spot("IG",c.g)+'</div></div></section>';}
 function v2HomeOnline(c,locale,prefix,borders){
  return '<section class="online-section section" id="online"><div class="shell"><div class="online-panel"><div class="online-symbol" aria-hidden="true"><span>1:1</span></div><div class="online-copy"><p class="eyebrow">'+v2T(c.onlineLabel)+'</p><h2>'+v2T(c.onlineTitle)+'</h2><p>'+v2T(c.onlineText)+'</p></div><a class="button button-light" href="'+prefix+'admissions/?program=online-individual-zoom&amp;format=online">'+v2T(c.onlineCta)+' <span aria-hidden="true">↗</span></a></div>'+v2BeyondBorders(locale,borders)+'</div></section>';
 }

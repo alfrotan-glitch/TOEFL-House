@@ -72,6 +72,7 @@ landing=packGlobal(landing,"V2_OG_LOCALE","ogLocale",null,json=>json.replace(/([
 landing=packGlobal(landing,"V2_CAMPUS_ALT","campusAlt",null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'),true);
 for(const [n,k] of [["V2_HOME_PATHS","homePaths"],["V2_CAMPUS_DESIGN","campusDesign"]])landing=packGlobal(landing,n,k,null,json=>json.replace(/'/g,'\"').replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1\"$2\"$3'));
 landing=packGlobal(landing,"V2_OFFICIAL_INTRO","officialIntro",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
+landing=packGlobal(landing,"V2_COURSE_META","courseMeta",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
 landing=packGlobal(landing,"V2_INTENSIVE","intensive",null,json=>json.replace(/([\{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)/g,'$1"$2"$3'));
 // Logo WebP: base85 instead of base64 saves ~1.1 KB of compiled worker.
 landing=landing.replace(/const V2_LOGO_DATA="([^"]+)";/,(_,b64)=>'const V2_LOGO_DATA="'+b85Encode(Buffer.from(b64,"base64"))+'";');
