@@ -888,7 +888,7 @@ test("Course cards use concise localized headings, whole-card native hit areas, 
 
 test("Dari editorial keeps standard Peh and says university; Pashto remains unchanged",async()=>{
  const d=structuredClone(main);
- d.locales.fa.programs[4].summary="برای محصلان پوهنتونی و تحصیل در پوهنتون‌های جهان.";
+ d.locales.fa.faq.items[0].a="برای محصلان پوهنتونی و تحصیل در پوهنتون‌های جهان.";
  d.locales.fa.stats.universityLabel="پذیرش پوهنتونی";
  const dari=await worker.fetch(new Request("https://toeflhouse.com/fa/"),env(d,ps));
  assert.equal(dari.status,200);

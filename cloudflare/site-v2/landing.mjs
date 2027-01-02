@@ -27,10 +27,10 @@ const V2_COPY={
   heroCta:"Request a free placement assessment",heroSecondary:"Explore our programs",heroBottom:"In-person classes in Kabul · Private online lessons by arrangement",
   photoBadge:"Learning together",photoSub:"Dasht-e-Barchi · Kabul",micro:"TOEFL HOUSE • EST. 2013",
   trustTitle:"Learning that opens doors",trustSub:"TOEFL House community at a glance",
-  courseEyebrow:"EXPLORE OUR PROGRAMS",coursesTitle:"Find the program that",coursesAccent:"fits your goals.",coursesLead:"Explore six classroom programs, including General English (AFN 500/month), Special Speaking, Academic English and TOEFL preparation. Our admissions team can help you choose a level and confirm current class times.",
+  courseEyebrow:"EXPLORE OUR PROGRAMS",coursesTitle:"Find the program that",coursesAccent:"fits your goals.",coursesLead:"Explore six classroom programs, including General English, Special Speaking, Academic English and TOEFL preparation. Our admissions team can help you choose a level and confirm current class times.",
   courseDetail:"View program",courseDuration:"Duration",scheduleEyebrow:"CLASS SCHEDULE",scheduleTitle:"Seven shifts a day, six days a week.",scheduleLead:"Classes 6:40 AM–5:00 PM, Saturday–Thursday; tea break 7:50–8:10 AM. Friday closed.",scheduleShift:"Shift",scheduleMen:"Men",scheduleWomen:"Women",scheduleFull:"Full",scheduleNote:"Men and women use the same seven class times; tea break 7:50–8:10 AM.",onlineLabel:"Private online learning",onlineTitle:"Personalized English lessons, wherever you are.",onlineText:"Live, one-to-one Google Meet lessons can be arranged for learners in Kabul or abroad, including Europe and Canada. The curriculum, teacher availability, time zone and fees are confirmed before registration.",onlineCta:"Ask about online classes",
   whyLabel:"WHY TOEFL HOUSE",whyTitle:"Academic English. The heart of our mission.",whyLead:"Established in 2013, TOEFL House is committed to advancing Academic English in Kabul. Our structured pathway combines internationally recognized learning materials, specialist instruction and preparation for the updated 2026 TOEFL iBT, building the skills for communication, university study and professional life.",
-  steps:[["01","Complete pathway from zero to academic English","Five General English stages (Pre-Starter to Prep Three) build the foundation for Special Speaking, four-level EAP and 2026 TOEFL iBT."],["02","Team-taught classes & structured textbooks","Two instructors teach core lessons and Speaking in General English (AFN 500/mo); three instructors teach reading, listening and writing in EAP (AFN 1,000/mo)."],["03","Free placement & guided classroom practice","Begin with a free diagnostic placement check—from zero prior English upward—supported by active pair work and instructor feedback."]],
+  steps:[["01","Complete pathway from zero to academic English","Five General English stages (Pre-Starter to Prep Three) build the foundation for Special Speaking, four-level EAP and 2026 TOEFL iBT."],["02","Team-taught classes & structured textbooks","Two instructors teach core lessons and Speaking in General English; three instructors teach reading, listening and writing in EAP."],["03","Free placement & guided classroom practice","Begin with a free diagnostic placement check—from zero prior English upward—supported by active pair work and instructor feedback."]],
   
   faqLabel:"GOOD TO KNOW",faqTitle:"Questions before you enroll?",faqLead:"Essential information about placement, tuition and available classes.",faqMore:"More questions? Message our team",
   visitLabel:"VISIT US",visitTitle:"Visit TOEFL House in Kabul.",visitText:"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan.",hours:"Classes 6:40 AM–5:00 PM, Saturday–Thursday · Tea break 7:50–8:10 AM · Friday closed",phone:"Call admissions",wa:"WhatsApp admissions",map:"Find our campus",
@@ -46,10 +46,10 @@ const V2_COPY={
   heroCta:"درخواست تعیین سطح رایگان",heroSecondary:"دیدن برنامه‌های آموزشی",heroBottom:"صنف‌های حضوری در کابل · آموزش آنلاین انفرادی با هماهنگی قبلی",
   photoBadge:"یادگیری در کنار هم",photoSub:"دشت برچی · کابل",micro:"تافل هاوس • از سال ۲۰۱۳",
   trustTitle:"آموزش برای فرصت‌های بیشتر",trustSub:"نگاهی به جامعهٔ آموزشی تافل هاوس",
-  courseEyebrow:"برنامه‌های آموزشی",coursesTitle:"برنامه‌ای متناسب با",coursesAccent:"هدف شما.",coursesLead:"با شش برنامۀ حضوری، از جمله انگلیسی عمومی (ماهانه ۵۰۰ افغانی)، مکالمۀ ویژه، انگلیسی اکادمیک و آمادگی تافل آشنا شوید. بخش پذیرش برای انتخاب سطح و دریافت معلومات دربارۀ وقت صنف‌ها راهنمایی‌تان می‌کند.",
+  courseEyebrow:"برنامه‌های آموزشی",coursesTitle:"برنامه‌ای متناسب با",coursesAccent:"هدف شما.",coursesLead:"با شش برنامۀ حضوری، از جمله انگلیسی عمومی، مکالمۀ ویژه، انگلیسی اکادمیک و آمادگی تافل آشنا شوید. بخش پذیرش برای انتخاب سطح و دریافت معلومات دربارۀ وقت صنف‌ها راهنمایی‌تان می‌کند.",
   courseDetail:"معرفی کامل برنامه",courseDuration:"مدت دوره",scheduleEyebrow:"تقسیم اوقات صنف‌ها",scheduleTitle:"هفت شیفت در روز، شش روز در هفته.",scheduleLead:"صنف‌ها شنبه تا پنج‌شنبه، ۶:۴۰ صبح تا ۵:۰۰ عصر؛ وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح. جمعه رخصت است.",scheduleShift:"شیفت",scheduleMen:"برادران",scheduleWomen:"خواهران",scheduleFull:"تکمیل ظرفیت",scheduleNote:"برادران و خواهران هفت وقت یکسان دارند؛ وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح است.",onlineLabel:"صنف‌های آنلاین انفرادی",onlineTitle:"آموزش خصوصی انگلیسی، مطابق هدف و وقت شما.",onlineText:"صنف‌های زنده و انفرادی از طریق Google Meet برای علاقه‌مندان داخل و خارج از کابل، به‌شمول اروپا و کانادا، با هماهنگی قبلی برگزار می‌شوند. محتوای آموزشی، وقت صنف، دسترسی استاد و فیس پیش از ثبت‌نام تأیید می‌گردد.",onlineCta:"معلومات دربارهٔ صنف‌های آنلاین",
   whyLabel:"چرا تافل هاوس؟",whyTitle:"انگلیسی اکادمیک؛ محور رسالت آموزشی ما.",whyLead:"تافل هاوس، تأسیس ۲۰۱۳، رسالت خود را در گسترش آموزش انگلیسی اکادمیک در کابل دنبال می‌کند. نصاب مرحله‌وار، منابع معتبر بین‌المللی، تدریس تخصصی و آمادگی مطابق ساختار جدید تافل ۲۰۲۶، زمینهٔ پرورش توانایی‌های زبانی، علمی و مسلکی زبان‌آموزان را فراهم می‌سازد.",
-  steps:[["۰۱","مسیر کامل از صفر تا انگلیسی اکادمیک","پنج سطح انگلیسی عمومی (از Pre-Starter تا Prep Three) پایهٔ لازم را برای مکالمهٔ ویژه، چهار سطح EAP و آمادگی TOEFL iBT ۲۰۲۶ می‌سازد."],["۰۲","تدریس تیمی و منابع هدفمند","در انگلیسی عمومی (ماهانه ۵۰۰ افغانی) دو استاد درس اصلی و بخش اختصاصی مکالمه را تدریس می‌کنند و در EAP (ماهانه ۱٬۰۰۰ افغانی) سه استاد بخش‌های مکمل را پیش می‌برند."],["۰۳","تعیین سطح رایگان و تمرین فعال در صنف","از صفر مطلق یا هر سطح دیگر با ارزیابی رایگان آغاز کنید و با گفت‌وگوی منظم و بازخورد استاد پیش بروید."]],
+  steps:[["۰۱","مسیر کامل از صفر تا انگلیسی اکادمیک","پنج سطح انگلیسی عمومی (از Pre-Starter تا Prep Three) پایهٔ لازم را برای مکالمهٔ ویژه، چهار سطح EAP و آمادگی TOEFL iBT ۲۰۲۶ می‌سازد."],["۰۲","تدریس تیمی و منابع هدفمند","در انگلیسی عمومی دو استاد درس اصلی و بخش اختصاصی مکالمه را تدریس می‌کنند و در EAP سه استاد بخش‌های مکمل را پیش می‌برند."],["۰۳","تعیین سطح رایگان و تمرین فعال در صنف","از صفر مطلق یا هر سطح دیگر با ارزیابی رایگان آغاز کنید و با گفت‌وگوی منظم و بازخورد استاد پیش بروید."]],
   
   faqLabel:"معلومات ضروری",faqTitle:"پرسش‌های مهم پیش از ثبت‌نام",faqLead:"معلومات روشن دربارهٔ تعیین سطح، فیس و شیوهٔ اشتراک در صنف‌ها.",faqMore:"پرسش دیگری دارید؟ در واتساپ پیام بدهید",
   visitLabel:"نشانی مرکز",visitTitle:"تافل هاوس در کابل",visitText:"کابل، دشت برچی، ایستگاه مغازه، روبه‌روی مرکز جلیلی، افغانستان.",hours:"صنف‌ها شنبه تا پنج‌شنبه، ۶:۴۰ صبح تا ۵:۰۰ عصر · وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح · جمعه رخصت",phone:"تماس با پذیرش",wa:"واتساپ پذیرش",map:"مسیریابی تا مرکز",
@@ -65,10 +65,10 @@ const V2_COPY={
   heroCta:"د سویې د وړیا ارزونې غوښتنه",heroSecondary:"زموږ پروګرامونه وګورئ",heroBottom:"په کابل کې حضوري ټولګي · د همغږۍ له مخې انفرادي آنلاین درسونه",
   photoBadge:"په ګډه زده کړه",photoSub:"دشت برچي · کابل",micro:"تافل هاوس • له ۲۰۱۳ کال راهیسې",
   trustTitle:"د لا ډېرو فرصتونو لپاره زده‌کړه",trustSub:"د تافل هاوس د زده‌کړې ټولنې پېژندنه",
-  courseEyebrow:"زموږ ښوونیز پروګرامونه",coursesTitle:"د خپلې موخې لپاره",coursesAccent:"مناسب پروګرام وټاکئ.",coursesLead:"له شپږو حضوري پروګرامونو سره بلد شئ، چې عمومي انګلیسي (میاشتنی ۵۰۰ افغانۍ)، ځانګړي خبرې، اکاډمیکه انګلیسي او د تافل چمتووالی پکې شامل دي. د مناسبې کچې او د ټولګیو د وختونو په اړه له ادارې لارښوونه وغواړئ.",
+  courseEyebrow:"زموږ ښوونیز پروګرامونه",coursesTitle:"د خپلې موخې لپاره",coursesAccent:"مناسب پروګرام وټاکئ.",coursesLead:"له شپږو حضوري پروګرامونو سره بلد شئ، چې عمومي انګلیسي، ځانګړي خبرې، اکاډمیکه انګلیسي او د تافل چمتووالی پکې شامل دي. د مناسبې کچې او د ټولګیو د وختونو په اړه له ادارې لارښوونه وغواړئ.",
   courseDetail:"د پروګرام بشپړ معلومات",courseDuration:"د کورس موده",scheduleEyebrow:"ورځنی مهالوېش",scheduleTitle:"خپل مناسب وخت وټاکئ",scheduleLead:"ټولګي له شنبې تر پنجشنبې، سهار ۶:۴۰ تر ماښام ۵:۰۰؛ د چای دمه سهار ۷:۵۰ تر ۸:۱۰. جمعه رخصتي ده.",scheduleShift:"شفټ",scheduleMen:"وروڼه",scheduleWomen:"خویندې",scheduleFull:"ډک شوی",scheduleNote:"وروڼه او خویندې اووه یو شان وختونه لري؛ د چای دمه سهار ۷:۵۰ تر ۸:۱۰ ده.",onlineLabel:"انفرادي آنلاین زده‌کړه",onlineTitle:"انفرادي آنلاین زده‌کړه؛ ستاسو د موخې او وخت له مخې.",onlineText:"د Google Meet له لارې ژوندۍ انفرادي ټولګي په کابل او بهر کې، د اروپا او کاناډا په ګډون، د مخکینۍ همغږۍ له مخې برابرېږي. درسي مواد، د ښوونکي شتون، وخت او فیس تر نوم‌لیکنې مخکې تاییدېږي.",onlineCta:"د آنلاین ټولګیو معلومات",
   whyLabel:"ولې تافل هاوس؟",whyTitle:"اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور.",whyLead:"تافل هاوس چې په ۲۰۱۳ کال کې جوړ شوی، په کابل کې د اکاډمیکې انګلیسي پراختیا ته ژمن دی. پړاو په پړاو نصاب، نړیوال معتبر درسي مواد، تخصصي تدریس او د ۲۰۲۶ TOEFL iBT نوې بڼې ته چمتووالی د ژبنیو، علمي او مسلکي وړتیاوو د ودې زمینه برابروي.",
-  steps:[["۰۱","له صفره تر اکاډمیکې انګلیسي بشپړ بهیر","د عمومي انګلیسي پنځه کچې (له Pre-Starter تر Prep Three) د ځانګړو خبرو، څلورکچیز EAP او ۲۰۲۶ TOEFL iBT بنسټ جوړوي."],["۰۲","ډله‌ییز تدریس او منظم درسي کتابونه","په عمومي انګلیسي (میاشتنی ۵۰۰ افغانۍ) کې دوه ښوونکي اصلي درس او خبرې تدریسوي او په EAP (میاشتنی ۱٬۰۰۰ افغانۍ) کې درې ښوونکي بشپړوونکې برخې پر مخ وړي."],["۰۳","وړیا سویه ارزونه او عملي تمرین","له صفره یا هرې بلې کچې د وړیا ارزونې له لارې پیل وکړئ او په ټولګي کې له عملي خبرو او لارښوونې ګټه واخلئ."]],
+  steps:[["۰۱","له صفره تر اکاډمیکې انګلیسي بشپړ بهیر","د عمومي انګلیسي پنځه کچې (له Pre-Starter تر Prep Three) د ځانګړو خبرو، څلورکچیز EAP او ۲۰۲۶ TOEFL iBT بنسټ جوړوي."],["۰۲","ډله‌ییز تدریس او منظم درسي کتابونه","په عمومي انګلیسي کې دوه ښوونکي اصلي درس او خبرې تدریسوي او په EAP کې درې ښوونکي بشپړوونکې برخې پر مخ وړي."],["۰۳","وړیا سویه ارزونه او عملي تمرین","له صفره یا هرې بلې کچې د وړیا ارزونې له لارې پیل وکړئ او په ټولګي کې له عملي خبرو او لارښوونې ګټه واخلئ."]],
   
   faqLabel:"اړین معلومات",faqTitle:"له نوم‌لیکنې مخکې مهمې پوښتنې",faqLead:"د سویې ارزونې، فیس او د ټولګیو د ګډون په اړه روښانه ځوابونه.",faqMore:"نورې پوښتنې لرئ؟ موږ ته په واټساپ پیغام واستوئ",
   visitLabel:"زموږ پته",visitTitle:"په کابل کې تافل هاوس ته راشئ.",visitText:"کابل، دشت برچي، مغازه تمځای، د جلیلي مرکز مخامخ، افغانستان.",hours:"ټولګي له شنبې تر پنجشنبې، سهار ۶:۴۰ تر ماښام ۵:۰۰ · د چای دمه سهار ۷:۵۰ تر ۸:۱۰ · جمعه رخصتي",phone:"له ادارې سره اړیکه",wa:"د واټساپ اړیکه",map:"زموږ ځای ومومئ",
@@ -228,28 +228,34 @@ const V2_COURSE_GLYPHS=[
 ];
 function v2CourseGlyph(i){return '<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+V2_COURSE_GLYPHS[i]+'</svg>';}
 const V2_HOME_PATHS={
- en:{label:"Start with your goal",hint:"From zero-English foundations to academic and exam tracks",links:["Start from zero or build foundations","Speak with confidence","Academic English for university","4-month TOEFL preparation"]},
- fa:{label:"از هدف خود آغاز کنید",hint:"از شروع از صفر تا مهارت‌های دانشگاهی و آمادگی تافل",links:["شروع از صفر و انگلیسی عمومی","مکالمه با اعتماد به نفس","انگلیسی اکادمیک برای دانشگاه","آمادگی چهارماههٔ تافل"]},
- ps:{label:"له خپل هدف څخه پیل وکړئ",hint:"له صفره پیل تر پوهنتوني او ازموینې چمتووالي پورې",links:["له صفره پیل او عمومي انګلیسي","په ډاډه زړه خبرې","د پوهنتون لپاره اکاډمیکه انګلیسي","د TOEFL څلور میاشتنی چمتووالی"]}
+ en:{label:"Start with your goal",hint:"From zero-English foundations to academic and exam tracks",links:["Start from zero or build foundations","Speak with confidence","Academic English for university","TOEFL iBT preparation"]},
+ fa:{label:"از هدف خود آغاز کنید",hint:"از شروع از صفر تا مهارت‌های دانشگاهی و آمادگی تافل",links:["شروع از صفر و انگلیسی عمومی","مکالمه با اعتماد به نفس","انگلیسی اکادمیک برای دانشگاه","آمادگی TOEFL iBT"]},
+ ps:{label:"له خپل هدف څخه پیل وکړئ",hint:"له صفره پیل تر پوهنتوني او ازموینې چمتووالي پورې",links:["له صفره پیل او عمومي انګلیسي","په ډاډه زړه خبرې","د پوهنتون لپاره اکاډمیکه انګلیسي","د TOEFL iBT چمتووالی"]}
 };
 const V2_REVIEWED_SUMMARIES={
  "en":{
-  "general-english":"Start from zero in Pre-Starter (1 mo, AFN 500) or build through five stages with Oxford Got it!, a Speaking chapter and two instructors (AFN 500/mo).",
-  "academic-english":"Four two-month EAP levels taught by three instructors across reading, listening, speaking and writing. Monthly fee: AFN 1,000.",
-  "special-speaking":"Two-month semester with Master Speaking and grammar in conversation. Total semester fee: AFN 2,000.",
-  "toefl-preparation":"Four-month preparation for the updated 2026 TOEFL iBT: Reading, Listening, Writing and Speaking."
+  "general-english":"Start from zero and build confident everyday English with Got it! lessons and speaking practice.",
+  "academic-english":"Read critically, follow lectures and write with evidence — the English university study demands.",
+  "special-speaking":"Speak fluently and naturally, turning grammar knowledge into confident, spontaneous conversation.",
+  "toefl-preparation":"Master the updated 2026 TOEFL iBT in all four skills, with strategy, practice and expert feedback.",
+  "professional-writing":"Write clearly for academic work, applications and professional communication, with guided practice and feedback.",
+  "teacher-training":"Teach confidently: practical methods, lesson planning, class management and guided practice."
  },
  "fa":{
-  "general-english":"شروع از صفر در Pre-Starter (یک‌ماهه، ۵۰۰ افغانی) و پنج سطح منظم با بخش‌های منتخب Got it!، بخش اختصاصی مکالمه و دو استاد (ماهانه ۵۰۰ افغانی).",
-  "academic-english":"چهار سطح دوماههٔ EAP با سه استاد در بخش‌های خواندن، شنیداری، گفت‌وگو و نگارش؛ فیس ماهانه ۱٬۰۰۰ افغانی.",
-  "special-speaking":"سمستر دوماهه با کتاب اختصاصی Master Speaking و گرامر مکالمه؛ فیس مجموعی ۲٬۰۰۰ افغانی.",
-  "toefl-preparation":"آمادگی چهارماههٔ TOEFL iBT مطابق ساختار جدید سال ۲۰۲۶؛ چهار مهارت اصلی زبان."
+  "general-english":"از صفر آغاز کنید و انگلیسی روزمره را با اعتمادبه‌نفس بسازید؛ با Got it! و تمرین مکالمه.",
+  "academic-english":"متن علمی بخوانید، لکچر درک کنید و با دلیل بنویسید؛ انگلیسی مورد نیاز دانشگاه.",
+  "special-speaking":"در گفت‌وگوی واقعی روان و طبیعی صحبت کنید و گرامر را به سخن گفتن با اعتمادبه‌نفس تبدیل نمایید.",
+  "toefl-preparation":"بر TOEFL iBT جدید ۲۰۲۶ در هر چهار مهارت مسلط شوید؛ با راهبرد، تمرین هدفمند و بازخورد تخصصی.",
+  "professional-writing":"روشن و با اعتمادبه‌نفس برای کار اکادمیک و ارتباط مسلکی بنویسید؛ با تمرین هدایت‌شده و بازخورد.",
+  "teacher-training":"با اعتمادبه‌نفس تدریس کنید: روش عملی، طرح درس، مدیریت صنف و تمرین با بازخورد."
  },
  "ps":{
-  "general-english":"په Pre-Starter کې له صفره پیل (۱ میاشت، ۵۰۰ افغانۍ) او پنځه منظمې کچې د Got it! غوره شویو برخو، د خبرو څپرکي او دوو ښوونکو سره (میاشتنی ۵۰۰ افغانۍ).",
-  "academic-english":"د EAP څلور دوه میاشتنۍ کچې له درې ښوونکو سره د لوستلو، اورېدلو، خبرو او لیکنې لپاره؛ میاشتنی فیس ۱٬۰۰۰ افغانۍ.",
-  "special-speaking":"دوه میاشتنی سمستر د Master Speaking او د خبرو ګرامر له کتابونو سره؛ ټول فیس ۲٬۰۰۰ افغانۍ.",
-  "toefl-preparation":"د ۲۰۲۶ نوې TOEFL iBT بڼې ته څلور میاشتنی چمتووالی؛ د انګلیسي څلور مهارتونه."
+  "general-english":"له صفره پیل وکړئ او ورځنۍ انګلیسي په ډاډ زده کړئ؛ د Got it! او خبرو تمرین سره.",
+  "academic-english":"علمي متن ولولئ، لکچر درک کړئ او ولیکئ؛ هغه انګلیسي چې پوهنتون یې غواړي.",
+  "special-speaking":"په رښتینو خبرو کې روانې خبرې وکړئ او ګرامر په ډاډه خبرو بدل کړئ.",
+  "toefl-preparation":"د ۲۰۲۶ نوې TOEFL iBT په څلورو مهارتونو کې مهارت ترلاسه کړئ؛ له تګلارې او هدفمند تمرین سره.",
+  "professional-writing":"د اکاډمیک کار او مسلکي اړیکو لپاره په ډاډ ولیکئ؛ له لارښود تمرین او نظر سره.",
+  "teacher-training":"په ډاډ تدریس وکړئ: عملي لارې، درسي پلان او د ټولګي مدیریت."
  }
 };
 function v2HomeQuickPaths(locale){
