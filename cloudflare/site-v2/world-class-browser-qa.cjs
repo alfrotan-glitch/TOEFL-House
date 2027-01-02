@@ -140,7 +140,7 @@
             const catalog=catalogs.nth(index),trigger=catalog.locator("summary");
             await trigger.click();
             assert.equal(await catalog.evaluate(el=>el.open),true,root+" catalog opens");
-            assert.equal(await catalog.locator(".nav-panel a").count(),index===0?8:6);
+            assert.equal(await catalog.locator(".nav-panel a").count(),index===0?9:6);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,root+" catalog overflow");
             await trigger.press("Escape");
             assert.equal(await catalog.evaluate(el=>el.open),false,root+" Escape closes catalog");
