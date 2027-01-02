@@ -39,7 +39,7 @@ const STYLE=":where(a,button,input,select,textarea):focus-visible{outline:3px so
 
 const GUIDE_A11Y_STYLE='a[href="#content"][style*="-9999px"]{left:0!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}a[href="#content"][style*="-9999px"]:focus{position:fixed!important;left:16px!important;top:16px!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important;z-index:9999!important;padding:12px 18px!important;background:#fff!important;color:#112c35!important}';
 function noindex(host){return !isProductionHost(host);}
-const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","online-individual-zoom"];
+const V2_PUBLIC_COURSES=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","ielts-preparation","online-individual-zoom"];
 const V2_PUBLIC_BOOK_GUIDES=["got-it-series","active-skills-for-reading","longman-academic-writing","contemporary-topics"];
 const V2_PUBLIC_GUIDES=["english-courses-kabul","intensive-english-course","toefl-ibt-2026","speaking-practice","why-learners-cannot-speak-english","grammar-before-speaking","how-long-to-speak-english-fluently","english-for-beginners","learn-english-online","daily-english-study-plan","english-grammar-practice","english-vocabulary-practice","english-pronunciation-practice","academic-reading-writing","what-is-eap","diploma-vs-eap-toefl","english-listening-practice","english-job-interview","everyday-english-conversation",...V2_PUBLIC_BOOK_GUIDES];
 const V2_PUBLIC_FACULTY=["mohammad-zia-jubran-arifi","hussaindad-ahmadi"];

@@ -74,9 +74,9 @@ let cmsMain = {
         { id: "online-individual-zoom", title: "Private Online Classes", summary: "Live one-to-one Google Meet instruction tailored to your level, goal and time zone.", duration: "By arrangement" }
       ],
       stats: {
-        graduates: "6,000+",
+        graduates: "16,000+",
         graduatesLabel: "Graduates since 2013",
-        toeflTakers: "500+",
+        toeflTakers: "1,250+",
         toeflLabel: "TOEFL test-takers guided",
         universityAdmissions: "100+",
         universityLabel: "University admissions worldwide"
@@ -97,9 +97,9 @@ let cmsMain = {
         duration: id === "toefl-preparation" ? "۴ ماه" : "۲ ماه"
       })),
       stats: {
-        graduates: "۶٬۰۰۰+",
+        graduates: "۱۶٬۰۰۰+",
         graduatesLabel: "فارغان از سال ۲۰۱۳",
-        toeflTakers: "۵۰۰+",
+        toeflTakers: "۱٬۲۵۰+",
         toeflLabel: "داوطلبان رهنمایی‌شدهٔ تافل",
         universityAdmissions: "۱۰۰+",
         universityLabel: "پذیرش دانشگاهی در جهان"
@@ -123,8 +123,8 @@ let cmsPashto = {
     duration: id === "toefl-preparation" ? "څلور میاشتې" : "دوه میاشتې"
   })),
   statistics: [
-    { value: "۶٬۰۰۰+", label: "له ۲۰۱۳ راهیسې فارغان" },
-    { value: "۵۰۰+", label: "د تافل لارښوول شوي زده‌کوونکي" },
+    { value: "۱۶٬۰۰۰+", label: "له ۲۰۱۳ راهیسې زده‌کوونکي" },
+    { value: "۱٬۲۵۰+", label: "روزل شوي TOEFL نوماندان" },
     { value: "۱۰۰+", label: "په نړیوالو پوهنتونونو کې منل شوي" }
   ],
   faq: {

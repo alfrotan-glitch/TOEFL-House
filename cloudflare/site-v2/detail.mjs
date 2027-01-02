@@ -28,6 +28,11 @@ const V2_SEARCH_TITLES={
   "اسپیشل اسپیکینگ در کابل | تافل هاوس",
   "Special Speaking په کابل کې | تافل هاوس"
  ],
+ "courses/ielts-preparation/": [
+  "IELTS Preparation in Kabul | TOEFL House",
+  "کورس آمادگی IELTS در کابل | تافل هاوس",
+  "په کابل کې د IELTS چمتووالي کورس | تافل هاوس"
+ ],
  "courses/toefl-preparation/": [
   "TOEFL iBT Preparation in Kabul | AFN 7,000 | TOEFL House",
   "کورس آمادگی TOEFL iBT در کابل | فیس ۷٬۰۰۰ افغانی | تافل هاوس",
@@ -149,7 +154,7 @@ async function v2CoursePage(locale,cms,id){
  if(id==="academic-english")return v2AcademicEnglishPage(locale,cms);
  if(id==="special-speaking"||id==="toefl-preparation")return v2SpecialProgramPage(locale,cms,id);
  const source=locale==="ps"?cms.pashto.programs:cms.main.locales[locale].programs;
- const program=source.find(x=>x.id===id);
+ const program=source.find(x=>x.id===id)||(id==="ielts-preparation"?{id,title:c.courseNames[6],summary:V2_COURSE_DESC[locale]?.[id]||"",duration:{en:"Ask admissions",fa:"از پذیرش بپرسید",ps:"له ادارې وپوښتئ"}[locale],highlights:{en:["Listening","Reading","Writing","Speaking"],fa:["شنیدن","خواندن","نوشتن","گفتن"],ps:["اورېدل","لوستل","لیکنه","خبرې"]}[locale]}:null);
  if(!program)return null;
  const geData=id==="general-english"?await v2LoadGeneralEnglish():null;
  const ge=geData?geData[locale]:null;
@@ -183,6 +188,7 @@ const V2_ADMISSIONS_FACTS={
   "special-speaking": "Two-month semester with a 16-lesson Grammar book and the Master Speaking schedule. Semester tuition: AFN 2,000; book cost is confirmed separately.",
   "professional-writing": "Two-month course. Please confirm tuition, teaching materials and current class times.",
   "teacher-training": "Two-month teacher-training course. Confirm tuition, practical requirements and available shifts.",
+  "ielts-preparation": "IELTS preparation across listening, reading, writing and speaking. Please confirm tuition, duration, materials and current class times with admissions.",
   "online-individual-zoom": "One-to-one online learning via Google Meet by arrangement. Subject, instructor, time zone and fee are confirmed with admissions."
  },
  "fa": {
@@ -192,6 +198,7 @@ const V2_ADMISSIONS_FACTS={
   "special-speaking": "سمستر دوماهه؛ کتاب Grammar (۱۶ درس) و برنامهٔ Master Speaking. فیس سمستر ۲٬۰۰۰ افغانی است؛ هزینهٔ کتاب جداگانه تأیید می‌شود.",
   "professional-writing": "دورهٔ دوماههٔ نگارش مسلکی. فیس، کتاب‌های درسی و تقسیم اوقات را از پذیرش بپرسید.",
   "teacher-training": "دورهٔ دوماههٔ تربیهٔ استاد. فیس، شرایط تمرین عملی و وقت صنف را با پذیرش تأیید کنید.",
+  "ielts-preparation": "آمادگی IELTS در چهار مهارت شنیدن، خواندن، نوشتن و گفتن. فیس، مدت، کتاب‌ها و وقت صنف را از پذیرش بپرسید.",
   "online-individual-zoom": "صنف آنلاین انفرادی از طریق Google Meet با هماهنگی قبلی. موضوع، استاد، منطقهٔ زمانی و فیس با پذیرش مشخص می‌شود."
  },
  "ps": {
@@ -201,6 +208,7 @@ const V2_ADMISSIONS_FACTS={
   "special-speaking": "دوه میاشتنی سمستر؛ د Grammar ۱۶ درسي کتاب او د Master Speaking مهالویش. د سمستر فیس ۲٬۰۰۰ افغانۍ دی؛ د کتاب بیه جلا تاییدېږي.",
   "professional-writing": "د مسلکي لیکنې دوه میاشتنی کورس. فیس، درسي کتابونه او مهالویش له ادارې وپوښتئ.",
   "teacher-training": "د ښوونکو د روزنې دوه میاشتنی کورس. فیس، عملي شرایط او موجود وختونه تایید کړئ.",
+  "ielts-preparation": "د IELTS چمتووالی په اورېدلو، لوستلو، لیکنې او خبرو کې. فیس، موده، کتابونه او د ټولګي وخت له ادارې وپوښتئ.",
   "online-individual-zoom": "انفرادي آنلاین زده‌کړه د Google Meet له لارې د همغږۍ له مخې؛ موضوع، ښوونکی، مهالویش او فیس له ادارې سره ټاکل کېږي."
  }
 };
@@ -208,6 +216,7 @@ async function v2AdmissionsPage(locale,cms){
  const c=V2_COPY[locale],l=V2_DETAIL_LABELS[locale],prefix=v2Prefix(locale),route=prefix+"admissions/";
  const source=locale==="ps"?cms.pashto.programs:cms.main.locales[locale].programs;
  const programs=source.filter(x=>V2_COURSE_IDS.includes(x.id)||x.id==="online-individual-zoom");
+ if(!programs.some(p=>p.id==="ielts-preparation"))programs.splice(Math.min(6,programs.length),0,{id:"ielts-preparation"});
  const options=programs.map(p=>{const position=V2_COURSE_IDS.indexOf(p.id),label=position>=0?c.courseNames[position]:c.onlineLabel;return '<option value="'+v2T(p.id)+'" data-summary="'+v2T(V2_ADMISSIONS_FACTS[locale]?.[p.id]||"")+'">'+v2T(label||p.title)+'</option>';}).join("");
  const schema=[{"@context":"https://schema.org","@type":"ContactPage","name":l.admissionTitle,"url":V2_ORIGIN+route,"isPartOf":{"@type":"WebSite","@id":V2_ORIGIN+"/#website","name":"TOEFL House","url":V2_ORIGIN+"/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":c.name,"item":V2_ORIGIN+prefix},{"@type":"ListItem","position":2,"name":l.admissionEyebrow,"item":V2_ORIGIN+route}]}];
  const head=v2SubpageHead(locale,route,v2BrandTitle(locale,l.admissionTitle),l.admissionIntro,schema);
@@ -217,16 +226,16 @@ async function v2AdmissionsPage(locale,cms){
 
 
 const V2_COURSE_DESC={
- "en":{"professional-writing":"Write clearly and confidently for academic work, applications and professional communication, with guided practice and feedback.","teacher-training":"Teach English confidently: practical methods, lesson planning, class management and guided practice with feedback.","online-individual-zoom":"Private live lessons shaped around your level, goal and pace — for study, work or TOEFL."},
- "fa":{"professional-writing":"روشن و با اعتمادبه‌نفس برای کار اکادمیک، درخواست تحصیلی و ارتباطات مسلکی بنویسید؛ با تمرین هدایت‌شده و بازخورد استاد.","teacher-training":"با اعتمادبه‌نفس تدریس کنید: روش عملی، طرح درس، مدیریت صنف و تمرین تدریس با بازخورد استادان باتجربه.","online-individual-zoom":"درس زندهٔ خصوصی متناسب با سطح، هدف و سرعت شما برای تحصیل، کار یا تافل."},
- "ps":{"professional-writing":"د اکاډمیک کار، تحصیلي غوښتنلیکونو او مسلکي اړیکو لپاره په ډاډ ولیکئ؛ له لارښود تمرین او نظر سره.","teacher-training":"په ډاډ تدریس وکړئ: عملي لارې، درسي پلان، د ټولګي مدیریت او له نظر سره تمرین.","online-individual-zoom":"هر چېرې یاست انفرادي زده‌کړه وکړئ؛ ژوندي درسونه ستاسو د سویې او موخې سره سم."}
+ "en":{"professional-writing":"Write clearly and confidently for academic work, applications and professional communication, with guided practice and feedback.","teacher-training":"Teach English confidently: practical methods, lesson planning, class management and guided practice with feedback.","ielts-preparation":"Build IELTS listening, reading, writing and speaking skills with targeted practice, time management and expert feedback.","online-individual-zoom":"Private live lessons shaped around your level, goal and pace — for study, work or TOEFL."},
+ "fa":{"professional-writing":"روشن و با اعتمادبه‌نفس برای کار اکادمیک، درخواست تحصیلی و ارتباطات مسلکی بنویسید؛ با تمرین هدایت‌شده و بازخورد استاد.","teacher-training":"با اعتمادبه‌نفس تدریس کنید: روش عملی، طرح درس، مدیریت صنف و تمرین تدریس با بازخورد استادان باتجربه.","ielts-preparation":"مهارت‌های شنیدن، خواندن، نوشتن و گفتن IELTS را با تمرین هدفمند، مدیریت زمان و بازخورد تخصصی بسازید.","online-individual-zoom":"درس زندهٔ خصوصی متناسب با سطح، هدف و سرعت شما برای تحصیل، کار یا تافل."},
+ "ps":{"professional-writing":"د اکاډمیک کار، تحصیلي غوښتنلیکونو او مسلکي اړیکو لپاره په ډاډ ولیکئ؛ له لارښود تمرین او نظر سره.","teacher-training":"په ډاډ تدریس وکړئ: عملي لارې، درسي پلان، د ټولګي مدیریت او له نظر سره تمرین.","ielts-preparation":"د IELTS اورېدل، لوستل، لیکنه او خبرې په هدفمند تمرین، وخت مدیریت او تخصصي نظر سره جوړ کړئ.","online-individual-zoom":"هر چېرې یاست انفرادي زده‌کړه وکړئ؛ ژوندي درسونه ستاسو د سویې او موخې سره سم."}
 };
 // Alison-style course stats + sticky CTA. Only verified facts; unknown fees stay unknown.
 function v2CourseStats(locale,id){
  const i=V2_COURSE_IDS.indexOf(id),fa=locale==="fa",ps=locale==="ps";
  const num=n=>fa||ps?n.toLocaleString("en-US").replace(/,/g,"٬").replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):n.toLocaleString("en-US");
- const dur=i===0?(fa?"۱ تا ۲ ماه برای هر سطح":ps?"د هرې کچې لپاره ۱ تر ۲ میاشتو":"1–2 months per stage"):i<0?(fa?"با هماهنگی قبلی":ps?"د همغږۍ له مخې":"Flexible"):num([9,8,4,2,2,2][i])+(fa?" ماه":ps?" میاشتې":" months");
- const fee=[500,1000,7000,2000,0,0][i]||0;
+ const dur=i===0?(fa?"۱ تا ۲ ماه برای هر سطح":ps?"د هرې کچې لپاره ۱ تر ۲ میاشتو":"1–2 months per stage"):i<0?(fa?"با هماهنگی قبلی":ps?"د همغږۍ له مخې":"Flexible"):i===6?(fa?"از پذیرش بپرسید":ps?"له ادارې وپوښتئ":"Ask admissions"):num([9,8,4,2,2,2][i])+(fa?" ماه":ps?" میاشتې":" months");
+ const fee=[500,1000,7000,2000,0,0,0][i]||0;
  const feeTxt=fee?(fa?num(fee)+" افغانی":ps?num(fee)+" افغانۍ":"AFN "+num(fee))+(i<2?(fa?" / ماه":ps?" / میاشت":" / month"):i===2?(fa?" مجموعی":ps?" ټول":" total"):(fa?" / سمستر":ps?" / سمستر":" / semester")):(fa?"از پذیرش بپرسید":ps?"له ادارې وپوښتئ":"Ask admissions");
  const mode=i<0?"Online · Google Meet":i<2?num(2+i)+(fa?" استاد · حضوری":ps?" ښوونکي · حضوري":" teachers · in person"):(fa?"حضوری":ps?"حضوري":"In person");
  const labels=fa?["مدت دوره","فیس","شیوهٔ برگزاری"]:ps?["د کورس موده","فیس","د زده‌کړې بڼه"]:["Duration","Tuition","Delivery"];

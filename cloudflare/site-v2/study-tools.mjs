@@ -507,6 +507,8 @@ async function v2ProgramComparison(locale) {
  const intensive={en:[["Intensive General","AFN 1,000/mo"],["Intensive Academic","AFN 2,000/mo"],"2 hrs/day · 6 days/week","4 months","In person"],fa:[["عمومی فشرده","۱٬۰۰۰ افغانی/ماه"],["اکادمیک فشرده","۲٬۰۰۰ افغانی/ماه"],"روزانه ۲ ساعت · هفته‌ای ۶ روز","۴ ماه","حضوری"],ps:[["فشرده عمومي","۱٬۰۰۰ افغانۍ/میاشت"],["فشرده اکاډمیکه","۲٬۰۰۰ افغانۍ/میاشت"],"هره ورځ ۲ ساعته · اونۍ ۶ ورځې","۴ میاشتې","حضوري"]}[locale];
  const all=[...data.rows];
  all.splice(1,0,...intensive.slice(0,2).map(([n,f],i)=>["guides/intensive-english-course/",n,intensive[2]+(i?"":"*"),intensive[3],f,intensive[4]]));
+ const ieltsRow={en:["ielts-preparation","IELTS Preparation","Listening · Reading · Writing · Speaking","Ask admissions","Ask admissions","In person"],fa:["ielts-preparation","آمادگی IELTS","شنیدن · خواندن · نوشتن · گفتن","از پذیرش بپرسید","از پذیرش بپرسید","حضوری"],ps:["ielts-preparation","د IELTS چمتووالی","اورېدل · لوستل · لیکنه · خبرې","له ادارې وپوښتئ","له ادارې وپوښتئ","حضوري"]}[locale];
+ if(ieltsRow&&!all.some(r=>r[0]==="ielts-preparation"))all.push(ieltsRow);
  const rows = all.map(([id, name, levels, duration, fee, format]) =>
   '<tr><th scope="row"><a href="' + p + (id.startsWith("guides/") ? id : 'courses/' + id + '/') + '">' + v2T(name) + '</a></th><td>' + v2T(levels) + '</td><td>' + v2T(duration) + '</td><td><strong>' + v2T(fee) + '</strong></td><td>' + v2T(format) + '</td></tr>'
  ).join("");

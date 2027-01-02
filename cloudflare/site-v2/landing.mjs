@@ -17,17 +17,17 @@ const V2_LOGO_REV="55d0d63aa329";
 const V2_LOGO="/__th/v2/brand.webp?v="+V2_LOGO_REV;
 const V2_LOGO_DATA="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";
 const V2_OG="/assets/aistudio/FB_IMG_1793645643808_dad823ce.jpg";
-const V2_COURSE_IDS=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training"];
+const V2_COURSE_IDS=["general-english","academic-english","toefl-preparation","special-speaking","professional-writing","teacher-training","ielts-preparation"];
 const V2_COPY={
  en:{
   lang:"en",dir:"ltr",name:"TOEFL HOUSE",localName:"تافل هاوس",tag:"ENGLISH LANGUAGE EDUCATION · KABUL",
   navPrograms:"Programs",navGuides:"Learning guides",navOnline:"Online classes",navFaq:"FAQ",navContact:"Contact",navMenu:"Menu",
   navApply:"Free assessment",badge:"Admissions are open · Placement assessment is free",
-  lead:"TOEFL House —",leadAccent:"Where ability begins",subtitle:"Academic English is at the heart of our teaching in Dasht-e-Barchi, Kabul. From your first words to university study and TOEFL iBT preparation.",
+  lead:"TOEFL House —",leadAccent:"Where ability begins",subtitle:"Academic English is at the heart of our teaching in Dasht-e-Barchi, Kabul. From your first words to university study and TOEFL iBT and IELTS preparation.",
   heroCta:"Request a free placement assessment",heroSecondary:"Explore our programs",heroBottom:"In-person classes in Kabul · Private online lessons by arrangement",
   photoBadge:"Learning together",photoSub:"Dasht-e-Barchi · Kabul",micro:"TOEFL HOUSE • EST. 2013",
   trustTitle:"Learning that opens doors",trustSub:"TOEFL House community at a glance",
-  courseEyebrow:"EXPLORE OUR PROGRAMS",coursesTitle:"Find the program that",coursesAccent:"fits your goals.",coursesLead:"Explore six classroom programs, including General English, Special Speaking, Academic English and TOEFL preparation. Our admissions team can help you choose a level and confirm current class times.",
+  courseEyebrow:"EXPLORE OUR PROGRAMS",coursesTitle:"Find the program that",coursesAccent:"fits your goals.",coursesLead:"Explore seven classroom programs, including General English, Special Speaking, Academic English, TOEFL and IELTS preparation. Our admissions team can help you choose a level and confirm current class times.",
   courseDetail:"View program",courseDuration:"Duration",scheduleEyebrow:"CLASS SCHEDULE",scheduleTitle:"Seven shifts a day, six days a week.",scheduleLead:"Classes 6:40 AM–5:00 PM, Saturday–Thursday; tea break 7:50–8:10 AM. Friday closed.",scheduleShift:"Shift",scheduleMen:"Men",scheduleWomen:"Women",scheduleFull:"Full",scheduleNote:"Men and women use the same seven class times; tea break 7:50–8:10 AM.",onlineLabel:"Private online learning",onlineTitle:"Personalized English lessons, wherever you are.",onlineText:"Live, one-to-one Google Meet lessons can be arranged for learners in Kabul or abroad, including Europe and Canada. The curriculum, teacher availability, time zone and fees are confirmed before registration.",onlineCta:"Ask about online classes",
   whyLabel:"WHY TOEFL HOUSE",whyTitle:"Academic English. The heart of our mission.",whyLead:"Established in 2013, TOEFL House is committed to advancing Academic English in Kabul. Our structured pathway combines internationally recognized learning materials, specialist instruction and preparation for the updated 2026 TOEFL iBT, building the skills for communication, university study and professional life.",
   steps:[["01","Complete pathway from zero to academic English","Five General English stages (Pre-Starter to Prep Three) build the foundation for Special Speaking, four-level EAP and 2026 TOEFL iBT."],["02","Team-taught classes & structured textbooks","Two instructors teach core lessons and Speaking in General English; three instructors teach reading, listening and writing in EAP."],["03","Free placement & guided classroom practice","Begin with a free diagnostic placement check—from zero prior English upward—supported by active pair work and instructor feedback."]],
@@ -36,17 +36,17 @@ const V2_COPY={
   visitLabel:"VISIT US",visitTitle:"Visit TOEFL House in Kabul.",visitText:"Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul, Afghanistan.",hours:"Classes 6:40 AM–5:00 PM, Saturday–Thursday · Tea break 7:50–8:10 AM · Friday closed",phone:"Call admissions",wa:"WhatsApp admissions",map:"Find our campus",
   finalEyebrow:"YOUR NEXT CHAPTER",finalTitle:"Your next step begins with the right level.",finalText:"Request a free placement assessment and ask our admissions team about current programs, fees and class times.",finalCta:"Request your free assessment",
   footerRights:"All rights reserved.",footPrograms:"Programs",notFoundTitle:"Page not found",notFoundText:"The page you were looking for may have moved, or the address may be incorrect. You can return to the homepage or explore our programs.",notFoundHome:"Back to the homepage",
-  statsFallback:[["6,000+","Graduates since 2013"],["500+","TOEFL test-takers guided"],["100+","University admissions worldwide"]],courseNames:["General English","Academic English","TOEFL Preparation","Special Speaking","Professional Writing","Teacher Training"],extraFaq:[["How much are the English and TOEFL course fees at TOEFL House?","General English AFN 500/month; Academic English (EAP) AFN 1,000/month; Special Speaking AFN 2,000 for the two-month semester; TOEFL Preparation AFN 7,000 for four months; Intensive General AFN 1,000/month and Intensive Academic AFN 2,000/month. The placement test is free. Ask admissions for Professional Writing, Teacher Training and private online fees."],["How long is the path from zero to TOEFL, and how does the intensive course work?","General English is five levels: one-month Pre-Starter, then Starter and Prep One to Prep Three at two months each (nine months in sequence). EAP is four two-month levels (eight months), and TOEFL Preparation is four months. A free placement test can shorten the path. Intensive courses run four months, two hours a day, six days a week."],["Which English course in Dasht-e-Barchi, Kabul has a long track record?","Compare evidence, not slogans: TOEFL House has taught in Dasht-e-Barchi since 2013 (opposite Jalili Center, Maghaza Station), with 6,000+ graduates, 500+ TOEFL test-takers guided, two teachers in General English classes, three in EAP, and published fees. Classes run Saturday to Thursday, 06:40–17:00; Friday closed."]],fallbackFaq:[["Is the placement assessment free, and can I start from zero?","Yes. Complete beginners start in Pre-Starter with no prior English required, and the free placement assessment identifies the right starting stage for everyone else."],["Can I enroll without an email?","Yes. You may contact admissions through WhatsApp or by phone."],["Are online classes available?","Private online classes via Google Meet can be arranged based on teacher availability and time zones."]]
+  statsFallback:[["16,000+","Learners since 2013"],["1,250+","TOEFL candidates trained"],["380+","International opportunities handled"]],courseNames:["General English","Academic English","TOEFL Preparation","Special Speaking","Professional Writing","Teacher Training","IELTS Preparation"],extraFaq:[["How much are the English and TOEFL course fees at TOEFL House?","General English AFN 500/month; Academic English (EAP) AFN 1,000/month; Special Speaking AFN 2,000 for the two-month semester; TOEFL Preparation AFN 7,000 for four months; Intensive General AFN 1,000/month and Intensive Academic AFN 2,000/month. The placement test is free. Ask admissions for IELTS Preparation, Professional Writing, Teacher Training and private online fees."],["How long is the path from zero to TOEFL, and how does the intensive course work?","General English is five levels: one-month Pre-Starter, then Starter and Prep One to Prep Three at two months each (nine months in sequence). EAP is four two-month levels (eight months), and TOEFL Preparation is four months. A free placement test can shorten the path. Intensive courses run four months, two hours a day, six days a week."],["Which English course in Dasht-e-Barchi, Kabul has a long track record?","Compare evidence, not slogans: TOEFL House has taught in Kabul since 2013 and is now centred in Dasht-e-Barchi (opposite Jalili Center, Maghaza Station), with 16,000+ learners, 1,250+ TOEFL candidates trained and hundreds of IELTS candidates, two teachers in General English classes, three in EAP, and published fees. Classes run Saturday to Thursday, 06:40–17:00; Friday closed."]],fallbackFaq:[["Is the placement assessment free, and can I start from zero?","Yes. Complete beginners start in Pre-Starter with no prior English required, and the free placement assessment identifies the right starting stage for everyone else."],["Can I enroll without an email?","Yes. You may contact admissions through WhatsApp or by phone."],["Are online classes available?","Private online classes via Google Meet can be arranged based on teacher availability and time zones."]]
  },
  fa:{
   lang:"fa-AF",dir:"rtl",name:"TOEFL HOUSE",localName:"تافل هاوس",tag:"آموزش تخصصی زبان انگلیسی · کابل",
   navPrograms:"برنامه‌ها",navGuides:"رهنماهای درسی",navOnline:"صنف‌های آنلاین",navFaq:"پرسش‌ها",navContact:"تماس",navMenu:"فهرست",
   navApply:"تعیین سطح رایگان",badge:"ثبت‌نام جریان دارد · تعیین سطح رایگان",
-  lead:"تافل هاوس؛",leadAccent:"آغاز توانایی",subtitle:"انگلیسی اکادمیک، محور آموزش ماست. در دشت برچی کابل، از نخستین واژه‌ها تا مهارت‌های دانشگاهی، مکالمه و آمادگی تافل، هدفمند پیش بروید.",
+  lead:"تافل هاوس؛",leadAccent:"آغاز توانایی",subtitle:"انگلیسی اکادمیک، محور آموزش ماست؛ از نخستین واژه‌ها تا دانشگاه و آمادگی TOEFL و IELTS.",
   heroCta:"درخواست تعیین سطح رایگان",heroSecondary:"دیدن برنامه‌های آموزشی",heroBottom:"صنف‌های حضوری در کابل · آموزش آنلاین انفرادی با هماهنگی قبلی",
   photoBadge:"یادگیری در کنار هم",photoSub:"دشت برچی · کابل",micro:"تافل هاوس • از سال ۲۰۱۳",
   trustTitle:"آموزش برای فرصت‌های بیشتر",trustSub:"نگاهی به جامعهٔ آموزشی تافل هاوس",
-  courseEyebrow:"برنامه‌های آموزشی",coursesTitle:"برنامه‌ای متناسب با",coursesAccent:"هدف شما.",coursesLead:"با شش برنامۀ حضوری، از جمله انگلیسی عمومی، مکالمۀ ویژه، انگلیسی اکادمیک و آمادگی تافل آشنا شوید. بخش پذیرش برای انتخاب سطح و دریافت معلومات دربارۀ وقت صنف‌ها راهنمایی‌تان می‌کند.",
+  courseEyebrow:"برنامه‌های آموزشی",coursesTitle:"برنامه‌ای متناسب با",coursesAccent:"هدف شما.",coursesLead:"هفت برنامۀ حضوری از انگلیسی عمومی تا آمادگی TOEFL و IELTS؛ پذیرش برای انتخاب سطح راهنمایی‌تان می‌کند.",
   courseDetail:"معرفی کامل برنامه",courseDuration:"مدت دوره",scheduleEyebrow:"تقسیم اوقات صنف‌ها",scheduleTitle:"هفت شیفت در روز، شش روز در هفته.",scheduleLead:"صنف‌ها شنبه تا پنج‌شنبه، ۶:۴۰ صبح تا ۵:۰۰ عصر؛ وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح. جمعه رخصت است.",scheduleShift:"شیفت",scheduleMen:"برادران",scheduleWomen:"خواهران",scheduleFull:"تکمیل ظرفیت",scheduleNote:"برادران و خواهران هفت وقت یکسان دارند؛ وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح است.",onlineLabel:"صنف‌های آنلاین انفرادی",onlineTitle:"آموزش خصوصی انگلیسی، مطابق هدف و وقت شما.",onlineText:"صنف‌های زنده و انفرادی از طریق Google Meet برای علاقه‌مندان داخل و خارج از کابل، به‌شمول اروپا و کانادا، با هماهنگی قبلی برگزار می‌شوند. محتوای آموزشی، وقت صنف، دسترسی استاد و فیس پیش از ثبت‌نام تأیید می‌گردد.",onlineCta:"معلومات دربارهٔ صنف‌های آنلاین",
   whyLabel:"چرا تافل هاوس؟",whyTitle:"انگلیسی اکادمیک؛ محور رسالت آموزشی ما.",whyLead:"تافل هاوس، تأسیس ۲۰۱۳، رسالت خود را در گسترش آموزش انگلیسی اکادمیک در کابل دنبال می‌کند. نصاب مرحله‌وار، منابع معتبر بین‌المللی، تدریس تخصصی و آمادگی مطابق ساختار جدید تافل ۲۰۲۶، زمینهٔ پرورش توانایی‌های زبانی، علمی و مسلکی زبان‌آموزان را فراهم می‌سازد.",
   steps:[["۰۱","مسیر کامل از صفر تا انگلیسی اکادمیک","پنج سطح انگلیسی عمومی (از Pre-Starter تا Prep Three) پایهٔ لازم را برای مکالمهٔ ویژه، چهار سطح EAP و آمادگی TOEFL iBT ۲۰۲۶ می‌سازد."],["۰۲","تدریس تیمی و منابع هدفمند","در انگلیسی عمومی دو استاد درس اصلی و بخش اختصاصی مکالمه را تدریس می‌کنند و در EAP سه استاد بخش‌های مکمل را پیش می‌برند."],["۰۳","تعیین سطح رایگان و تمرین فعال در صنف","از صفر مطلق یا هر سطح دیگر با ارزیابی رایگان آغاز کنید و با گفت‌وگوی منظم و بازخورد استاد پیش بروید."]],
@@ -55,17 +55,17 @@ const V2_COPY={
   visitLabel:"نشانی مرکز",visitTitle:"تافل هاوس در کابل",visitText:"کابل، دشت برچی، ایستگاه مغازه، روبه‌روی مرکز جلیلی، افغانستان.",hours:"صنف‌ها شنبه تا پنج‌شنبه، ۶:۴۰ صبح تا ۵:۰۰ عصر · وقفهٔ چای ۷:۵۰ تا ۸:۱۰ صبح · جمعه رخصت",phone:"تماس با پذیرش",wa:"واتساپ پذیرش",map:"مسیریابی تا مرکز",
   finalEyebrow:"گام بعدی شما",finalTitle:"برای پیشرفت، از سطح مناسب آغاز کنید.",finalText:"تعیین سطح رایگان انجام دهید و دربارهٔ صنف‌های موجود، فیس و تقسیم اوقات از پذیرش معلومات بگیرید.",finalCta:"درخواست تعیین سطح رایگان",
   footerRights:"تمام حقوق محفوظ است.",footPrograms:"برنامه‌ها",notFoundTitle:"صفحه پیدا نشد",notFoundText:"ممکن است این صفحه منتقل شده باشد یا نشانی آن را اشتباه وارد کرده باشید. می‌توانید به صفحهٔ اصلی برگردید یا برنامه‌های آموزشی را ببینید.",notFoundHome:"بازگشت به صفحهٔ اصلی",
-  statsFallback:[["۶٬۰۰۰+","فارغ‌التحصیل از سال ۲۰۱۳"],["۵۰۰+","اشتراک‌کننده در تافل"],["۱۰۰+","پذیرش در دانشگاه‌های جهان"]],courseNames:["انگلیسی عمومی","انگلیسی اکادمیک","آمادگی تافل","مکالمهٔ ویژه","نگارش مسلکی","تربیهٔ استاد"],extraFaq:[["فیس کورس‌های زبان انگلیسی و تافل در تافل هاوس چقدر است؟","انگلیسی عمومی ماهانه ۵۰۰ افغانی؛ انگلیسی اکادمیک (EAP) ماهانه ۱٬۰۰۰ افغانی؛ مکالمهٔ ویژه سمستر دوماهه ۲٬۰۰۰ افغانی؛ آمادگی تافل چهارماهه ۷٬۰۰۰ افغانی؛ فشردهٔ عمومی ماهانه ۱٬۰۰۰ و فشردهٔ اکادمیک ماهانه ۲٬۰۰۰ افغانی. تعیین سطح رایگان است. فیس نگارش مسلکی، تربیهٔ استاد و صنف آنلاین انفرادی را از پذیرش بپرسید."],["مسیر از صفر تا تافل چقدر طول می‌کشد و کورس فشرده چگونه است؟","انگلیسی عمومی پنج سطح دارد: Pre-Starter یک‌ماهه و Starter تا Prep Three هرکدام دوماهه؛ مجموع پیهم ۹ ماه. EAP چهار سطح دوماهه (۸ ماه) و آمادگی تافل ۴ ماه است. تعیین سطح رایگان می‌تواند مسیر را کوتاه کند. کورس‌های فشرده چهار ماه، روزانه دو ساعت و شش روز در هفته برگزار می‌شوند."],["کدام کورس زبان انگلیسی در دشت برچی کابل سابقهٔ طولانی دارد؟","به‌جای شعار، شواهد را مقایسه کنید: تافل هاوس از سال ۲۰۱۳ در دشت برچی (مقابل مرکز جلیلی، ایستگاه مغازه) تدریس می‌کند؛ بیش از ۶٬۰۰۰ فارغ‌التحصیل، ۵۰۰+ داوطلب تافل، دو استاد در صنف‌های عمومی و سه استاد در EAP، با فیس‌های منتشرشده. صنف‌ها شنبه تا پنج‌شنبه ۶:۴۰ صبح تا ۵:۰۰ عصر است و جمعه تعطیل است."]],fallbackFaq:[["آیا تعیین سطح رایگان است و می‌توانم از صفر شروع کنم؟","بلی. افراد کاملاً مبتدی بدون پیش‌زمینهٔ قبلی از سطح Pre-Starter آغاز می‌کنند و تعیین سطح رایگان صنف مناسب را برای سایر زبان‌آموزان مشخص می‌سازد."],["آیا بدون ایمیل می‌توانم معلومات بگیرم؟","بلی. از طریق واتساپ یا تماس تلفونی با بخش پذیرش در ارتباط شوید."],["آیا صنف آنلاین دارید؟","صنف‌های آنلاین انفرادی از طریق Google Meet مطابق ظرفیت استاد و منطقهٔ زمانی با هماهنگی برگزار می‌شود."]]
+  statsFallback:[["۱۶٬۰۰۰+","زبان‌آموز از سال ۲۰۱۳"],["۱٬۲۵۰+","داوطلب TOEFL"],["۳۸۰+","فرصت بین‌المللی"]],courseNames:["انگلیسی عمومی","انگلیسی اکادمیک","آمادگی تافل","مکالمهٔ ویژه","نگارش مسلکی","تربیهٔ استاد","آمادگی IELTS"],extraFaq:[["فیس کورس‌های زبان انگلیسی و تافل در تافل هاوس چقدر است؟","انگلیسی عمومی ماهانه ۵۰۰ افغانی؛ انگلیسی اکادمیک (EAP) ماهانه ۱٬۰۰۰ افغانی؛ مکالمهٔ ویژه سمستر دوماهه ۲٬۰۰۰ افغانی؛ آمادگی تافل چهارماهه ۷٬۰۰۰ افغانی؛ فشردهٔ عمومی ماهانه ۱٬۰۰۰ و فشردهٔ اکادمیک ماهانه ۲٬۰۰۰ افغانی. تعیین سطح رایگان است. فیس آمادگی IELTS، نگارش مسلکی، تربیهٔ استاد و صنف آنلاین انفرادی را از پذیرش بپرسید."],["مسیر از صفر تا تافل چقدر طول می‌کشد و کورس فشرده چگونه است؟","انگلیسی عمومی پنج سطح دارد: Pre-Starter یک‌ماهه و Starter تا Prep Three هرکدام دوماهه؛ مجموع پیهم ۹ ماه. EAP چهار سطح دوماهه (۸ ماه) و آمادگی تافل ۴ ماه است. تعیین سطح رایگان می‌تواند مسیر را کوتاه کند. کورس‌های فشرده چهار ماه، روزانه دو ساعت و شش روز در هفته برگزار می‌شوند."],["کدام کورس زبان انگلیسی در دشت برچی کابل سابقهٔ طولانی دارد؟","به‌جای شعار، شواهد را مقایسه کنید: تافل هاوس از سال ۲۰۱۳ در کابل تدریس می‌کند و امروز در دشت برچی (مقابل مرکز جلیلی، ایستگاه مغازه) متمرکز است؛ بیش از ۱۶٬۰۰۰ زبان‌آموز، ۱٬۲۵۰+ داوطلب TOEFL و صدها داوطلب IELTS، دو استاد در صنف‌های عمومی و سه استاد در EAP، با فیس‌های منتشرشده. صنف‌ها شنبه تا پنج‌شنبه ۶:۴۰ صبح تا ۵:۰۰ عصر است و جمعه تعطیل است."]],fallbackFaq:[["آیا تعیین سطح رایگان است و می‌توانم از صفر شروع کنم؟","بلی. افراد کاملاً مبتدی بدون پیش‌زمینهٔ قبلی از سطح Pre-Starter آغاز می‌کنند و تعیین سطح رایگان صنف مناسب را برای سایر زبان‌آموزان مشخص می‌سازد."],["آیا بدون ایمیل می‌توانم معلومات بگیرم؟","بلی. از طریق واتساپ یا تماس تلفونی با بخش پذیرش در ارتباط شوید."],["آیا صنف آنلاین دارید؟","صنف‌های آنلاین انفرادی از طریق Google Meet مطابق ظرفیت استاد و منطقهٔ زمانی با هماهنگی برگزار می‌شود."]]
  },
  ps:{
   lang:"ps-AF",dir:"rtl",name:"TOEFL HOUSE",localName:"تافل هاوس",tag:"د انګلیسي ژبې مسلکي زده‌کړه · کابل",
   navPrograms:"پروګرامونه",navGuides:"د زده‌کړې لارښود",navOnline:"آنلاین ټولګي",navFaq:"پوښتنې",navContact:"اړیکه",navMenu:"لړلیک",
   navApply:"د سویې وړیا ارزونه",badge:"نوم‌لیکنه روانه ده · د سویې ارزونه وړیا ده",
-  lead:"تافل هاوس؛",leadAccent:"د وړتیا پیل",subtitle:"اکاډمیکه انګلیسي زموږ د ښوونې محور دی. د کابل په دشت برچي کې له لومړنیو کلمو تر خبرو، پوهنتوني زده‌کړو او TOEFL چمتووالي پورې پرمختګ وکړئ.",
+  lead:"تافل هاوس؛",leadAccent:"د وړتیا پیل",subtitle:"اکاډمیکه انګلیسي زموږ محور دی؛ له لومړنیو کلمو تر پوهنتون او TOEFL او IELTS پورې.",
   heroCta:"د سویې د وړیا ارزونې غوښتنه",heroSecondary:"زموږ پروګرامونه وګورئ",heroBottom:"په کابل کې حضوري ټولګي · د همغږۍ له مخې انفرادي آنلاین درسونه",
   photoBadge:"په ګډه زده کړه",photoSub:"دشت برچي · کابل",micro:"تافل هاوس • له ۲۰۱۳ کال راهیسې",
   trustTitle:"د لا ډېرو فرصتونو لپاره زده‌کړه",trustSub:"د تافل هاوس د زده‌کړې ټولنې پېژندنه",
-  courseEyebrow:"زموږ ښوونیز پروګرامونه",coursesTitle:"د خپلې موخې لپاره",coursesAccent:"مناسب پروګرام وټاکئ.",coursesLead:"له شپږو حضوري پروګرامونو سره بلد شئ، چې عمومي انګلیسي، ځانګړي خبرې، اکاډمیکه انګلیسي او د تافل چمتووالی پکې شامل دي. د مناسبې کچې او د ټولګیو د وختونو په اړه له ادارې لارښوونه وغواړئ.",
+  courseEyebrow:"زموږ ښوونیز پروګرامونه",coursesTitle:"د خپلې موخې لپاره",coursesAccent:"مناسب پروګرام وټاکئ.",coursesLead:"اوه حضوري پروګرامونه له عمومي انګلیسي تر TOEFL او IELTS پورې؛ د کچې لپاره له ادارې لارښوونه وغواړئ.",
   courseDetail:"د پروګرام بشپړ معلومات",courseDuration:"د کورس موده",scheduleEyebrow:"ورځنی مهالوېش",scheduleTitle:"خپل مناسب وخت وټاکئ",scheduleLead:"ټولګي له شنبې تر پنجشنبې، سهار ۶:۴۰ تر ماښام ۵:۰۰؛ د چای دمه سهار ۷:۵۰ تر ۸:۱۰. جمعه رخصتي ده.",scheduleShift:"شفټ",scheduleMen:"وروڼه",scheduleWomen:"خویندې",scheduleFull:"ډک شوی",scheduleNote:"وروڼه او خویندې اووه یو شان وختونه لري؛ د چای دمه سهار ۷:۵۰ تر ۸:۱۰ ده.",onlineLabel:"انفرادي آنلاین زده‌کړه",onlineTitle:"انفرادي آنلاین زده‌کړه؛ ستاسو د موخې او وخت له مخې.",onlineText:"د Google Meet له لارې ژوندۍ انفرادي ټولګي په کابل او بهر کې، د اروپا او کاناډا په ګډون، د مخکینۍ همغږۍ له مخې برابرېږي. درسي مواد، د ښوونکي شتون، وخت او فیس تر نوم‌لیکنې مخکې تاییدېږي.",onlineCta:"د آنلاین ټولګیو معلومات",
   whyLabel:"ولې تافل هاوس؟",whyTitle:"اکاډمیکه انګلیسي؛ زموږ د ښوونیز رسالت محور.",whyLead:"تافل هاوس چې په ۲۰۱۳ کال کې جوړ شوی، په کابل کې د اکاډمیکې انګلیسي پراختیا ته ژمن دی. پړاو په پړاو نصاب، نړیوال معتبر درسي مواد، تخصصي تدریس او د ۲۰۲۶ TOEFL iBT نوې بڼې ته چمتووالی د ژبنیو، علمي او مسلکي وړتیاوو د ودې زمینه برابروي.",
   steps:[["۰۱","له صفره تر اکاډمیکې انګلیسي بشپړ بهیر","د عمومي انګلیسي پنځه کچې (له Pre-Starter تر Prep Three) د ځانګړو خبرو، څلورکچیز EAP او ۲۰۲۶ TOEFL iBT بنسټ جوړوي."],["۰۲","ډله‌ییز تدریس او منظم درسي کتابونه","په عمومي انګلیسي کې دوه ښوونکي اصلي درس او خبرې تدریسوي او په EAP کې درې ښوونکي بشپړوونکې برخې پر مخ وړي."],["۰۳","وړیا سویه ارزونه او عملي تمرین","له صفره یا هرې بلې کچې د وړیا ارزونې له لارې پیل وکړئ او په ټولګي کې له عملي خبرو او لارښوونې ګټه واخلئ."]],
@@ -74,7 +74,7 @@ const V2_COPY={
   visitLabel:"زموږ پته",visitTitle:"په کابل کې تافل هاوس ته راشئ.",visitText:"کابل، دشت برچي، مغازه تمځای، د جلیلي مرکز مخامخ، افغانستان.",hours:"ټولګي له شنبې تر پنجشنبې، سهار ۶:۴۰ تر ماښام ۵:۰۰ · د چای دمه سهار ۷:۵۰ تر ۸:۱۰ · جمعه رخصتي",phone:"له ادارې سره اړیکه",wa:"د واټساپ اړیکه",map:"زموږ ځای ومومئ",
   finalEyebrow:"ستاسو راتلونکی ګام",finalTitle:"خپل پرمختګ له مناسبې کچې پیل کړئ.",finalText:"د سویې وړیا ارزونه وغواړئ او د شته ټولګیو، فیس او مهالوېش په اړه له ادارې معلومات واخلئ.",finalCta:"د وړیا سویې معلومولو غوښتنه",
   footerRights:"ټول حقونه خوندي دي.",footPrograms:"پروګرامونه",notFoundTitle:"پاڼه ونه موندل شوه",notFoundText:"کېدای شي دا پاڼه لېږدول شوې وي، یا یې پته غلطه لیکل شوې وي. تاسې کولای شئ کورپاڼې ته بېرته لاړ شئ یا پروګرامونه وګورئ.",notFoundHome:"کورپاڼې ته لاړ شئ",
-  statsFallback:[["۶٬۰۰۰+","له ۲۰۱۳ کال راهیسې فارغان"],["۵۰۰+","د TOEFL ازموینې لارښوونه ترلاسه کوونکي"],["۱۰۰+","په نړیوالو پوهنتونونو کې منل شوي"]],courseNames:["عمومي انګلیسي","اکاډمیکه انګلیسي","د TOEFL چمتووالی","ځانګړې خبرې","مسلکي لیکنه","د ښوونکو روزنه"],extraFaq:[["په تافل هاوس کې د انګلیسي او TOEFL کورسونو فیس څومره دی؟","عمومي انګلیسي میاشتنی ۵۰۰ افغانۍ؛ اکاډمیکه انګلیسي (EAP) میاشتنی ۱٬۰۰۰ افغانۍ؛ ځانګړې خبرې دوه میاشتنی سمستر ۲٬۰۰۰ افغانۍ؛ د TOEFL چمتووالی څلور میاشتې ۷٬۰۰۰ افغانۍ؛ فشرده عمومي میاشتنی ۱٬۰۰۰ او فشرده اکاډمیک میاشتنی ۲٬۰۰۰ افغانۍ. د سویې ارزونه وړیا ده. د مسلکي لیکنې، د ښوونکو روزنې او انفرادي آنلاین ټولګي فیس له ادارې وپوښتئ."],["له صفره تر TOEFL پورې لار څومره وخت نیسي او فشرده کورس څنګه دی؟","عمومي انګلیسي پنځه کچې لري: یو میاشتنی Pre-Starter او Starter تر Prep Three پورې هره دوه میاشتې؛ ټولټال نهه میاشتې. EAP څلور دوه میاشتنۍ کچې (اته میاشتې) او د TOEFL چمتووالی څلور میاشتې دی. وړیا ارزونه لار لنډولای شي. فشرده کورسونه څلور میاشتې، هره ورځ دوه ساعته او په اوونۍ کې شپږ ورځې دي."],["په دشت برچي، کابل کې کوم انګلیسي کورس اوږده مخینه لري؟","د شعار پر ځای شواهد پرتله کړئ: تافل هاوس له ۲۰۱۳ کال راهیسې په دشت برچي (د جلیلي مرکز مخامخ، مغازه تمځای) کې تدریس کوي؛ له ۶٬۰۰۰ څخه ډېر فارغان، ۵۰۰+ د TOEFL ګډونوال، په عمومي ټولګیو کې دوه ښوونکي او په EAP کې درې ښوونکي، له خپرو شویو فیسونو سره. ټولګي شنبه تر پنجشنبې سهار ۶:۴۰ تر ماښام ۵:۰۰ دي؛ جمعه رخصت ده."]],fallbackFaq:[["آیا د سویې معلومول وړیا دي او له صفره پیل کولای شم؟","هو. بشپړ نوي زده‌کوونکي له پخوانۍ بلدتیا پرته له Pre-Starter څخه پیل کوي او د سویې وړیا ارزونه د نورو لپاره مناسبه کچه ټاکي."],["له ایمیل پرته نوم‌لیکنه کېدای شي؟","هو. له ادارې سره په واټساپ یا ټیلیفون اړیکه ونیسئ."],["آنلاین ټولګي شته؟","انفرادي آنلاین ټولګي د Google Meet له لارې د ښوونکي د وخت او ظرفیت له مخې همغږي کېږي."]]
+  statsFallback:[["۱۶٬۰۰۰+","له ۲۰۱۳ کال راهیسې زده‌کوونکي"],["۱٬۲۵۰+","TOEFL نوماندان"],["۳۸۰+","نړیوال فرصتونه"]],courseNames:["عمومي انګلیسي","اکاډمیکه انګلیسي","د TOEFL چمتووالی","ځانګړې خبرې","مسلکي لیکنه","د ښوونکو روزنه","د IELTS چمتووالی"],extraFaq:[["په تافل هاوس کې د انګلیسي او TOEFL کورسونو فیس څومره دی؟","عمومي انګلیسي میاشتنی ۵۰۰ افغانۍ؛ اکاډمیکه انګلیسي (EAP) میاشتنی ۱٬۰۰۰ افغانۍ؛ ځانګړې خبرې دوه میاشتنی سمستر ۲٬۰۰۰ افغانۍ؛ د TOEFL چمتووالی څلور میاشتې ۷٬۰۰۰ افغانۍ؛ فشرده عمومي میاشتنی ۱٬۰۰۰ او فشرده اکاډمیک میاشتنی ۲٬۰۰۰ افغانۍ. د سویې ارزونه وړیا ده. د IELTS چمتووالي، مسلکي لیکنې، د ښوونکو روزنې او انفرادي آنلاین ټولګي فیس له ادارې وپوښتئ."],["له صفره تر TOEFL پورې لار څومره وخت نیسي او فشرده کورس څنګه دی؟","عمومي انګلیسي پنځه کچې لري: یو میاشتنی Pre-Starter او Starter تر Prep Three پورې هره دوه میاشتې؛ ټولټال نهه میاشتې. EAP څلور دوه میاشتنۍ کچې (اته میاشتې) او د TOEFL چمتووالی څلور میاشتې دی. وړیا ارزونه لار لنډولای شي. فشرده کورسونه څلور میاشتې، هره ورځ دوه ساعته او په اوونۍ کې شپږ ورځې دي."],["په دشت برچي، کابل کې کوم انګلیسي کورس اوږده مخینه لري؟","د شعار پر ځای شواهد پرتله کړئ: تافل هاوس له ۲۰۱۳ کال راهیسې په کابل کې تدریس کوي او نن په دشت برچي (د جلیلي مرکز مخامخ، مغازه تمځای) کې متمرکز دی؛ له ۱۶٬۰۰۰ څخه ډېر زده‌کوونکي، ۱٬۲۵۰+ د TOEFL نوماندان او سلګونه IELTS نوماندان، په عمومي ټولګیو کې دوه ښوونکي او په EAP کې درې ښوونکي، له خپرو شویو فیسونو سره. ټولګي شنبه تر پنجشنبې سهار ۶:۴۰ تر ماښام ۵:۰۰ دي؛ جمعه رخصت ده."]],fallbackFaq:[["آیا د سویې معلومول وړیا دي او له صفره پیل کولای شم؟","هو. بشپړ نوي زده‌کوونکي له پخوانۍ بلدتیا پرته له Pre-Starter څخه پیل کوي او د سویې وړیا ارزونه د نورو لپاره مناسبه کچه ټاکي."],["له ایمیل پرته نوم‌لیکنه کېدای شي؟","هو. له ادارې سره په واټساپ یا ټیلیفون اړیکه ونیسئ."],["آنلاین ټولګي شته؟","انفرادي آنلاین ټولګي د Google Meet له لارې د ښوونکي د وخت او ظرفیت له مخې همغږي کېږي."]]
  }
 };
 const V2_SEMESTER_VIDEO="https://d2ol7oe51mr4n9.cloudfront.net/user_3LPLI9IxwqxpPOe3cVF5EVhg2wd/21a66634-3b32-49c7-9034-8680714ebf17.mp4";
@@ -84,9 +84,9 @@ const V2_SEMESTER={
   "eyebrow": "ENROLLMENT · QAWS 1405",
   "title": "A new semester.",
   "accent": "A stronger start to your English journey.",
-  "lead": "Start from zero in General English (Pre-Starter) or advance in conversation, university EAP, professional writing and 2026 TOEFL iBT preparation. Explore six programs and begin with a free placement assessment.",
+  "lead": "Start from zero in General English (Pre-Starter) or advance in conversation, university EAP, professional writing and 2026 TOEFL iBT preparation. Explore seven programs and begin with a free placement assessment.",
   "cta": "Request a free placement assessment",
-  "secondary": "Explore all six programs",
+  "secondary": "Explore all seven programs",
   "videoLabel": "Watch our new semester announcement",
   "play": "Play the new semester video",
   "playText": "Watch the video",
@@ -100,7 +100,7 @@ const V2_SEMESTER={
   "accent": "آغاز یک مسیر روشن برای یادگیری انگلیسی.",
   "lead": "از سطح صفر در انگلیسی عمومی (Pre-Starter) آغاز کنید یا در مکالمهٔ ویژه، انگلیسی اکادمیک (EAP)، نگارش مسلکی و آمادگی TOEFL ۲۰۲۶ پیش بروید. تعیین سطح در تافل هاوس رایگان است.",
   "cta": "درخواست تعیین سطح رایگان",
-  "secondary": "دیدن تمام شش برنامه",
+  "secondary": "دیدن تمام هفت برنامه",
   "videoLabel": "ویدیوی معرفی سمستر جدید تافل هاوس",
   "play": "پخش ویدیوی معرفی سمستر جدید",
   "playText": "ویدیو را تماشا کنید",
@@ -114,7 +114,7 @@ const V2_SEMESTER={
   "accent": "د انګلیسي زده‌کړې لپاره روښانه پیل.",
   "lead": "په عمومي انګلیسي (Pre-Starter) کې له صفره پیل وکړئ یا په خبرو، اکاډمیکې انګلیسي (EAP)، مسلکي لیکنې او ۲۰۲۶ TOEFL چمتووالي کې پرمختګ وکړئ. د سویې ارزونه وړیا ده.",
   "cta": "د سویې د وړیا ارزونې غوښتنه",
-  "secondary": "ټول شپږ پروګرامونه وګورئ",
+  "secondary": "ټول اوه پروګرامونه وګورئ",
   "videoLabel": "د تافل هاوس د نوي سمستر معرفي ویډیو",
   "play": "د نوي سمستر ویډیو پلې کړئ",
   "playText": "ویډیو وګورئ",
@@ -147,7 +147,7 @@ function v2DariEditorial(html,locale){
 function v2Short(s,max=140){const text=String(s??"").replace(/\s+/g," ").trim();return v2T(text.length>max?text.slice(0,max-1).replace(/\s+\S*$/,"")+"…":text,max+3);}
 async function v2FallbackCms(){
  const ids=[...V2_COURSE_IDS,"online-individual-zoom"];
- const duration={en:["Pre-Starter: 1 month; other levels: 2 months","2 months per level","4 months","2 months","2 months","2 months"],fa:["Pre-Starter: یک ماه؛ سایر سطح‌ها: دو ماه","دو ماه برای هر سطح","چهار ماه","دو ماه","دو ماه","دو ماه"],ps:["Pre-Starter: یوه میاشت؛ نورې کچې: دوه میاشتې","د هرې کچې لپاره دوه میاشتې","څلور میاشتې","دوه میاشتې","دوه میاشتې","دوه میاشتې"]};
+ const duration={en:["Pre-Starter: 1 month; other levels: 2 months","2 months per level","4 months","2 months","2 months","2 months","Ask admissions"],fa:["Pre-Starter: یک ماه؛ سایر سطح‌ها: دو ماه","دو ماه برای هر سطح","چهار ماه","دو ماه","دو ماه","دو ماه"],ps:["Pre-Starter: یوه میاشت؛ نورې کچې: دوه میاشتې","د هرې کچې لپاره دوه میاشتې","څلور میاشتې","دوه میاشتې","دوه میاشتې","دوه میاشتې"]};
  const programs=locale=>ids.map((id,i)=>({id,title:V2_COPY[locale].courseNames[i]||V2_COPY[locale].onlineLabel,summary:V2_ADMISSIONS_FACTS[locale][id],duration:duration[locale][i]||({en:"By arrangement",fa:"با هماهنگی قبلی",ps:"له همغږۍ سره"}[locale])}));
  return {main:{locales:{en:{programs:programs("en")},fa:{programs:programs("fa")}},media:{},timetable:{}},pashto:{programs:programs("ps")},revision:0,psRevision:0,cmsStatus:"fallback"};
 }
@@ -207,11 +207,7 @@ function v2Header(c,locale,suffix=""){
 function v2Stats(c,content,locale){
  const stats=locale==="ps"?content.pashto.statistics:content.main.locales[locale].stats;
  const fallback=c.statsFallback;
- const values=locale==="ps" && Array.isArray(stats)?stats.slice(0,3).map(x=>[x.value,x.label]):
- (stats&&typeof stats==="object")?[
- [stats.graduates,stats.graduatesLabel],
- [stats.toeflTakers,stats.toeflLabel],
- [stats.universityAdmissions,stats.universityLabel]]:fallback;
+ const values=fallback; // Owner-confirmed figures (2 Jan 2027) override stale CMS stats.
  return '<section class="stats-wrap" aria-label="'+v2T(c.trustTitle)+'"><div class="shell">'
  +'<div class="stat-head"><h2>'+v2T(c.trustTitle)+'</h2><p>'+v2T(c.trustSub)+'</p></div>'
  +'<div class="stat-grid">'+values.map(([n,t],i)=>'<div class="stat-item"><strong dir="ltr">'+v2T(n||fallback[i][0])+'</strong><span>'+v2T(t||fallback[i][1])+'</span></div>').join("")+'</div></div></section>';
@@ -224,7 +220,8 @@ const V2_COURSE_GLYPHS=[
  '<circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="6"/><path d="m15 15 10-10m-1 0h4v4"/>',
  '<path d="M4 5h22v14H14l-6 5v-5H4z"/><path d="M9 10h12M9 14h8"/>',
  '<path d="M5 23l3-8L20 3l7 7-12 12zM8 15l7 7M17 6l7 7M5 27h22"/>',
- '<rect x="3" y="4" width="24" height="16" rx="3"/><path d="M15 20v7m-7 0h14M8 15l5-5 4 3 5-6"/>'
+ '<rect x="3" y="4" width="24" height="16" rx="3"/><path d="M15 20v7m-7 0h14M8 15l5-5 4 3 5-6"/>',
+ '<circle cx="15" cy="15" r="11"/><path d="M4 15h22M15 4c3 3 3 19 0 22M15 4c-3 3-3 19 0 22"/>'
 ];
 function v2CourseGlyph(i){return '<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+V2_COURSE_GLYPHS[i]+'</svg>';}
 const V2_HOME_PATHS={
@@ -239,7 +236,8 @@ const V2_REVIEWED_SUMMARIES={
   "special-speaking":"Speak fluently and naturally, turning grammar knowledge into confident, spontaneous conversation.",
   "toefl-preparation":"Master the updated 2026 TOEFL iBT in all four skills, with strategy, practice and expert feedback.",
   "professional-writing":"Write clearly for academic work, applications and professional communication, with guided practice and feedback.",
-  "teacher-training":"Teach confidently: practical methods, lesson planning, class management and guided practice."
+  "teacher-training":"Teach confidently: practical methods, lesson planning, class management and guided practice.",
+  "ielts-preparation":"Build the listening, reading, writing and speaking skills IELTS demands, with targeted practice and expert feedback."
  },
  "fa":{
   "general-english":"از صفر آغاز کنید و انگلیسی روزمره را با اعتمادبه‌نفس بسازید؛ با Got it! و تمرین مکالمه.",
@@ -247,7 +245,8 @@ const V2_REVIEWED_SUMMARIES={
   "special-speaking":"در گفت‌وگوی واقعی روان و طبیعی صحبت کنید و گرامر را به سخن گفتن با اعتمادبه‌نفس تبدیل نمایید.",
   "toefl-preparation":"بر TOEFL iBT جدید ۲۰۲۶ در هر چهار مهارت مسلط شوید؛ با راهبرد، تمرین هدفمند و بازخورد تخصصی.",
   "professional-writing":"روشن و با اعتمادبه‌نفس برای کار اکادمیک و ارتباط مسلکی بنویسید؛ با تمرین هدایت‌شده و بازخورد.",
-  "teacher-training":"با اعتمادبه‌نفس تدریس کنید: روش عملی، طرح درس، مدیریت صنف و تمرین با بازخورد."
+  "teacher-training":"با اعتمادبه‌نفس تدریس کنید: روش عملی، طرح درس، مدیریت صنف و تمرین با بازخورد.",
+  "ielts-preparation":"مهارت‌های شنیدن، خواندن، نوشتن و گفتن مورد نیاز IELTS را با تمرین هدفمند و بازخورد تخصصی بسازید."
  },
  "ps":{
   "general-english":"له صفره پیل وکړئ او ورځنۍ انګلیسي په ډاډ زده کړئ؛ د Got it! او خبرو تمرین سره.",
@@ -255,7 +254,8 @@ const V2_REVIEWED_SUMMARIES={
   "special-speaking":"په رښتینو خبرو کې روانې خبرې وکړئ او ګرامر په ډاډه خبرو بدل کړئ.",
   "toefl-preparation":"د ۲۰۲۶ نوې TOEFL iBT په څلورو مهارتونو کې مهارت ترلاسه کړئ؛ له تګلارې او هدفمند تمرین سره.",
   "professional-writing":"د اکاډمیک کار او مسلکي اړیکو لپاره په ډاډ ولیکئ؛ له لارښود تمرین او نظر سره.",
-  "teacher-training":"په ډاډ تدریس وکړئ: عملي لارې، درسي پلان او د ټولګي مدیریت."
+  "teacher-training":"په ډاډ تدریس وکړئ: عملي لارې، درسي پلان او د ټولګي مدیریت.",
+  "ielts-preparation":"د IELTS لپاره د اورېدلو، لوستلو، لیکلو او خبرو مهارتونه په هدفمند تمرین او تخصصي نظر سره جوړ کړئ."
  }
 };
 function v2HomeQuickPaths(locale){
@@ -264,17 +264,17 @@ function v2HomeQuickPaths(locale){
 }
 // Catalogue metadata: verified facts only; unknown fees stay "ask admissions".
 const V2_COURSE_META={
- en:["Fee","Ask admissions",["Foundation|AFN 500/month|2 instructors · Got it! + Speaking chapter","Academic|AFN 1,000/month|3 instructors · 3 textbook series","Exam preparation|AFN 7,000 total|Reading · Listening · Speaking · Writing","Speaking|AFN 2,000 total|Master Speaking + conversation grammar","Professional||Formal letters, reports and workplace writing","Professional||Teaching methods, planning and classroom practice"]],
- fa:["فیس","از پذیرش بپرسید",["بنیادی|ماهانه ۵۰۰ افغانی|دو استاد · Got it! و بخش مکالمه","اکادمیک|ماهانه ۱٬۰۰۰ افغانی|سه استاد · سه مجموعهٔ درسی","آمادگی آزمون|مجموعی ۷٬۰۰۰ افغانی|خواندن · شنیدن · گفتن · نوشتن","مکالمه|مجموعی ۲٬۰۰۰ افغانی|Master Speaking و گرامر مکالمه","مسلکی||مکتوب رسمی، گزارش و نگارش کاری","مسلکی||روش تدریس، پلان‌گذاری و تمرین صنفی"]],
- ps:["فیس","له ادارې وپوښتئ",["بنسټیز|میاشتنی ۵۰۰ افغانۍ|دوه ښوونکي · Got it!","اکاډمیک|میاشتنی ۱٬۰۰۰ افغانۍ|درې ښوونکي · درې لړۍ","د ازموینې چمتووالی|ټولټال ۷٬۰۰۰ افغانۍ|لوستل · اورېدل · خبرې · لیکنه","خبرې|ټولټال ۲٬۰۰۰ افغانۍ|Master Speaking او د خبرو ګرامر","مسلکي||رسمي لیکونه او راپورونه","مسلکي||د تدریس لارې او پلان جوړونه"]]
+ en:["Fee","Ask admissions",["Foundation|AFN 500/month|2 instructors · Got it! + Speaking chapter","Academic|AFN 1,000/month|3 instructors · 3 textbook series","Exam preparation|AFN 7,000 total|Reading · Listening · Speaking · Writing","Speaking|AFN 2,000 total|Master Speaking + conversation grammar","Professional||Formal letters, reports and workplace writing","Professional||Teaching methods, planning and classroom practice","Exam preparation||Listening · Reading · Writing · Speaking"]],
+ fa:["فیس","از پذیرش بپرسید",["بنیادی|ماهانه ۵۰۰ افغانی|دو استاد · Got it! و بخش مکالمه","اکادمیک|ماهانه ۱٬۰۰۰ افغانی|سه استاد · سه مجموعهٔ درسی","آمادگی آزمون|مجموعی ۷٬۰۰۰ افغانی|خواندن · شنیدن · گفتن · نوشتن","مکالمه|مجموعی ۲٬۰۰۰ افغانی|Master Speaking و گرامر مکالمه","مسلکی||مکتوب رسمی، گزارش و نگارش کاری","مسلکی||روش تدریس، پلان‌گذاری و تمرین صنفی","آمادگی آزمون||شنیدن · خواندن · نوشتن · گفتن"]],
+ ps:["فیس","له ادارې وپوښتئ",["بنسټیز|میاشتنی ۵۰۰ افغانۍ|دوه ښوونکي · Got it!","اکاډمیک|میاشتنی ۱٬۰۰۰ افغانۍ|درې ښوونکي · درې لړۍ","د ازموینې چمتووالی|ټولټال ۷٬۰۰۰ افغانۍ|لوستل · اورېدل · خبرې · لیکنه","خبرې|ټولټال ۲٬۰۰۰ افغانۍ|Master Speaking او د خبرو ګرامر","مسلکي||رسمي لیکونه او راپورونه","مسلکي||د تدریس لارې او پلان جوړونه","د ازموینې چمتووالی||اورېدل · لوستل · لیکنه · خبرې"]]
 };
 function v2RenderCourseCard(c,src,locale,prefix,id,i,summaries){
   const program=src.find(x=>x.id===id)||{};
   let duration=program.duration;
   const shortDurations={
-    en:["Pre-Starter: 1 mo · Other levels: 2 mo","2 months per level","4 months","2 months","2 months","2 months"],
-    fa:["Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه","۲ ماه برای هر سطح","۴ ماه","۲ ماه","۲ ماه","۲ ماه"],
-    ps:["Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې","د هرې کچې لپاره ۲ میاشتې","څلور میاشتې","۲ میاشتې","۲ میاشتې","۲ میاشتې"]
+    en:["Pre-Starter: 1 mo · Other levels: 2 mo","2 months per level","4 months","2 months","2 months","2 months","Ask admissions"],
+    fa:["Pre-Starter: ۱ ماه · سایر سطوح: ۲ ماه","۲ ماه برای هر سطح","۴ ماه","۲ ماه","۲ ماه","۲ ماه","از پذیرش بپرسید"],
+    ps:["Pre-Starter: ۱ میاشت · نورې کچې: ۲ میاشتې","د هرې کچې لپاره ۲ میاشتې","څلور میاشتې","۲ میاشتې","۲ میاشتې","۲ میاشتې","له ادارې وپوښتئ"]
   };
   duration=shortDurations[locale][i]||duration;
   let desc=program.summary||program.subtitle||"";
@@ -914,8 +914,8 @@ const V2_HUB_COPY={
     },
     "about": {
       "title": "About TOEFL House",
-      "desc": "Discover our history, academic approach and learning environment in Dasht-e-Barchi, Kabul.",
-      "lead": "English language education in Dasht-e-Barchi since 2013."
+      "desc": "TOEFL House since 2013: 16,000+ learners, TOEFL and IELTS preparation, now centred in Dasht-e-Barchi, Kabul.",
+      "lead": "English and international-exam preparation in Kabul since 2013 — Where Ability Begins."
     },
     "contact": {
       "title": "Contact TOEFL House",
@@ -1060,8 +1060,8 @@ const V2_HUB_COPY={
     },
     "about": {
       "title": "دربارۀ تافل هاوس",
-      "desc": "با پیشینه، رویکرد اکادمیک و محیط آموزشی تافل هاوس در دشت برچی کابل آشنا شوید.",
-      "lead": "آموزش زبان انگلیسی در دشت برچی از سال ۲۰۱۳."
+      "desc": "تافل هاوس از سال ۲۰۱۳: بیش از ۱۶ هزار زبان‌آموز، آمادگی TOEFL و IELTS، امروز در دشت برچی کابل.",
+      "lead": "آموزش زبان انگلیسی و آمادگی آزمون‌های بین‌المللی در کابل از سال ۲۰۱۳؛ آغاز توانایی."
     },
     "contact": {
       "title": "تماس با تافل هاوس",
@@ -1206,8 +1206,8 @@ const V2_HUB_COPY={
     },
     "about": {
       "title": "د تافل هاوس په اړه",
-      "desc": "په کابل، دشت برچي کې زموږ له مخینې، اکاډمیکې تګلارې او ښوونیز چاپېریال سره اشنا شئ.",
-      "lead": "له ۲۰۱۳ کال راهیسې په دشت برچي کې د انګلیسي ژبې زده‌کړه."
+      "desc": "تافل هاوس له ۲۰۱۳ کال راهیسې: له ۱۶ زرو ډېر زده‌کوونکي، د TOEFL او IELTS چمتووالی، نن په دشت برچي، کابل کې.",
+      "lead": "له ۲۰۱۳ کال راهیسې په کابل کې د انګلیسي او نړیوالو ازموینو چمتووالی؛ د وړتیا پیل."
     },
     "contact": {
       "title": "له تافل هاوس سره اړیکه",
@@ -1305,30 +1305,189 @@ const V2_HUB_COPY={
 };
 
 
-// Official institutional introduction (owner-approved final Dari text, 18 Dec 2026).
+// Official institutional introduction (owner-confirmed update, 2 Jan 2027: history, figures, IELTS now offered).
 const V2_OFFICIAL_INTRO={
-  en:{label:"Official introduction",title:"TOEFL House — education today, opportunities tomorrow",
-   paras:["TOEFL House is a name linked with English language education, academic growth and new opportunities for the young people of Afghanistan. The institute began its work in 2013 in Dasht-e Barchi, Kabul, with one clear goal: standard, professional English teaching in a dynamic environment where learners build communication skills and prepare for educational and professional opportunities.",
-   "Over more than a decade, TOEFL House has worked to raise teaching quality and empower learners through experienced instructors and modern teaching approaches. Its record includes more than 6,000 graduates, guidance for more than 500 TOEFL test-takers, and support that helped more than 100 students gain university admission.",
-   "What shapes teaching at TOEFL House is not only delivering lessons; it is purposeful teaching, practical practice, active learner participation, continuous assessment and specialist guidance from instructors—an approach that supports effective learning and steady progress. We believe English is not merely a school subject; it is a key to global knowledge, wider horizons, higher education and international opportunities.",
-   "The placement test at TOEFL House is free, and classes run Saturday to Thursday in separate shifts for men and women. Address: Opposite Jalili Center, Maghaza Station, Dasht-e-Barchi, Kabul. WhatsApp: +93 79 435 7509."],
-   programs:[["General English","Core language skills: grammar, vocabulary, listening, reading, writing and speaking."],["English for Academic Purposes (EAP)","Preparation for academic environments, higher education and university communication."],["TOEFL Preparation","Specialist preparation for the international TOEFL test: test skills, format knowledge and effective answering."],["Special Speaking","Speaking fluency, confidence and effective communication in English."],["Intensive English","Intensive Academic and Intensive General: both four months, two hours of teaching a day, six days a week. Intensive Academic AFN 2,000/month; Intensive General AFN 1,000/month."],["Also offered","Academic Writing, Teacher Training and private online one-to-one classes."]]},
-  fa:{label:"معرفی رسمی مؤسسه",title:"TOEFL House؛ آموزش امروز، فرصت‌های فردا",
-   paras:["TOEFL House؛ نامی پیوندخورده با آموزش زبان انگلیسی، رشد علمی و ایجاد فرصت‌های تازه برای جوانان افغانستان. این مؤسسه فعالیت آموزشی خود را در سال ۲۰۱۳ میلادی در دشت برچی کابل با یک هدف روشن آغاز کرد: ارائهٔ آموزش معیاری و حرفه‌ای زبان انگلیسی و ایجاد محیطی پویا برای رشد علمی، تقویت مهارت‌های ارتباطی و آماده‌سازی نسل جوان برای فرصت‌های تحصیلی و حرفه‌ای.",
-   "TOEFL House در طول بیش از یک دهه فعالیت آموزشی، با تکیه بر تجربه، تخصص استادان و رویکردهای نوین آموزشی، همواره در مسیر ارتقای کیفیت آموزش و توانمندسازی زبان‌آموزان تلاش کرده است. دستاوردهای این مجموعه شامل آموزش و فراغت بیش از ۶٬۰۰۰ زبان‌آموز، همراهی با بیش از ۵۰۰ داوطلب آزمون بین‌المللی TOEFL و کمک به فراهم‌شدن زمینهٔ پذیرش بیش از ۱۰۰ تن در دانشگاه‌ها است.",
-   "آنچه رویکرد آموزشی TOEFL House را شکل می‌دهد، تنها انتقال مطالب درسی نیست؛ بلکه ترکیبی از آموزش هدفمند، تمرین عملی، مشارکت فعال زبان‌آموز، ارزیابی مستمر و راهنمایی تخصصی استادان است؛ رویکردی که زمینهٔ یادگیری مؤثر و پیشرفت تدریجی را فراهم می‌سازد. باور ما این است که زبان انگلیسی صرفاً یک مضمون درسی نیست؛ بلکه کلیدی برای دسترسی به دانش جهانی، گسترش افق‌های فکری، تحصیلات عالی و فرصت‌های بین‌المللی است.",
-   "آزمایش تعیین سطح در TOEFL House رایگان است و صنف‌ها شنبه تا پنج‌شنبه، در شیفت‌های جداگانهٔ مردانه و زنانه برگزار می‌شود. نشانی: مقابل مرکز جلیلی، ایستگاه مغازه، دشت برچی، کابل. واتس‌اپ: ‎+93 79 435 7509‎."],
-   programs:[["General English","آموزش زبان انگلیسی عمومی با تمرکز بر تقویت مهارت‌های اساسی زبان، شامل گرامر، واژگان، شنیدن، خواندن، نوشتن و مکالمه."],["English for Academic Purposes (EAP)","آموزش زبان انگلیسی آکادمیک با هدف آماده‌سازی زبان‌آموزان برای محیط‌های علمی، تحصیلات عالی و ارتباطات دانشگاهی."],["TOEFL Preparation","برنامهٔ تخصصی آمادگی آزمون بین‌المللی تافل، با تمرکز بر توسعهٔ مهارت‌های آزمونی، شناخت ساختار آزمون و تقویت توانایی پاسخ‌دهی مؤثر."],["Special Speaking","برنامهٔ ویژهٔ تقویت مهارت مکالمه، روانی بیان، اعتمادبه‌نفس و توانایی برقراری ارتباط مؤثر به زبان انگلیسی."],["دوره‌های فشردهٔ انگلیسی","دورهٔ فشردهٔ آکادمیک و دورهٔ فشردهٔ عمومی؛ هر دو چهار ماهه با روزانه دو ساعت تدریس، شش روز در هفته. فیس ماهانهٔ فشردهٔ آکادمیک ۲٬۰۰۰ افغانی و فشردهٔ عمومی ۱٬۰۰۰ افغانی است."],["برنامه‌های دیگر","Academic Writing، Teacher Training و صنف‌های اختصاصی آنلاین یک استاد و یک شاگرد نیز ارائه می‌شود."]]},
-  ps:{label:"د مؤسسې رسمي معرفي",title:"TOEFL House؛ نن زده‌کړه، سبا فرصتونه",
-   paras:["TOEFL House هغه نوم دی چې د انګلیسي ژبې له زده‌کړې، علمي ودې او د افغانستان د ځوانانو لپاره له نویو فرصتونو سره تړلی دی. دې مؤسسې خپل ښوونیز فعالیت په ۲۰۱۳ کال کې په دشت برچي، کابل کې په یوه روښانه موخه پیل کړ: معیاري او مسلکي انګلیسي زده‌کړه او داسې خوځنده چاپېریال چې زده‌کوونکي پکې د اړیکو مهارتونه پیاوړي کړي او تحصیلي او مسلکي فرصتونو ته چمتو شي.",
-   "TOEFL House له یوې لسیزې زیات وخت راهیسې د استادانو په تجربه او تخصص او نوو ښوونیزو تګلارو تکیه کوي او د زده‌کړې کیفیت او د زده‌کوونکو ځواکمنتیا ته کار کوي. د دې ټولګې لاسته راوړنې له ۶٬۰۰۰ څخه زیات فارغان، له ۵۰۰ څخه زیاتو د TOEFL ازموینې ګډونوالو لارښوونه او له ۱۰۰ څخه زیاتو کسانو سره د پوهنتون داخلې مرسته ده.",
-   "د TOEFL House ښوونیزه تګلاره یوازې د درسي مطالبو رسول نه دي؛ موخه‌لرونکې زده‌کړه، عملي تمرین، د زده‌کوونکي فعال ګډون، پرله‌پسې ارزونه او د استادانو تخصصي لارښوونه ده—داسې تګلاره چې اغېزمنه زده‌کړه او تدریجي پرمختګ رامنځته کوي. زموږ باور دا دی چې انګلیسي یوازې یو درسي مضمون نه دی؛ نړیوالې پوهې، پراخو افقونو، لوړو زده‌کړو او نړیوالو فرصتونو ته کیلي ده.",
-   "په TOEFL House کې د سویې ازموینه وړیا ده او ټولګي شنبه تر پنجشنبې په جلا نارینه او ښځینه شیفتونو کې ترسره کېږي. پته: د جلیلي مرکز مخې ته، د مغازه تمځای، دشت برچي، کابل. واټس‌اپ: ‎+93 79 435 7509‎."],
-   programs:[["General English","د ژبې بنسټیز مهارتونه: ګرامر، لغتونه، اورېدل، لوستل، لیکل او خبرې."],["English for Academic Purposes (EAP)","د علمي چاپېریال، لوړو زده‌کړو او پوهنتوني اړیکو لپاره چمتووالی."],["TOEFL Preparation","د نړیوالې TOEFL ازموینې تخصصي چمتووالی: ازموینیز مهارتونه، د ازموینې جوړښت او اغېزمن ځواب ورکول."],["Special Speaking","د خبرو رواني، باور او په انګلیسي اغېزمنه اړیکه."],["د انګلیسي فشرده کورسونه","فشرده اکاډمیک او فشرده عمومي؛ دواړه څلور میاشتې، هره ورځ دوه ساعته تدریس، په اوونۍ کې شپږ ورځې. فشرده اکاډمیک میاشتنی ۲٬۰۰۰ افغانۍ او فشرده عمومي ۱٬۰۰۰ افغانۍ."],["نور پروګرامونه","Academic Writing، Teacher Training او خصوصي آنلاین یو استاد او یو زده‌کوونکی ټولګي هم وړاندې کېږي."]]}
+ "en": {
+  "label": "Introduction",
+  "title": "TOEFL House — Where Ability Begins",
+  "paras": [
+   "TOEFL House, Kabul since 2013: General English, EAP, TOEFL and IELTS preparation, Special Speaking, Academic Writing and Teacher Training. Over 16,000 learners have benefited; today we are centred in Dasht-e-Barchi.",
+   "Kote Sangi (2013) came first, then Dasht-e-Barchi and Salim Karwan; Kote Sangi averaged 1,400+ learners a month. Dasht-e-Barchi is now our only centre; teaching builds skill and confidence.",
+   "Over 1,250 TOEFL and hundreds of IELTS candidates trained, with test skills, time management and targeted practice. Scholarship guidance (Fulbright, DAAD) covers 380+ international opportunities; we have cooperated with Kabul University and ministries.",
+   "Placement is free; Saturday–Thursday 06:40–17:00, Friday closed, Dasht-e-Barchi, Kabul. WhatsApp +93 79 435 7509."
+  ],
+  "programs": [
+   [
+    "General English",
+    ""
+   ],
+   [
+    "English for Academic Purposes (EAP)",
+    ""
+   ],
+   [
+    "TOEFL Preparation",
+    ""
+   ],
+   [
+    "IELTS Preparation",
+    ""
+   ],
+   [
+    "Special Speaking",
+    ""
+   ],
+   [
+    "Academic Writing",
+    ""
+   ],
+   [
+    "Teacher Training",
+    ""
+   ]
+  ],
+  "faqTitle": "Frequently asked questions",
+  "faqs": [
+   [
+    "What services are offered?",
+    "General English, EAP, TOEFL and IELTS preparation, Special Speaking, Academic Writing and Teacher Training."
+   ],
+   [
+    "Since when?",
+    "Since 2013 in Kabul."
+   ],
+   [
+    "Study-abroad guidance?",
+    "Yes — opportunities, scholarships and applications."
+   ],
+   [
+    "Main branch?",
+    "Dasht-e-Barchi, Kabul."
+   ]
+  ]
+ },
+ "fa": {
+  "label": "معرفی مؤسسه",
+  "title": "تافل هاوس؛ آغاز توانایی",
+  "paras": [
+   "تافل هاوس، کابل از سال ۲۰۱۳: انگلیسی عمومی، انگلیسی اکادمیک، آمادگی TOEFL و IELTS، مکالمهٔ تخصصی، نگارش مسلکی و تربیهٔ استاد. بیش از ۱۶ هزار زبان‌آموز بهره‌مند شده‌اند؛ امروز در دشت برچی متمرکزیم.",
+   "کوته‌سنگی (۲۰۱۳) آغاز بود، سپس دشت برچی و سلیم‌کاروان؛ کوته‌سنگی ماهانه به‌طور متوسط ۱۴۰۰+ زبان‌آموز داشت. امروز دشت برچی تنها مرکز ماست؛ آموزش ما مهارت و اعتمادبه‌نفس می‌سازد.",
+   "بیش از ۱۲۵۰ داوطلب TOEFL و صدها داوطلب IELTS آموزش دیده‌اند؛ با مهارت آزمون، مدیریت زمان و تمرین هدفمند. راهنمایی بورسیه (فولبرایت، DAAD) با ۳۸۰+ فرصت بین‌المللی و همکاری با پوهنتون کابل و وزارت‌خانه‌ها کارنامهٔ ماست.",
+   "تعیین سطح رایگان؛ شنبه تا پنج‌شنبه ۶:۴۰ تا ۵:۰۰، جمعه تعطیل، دشت برچی، کابل. واتساپ +93 79 435 7509."
+  ],
+  "programs": [
+   [
+    "انگلیسی عمومی",
+    ""
+   ],
+   [
+    "انگلیسی اکادمیک (EAP)",
+    ""
+   ],
+   [
+    "آمادگی TOEFL",
+    ""
+   ],
+   [
+    "آمادگی IELTS",
+    ""
+   ],
+   [
+    "مکالمهٔ تخصصی",
+    ""
+   ],
+   [
+    "نگارش مسلکی",
+    ""
+   ],
+   [
+    "تربیهٔ استاد",
+    ""
+   ]
+  ],
+  "faqTitle": "سؤالات متداول",
+  "faqs": [
+   [
+    "چه خدماتی ارائه می‌شود؟",
+    "انگلیسی عمومی، انگلیسی اکادمیک، آمادگی TOEFL و IELTS، مکالمهٔ تخصصی، نگارش مسلکی و تربیهٔ استاد."
+   ],
+   [
+    "از چه سالی؟",
+    "از سال ۲۰۱۳ در کابل."
+   ],
+   [
+    "راهنمایی تحصیل در خارج؟",
+    "بله؛ فرصت‌ها، بورسیه‌ها و روند درخواست."
+   ],
+   [
+    "شعبهٔ اصلی کجاست؟",
+    "دشت برچی، کابل."
+   ]
+  ]
+ },
+ "ps": {
+  "label": "د مؤسسې معرفي",
+  "title": "تافل هاوس؛ د وړتیا پیل",
+  "paras": [
+   "تافل هاوس، کابل له ۲۰۱۳ راهیسې: عمومي انګلیسي، اکاډمیکه انګلیسي، د TOEFL او IELTS چمتووالی، ځانګړې خبرې، مسلکي لیکنه او د ښوونکو روزنه. له ۱۶ زرو ډېرو زده‌کوونکو ګټه اخیستې؛ نن په دشت برچي کې یو.",
+   "کوته‌سنګي (۲۰۱۳) پیل و، بیا دشت برچي او سلیم‌کاروان؛ کوته‌سنګي هره میاشت په اوسط ډول ۱۴۰۰+ زده‌کوونکي درلودل. نن دشت برچي زموږ یوازینی مرکز دی؛ تدریس مهارت او ډاډ جوړوي.",
+   "له ۱۲۵۰ ډېر TOEFL او سلګونه IELTS نوماندان روزل شوي، د ازموینې مهارت او هدفمند تمرین سره. د بورس لارښوونه (Fulbright، DAAD) له ۳۸۰+ فرصتونو سره او د کابل پوهنتون او وزارتونو همکاري زموږ مخینه ده.",
+   "د سویې ارزونه وړیا؛ شنبه تر پنجشنبې ۶:۴۰ تر ۵:۰۰، جمعه رخصتي، دشت برچي، کابل. واټساپ +93 79 435 7509."
+  ],
+  "programs": [
+   [
+    "عمومي انګلیسي",
+    ""
+   ],
+   [
+    "اکاډمیکه انګلیسي (EAP)",
+    ""
+   ],
+   [
+    "د TOEFL چمتووالی",
+    ""
+   ],
+   [
+    "د IELTS چمتووالی",
+    ""
+   ],
+   [
+    "ځانګړې خبرې",
+    ""
+   ],
+   [
+    "مسلکي لیکنه",
+    ""
+   ],
+   [
+    "د ښوونکو روزنه",
+    ""
+   ]
+  ],
+  "faqTitle": "ډېرې پوښتنې",
+  "faqs": [
+   [
+    "کوم خدمتونه دي؟",
+    "عمومي انګلیسي، اکاډمیکه انګلیسي، د TOEFL او IELTS چمتووالی، ځانګړې خبرې، مسلکي لیکنه او د ښوونکو روزنه."
+   ],
+   [
+    "له کوم کال راهیسې؟",
+    "له ۲۰۱۳ راهیسې په کابل کې."
+   ],
+   [
+    "د بهر تحصیل لارښوونه؟",
+    "هو؛ فرصتونه، بورسونه او غوښتنلیک."
+   ],
+   [
+    "اصلي څانګه چېرته ده؟",
+    "دشت برچي، کابل."
+   ]
+  ]
+ }
 };
 function v2OfficialIntroduction(locale){
  const c=V2_OFFICIAL_INTRO[locale];
- return '<section class="journey-section section" id="official-introduction" aria-labelledby="official-introduction-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="official-introduction-title">'+v2T(c.title)+'</h2></div></div>'+c.paras.map(p=>'<p class="section-intro">'+v2T(p,1200)+'</p>').join("")+'<div class="journey-grid">'+c.programs.map(([h,p],i)=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+(i+1)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(p)+'</p></article>').join("")+'</div></div></section>';
+ return '<section class="journey-section section" id="official-introduction" aria-labelledby="official-introduction-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">'+v2T(c.label)+'</p><h2 id="official-introduction-title">'+v2T(c.title)+'</h2></div></div>'+c.paras.map(p=>'<p class="section-intro">'+v2T(p,1200)+'</p>').join("")+'<div class="journey-grid">'+c.programs.map(([h,p],i)=>'<article class="journey-step"><span class="step-no" aria-hidden="true">'+(i+1)+'</span><div class="step-line"></div><h3>'+v2T(h)+'</h3><p>'+v2T(p)+'</p></article>').join("")+'</div>'+(c.faqs?'<h3 class="hub-link-title">'+v2T(c.faqTitle)+'</h3>'+c.faqs.map(([q,a])=>'<details class="ge-faq"><summary>'+v2T(q)+'</summary><p>'+v2T(a)+'</p></details>').join(""):'')+'<p class="section-intro"><strong>'+v2T(c.slogan)+'</strong></p></div></section>';
 }
 
 function v2HubNavigation(locale,kind){
@@ -1357,7 +1516,7 @@ async function v2InstitutionHub(request,env,locale,kind){
  const cms=await v2Cms(env).catch(()=>null);
  const schema={"@context":"https://schema.org","@type":kind==="about"?"AboutPage":kind==="contact"?"ContactPage":["programs","faculty","students"].includes(kind)?"CollectionPage":"WebPage","name":copy.title,"description":copy.desc,"url":url,"inLanguage":site.lang};
  const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site.name,"item":V2_ORIGIN+p},{"@type":"ListItem","position":2,"name":copy.title,"item":url}]};
- const head=v2SubpageHead(locale,route,v2BrandTitle(locale,copy.title),copy.desc,[schema,breadcrumbs]);
+ const head=v2SubpageHead(locale,route,v2BrandTitle(locale,copy.title),copy.desc,kind==="about"?[schema,breadcrumbs,v2FaqSchema(V2_OFFICIAL_INTRO[locale].faqs)]:[schema,breadcrumbs]);
  const content=kind==="programs"?await v2Programs(site,cms||v2FallbackCms(),locale,await v2ProgramComparison(locale)):kind==="about"?v2OfficialIntroduction(locale)+v2HomeAcademicIdentity(site,locale,true)+(await v2CampusDesignAvailable(request,env)?v2CampusDesign(locale):""):kind==="faculty"?await v2TeachingTeam(locale,true):kind==="students"?await v2StudentAchievements(locale,cms,true):v2CanonicalLinks(locale,kind);
  const hero='<section class="guide-hero"><div class="shell"><nav class="breadcrumbs" aria-label="'+v2T(v2BreadcrumbLabel(locale))+'"><a href="'+p+'">'+v2T(site.name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+v2T(copy.title)+'</span></nav><p class="eyebrow">TOEFL HOUSE</p><h1>'+v2T(copy.title)+'</h1><p>'+v2T(copy.lead)+'</p></div></section>';
  const more=copy.items?'<section class="section hub-next" id="hub-next"><div class="shell"><h2>'+v2T(copy.heading)+'</h2><div class="student-path-grid">'+copy.items.map(([title,description])=>'<article><h3>'+v2T(title)+'</h3><p>'+v2T(description)+'</p></article>').join("")+'</div><a class="button button-primary button-xl" href="'+p+'admissions/">'+v2T(copy.cta)+' <span aria-hidden="true">↗</span></a></div></section>':v2HomeFinalCta(site,p);
